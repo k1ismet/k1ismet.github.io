@@ -1,0 +1,625 @@
+{
+ "packs": [
+  {
+   "spec": "hc-dfm-jlc-6l@1.0.0",
+   "pack_id": "hc-dfm-jlc-6l",
+   "version": "1.0.0",
+   "title": "板厂工艺底线（嘉立创 6 层常规工艺）",
+   "official_title": "嘉立创 6 层板 DFM 通用硬约束基线",
+   "desc": "保证板子做得出来：铜线多细、铜线间距、孔离铜多远、丝印多大，全按板厂常规工艺的下限来。",
+   "what": [
+    "最细铜线 0.20 毫米，铜线间距不小于 0.152 毫米",
+    "铜离板边至少 0.30 毫米，孔离铜至少 0.254 毫米",
+    "丝印不压焊盘不压过孔，字高至少 32 mil",
+    "只允许横平竖直和 45° 拐弯，不许拉长斜线",
+    "去耦电容离芯片电源脚不超过 12 毫米"
+   ],
+   "for_who": "几乎所有板子，默认勾上",
+   "suggested": true,
+   "rule_count": 15
+  },
+  {
+   "spec": "hc-emc-kicad-happy@1.0.0",
+   "pack_id": "hc-emc-kicad-happy",
+   "version": "1.0.0",
+   "title": "少受干扰的通用做法",
+   "official_title": "PCB EMC 设计通用硬约束基线（抽取自 kicad-happy PCB EMC 规则）",
+   "desc": "让板子更稳、不互相干扰：地连成整片、信号不跨地缺口、时钟短而干净、差分成对、接口门口先防护。",
+   "what": [
+    "信号走线不跨过地线缺口，地平面尽量完整",
+    "时钟线最短、不分叉，两侧包地、下方完整地",
+    "差分线同层等长、并排走、过孔对称",
+    "防静电管放在接口门口，电源入口先滤波",
+    "开关电源、电感、天线周边留净空，别靠敏感信号",
+    "板边与机壳之间留距离，孤立铜少留"
+   ],
+   "for_who": "有无线、时钟、USB、电机或对稳定要求高的板子",
+   "suggested": false,
+   "rule_count": 44
+  },
+  {
+   "spec": "hc-sch-baseline@1.0.0",
+   "pack_id": "hc-sch-baseline",
+   "version": "1.0.0",
+   "title": "常见电路板画法底线",
+   "official_title": "原理图设计通用硬约束基线（由 V10.3 SR-01–SR-17 抽象）",
+   "desc": "保证电路能正常干活：电源要退耦、复位要稳、接口要防静电和防反接、不用的引脚要交代清楚。",
+   "what": [
+    "每个芯片电源脚旁有电容，每个电源入口有滤波",
+    "复位电路、上拉下拉、下载调试口要完整",
+    "对外接口要有防静电/限流/防反接等措施",
+    "未用引脚有明确处理，不留悬空的引脚",
+    "功率件按额定值的 70%~80% 使用"
+   ],
+   "for_who": "几乎所有板子，默认勾上",
+   "suggested": true,
+   "rule_count": 17
+  }
+ ],
+ "requirements": [
+  {
+   "id": "REQ-HANDSOLDER",
+   "title": "我要自己手焊，别选太小的件",
+   "keywords": [
+    "手焊",
+    "自己焊",
+    "手抖",
+    "放大镜",
+    "好焊",
+    "焊不了",
+    "烙铁",
+    "手工焊"
+   ],
+   "question": "这些板子你会自己动手焊吗？",
+   "rules": [
+    {
+     "id": "REQ-HANDSOLDER-01",
+     "title": "贴片电阻电容最小 0805",
+     "statement": "所有贴片阻容封装不小于 0805；不出现 0603/0402 及更小封装。",
+     "verification": {
+      "engine": "manual",
+      "record": "选型与布局核对：列出板上有贴片阻容的最小封装，确认均不小于 0805"
+     }
+    },
+    {
+     "id": "REQ-HANDSOLDER-02",
+     "title": "芯片优先大脚间距，细脚接口用转接",
+     "statement": "优先选择脚间距不小于 0.8 mm 的芯片封装；无法避免的细间距接口（如 USB-C）采用转接小板 + 2.54 mm 排针/排母连接。",
+     "verification": {
+      "engine": "manual",
+      "record": "选型核对：逐个列出脚间距小于 0.8 mm 的器件，说明转接或替代方案"
+     }
+    },
+    {
+     "id": "REQ-HANDSOLDER-03",
+     "title": "焊盘与返修空间足够",
+     "statement": "阻容等贴片件离板边留出烙铁操作空间，器件之间互不顶死；每个焊盘可单独下烙铁。",
+     "verification": {
+      "engine": "manual",
+      "record": "布局核对：板边一圈的贴片件、相邻器件间距检查"
+     }
+    }
+   ],
+   "tips": "手焊还嫌难，就先砍掉不必要的芯片，能模块化的用现成模块。",
+   "rule_count": 3
+  },
+  {
+   "id": "REQ-CURRENT-2A",
+   "title": "电源要过 2 安以上电流",
+   "keywords": [
+    "2A",
+    "大电流",
+    "过流",
+    "电流大",
+    "3A",
+    "5A",
+    "1A",
+    "供电电流",
+    "功率大",
+    "发热"
+   ],
+   "question": "板上的电源路径大概过多少电流？",
+   "rules": [
+    {
+     "id": "REQ-CURRENT-01",
+     "title": "电源线宽按载流量核算并留余量",
+     "statement": "每条电源路径按实际电流、铜厚、允许温升核算最小线宽，并留不小于 50% 的余量；关键路径优先铺铜而非细线。",
+     "verification": {
+      "engine": "manual",
+      "record": "载流核算表：逐条电源路径列出电流、线宽、铜厚、温升估算"
+     }
+    },
+    {
+     "id": "REQ-CURRENT-02",
+     "title": "换层过孔按载流量并联",
+     "statement": "电源换层不得使用单个小过孔；按单孔载流量并联足够过孔，并在大电流连接处打阵列过孔。",
+     "verification": {
+      "engine": "manual",
+      "record": "过孔核对：统计每条电源换层处的过孔数量与孔径，对照载流估算"
+     }
+    },
+    {
+     "id": "REQ-CURRENT-03",
+     "title": "大电流路径做直流压降与温升核算",
+     "statement": "对满载电源路径做直流压降与温升核算（仿真或手算均可），压降与温升须在器件和负载允许范围内。",
+     "verification": {
+      "engine": "manual",
+      "record": "仿真/核算报告：满载压降、最热点温升结论"
+     }
+    }
+   ],
+   "rule_count": 3
+  },
+  {
+   "id": "REQ-BATTERY",
+   "title": "电池供电 / 要省电",
+   "keywords": [
+    "电池",
+    "锂电",
+    "省电",
+    "低功耗",
+    "待机",
+    "充电",
+    "续航"
+   ],
+   "question": "这板子要用电池供电吗？",
+   "rules": [
+    {
+     "id": "REQ-BATTERY-01",
+     "title": "电池入口有保护与防反接",
+     "statement": "电池接入端必须具备过充过放保护（或使用带保护板的电池）与防反接措施；充电回路与负载回路分开可控。",
+     "verification": {
+      "engine": "manual",
+      "record": "原理图核对：标出保护器件与防反接器件位号"
+     }
+    },
+    {
+     "id": "REQ-BATTERY-02",
+     "title": "待机电流可测、可断",
+     "statement": "留出可测量的电流测试点或可断开的跳线，能在不拆器件的情况下测整机待机电流。",
+     "verification": {
+      "engine": "manual",
+      "record": "布局核对：指出待机电流测试点/跳线位置"
+     }
+    }
+   ],
+   "rule_count": 2
+  },
+  {
+   "id": "REQ-OUTDOOR",
+   "title": "户外 / 潮湿 / 有水汽",
+   "keywords": [
+    "户外",
+    "防水",
+    "潮湿",
+    "淋雨",
+    "水汽",
+    "腐蚀",
+    "三防漆",
+    "室外"
+   ],
+   "question": "这板子会放在户外或潮湿环境里吗？",
+   "rules": [
+    {
+     "id": "REQ-OUTDOOR-01",
+     "title": "所有对外接口做防静电与浪涌保护",
+     "statement": "每个对外引出的接口（含排针）在靠近接口处配置静电/浪涌保护器件，并留足爬电距离。",
+     "verification": {
+      "engine": "manual",
+      "record": "原理图核对：逐个对外接口列出保护器件型号与位置"
+     }
+    },
+    {
+     "id": "REQ-OUTDOOR-02",
+     "title": "裸露金属与焊盘避开水路",
+     "statement": "板面尽量少裸露焊盘与大面积裸铜；接插件开口朝下或加防护；必要时做三防漆并避开接插件接触面。",
+     "verification": {
+      "engine": "manual",
+      "record": "布局/工艺核对：列出裸露点、说明涂覆范围"
+     }
+    },
+    {
+     "id": "REQ-OUTDOOR-03",
+     "title": "板边与机壳间留电气间隙",
+     "statement": "板边铜皮、接口与金属机壳之间留出足够电气间隙；固定孔与机壳地连接方式明确（直连或经阻容/单点）。",
+     "verification": {
+      "engine": "manual",
+      "record": "结构与布局核对：量测板边器件到固定孔/机壳的距离"
+     }
+    }
+   ],
+   "rule_count": 3
+  },
+  {
+   "id": "REQ-WIRELESS",
+   "title": "带 Wi-Fi / 蓝牙 / 无线模块",
+   "keywords": [
+    "wifi",
+    "Wi-Fi",
+    "蓝牙",
+    "无线",
+    "天线",
+    "4G",
+    "lora",
+    "zigbee",
+    "星闪",
+    "射频"
+   ],
+   "question": "板上有无线通信（Wi-Fi/蓝牙/4G 等）吗？",
+   "rules": [
+    {
+     "id": "REQ-WIRELESS-01",
+     "title": "天线下方全层净空",
+     "statement": "板载天线或模块天线区域下方所有层不铺铜、不走线、不放金属件；天线尽量放在板边或板角。",
+     "verification": {
+      "engine": "manual",
+      "record": "布局核对：画出天线净空区，确认所有层无铜、无器件"
+     }
+    },
+    {
+     "id": "REQ-WIRELESS-02",
+     "title": "射频走线做成受控阻抗并包地",
+     "statement": "模块到天线座的射频走线尽量短、走直线、做成 50 欧共面波导，两侧密排地过孔围栏；必要处预留匹配元件位。",
+     "verification": {
+      "engine": "manual",
+      "record": "布线核对：射频段长度、参考地、两侧地孔、匹配位号"
+     }
+    },
+    {
+     "id": "REQ-WIRELESS-03",
+     "title": "无线模块电源就近储能滤波",
+     "statement": "无线模块电源入口就近放储能与滤波电容，应对发射瞬间的大电流。",
+     "verification": {
+      "engine": "manual",
+      "record": "布局核对：模块电源脚旁电容位置与容值"
+     }
+    }
+   ],
+   "rule_count": 3
+  },
+  {
+   "id": "REQ-USB",
+   "title": "带 USB 接口 / 经常插拔",
+   "keywords": [
+    "usb",
+    "USB",
+    "type-c",
+    "typec",
+    "插拔",
+    "充电口",
+    "数据口"
+   ],
+   "question": "板上有需要经常插拔的 USB 接口吗？",
+   "rules": [
+    {
+     "id": "REQ-USB-01",
+     "title": "接口门口做静电与限流保护",
+     "statement": "USB 电源与数据线在接口处先过静电保护器件再进芯片；电源入口有保险或限流。",
+     "verification": {
+      "engine": "manual",
+      "record": "原理图核对：标出接口保护器件位号与连接顺序"
+     }
+    },
+    {
+     "id": "REQ-USB-02",
+     "title": "差分线成对走线",
+     "statement": "USB 数据差分对同层、等长、等距并排走线，过孔成对对称，尽量不打孔、不跨地缺口。",
+     "verification": {
+      "engine": "manual",
+      "record": "布线核对：差分对长度差、过孔数、参考地完整性"
+     }
+    },
+    {
+     "id": "REQ-USB-03",
+     "title": "接口固定牢靠、可手焊优先",
+     "statement": "接插件靠板边放置，固定脚焊盘足够大；手焊场景优先转接小板 + 排针方案。",
+     "verification": {
+      "engine": "manual",
+      "record": "结构与封装核对：接插件固定方式与焊盘尺寸"
+     }
+    }
+   ],
+   "rule_count": 3
+  },
+  {
+   "id": "REQ-MOTOR",
+   "title": "要带电机 / 继电器 / 电感类负载",
+   "keywords": [
+    "电机",
+    "继电器",
+    "电磁阀",
+    "感性",
+    "马达",
+    "风扇",
+    "泵",
+    "舵机"
+   ],
+   "question": "板上会直接驱动电机、继电器这类负载吗？",
+   "rules": [
+    {
+     "id": "REQ-MOTOR-01",
+     "title": "感性负载有续流与吸收",
+     "statement": "继电器线圈、电机等感性负载两端配置续流二极管或吸收电路；开关器件降额使用并留散热铜。",
+     "verification": {
+      "engine": "manual",
+      "record": "原理图核对：逐个感性负载列出续流/吸收元件"
+     }
+    },
+    {
+     "id": "REQ-MOTOR-02",
+     "title": "功率区与信号区分开、地分开",
+     "statement": "电机/继电器所在的功率区与主控、传感器等信号区分区布置；大电流回路面积小，功率地与信号地单点汇接。",
+     "verification": {
+      "engine": "manual",
+      "record": "布局核对：标出功率区边界、功率回路路径、汇地点"
+     }
+    }
+   ],
+   "rule_count": 2
+  },
+  {
+   "id": "REQ-ENCLOSURE",
+   "title": "要装进指定外壳，尺寸卡得很死",
+   "keywords": [
+    "外壳",
+    "机壳",
+    "尺寸",
+    "多大",
+    "装进",
+    "外壳尺寸",
+    "板框",
+    "结构"
+   ],
+   "question": "板子有外壳或尺寸限制吗？",
+   "rules": [
+    {
+     "id": "REQ-ENCLOSURE-01",
+     "title": "板框与固定孔先定死",
+     "statement": "开画前先确定板框外形尺寸、固定孔位置与孔径、接插件相对板边的位置，并作为不可变约束（布局只在其内部求解）。",
+     "verification": {
+      "engine": "manual",
+      "record": "尺寸核对表：板框长宽、孔位坐标、接插件坐标"
+     }
+    },
+    {
+     "id": "REQ-ENCLOSURE-02",
+     "title": "限高与避空区明确",
+     "statement": "明确最大器件高度、屏幕/按键开窗位置、螺柱与外壳壁的避空区；限高区的器件需核对实际高度。",
+     "verification": {
+      "engine": "manual",
+      "record": "结构核对：限高区范围与最高器件高度"
+     }
+    }
+   ],
+   "rule_count": 2
+  },
+  {
+   "id": "REQ-LOWCOST",
+   "title": "要便宜 / 以后要批量做",
+   "keywords": [
+    "便宜",
+    "低成本",
+    "省钱",
+    "量产",
+    "批量",
+    "成本",
+    "性价比"
+   ],
+   "question": "这版是玩玩，还是要控成本准备批量？",
+   "rules": [
+    {
+     "id": "REQ-LOWCOST-01",
+     "title": "按常规工艺与常规叠层设计，不碰加价项",
+     "statement": "线宽线距、过孔、板厚、铜厚都走板厂常规工艺档位；避免盘中孔、盲埋孔、异形板、极小字符等加价项。",
+     "verification": {
+      "engine": "manual",
+      "record": "下单核对：逐项对照板厂加价项清单"
+     }
+    },
+    {
+     "id": "REQ-LOWCOST-02",
+     "title": "减少器件种类、优先基础库物料",
+     "statement": "合并同阻值同容值物料，减少 BOM 行数；优先选基础库、有库存、有备选型号的料。",
+     "verification": {
+      "engine": "manual",
+      "record": "BOM 核对：物料种类数、基础库占比、缺货风险"
+     }
+    }
+   ],
+   "rule_count": 2
+  },
+  {
+   "id": "REQ-INDUSTRIAL",
+   "title": "工业 / 车载环境，干扰大",
+   "keywords": [
+    "工业",
+    "车载",
+    "严苛",
+    "干扰大",
+    "认证",
+    "emc测试",
+    "抗扰",
+    "emc"
+   ],
+   "question": "使用环境是工业或车载这种干扰很大的场合吗？",
+   "rules": [
+    {
+     "id": "REQ-INDUSTRIAL-01",
+     "title": "对外总线做三级防护与隔离",
+     "statement": "RS485/CAN 等对外总线采用气体放电管→退耦→TVS 分级防护；需要时加隔离器并保证隔离区全层净空。",
+     "verification": {
+      "engine": "manual",
+      "record": "原理图核对：每个对外端口列出防护链器件"
+     }
+    },
+    {
+     "id": "REQ-INDUSTRIAL-02",
+     "title": "机壳地单点泄放",
+     "statement": "金属机壳地与电路地单点连接或经阻容/磁珠连接，泄放路径短而粗；明确单点位置。",
+     "verification": {
+      "engine": "manual",
+      "record": "原理图/布局核对：标出机壳地与连接方式"
+     }
+    }
+   ],
+   "rule_count": 2
+  },
+  {
+   "id": "REQ-HIGHSPEED",
+   "title": "有高速信号（屏/网口/高速 USB/DDR）",
+   "keywords": [
+    "高速",
+    "以太网",
+    "网口",
+    "显示屏",
+    "屏幕",
+    "mipi",
+    "hdmi",
+    "ddr",
+    "usb3",
+    "高速usb",
+    "sd卡",
+    "摄像头"
+   ],
+   "question": "有屏幕、网口、摄像头这类速度很快的信号吗？",
+   "rules": [
+    {
+     "id": "REQ-HIGHSPEED-01",
+     "title": "高速线受控阻抗并参考完整地平面",
+     "statement": "高速信号按接口规范做受控阻抗，参考层必须完整连续，禁止跨分割；换层处就近补回流地过孔。",
+     "verification": {
+      "engine": "manual",
+      "record": "布线核对：阻抗设置、参考层连续性、跨分割点"
+     }
+    },
+    {
+     "id": "REQ-HIGHSPEED-02",
+     "title": "等长组与蛇形绕线有上限",
+     "statement": "同一组的并行总线/差分对做等长约束并给出允许误差；蛇形绕线间距足够，避免自耦合。",
+     "verification": {
+      "engine": "manual",
+      "record": "等长报告：各等长组的长度差与允许误差"
+     }
+    }
+   ],
+   "rule_count": 2
+  },
+  {
+   "id": "REQ-ANALOG",
+   "title": "要采高精度模拟量 / 传感器",
+   "keywords": [
+    "模拟",
+    "采样",
+    "adc",
+    "高精度",
+    "传感器",
+    "测温",
+    "运放",
+    "音频",
+    "称重",
+    "应变"
+   ],
+   "question": "板上有需要很高精度的模拟测量吗？",
+   "rules": [
+    {
+     "id": "REQ-ANALOG-01",
+     "title": "模拟区与数字/功率区分区并单点汇地",
+     "statement": "模拟信号区域与数字、功率区域清楚分区；模拟地单独成片，仅在一点与数字地汇接；基准电压源就近独立退耦。",
+     "verification": {
+      "engine": "manual",
+      "record": "布局核对：模拟区范围、汇地点、基准源位置"
+     }
+    },
+    {
+     "id": "REQ-ANALOG-02",
+     "title": "采样走线对称并远离干扰源",
+     "statement": "差分采样线等长对称走在一起，远离电机、开关电源、时钟等干扰源；必要时包地或做保护环。",
+     "verification": {
+      "engine": "manual",
+      "record": "布线核对：采样线路径与干扰源距离"
+     }
+    }
+   ],
+   "rule_count": 2
+  },
+  {
+   "id": "REQ-DEBUG",
+   "title": "要方便调试和返修",
+   "keywords": [
+    "调试",
+    "测试点",
+    "维修",
+    "返修",
+    "下载",
+    "烧录",
+    "跳线",
+    "排针",
+    "可测"
+   ],
+   "question": "你想让这块板子好调试、好返修吗？",
+   "rules": [
+    {
+     "id": "REQ-DEBUG-01",
+     "title": "关键电源与地留测试点",
+     "statement": "每个主要电源轨与地至少各留一个可下探针的测试点/焊盘，标注电压；通电前能测通断。",
+     "verification": {
+      "engine": "manual",
+      "record": "布局核对：列出测试点位号与对应电压"
+     }
+    },
+    {
+     "id": "REQ-DEBUG-02",
+     "title": "留下载调试口与功能隔离跳线",
+     "statement": "主控留下载/调试口；可拆分功能之间留跳线或 0 欧电阻位，便于分段排查。",
+     "verification": {
+      "engine": "manual",
+      "record": "原理图核对：下载口与跳线位号"
+     }
+    }
+   ],
+   "rule_count": 2
+  },
+  {
+   "id": "REQ-FIRST-BOARD",
+   "title": "第一次打样，先做最小可用版本",
+   "keywords": [
+    "第一版",
+    "第一次",
+    "新手",
+    "先跑通",
+    "最小",
+    "先打样",
+    "试做",
+    "练手"
+   ],
+   "question": "这是你的第一版吗？要不要先砍到最小可用？",
+   "rules": [
+    {
+     "id": "REQ-FIRST-BOARD-01",
+     "title": "第一版只保留最小可用功能",
+     "statement": "第一版只做：能供电 + 主控能跑 + 一个核心功能；其余功能放第二版。",
+     "verification": {
+      "engine": "manual",
+      "record": "需求确认：列出第一版功能清单并标注砍掉的功能"
+     }
+    },
+    {
+     "id": "REQ-FIRST-BOARD-02",
+     "title": "第一版必须留测试点与跳线",
+     "statement": "电源、主控调试口必须引出可测；关键模块间留跳线或 0 欧电阻位。",
+     "verification": {
+      "engine": "manual",
+      "record": "布局核对：测试点与跳线清单"
+     }
+    }
+   ],
+   "rule_count": 2
+  }
+ ],
+ "tools": {
+  "drawing_software": true,
+  "simulation_software": true,
+  "public_build": true
+ },
+ "generated_at": "2026-12-26T03:46:11+08:00"
+}
