@@ -144,6 +144,7 @@
   /* ============ 步骤旅程 ============ */
   .journey{display:grid;grid-template-columns:repeat(5, 1fr);gap:10px;margin-top:14px}
   .journey.cols-3{grid-template-columns:repeat(3, 1fr)}
+  .journey.cols-4{grid-template-columns:repeat(4, 1fr)}
   .jstep{display:flex;flex-direction:column;align-items:flex-start;gap:8px;text-align:left;border:1px solid var(--line);background:var(--surface-2);border-radius:16px;padding:14px 13px;color:inherit;transition:.18s;min-width:0;font:inherit}
   button.jstep{cursor:pointer}
   button.jstep:hover{border-color:var(--brand);transform:translateY(-2px);box-shadow:var(--shadow)}
@@ -430,6 +431,7 @@
   @media (max-width: 860px){
     .journey{grid-template-columns:1fr}
     .journey.cols-3{grid-template-columns:1fr}
+    .journey.cols-4{grid-template-columns:1fr}
     .jstep{flex-direction:row;align-items:flex-start}
     .jstep .jbody{flex-direction:column}
     .learn{grid-template-columns:1fr}
@@ -479,6 +481,89 @@
     .md h2{font-size:16.5px}
     .md{font-size:14px}
   }
+/* ============ 模板库 / 设计参数 / 在线 EDA / 原理图 ============ */
+  .tpl-tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px}
+  .tpl-search{flex:1;min-width:200px;font:inherit;font-size:14px;color:var(--ink);background:var(--surface-2);border:1.5px solid var(--line);border-radius:12px;padding:10px 14px}
+  .tpl-search:focus{outline:none;border-color:var(--brand);background:var(--surface);box-shadow:0 0 0 4px rgba(99,102,241,.14)}
+  .tpl-cats{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+  .tpl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(268px,1fr));gap:14px;margin-top:14px}
+  .tplcard{display:flex;flex-direction:column;text-align:left;border:1.5px solid var(--line);border-radius:18px;padding:16px;background:var(--surface-2);color:inherit;cursor:pointer;transition:.18s;min-width:0;font:inherit}
+  .tplcard:hover{border-color:var(--brand);transform:translateY(-2px);box-shadow:var(--shadow)}
+  .tplcard.on{border-color:var(--brand);box-shadow:0 0 0 3px rgba(99,102,241,.15);background:linear-gradient(180deg,var(--brand-soft),var(--surface) 80%)}
+  .tplcard-h{display:flex;align-items:flex-start;gap:10px}
+  .tplcard-ic{width:38px;height:38px;border-radius:12px;background:var(--brand-soft);color:var(--brand);display:grid;place-items:center;flex:none}
+  .tplcard-h b{font-size:15px;line-height:1.4;display:block}
+  .tplcard-tag{font-size:11.5px;color:var(--muted);font-weight:700}
+  .tplcard p{margin:8px 0 0;font-size:12.5px;color:var(--ink-2);line-height:1.6}
+  .tplcard-meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+  .tplcard-foot{margin-top:auto;padding-top:12px;display:flex;align-items:center;gap:8px}
+  .tplcard-foot span{font-size:11.5px;color:var(--faint);margin-right:auto}
+  .modal.xwide{width:min(980px,100%);max-height:92vh;overflow:auto;padding:24px 24px 22px}
+  .tpl-detail-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:16px;margin-top:12px}
+  .dl{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:13px;margin:10px 0 0}
+  .dl dt{color:var(--muted);font-weight:700}
+  .dl dd{margin:0;color:var(--ink-2);line-height:1.55}
+  .mini-table{width:100%;border-collapse:collapse;font-size:12.5px}
+  .mini-table th{text-align:left;color:var(--ink-3);font-weight:700;padding:6px 8px;border-bottom:1px solid var(--line);background:var(--surface-2);position:sticky;top:0}
+  .mini-table td{padding:6px 8px;border-bottom:1px dashed var(--line);vertical-align:top;line-height:1.5}
+  .table-scroll{max-height:280px;overflow:auto;border:1px solid var(--line);border-radius:12px;margin-top:8px;background:var(--surface)}
+  .tpl-blocks{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px;margin-top:10px}
+  .tpl-block{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--surface-2)}
+  .tpl-block b{font-size:13px;display:block}
+  .tpl-block span{font-size:12px;color:var(--muted);line-height:1.55;display:block;margin-top:2px}
+  .tpl-sch-box{margin-top:10px;border:1px solid var(--line);border-radius:14px;overflow:auto;background:#fff;max-height:420px}
+  .tpl-sch-box svg{display:block;min-width:760px;width:100%;height:auto}
+  .addon-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px;margin-top:8px}
+  .addon{display:flex;gap:8px;align-items:flex-start;border:1.5px solid var(--line);border-radius:12px;background:var(--surface);padding:9px 11px;font-size:12.5px;cursor:pointer;line-height:1.5;color:var(--ink-2)}
+  .addon.on{border-color:var(--brand);background:var(--brand-soft)}
+  .addon input{accent-color:var(--brand);margin-top:3px;flex:none}
+  .addon b{display:block;color:var(--ink);font-size:13px}
+  .addon span{color:var(--muted);font-size:11.5px;display:block}
+  .param-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:14px}
+  .pfield{display:flex;flex-direction:column;gap:6px;min-width:0}
+  .pfield>label,.pfield>.plabel{font-size:12.5px;font-weight:800;color:var(--ink-2)}
+  .pfield input,.pfield select{font:inherit;font-size:13.5px;color:var(--ink);background:var(--surface-2);border:1.5px solid var(--line);border-radius:12px;padding:9px 12px;width:100%}
+  .pfield input:focus,.pfield select:focus{outline:none;border-color:var(--brand);background:var(--surface);box-shadow:0 0 0 4px rgba(99,102,241,.14)}
+  .pfield small{font-size:11.5px;color:var(--muted);line-height:1.5}
+  .pick3{display:grid;grid-template-columns:repeat(auto-fit,minmax(148px,1fr));gap:8px}
+  .pick{display:flex;flex-direction:column;gap:2px;text-align:left;border:1.5px solid var(--line);border-radius:13px;padding:10px 12px;background:var(--surface-2);color:inherit;cursor:pointer;transition:.16s;font:inherit}
+  .pick:hover{border-color:var(--brand)}
+  .pick.on{border-color:var(--brand);background:var(--brand-soft);box-shadow:0 0 0 3px rgba(99,102,241,.13)}
+  .pick b{font-size:13px}
+  .pick span{font-size:11.5px;color:var(--muted);line-height:1.5}
+  .tplchosen{display:flex;align-items:center;gap:12px;flex-wrap:wrap;border:1.5px dashed var(--line-2);border-radius:16px;padding:14px 16px;background:var(--surface-2);margin-top:14px}
+  .tplchosen b{font-size:15px}
+  .tplchosen .tinfo{flex:1;min-width:180px}
+  .tplchosen .tinfo span{display:block;font-size:12.5px;color:var(--muted);line-height:1.55;margin-top:2px}
+  .tplchosen .btn{margin-left:auto}
+  .eda-online{display:grid;grid-template-columns:repeat(auto-fit,minmax(212px,1fr));gap:10px;margin-top:12px}
+  .eda-card{display:flex;flex-direction:column;gap:4px;border:1.5px solid var(--line);border-radius:16px;padding:14px;background:var(--surface-2);color:inherit;text-decoration:none;transition:.18s;min-width:0}
+  .eda-card:hover{border-color:var(--brand);transform:translateY(-2px);box-shadow:var(--shadow);color:inherit}
+  .eda-card b{font-size:14px;display:flex;align-items:center;gap:5px}
+  .eda-card b .ic{width:13px;height:13px;color:var(--brand)}
+  .eda-card em{font-style:normal;font-size:12px;color:var(--muted);line-height:1.55}
+  .eda-card code{font-size:11px;color:var(--faint);font-family:var(--mono);overflow-wrap:anywhere}
+  .subtabs{display:inline-flex;gap:4px;background:var(--surface-3);padding:4px;border-radius:999px;margin-top:12px;flex-wrap:wrap}
+  .subtab{border:0;background:transparent;border-radius:999px;padding:8px 16px;font-size:13.5px;font-weight:700;color:var(--ink-3)}
+  .subtab.on{background:var(--surface);color:var(--brand);box-shadow:var(--shadow-sm)}
+  .sch-bar{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;margin-top:14px}
+  .sch-bar .pfield{flex:1;min-width:220px}
+  .sch-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}
+  .sch-svg{border:1px solid var(--line);border-radius:16px;overflow:auto;background:#fff;margin-top:12px;max-height:72vh;box-shadow:var(--shadow-sm)}
+  .sch-svg svg{display:block;min-width:900px;width:100%;height:auto}
+  .imp-drop{border:2px dashed var(--line-2);border-radius:16px;padding:18px;text-align:center;background:var(--surface-2);margin-top:14px}
+  .imp-drop input{display:none}
+  .imp-drop p{margin:6px 0 0;font-size:12.5px;color:var(--muted);line-height:1.6}
+  .imp-stat{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+  .stat-chip{border:1px solid var(--line);background:var(--surface-2);border-radius:999px;padding:5px 12px;font-size:12.5px;font-weight:700;color:var(--ink-2)}
+  .stat-chip b{color:var(--brand)}
+  .two-col{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:12px}
+  @media(max-width:860px){.tpl-detail-grid{grid-template-columns:1fr}.two-col{grid-template-columns:1fr}}
+  @media(max-width:720px){
+    .tabs .tabbtn{font-size:10px;padding:6px 0;gap:2px}
+    .tabs .tabbtn .ic{width:18px;height:18px}
+    .modal.xwide{padding:20px 16px 18px}
+  }
 </style>
 </head>
 <body>
@@ -517,6 +602,10 @@
   <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></symbol>
   <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.2 1 2V17h6v-.3c0-.8.4-1.5 1-2A7 7 0 0 0 12 2z"/></symbol>
   <symbol id="i-wand" viewBox="0 0 24 24"><path d="m15 4 5 5M3 21 17 7"/><path d="M14 4l.7 2 2 .7-2 .7L14 9.4l-.7-2-2-.7 2-.7z"/><path d="M20 15l.6 1.7 1.7.6-1.7.6L20 20l-.6-1.7-1.7-.6 1.7-.6z"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+  <symbol id="i-sch" viewBox="0 0 24 24"><rect x="3" y="4" width="7" height="6" rx="1.5"/><rect x="14" y="14" width="7" height="6" rx="1.5"/><path d="M10 7h4a2 2 0 0 1 2 2v5M6.5 10v4a2 2 0 0 0 2 2H14"/></symbol>
+  <symbol id="i-ext" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6M10 14 21 3"/></symbol>
+  <symbol id="i-upload" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M17 8l-5-5-5 5M12 3v12"/></symbol>
 </svg>
 
 <!-- ================= 顶栏 ================= -->
@@ -524,24 +613,20 @@
   <div class="top-in">
     <div class="brand">
       <span class="logo"><svg viewBox="0 0 24 24"><use href="#i-sparkles"/></svg></span>
-      <span class="brand-txt"><b>电路板小助手</b><i>把做板子变成填空题</i></span>
+      <span class="brand-txt"><b>电路板小助手</b><i>选模板 · 看原理图 · 查规则</i></span>
     </div>
     <div class="top-tools">
-      <div class="proj hidden" id="projWrap">
-        <select id="projectSel" aria-label="选择板子"></select>
-        <span class="ver" id="projVer"></span>
-      </div>
-      <span class="tag-static hidden" id="staticTag">公开版</span>
-      <button class="pill-engine" id="enginePill" type="button"><span class="dot"></span><span id="engineText">检查中…</span></button>
+      <span class="tag-static" id="staticTag">纯静态 · 打开即用</span>
       <button class="iconbtn" id="themeBtn" type="button" title="切换深浅色" aria-label="切换深浅色"><svg class="ic"><use href="#i-moon"/></svg></button>
     </div>
   </div>
   <nav class="tabs" id="tabs" aria-label="主导航">
     <button class="tabbtn active" type="button" data-tab="home"><svg class="ic"><use href="#i-home"/></svg><span>首页</span></button>
-    <button class="tabbtn" type="button" data-tab="design"><svg class="ic"><use href="#i-compass"/></svg><span>开始设计</span></button>
-    <button class="tabbtn" type="button" data-tab="check"><svg class="ic"><use href="#i-check"/></svg><span>检查</span></button>
+    <button class="tabbtn" type="button" data-tab="templ"><svg class="ic"><use href="#i-grid"/></svg><span>模板</span></button>
+    <button class="tabbtn" type="button" data-tab="design"><svg class="ic"><use href="#i-compass"/></svg><span>设计</span></button>
+    <button class="tabbtn" type="button" data-tab="sch"><svg class="ic"><use href="#i-sch"/></svg><span>原理图</span></button>
+    <button class="tabbtn" type="button" data-tab="check"><svg class="ic"><use href="#i-check"/></svg><span>核对</span></button>
     <button class="tabbtn" type="button" data-tab="learn"><svg class="ic"><use href="#i-book"/></svg><span>学习</span></button>
-    <button class="tabbtn" type="button" data-tab="parts"><svg class="ic"><use href="#i-search"/></svg><span>找元件</span></button>
   </nav>
 </header>
 
@@ -555,23 +640,9 @@
     <div class="card" id="journeyCard">
       <div class="card-h">
         <h2>一步一步走到哪了</h2>
-        <p class="lead">按顺序来就行：前两步决定“按什么规矩做”，中间是“把板子画出来”，后两步是“让机器替你查”。</p>
+        <p class="lead">按顺序来就行：前两步决定“做什么板子、按什么规矩做”，中间是“画出原理图和板子”，最后是“照着清单逐条确认”。</p>
       </div>
       <div class="journey" id="homeSteps"></div>
-    </div>
-    <div class="card">
-      <div class="card-h">
-        <h2>需要你确认 / 处理的事</h2>
-        <p class="lead">这里只列“卡住了、要你拍板或动手”的事；没有就说明暂时不用你操心。</p>
-      </div>
-      <div id="homeTodos" style="margin-top:12px"></div>
-    </div>
-    <div class="card hidden" id="homeSnapCard">
-      <div class="card-h">
-        <h2>板子现在长什么样</h2>
-        <p class="lead">这是上次从本地绘图软件里抓到的画面；想看最新的，到「开始设计」里点一下刷新。</p>
-      </div>
-      <div id="homeSnap" class="snapwrap"></div>
     </div>
   </section>
 
@@ -581,6 +652,57 @@
       <div class="wstep-head">
         <div class="stepno">1</div>
         <div class="step-title">
+          <h2>套一套模板，先把设计参数填个大概</h2>
+          <p class="lead">没有想法就去「模板」挑一套现成的板子；有想法也可以直接跳过模板。下面几个参数先填个大概，<b>不确定就选“先跳过”</b>，后面随时能改。</p>
+        </div>
+        <span class="badge" id="s0Badge">未选模板</span>
+      </div>
+      <div id="tplChosen"></div>
+      <div class="param-grid" id="paramGrid">
+        <div class="pfield" style="grid-column:1/-1">
+          <span class="plabel">这块板子主要处理什么信号？</span>
+          <div class="pick3" id="sigPick">
+            <button type="button" class="pick" data-sig="low"><b>低速信号板</b><span>单片机、传感器、按键、串口、普通 LED 灯</span></button>
+            <button type="button" class="pick" data-sig="high"><b>高速信号板</b><span>网口、高速 USB、屏幕排线、DDR、千兆网</span></button>
+            <button type="button" class="pick" data-sig=""><b>不知道，先跳过</b><span>先按低速 2 层板起步，以后随时能改</span></button>
+          </div>
+          <small id="sigHint">选完会自动给出层数建议，也可以自己改下面的层数。</small>
+        </div>
+        <div class="pfield">
+          <label for="pLayers">板子做几层？</label>
+          <select id="pLayers">
+            <option value="">还没想好（按推荐走）</option>
+            <option value="2">2 层 · 最便宜，适合大多数低速板</option>
+            <option value="4">4 层 · 抗干扰好，高速板建议起步</option>
+            <option value="6">6 层 · 信号线特别多、特别密时才用</option>
+          </select>
+        </div>
+        <div class="pfield">
+          <label for="pPower">怎么供电？</label>
+          <input id="pPower" placeholder="例如：USB-C 5V 转 3.3V / 1A" autocomplete="off">
+          <small>照着模板里的写法抄就行，留空也可以。</small>
+        </div>
+        <div class="pfield">
+          <label for="pSize">板子打算做多大？</label>
+          <input id="pSize" placeholder="长×宽，例如 60×40（毫米）" autocomplete="off">
+          <small>有外壳限制就填，没有就留空。</small>
+        </div>
+        <div class="pfield" style="grid-column:1/-1">
+          <label for="pNote">还有别的想法吗？（可不填）</label>
+          <input id="pNote" placeholder="例如：要装进外壳、想省电、要留安装孔…" autocomplete="off">
+        </div>
+      </div>
+      <div class="btnrow">
+        <button class="btn ghost small" type="button" id="btnGoTempl"><svg class="ic"><use href="#i-grid"/></svg>去模板库挑一套</button>
+        <button class="btn ghost small" type="button" id="btnGoSch"><svg class="ic"><use href="#i-sch"/></svg>看一眼原理图</button>
+        <span class="hintline" id="paramHint">参数只是先记下来，用来帮你选规矩、画原理图和生成核对清单，随时能改。</span>
+      </div>
+    </div>
+
+    <div class="wstep" data-num="02">
+      <div class="wstep-head">
+        <div class="stepno">2</div>
+        <div class="step-title">
           <h2>挑一套现成的规矩</h2>
           <p class="lead">规矩就是前人踩坑总结出来的底线。你不用背，勾上就行；一次可以勾多套。</p>
         </div>
@@ -589,105 +711,152 @@
       <div class="pack-grid" id="packList"><div class="muted small">正在读取规则包…</div></div>
     </div>
 
-    <div class="wstep" data-num="02">
+    <div class="wstep" data-num="03">
       <div class="wstep-head">
-        <div class="stepno">2</div>
+        <div class="stepno">3</div>
         <div class="step-title">
           <h2>有额外要求？用自己的话说一句</h2>
-          <p class="lead">点下面的常见要求，或者直接打字（例如“我手抖要自己焊”“电源要过 2 安”）。系统会翻译成一条条规则给你过目，<b>你点了“采用”才会生效，生效前会自动备份</b>。</p>
+          <p class="lead">点下面的常见要求，或者直接打字（例如“我手要自己焊”“电源要过 2 安”）。系统会翻译成一条条规则给你过目，<b>确认后加入你的核对清单</b>。</p>
         </div>
         <span class="badge" id="s2Badge">未补充</span>
       </div>
       <div class="chips" id="reqChips"></div>
-      <textarea id="reqText" placeholder="用大白话写下你的要求，例如：我打算自己手焊，板子要装进 6×4 厘米的壳，USB 供电，带 Wi-Fi。"></textarea>
+      <textarea id="reqText" placeholder="用自己的话写下你的要求，例如：我打算自己手焊，板子要装进 6×4 厘米的壳，USB 供电，带 Wi-Fi。"></textarea>
       <div class="btnrow">
         <button class="btn" id="btnPreview" type="button"><svg class="ic"><use href="#i-wand"/></svg>翻译成规则</button>
-        <button class="btn soft" id="btnApply" type="button" disabled><svg class="ic"><use href="#i-save"/></svg>确认采用（会先备份）</button>
+        <button class="btn soft" id="btnApply" type="button" disabled><svg class="ic"><use href="#i-save"/></svg>加入我的规则清单</button>
         <span class="hintline" id="applyHint"></span>
       </div>
       <div id="reqPreview"></div>
       <div id="appliedBox"></div>
     </div>
 
-    <div class="wstep" data-num="03">
-      <div class="wstep-head">
-        <div class="stepno">3</div>
-        <div class="step-title">
-          <h2>让本地绘图软件开始干活</h2>
-          <p class="lead">下面每个按钮都会真的去叫本机的嘉立创 EDA 专业版（或仿真软件）做一件事。没标“会改板子”的只看不改；标了橙色的会改板子，点之前要你确认，而且一定会先自动备份。</p>
-        </div>
-        <span class="badge" id="s3Badge">看板子 / 体检 / 检查</span>
-      </div>
-      <div class="locknote hidden" id="step3Lock">
-        <svg class="ic"><use href="#i-lock"/></svg>
-        <span>这里要指挥你电脑上的软件干活。先在右上角点「连接本机小助手」。</span>
-        <button class="btn small soft" id="btnConn3" type="button">连接本机小助手</button>
-      </div>
-      <div class="act-grid" id="actGrid">
-        <button class="act" data-act="snapshot" type="button"><span class="act-ic"><svg class="ic"><use href="#i-camera"/></svg></span><span><b>看看板子现在长什么样</b><em>从本地绘图软件抓一张图回来</em></span></button>
-        <button class="act" data-act="check" type="button"><span class="act-ic"><svg class="ic"><use href="#i-heart"/></svg></span><span><b>体检一下</b><em>查尖锐角、悬空铜、过孔异常、走线太近等</em></span></button>
-        <button class="act" data-act="drc" type="button"><span class="act-ic"><svg class="ic"><use href="#i-ruler"/></svg></span><span><b>跑一遍板厂规则检查</b><em>看板厂做不做得出来（可能要等一两分钟）</em></span></button>
-        <button class="act" data-act="place-plan" type="button"><span class="act-ic"><svg class="ic"><use href="#i-layers"/></svg></span><span><b>先看打算怎么摆小零件</b><em>只预演：小电容小电阻打算挪到哪个芯片旁边，不动板子</em></span></button>
-        <button class="act danger" data-act="place" type="button"><span class="act-flag">会改板子</span><span class="act-ic"><svg class="ic"><use href="#i-layers"/></svg></span><span><b>按方案摆好小零件</b><em>会真的移动元件；只当种子，摆完还要检查</em></span></button>
-        <button class="act danger" data-act="autoroute" type="button"><span class="act-flag">会改板子</span><span class="act-ic"><svg class="ic"><use href="#i-zap"/></svg></span><span><b>让软件自动布线</b><em>官方自动布线器，慢且可能布不通；可选项</em></span></button>
-        <button class="act danger" data-act="save" type="button"><span class="act-flag">会改板子</span><span class="act-ic"><svg class="ic"><use href="#i-save"/></svg></span><span><b>保存当前板子</b><em>把当前改动落盘</em></span></button>
-      </div>
-      <label class="checkline"><input type="checkbox" id="chkAutoroute"> 我确认：允许软件对当前打开的板子自动布线（会改动走线；开始前会自动备份，布完要重新检查）</label>
-      <div class="jobbar hidden" id="jobBar"><span class="spinner"></span><span id="jobText">正在做…</span></div>
-      <div class="term hidden" id="jobLogWrap">
-        <div class="term-bar"><i></i><i></i><i></i><span>进度输出</span></div>
-        <pre class="log" id="jobLog"></pre>
-      </div>
-      <div class="snapwrap" id="designSnap"></div>
-    </div>
-
     <div class="wstep" data-num="04">
       <div class="wstep-head">
         <div class="stepno">4</div>
         <div class="step-title">
-          <h2>让机器替你查一遍</h2>
-          <p class="lead">“按规矩逐条核对”是拿这台板子配置好的检查脚本跑一遍；“算一算电和热”是做电压、电流、发热的仿真。跑完的结果会出现在「检查」页。</p>
+          <h2>开始画板：用在线 EDA，打开浏览器就能画</h2>
+          <p class="lead">不用安装软件，点开下面的在线 EDA 就能画原理图和电路板。画完以后在 EDA 里导出 <b>KiCad 网表</b>或 <b>BOM CSV</b>，回到「原理图」页导入，就能识别元件、网络，并给出该带上的规矩。</p>
         </div>
-        <span class="badge" id="s4Badge">未开始</span>
+        <span class="badge done" id="s3Badge">4 个在线入口</span>
       </div>
-      <div class="locknote hidden" id="step4Lock">
-        <svg class="ic"><use href="#i-lock"/></svg>
-        <span>检查脚本是在你电脑上跑的。连上本机小助手后就能在这里一键开始。</span>
-        <button class="btn small soft" id="btnConn4" type="button">连接本机小助手</button>
+      <h3 class="sub-h" style="margin-top:14px">在线 EDA（不用安装，点开就能用）</h3>
+      <div class="eda-online" id="onlineEda"></div>
+      <div class="notice idle" style="margin-top:14px"><svg class="ic"><use href="#i-info"/></svg><div><b>推荐流程：</b>在线 EDA 里画完 → 导出网表或 BOM → 到「原理图」页识别 → 把建议带回「设计」页 → 在「核对」页照着清单逐条确认。</div></div>
+    </div>
+
+    <div class="wstep" data-num="05">
+      <div class="wstep-head">
+        <div class="stepno">5</div>
+        <div class="step-title">
+          <h2>把规矩整理成一张核对清单</h2>
+          <p class="lead">把选好的规则包、勾的常见要求和补充规则汇总成逐条清单，画完板子后照着一条条确认，不怕漏。</p>
+        </div>
+        <span class="badge" id="s4Badge">待生成</span>
       </div>
       <div id="step4Body">
-        <h3 class="sub-h">按规矩逐条核对</h3>
-        <div class="btnrow" id="verifyBtns" style="margin-top:4px"></div>
-        <h3 class="sub-h">算一算电和热（仿真）</h3>
-        <div class="btnrow" id="simBtns" style="margin-top:4px"></div>
+        <div class="btnrow">
+          <button class="btn" type="button" id="btnGoCheck"><svg class="ic"><use href="#i-check"/></svg>生成 / 查看核对清单</button>
+          <span class="hintline">清单只保存在当前浏览器里，不会上传到任何地方。</span>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- ================= 检查 ================= -->
+  <!-- ================= 模板库 ================= -->
+  <section class="tab" id="tab-templ">
+    <div class="card">
+      <div class="card-h">
+        <h2>模板库：挑一套现成的板子</h2>
+        <p class="lead">20 套学生阶段最常接触的板子，每套都配好了元件、线路、设计参数和默认规矩。点开能看说明、元件清单和自动生成的原理图，觉得合适就点“用这套模板开始设计”。</p>
+      </div>
+      <div class="tpl-tools">
+        <input class="tpl-search" id="tplSearch" placeholder="搜板子名称 / 芯片 / 用途，例如 STM32、ESP32、电机、OLED" autocomplete="off">
+        <span class="hintline" id="tplCount"></span>
+      </div>
+      <div class="tpl-cats" id="tplCats"></div>
+      <div class="tpl-grid" id="tplGrid"><div class="muted small">正在读取模板库…</div></div>
+    </div>
+    <div class="card" id="addonCard">
+      <div class="card-h">
+        <h2>加装模块（可选）</h2>
+        <p class="lead">挑好模板后，还想要什么就再拼什么。加装模块在「模板详情」和「原理图」页里勾选，原理图会自动拼进去。</p>
+      </div>
+      <div class="addon-grid" id="addonList"></div>
+    </div>
+  </section>
+
+  <!-- ================= 原理图 ================= -->
+  <section class="tab" id="tab-sch">
+    <div class="card">
+      <div class="card-h">
+        <h2>原理图：自动生成，也能导入别人的</h2>
+        <p class="lead">选一套模板，自动画出一张“谁连谁”的原理图（同名同色的网络就是连在一起的），并列出元件清单；也可以把外部原理图或网表导进来，识别出元件、网络，并给出该带上的规矩。</p>
+      </div>
+      <div class="subtabs" id="schModeTabs">
+        <button type="button" class="subtab on" data-schmode="gen">按模板自动生成</button>
+        <button type="button" class="subtab" data-schmode="imp">导入外部原理图 / 网表</button>
+      </div>
+    </div>
+    <div id="schGenPanel">
+      <div class="card">
+        <div class="sch-bar">
+          <div class="pfield">
+            <label for="schTemplate">选模板</label>
+            <select id="schTemplate"><option value="">正在读取…</option></select>
+          </div>
+          <button class="btn" type="button" id="btnSchGen"><svg class="ic"><use href="#i-sch"/></svg>生成原理图</button>
+          <button class="btn soft" type="button" id="btnSchApply"><svg class="ic"><use href="#i-compass"/></svg>用这套去设计</button>
+        </div>
+        <div style="margin-top:12px"><span class="plabel small" style="font-weight:800;color:var(--ink-2)">加装模块（可多选）</span><div class="addon-grid" id="schAddons"></div></div>
+        <div id="schMeta"></div>
+        <div class="sch-actions hidden" id="schActions">
+          <button class="btn ghost small" type="button" id="btnSchDl"><svg class="ic"><use href="#i-save"/></svg>下载 SVG</button>
+          <span class="hintline">图里同名同色的网络标签就是连在一起的；手机上看不清可以横着滑动，或点下载保存后放大看。</span>
+        </div>
+        <div class="sch-svg hidden" id="schSvg"></div>
+        <div class="two-col" id="schExtra"></div>
+        <div id="schBom"></div>
+      </div>
+    </div>
+    <div id="schImpPanel" class="hidden">
+      <div class="card">
+        <div class="card-h"><h2>导入外部原理图 / 网表</h2>
+          <p class="lead">把文件拖进来或粘贴内容，下面会自动识别出元件和网络，并建议该带上的规矩。<b>支持</b>：KiCad 原理图 <code>.kicad_sch</code>、KiCad 网表 <code>.net</code>、元件清单 <code>.csv</code>、<code>.json</code>、纯文本网络表。</p></div>
+        <div class="imp-drop" id="impDrop">
+          <label for="impFile" style="cursor:pointer;display:inline-flex;align-items:center;gap:8px;font-weight:800;color:var(--brand)"><svg class="ic"><use href="#i-upload"/></svg>点这里选文件（也可以把文件拖到虚线框里）</label>
+          <input type="file" id="impFile" accept=".kicad_sch,.net,.netlist,.json,.csv,.txt,.md">
+          <p id="impFileHint">没有文件？在嘉立创 EDA 里导出 KiCad 网表或 BOM CSV，就能直接导进来；也可以直接在下面粘贴内容。</p>
+        </div>
+        <div class="pfield" style="margin-top:12px">
+          <label for="impText">或粘贴文件内容 / 手写网络表</label>
+          <textarea id="impText" placeholder="例如：&#10;NET: GND R1.2 C1.2&#10;NET: 3V3 R1.1 C1.1&#10;U1 STM32F103C8T6 LQFP-48&#10;R1 10k 0805"></textarea>
+        </div>
+        <div class="btnrow">
+          <button class="btn" type="button" id="btnImpGo"><svg class="ic"><use href="#i-search"/></svg>识别一下</button>
+          <button class="btn soft hidden" type="button" id="btnImpApply"><svg class="ic"><use href="#i-tick"/></svg>把建议带回设计页</button>
+          <span class="hintline" id="impHint"></span>
+        </div>
+        <div id="impResult"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 核对 ================= -->
   <section class="tab" id="tab-check">
-    <div id="checkVerdict">
-      <div class="hero"><div class="hero-msg"><svg class="ic"><use href="#i-info"/></svg><span>正在读取检查结果…</span></div></div>
-    </div>
-    <div id="checkBody">
-      <div class="card">
-        <div class="card-h"><h2>需要你确认 / 处理的事</h2></div>
-        <div id="checkTodos" style="margin-top:12px"></div>
+    <div id="checkVerdict"><div class="hero"><div class="hero-msg"><svg class="ic"><use href="#i-info"/></svg><span>正在整理核对清单…</span></div></div></div>
+    <div class="card">
+      <div class="card-h">
+        <h2>逐条核对清单</h2>
+        <p class="lead">这里列出你选的规则包、勾的常见要求和补充规则。画完板子后一条条对照，确认没问题就勾上；勾选进度会自动保存在这台设备的浏览器里。</p>
       </div>
-      <div class="card">
-        <div class="card-h"><h2>逐项自动检查</h2><p class="lead">每一项只有“通过 / 没通过 / 还没跑”三种状态。</p></div>
-        <div class="gates" id="checkGates"></div>
-      </div>
-      <div class="card">
-        <div class="card-h"><h2>检查与仿真结果</h2><p class="lead">每次跑完都会留一份结果。想知道原始数字，点开“看看原始数字”即可。</p></div>
-        <div id="checkReports"></div>
-      </div>
-      <div class="card">
-        <div class="card-h"><h2>板子的图片</h2><p class="lead">上次抓的图和几张预览图都在这。</p></div>
-        <div class="prevgrid" id="checkPreviews"></div>
+      <div id="checkList" style="margin-top:12px"></div>
+      <div class="btnrow" style="margin-top:12px">
+        <button class="btn ghost small" type="button" id="btnCheckReset"><svg class="ic"><use href="#i-refresh"/></svg>清空勾选</button>
+        <button class="btn ghost small" type="button" id="btnCheckDesign"><svg class="ic"><use href="#i-compass"/></svg>回「设计」改规矩</button>
+        <button class="btn ghost small" type="button" id="btnCheckDl"><svg class="ic"><use href="#i-save"/></svg>下载清单</button>
       </div>
     </div>
-    <div id="checkStatic" class="hidden"></div>
   </section>
 
   <!-- ================= 学习 ================= -->
@@ -701,34 +870,11 @@
     </div>
   </section>
 
-  <!-- ================= 找元件 ================= -->
-  <section class="tab" id="tab-parts">
-    <div class="card" id="partsForm">
-      <div class="card-h">
-        <h2>找元件</h2>
-        <p class="lead">按立创编号（C 开头，例如 C435835）查这颗料的资料；或者按关键词（型号 / 参数）搜本地元件库。</p>
-      </div>
-      <div class="partsrow">
-        <select id="partMode" aria-label="查询方式">
-          <option value="lcsc">按立创编号查</option>
-          <option value="search">按关键词搜</option>
-        </select>
-        <input id="partQuery" placeholder="例如 C435835，或 3.3V LDO SOT-223">
-        <button class="btn" id="btnPartGo" type="button"><svg class="ic"><use href="#i-search"/></svg>查一下</button>
-      </div>
-      <div class="notice idle" id="partHint" style="margin-top:14px">说明：这部分是给需要看具体型号参数的人准备的，结果会原样显示，不翻译。</div>
-      <div class="term hidden" id="partTerm">
-        <div class="term-bar"><i></i><i></i><i></i><span>查询结果</span></div>
-        <pre class="log" id="partOut" style="max-height:380px"></pre>
-      </div>
-    </div>
-    <div id="partsStatic" class="hidden"></div>
-  </section>
 </main>
 
 <footer>
-  <span>本页面只显示“现在怎样、下一步做什么、要不要你拍板”。</span>
-  <span id="footLinks"><a href="/advanced.html" id="advLink" class="hidden">进阶页面</a></span>
+  <span>选模板 · 看原理图 · 挑规矩 · 照着清单核对，一块板子的起步都在这一页。</span>
+  <span id="footLinks"></span>
 </footer>
 
 <!-- 确认弹窗 -->
@@ -744,27 +890,11 @@
   </div>
 </div>
 
-<!-- 连接本机小助手弹窗 -->
-<div class="overlay hidden" id="connModal" role="dialog" aria-modal="true" aria-labelledby="connTitle">
-  <div class="modal wide">
-    <button class="modal-x" id="connClose" type="button" aria-label="关闭"><svg class="ic"><use href="#i-x"/></svg></button>
-    <div class="modal-ic" id="connIc"><svg class="ic"><use href="#i-plug"/></svg></div>
-    <h3 id="connTitle">连接你电脑上的小助手</h3>
-    <p class="modal-text" id="connDesc">这个网页自己不会动你的板子。真正干活的是跑在你电脑上的“本机小助手”，它默认守在 <code>http://127.0.0.1:8765</code>。</p>
-    <div class="conn-row">
-      <input id="connUrl" placeholder="http://127.0.0.1:8765" autocomplete="off" spellcheck="false" inputmode="url">
-      <button class="btn" id="connGo" type="button">连接</button>
-      <button class="btn ghost hidden" id="connOff" type="button">断开</button>
-    </div>
-    <div class="conn-msg" id="connMsg"></div>
-    <details class="conn-help">
-      <summary>连不上？点开看怎么办</summary>
-      <ol>
-        <li>在电脑上打开文件夹 <code>…\LCEDA-Pro\workflows\pcb-console</code>，双击 <b>start_console.cmd</b>（会弹出一个小窗口，别关它）。</li>
-        <li>确认它已经启动好，再回到这里点“连接”。</li>
-        <li>还是连不上：看浏览器地址栏左边的图标，把“本地网络访问”改成允许；或者电脑上的小助手还没更新到支持跨域调用的版本。</li>
-      </ol>
-    </details>
+<!-- 模板详情弹窗 -->
+<div class="overlay hidden" id="tplModal" role="dialog" aria-modal="true" aria-labelledby="tplTitle">
+  <div class="modal xwide">
+    <button class="modal-x" id="tplClose" type="button" aria-label="关闭"><svg class="ic"><use href="#i-x"/></svg></button>
+    <div id="tplBody"></div>
   </div>
 </div>
 
@@ -775,25 +905,20 @@ const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
 const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
 const icon = (name, cls) => `<svg class="ic${cls ? ' ' + cls : ''}" aria-hidden="true"><use href="#i-${name}"/></svg>`;
 
-const ENG_KEY = 'pcb_engine_url';
-const ENG_OFF_KEY = 'pcb_engine_off';
 const THEME_KEY = 'pcb_theme';
+const DRAFT_KEY = 'pcb_workflow_draft';
+const CHECK_KEY = 'pcb_check_done';
 const UNKNOWN_HINT = '这句话暂时没有对应的现成条目。可以先采用为“项目专用规则”，系统会把它列进核对清单，需要你或后续人工核对时逐条确认；也可以换成更具体的说法（例如“我要手焊”“电源要过 2 安”）。';
 
-/* 三种运行形态：
-   local  → 直接在本机 http://127.0.0.1:8765 打开，同源调 API
-   remote → 页面托管在 GitHub Pages，跨域连上了本机小助手
-   static → 公开浏览版：只有规则库/指南/需求翻译演示，不能动板子 */
-const ENG = { kind: 'static', base: '', live: false };
-
-let PROJECTS = [];
+/* 纯静态工作流站点：页面只读写站内 data/ 目录和浏览器 localStorage，
+   不连接任何本地服务，也不绑定任何具体工程。 */
 const S = {
   tab: 'home',
-  project: '',
-  state: null,
   catalog: null,
+  packRules: {},
   guides: [],
-  overview: null,
+  appliedRules: [],
+  checkDone: new Set(),
   selectedPacks: new Set(),
   selectedReqs: new Set(),
   preview: null,
@@ -802,41 +927,24 @@ const S = {
   currentGuide: '',
   guideLoading: false,
   meta: null,
+  // 模板库 / 设计参数 / 原理图
+  templates: [],
+  addons: [],
+  tplQuery: '',
+  tplCat: '全部',
+  tplDetailCache: {},
+  tplDetail: null,
+  tplId: '',
+  tplAddons: new Set(),
+  paramsInit: false,
+  designParams: { signal_class: '', layers: '', power: '', size: '', note: '', skipped: false },
+  schMode: 'gen',
+  schTpl: '',
+  schAddons: new Set(),
+  schResult: null,
+  impResult: null,
+  impName: '',
 };
-
-function isLocalHost() {
-  const h = location.hostname;
-  return h === '127.0.0.1' || h === 'localhost' || h === '[::1]' || h === '::1';
-}
-
-/* ================================================================ 网络 */
-async function jsonFetch(url, opts) {
-  const r = await fetch(url, opts);
-  let data = null;
-  try { data = await r.json(); } catch (e) { data = { error: '返回内容不是 JSON' }; }
-  if (!r.ok) throw new Error(data && data.error ? data.error : ('请求失败 ' + r.status));
-  return data;
-}
-async function api(path, opts) {
-  if (!ENG.live) throw new Error('还没连上本机小助手');
-  return jsonFetch(ENG.base + path, opts);
-}
-function engUrl(u) {
-  if (!u) return '';
-  if (ENG.base && u.startsWith('/api')) return ENG.base + u;
-  return u;
-}
-async function probeEngine(url, ms) {
-  const ctl = new AbortController();
-  const timer = setTimeout(() => ctl.abort(), ms || 1800);
-  try {
-    const r = await fetch(String(url).replace(/\/+$/, '') + '/api/health', { signal: ctl.signal, cache: 'no-store' });
-    if (!r.ok) return false;
-    const d = await r.json();
-    return !!(d && d.ok);
-  } catch (e) { return false; }
-  finally { clearTimeout(timer); }
-}
 
 /* ================================================================ 主题 */
 function applyTheme(th) {
@@ -886,152 +994,92 @@ function closeModal(v) {
   if (r) r(!!v);
 }
 
-/* ================================================================ 连接本机小助手 */
-function connMsg(msg, tone) {
-  const el = $('#connMsg');
-  el.className = 'conn-msg ' + (tone || '');
-  el.textContent = msg || '';
-}
-function openConnect() {
-  let saved = '';
-  try { saved = localStorage.getItem(ENG_KEY) || ''; } catch (e) {}
-  const cur = (ENG.kind === 'remote' && ENG.base) ? ENG.base : (saved || 'http://127.0.0.1:8765');
-  $('#connUrl').value = cur;
-  const connected = ENG.live && ENG.kind === 'remote';
-  $('#connTitle').textContent = connected ? '已经连上本机小助手' : '连接你电脑上的小助手';
-  $('#connDesc').innerHTML = connected
-    ? '现在这个网页可以直接指挥你电脑上的小助手干活了。关掉电脑上的小窗口，或者点下面的“断开”，就回到只看不改的公开版。'
-    : '这个网页自己不会动你的板子。真正干活的是跑在你电脑上的“本机小助手”，它默认守在 <code>http://127.0.0.1:8765</code>。';
-  $('#connOff').classList.toggle('hidden', !connected);
-  $('#connGo').textContent = connected ? '换一个地址再连' : '连接';
-  connMsg(connected ? '当前状态：已连接' : '', connected ? 'ok' : '');
-  $('#connModal').classList.remove('hidden');
-  if (!connected) setTimeout(() => { try { $('#connUrl').focus(); } catch (e) {} }, 80);
-}
-function closeConnect() { $('#connModal').classList.add('hidden'); }
-async function tryConnectFromModal() {
-  const url = ($('#connUrl').value || '').trim().replace(/\/+$/, '');
-  if (!/^https?:\/\//i.test(url)) { connMsg('地址要以 http:// 开头，例如 http://127.0.0.1:8765', 'bad'); return; }
-  connMsg('正在试连…', 'wait');
-  $('#connGo').disabled = true;
-  const ok = await probeEngine(url, 4000);
-  $('#connGo').disabled = false;
-  if (!ok) {
-    connMsg('没连上。多半是本机小助手还没启动，或者它还是旧版本。点下面的“连不上？”照着做一遍。', 'bad');
-    return;
-  }
-  ENG.base = url; ENG.kind = 'remote'; ENG.live = true;
-  try { localStorage.setItem(ENG_KEY, url); localStorage.removeItem(ENG_OFF_KEY); } catch (e) {}
-  closeConnect();
-  toast('连上了！现在可以指挥本机小助手干活了', 'ok');
-  await bootLive();
-}
-function disconnectEngine() {
-  try { localStorage.setItem(ENG_OFF_KEY, '1'); localStorage.removeItem(ENG_KEY); } catch (e) {}
-  ENG.live = false; ENG.kind = 'static'; ENG.base = '';
-  PROJECTS = []; S.project = ''; S.state = null; S.overview = null; S.initialized = false; S.preview = null;
-  closeConnect();
-  toast('已断开，回到公开浏览版');
-  renderAll();
-}
-
 /* ================================================================ 顶栏 & 标签页 */
-function renderHeader() {
-  $('#projWrap').classList.toggle('hidden', !ENG.live);
-  $('#staticTag').classList.toggle('hidden', ENG.live);
-  const pill = $('#enginePill');
-  pill.classList.remove('ok', 'wait', 'bad');
-  let txt = '';
-  if (ENG.kind === 'local') { pill.classList.add('ok'); txt = '本机助手已连接'; }
-  else if (ENG.kind === 'remote') { pill.classList.add('ok'); txt = '已连上本机助手'; }
-  else if (location.protocol === 'file:') { pill.classList.add('bad'); txt = '请用本机助手打开'; }
-  else { pill.classList.add('wait'); txt = '未连本机 · 点这里连接'; }
-  $('#engineText').textContent = txt;
-  const adv = $('#advLink');
-  if (adv) adv.classList.toggle('hidden', ENG.kind !== 'local');
-}
+function renderHeader() { /* 纯静态站点：顶栏无需状态切换 */ }
 
 function setTabDom(name) {
   $$('#tabs .tabbtn').forEach(b => b.classList.toggle('active', b.dataset.tab === name));
   $$('main > section.tab').forEach(sec => sec.classList.toggle('active', sec.id === 'tab-' + name));
 }
+function renderTab(name) {
+  if (name === 'home') renderHome();
+  else if (name === 'templ') renderTemplates();
+  else if (name === 'design') renderDesign();
+  else if (name === 'sch') renderSch();
+  else if (name === 'check') renderChecklist();
+  else if (name === 'learn') { renderGuideList(); if (!S.currentGuide && S.guides.length) openGuide(S.guides[0].file); }
+}
 function switchTab(name) {
+  if (['home', 'templ', 'design', 'sch', 'check', 'learn'].indexOf(name) < 0) name = 'home';
   S.tab = name;
   setTabDom(name);
   try { window.scrollTo(0, 0); } catch (e) {}
-  if (name === 'home') renderHome();
-  else if (name === 'design') renderDesign();
-  else if (name === 'check') refreshCheck();
-  else if (name === 'learn') { renderGuideList(); if (!S.currentGuide && S.guides.length) openGuide(S.guides[0].file); }
-  else if (name === 'parts') renderParts();
+  renderTab(name);
 }
 function renderAll() {
   renderHeader();
-  if (S.tab === 'home') renderHome();
-  else if (S.tab === 'design') renderDesign();
-  else if (S.tab === 'check') refreshCheck();
-  else if (S.tab === 'learn') { renderGuideList(); if (!S.currentGuide && S.guides.length) openGuide(S.guides[0].file); }
-  else if (S.tab === 'parts') renderParts();
+  renderTab(S.tab);
 }
 
 /* ================================================================ 数据加载 */
+async function jsonFetch(url, opts) {
+  const r = await fetch(url, opts);
+  let data = null;
+  try { data = await r.json(); } catch (e) { data = { error: '返回内容不是 JSON' }; }
+  if (!r.ok) throw new Error(data && data.error ? data.error : ('请求失败 ' + r.status));
+  return data;
+}
 async function loadStaticData() {
   try {
     const cat = await jsonFetch('data/catalog.json');
     (cat.requirements || []).forEach(r => { if (!r.rule_count) r.rule_count = (r.rules || []).length; });
     S.catalog = cat;
   } catch (e) { S.catalog = { packs: [], requirements: [] }; }
+  try {
+    const pk = await jsonFetch('data/packs.json');
+    const map = {};
+    (pk.packs || []).forEach(p => { if (p && p.spec) map[p.spec] = p; });
+    S.packRules = map;
+  } catch (e) { S.packRules = {}; }
   try { S.meta = await jsonFetch('data/meta.json'); } catch (e) { S.meta = null; }
+  await loadTemplatesStatic();
   await loadGuides();
 }
-async function loadProjects() {
-  const data = await api('/api/projects');
-  PROJECTS = data.projects || [];
-  const sel = $('#projectSel');
-  sel.innerHTML = PROJECTS.length
-    ? PROJECTS.map(p => `<option value="${esc(p.id)}">${esc(p.name)}${p.version ? ' · ' + esc(p.version) : ''}</option>`).join('')
-    : '<option value="">（还没有板子）</option>';
-  if (!S.project || !PROJECTS.some(p => p.id === S.project)) S.project = PROJECTS.length ? PROJECTS[0].id : '';
-  sel.value = S.project;
+async function loadTemplatesStatic() {
+  try {
+    const t = await jsonFetch('data/templates.json');
+    S.templates = t.templates || [];
+    S.addons = t.addons || [];
+  } catch (e) { S.templates = []; S.addons = []; }
 }
 
-async function refreshState() {
-  if (!ENG.live) { renderHome(); return; }
-  if (!S.project) { S.state = null; renderHome(); renderDesign(); return; }
+/* ---------- 浏览器本地草稿（刷新不丢） ---------- */
+function saveDraft() {
   try {
-    const [st, cat] = await Promise.all([
-      api('/api/wizard/state?project=' + encodeURIComponent(S.project)),
-      S.catalog ? Promise.resolve(S.catalog) : api('/api/wizard/catalog'),
-    ]);
-    S.state = st; S.catalog = cat;
-    if (!S.initialized) {
-      S.selectedPacks = new Set((st.constraints && st.constraints.packs) || []);
-      S.selectedReqs = new Set((st.constraints && st.constraints.requirement_ids) || []);
-      S.initialized = true;
-    }
-    const pv = $('#projVer');
-    if (pv) pv.textContent = st.project && st.project.version ? ('版本 ' + st.project.version) : '';
-    renderHome();
-    renderDesign();
-    if (S.tab === 'check') refreshCheck();
-  } catch (e) {
-    $('#homeHero').innerHTML = `<div class="hero tone-warn"><div class="hero-msg">${icon('alert')}<span>读取状态失败：${esc(e.message)}</span></div></div>`;
-  }
+    const dp = Object.assign({}, S.designParams || {});
+    localStorage.setItem(DRAFT_KEY, JSON.stringify({
+      packs: Array.from(S.selectedPacks), reqs: Array.from(S.selectedReqs),
+      tplId: S.tplId || '', tplAddons: Array.from(S.tplAddons || []),
+      designParams: dp, appliedRules: S.appliedRules || [],
+    }));
+  } catch (e) { /* 隐身模式等存不了就忽略 */ }
 }
-
-async function bootLive() {
-  renderHeader();
-  try {
-    await loadProjects();
-    await loadGuides();
-    if (S.project) await refreshState();
-    else { S.state = null; renderHome(); renderDesign(); }
-    if (S.tab === 'check') refreshCheck();
-    else if (S.tab === 'learn') { renderGuideList(); loadFirstGuide(); }
-    else if (S.tab === 'parts') renderParts();
-  } catch (e) {
-    toast('读取本机小助手的数据失败：' + e.message, 'bad');
+function loadDraft() {
+  let d = null;
+  try { d = JSON.parse(localStorage.getItem(DRAFT_KEY) || 'null'); } catch (e) { d = null; }
+  if (d && typeof d === 'object') {
+    S.selectedPacks = new Set((d.packs || []).filter(x => typeof x === 'string'));
+    S.selectedReqs = new Set((d.reqs || []).filter(x => typeof x === 'string'));
+    S.tplId = typeof d.tplId === 'string' ? d.tplId : '';
+    S.tplAddons = new Set((d.tplAddons || []).filter(x => typeof x === 'string'));
+    if (d.designParams && typeof d.designParams === 'object') S.designParams = Object.assign({ signal_class: '', layers: '', power: '', size: '', note: '', skipped: false }, d.designParams);
+    S.appliedRules = Array.isArray(d.appliedRules) ? d.appliedRules : [];
   }
+  try { S.checkDone = new Set(JSON.parse(localStorage.getItem(CHECK_KEY) || '[]')); } catch (e) { S.checkDone = new Set(); }
+  S.paramsInit = true;
+}
+function saveCheckDone() {
+  try { localStorage.setItem(CHECK_KEY, JSON.stringify(Array.from(S.checkDone))); } catch (e) {}
 }
 
 /* ================================================================ 首页 */
@@ -1048,49 +1096,34 @@ function ringSvg(pass, total, size) {
   </svg>`;
 }
 
-function renderTodos(sel, todos) {
-  const box = $(sel); if (!box) return;
-  if (!todos || !todos.length) {
-    box.innerHTML = `<div class="notice ok">${icon('tick')}<div>暂时没有要你处理的事，继续保持。</div></div>`;
-    return;
-  }
-  box.innerHTML = todos.map(t => `
-    <div class="todo">
-      <span class="todo-ic">${icon('bell')}</span>
-      <div style="flex:1;min-width:0"><div class="todo-t">${esc(t.title)}</div><div class="todo-d">${esc(t.detail)}</div></div>
-      <button class="btn small soft" type="button" data-go="${esc(t.action || 'design')}">去处理${icon('arrow')}</button>
-    </div>`).join('');
-  $$('.todo [data-go]', box).forEach(b => b.onclick = () => switchTab(b.dataset.go));
-}
-
-function renderHomeStatic() {
+function renderHome() {
   const packs = (S.catalog && S.catalog.packs) || [];
   const reqs = (S.catalog && S.catalog.requirements) || [];
   const ruleN = packs.reduce((n, p) => n + (p.rule_count || 0), 0) + reqs.reduce((n, r) => n + (r.rule_count || 0), 0);
   const guides = S.guides.length;
-  const fileMode = location.protocol === 'file:';
+  const tplN = S.templates.length;
 
   $('#homeHero').innerHTML = `<div class="hero">
     <div class="hero-main">
-      <div class="hero-eyebrow">${icon(fileMode ? 'lock' : 'globe')}<span>${fileMode ? '需要从本机小助手打开' : '公开浏览版'}</span></div>
-      <h1>${fileMode ? '请从电脑上的小助手打开这一页' : '你正在看的是公开版小助手'}</h1>
-      <p>${fileMode ? '直接用文件方式打开时，页面读不到数据。请双击 pcb-console 目录下的 start_console.cmd，然后访问 http://127.0.0.1:8765 。' : '规则库和学习指南随时能翻，也能把自己的要求翻译成规则看看；要让助手真的去动你电脑上的板子，点一下连接本机小助手就行。'}</p>
+      <div class="hero-eyebrow">${icon('globe')}<span>电路板起步工作流 · 纯静态站点</span></div>
+      <h1>从一套现成模板开始，做一块自己的电路板</h1>
+      <p>挑模板 → 看 / 导入原理图 → 填设计参数、挑规矩 → 用在线 EDA 画板 → 照着核对清单逐条确认。全站在浏览器里直接跑，没有专业术语，打开就能用。</p>
       <div class="hero-actions">
-        ${fileMode ? '' : `<button class="btn on-hero" type="button" id="btnConnH">${icon('plug')}连接本机小助手</button>`}
-        <button class="btn ghost on-hero" type="button" id="btnDesignH">${icon('compass')}去挑规矩</button>
+        <button class="btn on-hero" type="button" id="btnTplH">${icon('grid')}去挑模板</button>
+        <button class="btn ghost on-hero" type="button" id="btnSchH">${icon('sch')}看原理图</button>
         <button class="btn ghost on-hero" type="button" id="btnLearnH">${icon('book')}先学一学</button>
       </div>
     </div>
   </div>`;
-  const bc = $('#btnConnH'); if (bc) bc.onclick = openConnect;
-  $('#btnDesignH').onclick = () => switchTab('design');
+  $('#btnTplH').onclick = () => switchTab('templ');
+  $('#btnSchH').onclick = () => switchTab('sch');
   $('#btnLearnH').onclick = () => switchTab('learn');
 
   $('#homeCards').innerHTML = [
-    { ic: 'shield', tone: '', label: '现成的规矩', value: packs.length + ' 套', hint: '点「开始设计」能看每套管什么' },
-    { ic: 'list', tone: '', label: '规则条数', value: ruleN + ' 条', hint: '规则包 + 常见要求加起来' },
-    { ic: 'book', tone: '', label: '白话指南', value: guides + ' 篇', hint: '从零开始 / 设计规则 / 常见误区' },
-    { ic: 'plug', tone: 'idle', label: '本机小助手', value: '未连接', hint: '连上后才能动你电脑上的板子' },
+    { ic: 'grid', tone: '', label: '现成模板', value: tplN + ' 套', hint: 'STM32 / ESP32 / 51 / 电源 / 传感器…直接套用' },
+    { ic: 'shield', tone: '', label: '现成的规矩', value: packs.length + ' 套 · ' + ruleN + ' 条', hint: '规则包 + 常见要求加起来，模板会自动勾好' },
+    { ic: 'book', tone: '', label: '入门指南', value: guides + ' 篇', hint: '从零开始 / 设计规则 / 常见误区 / 模板与在线 EDA' },
+    { ic: 'globe', tone: 'ok', label: '在线 EDA', value: '4 个入口', hint: '嘉立创标准版 / 专业版 / 立创开源 / KiCanvas，打开就能画' },
   ].map(c => `<div class="stat ${c.tone ? 'tone-' + c.tone : ''}">
       <span class="stat-ic">${icon(c.ic)}</span>
       <div class="stat-label">${esc(c.label)}</div>
@@ -1099,92 +1132,16 @@ function renderHomeStatic() {
     </div>`).join('');
 
   $('#journeyCard').classList.remove('hidden');
-  $('#homeSteps').className = 'journey cols-3';
+  $('#homeSteps').className = 'journey cols-4';
   $('#homeSteps').innerHTML = [
-    { ic: 'globe', st: '第 1 步 · 网页', b: '这个网页', e: '托管在 GitHub 上，手机、电脑随时都能打开：看规矩、学知识、把要求翻成规则。' },
-    { ic: 'plug', st: '第 2 步 · 你的电脑', b: '电脑上的本机小助手', e: '负责指挥嘉立创 EDA 画板、抓图、检查、算电和热。数据都留在你自己电脑上。' },
-    { ic: 'sparkles', st: '第 3 步 · 连起来', b: '点右上角“连接本机小助手”', e: '地址默认是 http://127.0.0.1:8765。连上后，这个网页就和在本机打开一样好使。' },
+    { ic: 'grid', st: '第 1 步 · 选型', b: '挑一套模板', e: '20 套常见基础板，像点外卖一样选；没有合适的就从空白开始。' },
+    { ic: 'sch', st: '第 2 步 · 原理图', b: '自动画 / 导入原理图', e: '模板一键生成“谁连谁”的原理图，也能把别人的原理图导进来识别。' },
+    { ic: 'compass', st: '第 3 步 · 画板', b: '用在线 EDA 画板', e: '没装软件就用网页版嘉立创 EDA，画完导出网表或 BOM 带回本页识别。' },
+    { ic: 'check', st: '第 4 步 · 核对', b: '照着清单逐条确认', e: '把选好的规矩和补充要求汇总成核对清单，一条条勾掉，不怕漏。' },
   ].map(s => `<div class="jstep static">
       <span class="jdot">${icon(s.ic)}</span>
       <span class="jbody"><span class="jstate">${esc(s.st)}</span><b>${esc(s.b)}</b><em>${esc(s.e)}</em></span>
     </div>`).join('');
-
-  $('#homeTodos').innerHTML = `<div class="notice idle">${icon('info')}<div>连上本机小助手后，这里会列出“要你拍板 / 要你动手”的事；现在没有选中的板子可以看。<button class="btn small soft" type="button" id="btnConnT" style="margin-left:6px">去连接</button></div></div>`;
-  const bt = $('#btnConnT'); if (bt) bt.onclick = openConnect;
-  $('#homeSnapCard').classList.add('hidden');
-}
-
-function renderHome() {
-  if (!ENG.live) return renderHomeStatic();
-  $('#journeyCard').classList.remove('hidden');
-  $('#homeSteps').className = 'journey';
-  const st = S.state;
-  if (!st) {
-    $('#homeHero').innerHTML = `<div class="hero"><div class="hero-main"><div class="hero-eyebrow">${icon('info')}<span>还没有板子</span></div><h1>还没有找到板子</h1><p>把嘉立创 EDA 工程放进项目目录，刷新本页就会出现。</p></div></div>`;
-    $('#homeCards').innerHTML = ''; $('#homeSteps').innerHTML = '';
-    $('#homeTodos').innerHTML = `<div class="notice idle">${icon('info')}<div>暂时没有要你处理的事。</div></div>`;
-    $('#homeSnapCard').classList.add('hidden');
-    return;
-  }
-  const checkCard = st.cards.find(c => c.key === 'check') || {};
-  const todoN = (st.todos || []).length;
-  let eyebrow = '这块板子的现状', headline = '还没开始检查，按下面的顺序来', sub = '先选规矩 → 画板 → 让机器查。', heroIcon = 'compass';
-  if (todoN) {
-    const warn = checkCard.tone === 'warn';
-    heroIcon = warn ? 'alert' : 'bell';
-    eyebrow = warn ? `有 ${todoN} 件事要处理` : `有 ${todoN} 件事等你确认`;
-    headline = `有 ${todoN} 件事需要你${warn ? '处理' : '确认'}`;
-    sub = '下面列出来了，点“去处理”就行。';
-  } else if (checkCard.tone === 'ok') {
-    heroIcon = 'tick'; eyebrow = '一切正常';
-    headline = '目前都通过了，没有要你操心的事'; sub = '下次改动后记得再跑一遍检查。';
-  }
-  const m = /(\d+)\s*\/\s*(\d+)/.exec(checkCard.value || '');
-  const ring = m ? ringSvg(+m[1], +m[2]) : '';
-  $('#homeHero').innerHTML = `<div class="hero">
-    <div class="hero-main">
-      <div class="hero-eyebrow">${icon(heroIcon)}<span>${esc(eyebrow)}</span></div>
-      <h1>${esc(headline)}</h1>
-      <p>${esc(st.project.name)}${st.project.version ? ' · ' + esc(st.project.version) : ''} — ${esc(sub)}</p>
-      <div class="hero-actions">
-        <button class="btn on-hero" type="button" id="btnGoDesign">${icon('compass')}开始设计</button>
-        ${todoN ? `<button class="btn ghost on-hero" type="button" id="btnGoCheck">看检查结果${icon('arrow')}</button>` : ''}
-      </div>
-    </div>
-    ${ring ? `<div class="hero-ring">${ring}<span>自动检查</span></div>` : ''}
-  </div>`;
-  $('#btnGoDesign').onclick = () => switchTab('design');
-  const gc = $('#btnGoCheck'); if (gc) gc.onclick = () => switchTab('check');
-
-  const icons = { rules: 'shield', board: 'cpu', check: 'check', sim: 'activity', confirm: 'bell' };
-  $('#homeCards').innerHTML = (st.cards || []).map(c => `
-    <div class="stat tone-${esc(c.tone || 'idle')}">
-      <span class="stat-ic">${icon(icons[c.key] || 'info')}</span>
-      <div class="stat-label">${esc(c.label)}</div>
-      <div class="stat-value">${esc(c.value)}</div>
-      <div class="stat-hint">${esc(c.hint)}</div>
-    </div>`).join('');
-
-  const stText = { done: '已完成', active: '进行中', todo: '还没到' };
-  $('#homeSteps').innerHTML = (st.steps || []).map((s, i) => {
-    const cls = s.state === 'done' ? 'done' : s.state === 'active' ? 'active' : 'todo';
-    const mark = s.state === 'done' ? icon('tick') : String(i + 1);
-    const target = (s.key === 'check' || s.key === 'sim') ? 'check' : 'design';
-    return `<button class="jstep ${cls}" type="button" data-go="${target}">
-      <span class="jdot">${mark}</span>
-      <span class="jbody"><span class="jstate">第 ${i + 1} 步 · ${stText[s.state] || ''}</span><b>${esc(s.title)}</b><em>${esc(s.detail)}</em></span>
-    </button>`;
-  }).join('');
-  $$('#homeSteps .jstep').forEach(el => el.onclick = () => switchTab(el.dataset.go));
-
-  renderTodos('#homeTodos', st.todos);
-
-  if (st.snapshot) {
-    $('#homeSnapCard').classList.remove('hidden');
-    $('#homeSnap').innerHTML = `<img class="snap" src="${esc(engUrl(st.snapshot.url))}&t=${Date.now()}" alt="板子快照"><div class="small muted" style="margin-top:8px">上一张抓图时间：${esc(fmtTime(st.snapshot.mtime))}</div>`;
-  } else {
-    $('#homeSnapCard').classList.add('hidden');
-  }
 }
 
 function fmtTime(s) {
@@ -1198,12 +1155,66 @@ function fmtTime(s) {
 
 /* ================================================================ 开始设计 */
 function renderDesign() {
+  renderTplChosen();
+  renderParams();
+  renderOnlineEda();
   renderPacks();
   renderChips();
   renderApplied();
   renderStep4();
-  updateLocks();
-  if (!ENG.live) $('#applyHint').textContent = '公开版：可以翻译看看；连上本机小助手后才能写进板子。';
+}
+
+/* ---------- 设计参数（第 1 步） ---------- */
+const ONLINE_EDA = [
+  { name: '嘉立创 EDA 标准版', url: 'https://lceda.cn/editor', ic: 'globe', tag: '网页直接用 · 推荐新手', desc: '打开浏览器就能画原理图和电路板，不用安装；画完可以导出 KiCad 网表或元件清单带回来识别。' },
+  { name: '嘉立创 EDA 专业版', url: 'https://pro.lceda.cn/editor', ic: 'layers', tag: '功能最全 · 多层板', desc: '和桌面专业版界面一致，适合 4 层以上或元件较多的板子；需要登录嘉立创账号。' },
+  { name: '立创开源硬件平台', url: 'https://oshwhub.com', ic: 'grid', tag: '找参考 · 看开源工程', desc: '看别人做好的开源工程、封装和电路，找同款参考再改。' },
+  { name: 'KiCanvas 在线查看器', url: 'https://kicanvas.org', ic: 'sch', tag: '只看不改 · 看 KiCad 工程', desc: '在线打开 KiCad 工程看原理图和板子，适合核对别人发来的文件。' },
+];
+function renderOnlineEda() {
+  const box = $('#onlineEda'); if (!box) return;
+  box.innerHTML = ONLINE_EDA.map(e => `<a class="eda-card" href="${e.url}" target="_blank" rel="noopener"><span class="act-ic">${icon(e.ic)}</span><b>${esc(e.name)}${icon('ext')}</b><em><b style="font-weight:700;color:var(--ink-2)">${esc(e.tag)}</b> · ${esc(e.desc)}</em><code>${esc(e.url.replace(/^https?:\/\//, ''))}</code></a>`).join('');
+}
+function renderTplChosen() {
+  const box = $('#tplChosen'); if (!box) return;
+  const t = S.tplId ? S.templates.find(x => x.id === S.tplId) : null;
+  if (!t) {
+    box.innerHTML = `<div class="tplchosen"><div class="tinfo"><b>还没选模板</b><span>不选也能继续：直接到下面选规矩、写要求。想省事就去模板库挑一套，元件、线路、默认规矩都会自动带好。</span></div><button class="btn small soft" type="button" id="btnPickTpl">${icon('grid')}去挑模板</button></div>`;
+    $('#btnPickTpl').onclick = () => switchTab('templ');
+    syncBadges();
+    return;
+  }
+  const adds = Array.from(S.tplAddons).map(id => { const a = S.addons.find(x => x.id === id); return a ? a.name : id; });
+  const sz = Array.isArray(t.size_mm) ? t.size_mm.join('×') : '';
+  box.innerHTML = `<div class="tplchosen"><div class="tinfo"><b>已选模板：${esc(t.name)}</b><span>${esc(t.tagline || '')} · ${esc(t.layers)} 层 · ${esc(sz)} mm · ${t.part_count} 个元件${adds.length ? ' · 加装：' + esc(adds.join('、')) : ''}</span></div><button class="btn small ghost" type="button" id="btnTplDetail">看详情</button><button class="btn small soft" type="button" id="btnTplSwitch">换一套</button></div>`;
+  $('#btnTplDetail').onclick = () => openTemplate(t.id);
+  $('#btnTplSwitch').onclick = () => switchTab('templ');
+  syncBadges();
+}
+function renderParams() {
+  const dp = S.designParams || {};
+  $$('#sigPick .pick').forEach(b => b.classList.toggle('on', (b.dataset.sig || '') === (dp.signal_class || '')));
+  const sel = $('#pLayers'); if (sel) sel.value = dp.layers ? String(dp.layers) : '';
+  const pp = $('#pPower'); if (pp && document.activeElement !== pp) pp.value = dp.power || '';
+  const ps = $('#pSize'); if (ps && document.activeElement !== ps) ps.value = dp.size || '';
+  const pn = $('#pNote'); if (pn && document.activeElement !== pn) pn.value = dp.note || '';
+  const hint = $('#sigHint');
+  if (hint) {
+    if (dp.signal_class === 'high') hint.textContent = '高速板建议：至少 4 层，最好有完整的地平面；层数没手动选时自动按 4 层算。';
+    else if (dp.signal_class === 'low') hint.textContent = '低速板建议：2 层最便宜，嘉立创几十块钱就能打样；层数没手动选时自动按 2 层算。';
+    else hint.textContent = '选“不知道，先跳过”后按低速 2 层板起步，后面随时能改。';
+  }
+  syncBadges();
+}
+function setSignal(v) {
+  S.designParams.signal_class = v;
+  S.designParams.skipped = (v === '');
+  if (!S.designParams.layersTouched) S.designParams.layers = v === 'high' ? '4' : (v === 'low' ? '2' : '');
+}
+function resetDesignDraft() {
+  S.tplId = ''; S.tplAddons = new Set();
+  S.designParams = { signal_class: '', layers: '', power: '', size: '', note: '', skipped: false, layersTouched: false };
+  S.paramsInit = true;
 }
 
 function renderPacks() {
@@ -1230,6 +1241,8 @@ function renderPacks() {
     const on = S.selectedPacks.has(spec);
     el.classList.toggle('on', on);
     el.setAttribute('aria-pressed', on ? 'true' : 'false');
+    renderApplied();
+    renderStep4();
     syncBadges();
   });
   syncBadges();
@@ -1249,54 +1262,60 @@ function renderChips() {
     b.classList.toggle('on', on);
     b.setAttribute('aria-pressed', on ? 'true' : 'false');
     b.innerHTML = icon(on ? 'tick' : 'plus') + '<span>' + esc(b.dataset.title) + '</span>';
+    renderApplied();
+    renderStep4();
     syncBadges();
   });
 }
 
 function renderApplied() {
-  const box = $('#appliedBox');
-  if (!ENG.live || !S.state) { box.innerHTML = ''; return; }
-  const c = S.state.constraints || {};
-  const packs = c.packs || [], adds = c.additions || [];
+  const box = $('#appliedBox'); if (!box) return;
+  const adds = S.appliedRules || [];
   const parts = [];
-  if (packs.length) parts.push(`已选现成规矩 ${packs.length} 套`);
-  if (adds.length) parts.push(`已采用补充规则 ${adds.length} 条`);
+  const t = S.tplId ? S.templates.find(x => x.id === S.tplId) : null;
+  if (t) parts.push('模板：' + t.name);
+  if (S.selectedPacks.size) parts.push(`规则包 ${S.selectedPacks.size} 套`);
+  if (S.selectedReqs.size) parts.push(`常见要求 ${S.selectedReqs.size} 条`);
+  if (adds.length) parts.push(`补充规则 ${adds.length} 条`);
   if (!parts.length) {
-    box.innerHTML = `<div class="notice idle">${icon('info')}<div>这块板子还没采用任何规矩。勾选上面的现成规矩，或点几条常见要求再点“确认采用”。</div></div>`;
+    box.innerHTML = `<div class="notice idle">${icon('info')}<div>还没有选任何规矩。勾上规则包，或点几条常见要求再点“翻译成规则”。</div></div>`;
     return;
   }
-  const r = c.resolved || {};
-  let rline = '还没做过规则合并（点“确认采用”时会自动做）';
-  if (r.exists) {
-    rline = r.overall_pass === false
-      ? `规则合并：共 ${r.rule_count} 条，有 ${(r.failed_checks || []).length} 处需要处理`
-      : `规则合并：共 ${r.rule_count} 条，全部解析成功（${fmtTime(r.generated_at)}）`;
-  }
-  box.innerHTML = `<div class="notice ${r.exists && r.overall_pass === false ? 'warn' : 'ok'}">
-      ${icon(r.exists && r.overall_pass === false ? 'alert' : 'tick')}
-      <div><b>这块板子已经采用的规矩：</b>${esc(parts.join('，'))}<span>${esc(rline)}</span>
-      ${packs.length ? `<span>现成规矩：${esc(packs.join('、'))}</span>` : ''}</div>
-    </div>
-    ${adds.length ? `<div class="hit"><div class="hit-h"><span class="hit-ic">${icon('wand')}</span><b>项目专用规则（${adds.length} 条）</b></div>
+  box.innerHTML = `<div class="notice ok">${icon('tick')}<div><b>当前的设计选择：</b>${esc(parts.join('，'))}<span>点第 5 步的“生成 / 查看核对清单”，会把它们汇总成逐条清单。</span></div></div>
+    ${adds.length ? `<div class="hit"><div class="hit-h"><span class="hit-ic">${icon('wand')}</span><b>我补充的规则（${adds.length} 条）</b></div>
       <ul class="rulelist">${adds.map((a, i) => `<li><span class="rule-no">${i + 1}</span><div><b>${esc(a.title || a.id)}</b><p>${esc(a.statement || '')}</p></div></li>`).join('')}</ul></div>` : ''}`;
 }
 
 function syncBadges() {
   const packs = S.selectedPacks.size, reqs = S.selectedReqs.size;
+  const b0 = $('#s0Badge');
+  if (b0) {
+    const dp = S.designParams || {};
+    const t = S.tplId ? (S.templates.find(x => x.id === S.tplId) || {}).name || '已选模板' : '';
+    const parts = [];
+    if (t) parts.push('模板：' + t);
+    if (dp.signal_class === 'high') parts.push('高速板');
+    else if (dp.signal_class === 'low') parts.push('低速板');
+    else if (dp.skipped) parts.push('信号类型先跳过');
+    if (dp.layers) parts.push(dp.layers + ' 层');
+    b0.textContent = parts.length ? parts.join(' · ') : '未选模板';
+    b0.className = 'badge' + ((t || dp.signal_class || dp.layers) ? ' done' : '');
+  }
   const b1 = $('#s1Badge');
   if (b1) { b1.textContent = packs ? `已勾 ${packs} 套` : '未选择'; b1.className = 'badge' + (packs ? ' done' : ''); }
   const b2 = $('#s2Badge');
   if (b2) {
-    const applied = (ENG.live && S.state && S.state.constraints) ? S.state.constraints.additions.length : 0;
+    const applied = (S.appliedRules || []).length;
     const t = [];
     if (reqs) t.push(`选中 ${reqs} 条`);
-    if (applied) t.push(`板子已记录 ${applied} 条`);
+    if (applied) t.push(`清单已加 ${applied} 条`);
     b2.textContent = t.length ? t.join(' · ') : '未补充';
     b2.className = 'badge' + (applied ? ' done' : '');
   }
+  saveDraft();
 }
 
-/* 公开版：按关键词/编号在浏览器里自己翻译，和本机小助手的逻辑一致 */
+/* 在浏览器里把“要求”按关键词/编号翻译成规则（与规则目录同源） */
 function localPreview(text, ids) {
   const reqs = (S.catalog && S.catalog.requirements) || [];
   const tl = (text || '').toLowerCase();
@@ -1313,22 +1332,16 @@ function localPreview(text, ids) {
 }
 
 function setApplyEnabled(on, hint) {
-  const b = $('#btnApply');
-  if (!ENG.live) { b.disabled = true; $('#applyHint').textContent = '公开版只能翻译看看；连上本机小助手后才能写进板子。'; return; }
+  const b = $('#btnApply'); if (!b) return;
   b.disabled = !on; $('#applyHint').textContent = hint || '';
 }
 
-async function previewRequirements() {
+function previewRequirements() {
   const text = $('#reqText').value.trim();
   const ids = Array.from(S.selectedReqs);
   $('#reqPreview').innerHTML = `<div class="notice idle">${icon('info')}<div>正在翻译…</div></div>`;
   try {
-    let data;
-    if (ENG.live) {
-      data = await api('/api/wizard/preview?project=' + encodeURIComponent(S.project) + '&text=' + encodeURIComponent(text) + '&ids=' + encodeURIComponent(ids.join(',')));
-    } else {
-      data = localPreview(text, ids);
-    }
+    const data = localPreview(text, ids);
     S.preview = data;
     renderPreview(data, text);
   } catch (e) {
@@ -1347,7 +1360,7 @@ function renderPreview(data, text) {
     }
     box.innerHTML = `<div class="notice warn">${icon('alert')}<div>${esc(data.unknown_hint || UNKNOWN_HINT)}</div></div>
       <div class="hit"><div class="hit-h"><span class="hit-ic">${icon('wand')}</span><b>你补充的要求（原件照录）</b></div><p class="hit-stmt">${esc(text)}</p></div>`;
-    setApplyEnabled(true, '点了就会把这句话记成 1 条“项目专用规则”。');
+    setApplyEnabled(true, '点了就会把这句话记成 1 条补充规则。');
     return;
   }
   const html = hits.map(h => `
@@ -1356,277 +1369,147 @@ function renderPreview(data, text) {
       <ul class="rulelist">${(h.rules || []).map((r, i) => `<li><span class="rule-no">${i + 1}</span><div><b>${esc(r.title || r.id)}</b><p>${esc(r.statement || '')}</p></div></li>`).join('')}</ul>
       ${h.tips ? `<div class="hit-tip">${icon('bulb')}<span>小提示：${esc(h.tips)}</span></div>` : ''}
     </div>`).join('');
-  box.innerHTML = `<div class="pv-head">这次一共会转出 <b>${data.rule_count}</b> 条规则，还会勾上现成规矩 <b>${S.selectedPacks.size}</b> 套。</div>` + html;
-  setApplyEnabled(true, '确认后写进这块板子的规则里（原文件先备份）。');
+  box.innerHTML = `<div class="pv-head">这次一共会转出 <b>${data.rule_count}</b> 条规则，还会带上规则包 <b>${S.selectedPacks.size}</b> 套。</div>` + html;
+  setApplyEnabled(true, '确认后加入你的规则清单，可在「核对」页逐条勾选。');
 }
 
+function parseSize(s) {
+  const m = String(s || '').replace(/mm/ig, '').split(/[×xX*,，\s]+/).map(x => parseFloat(x)).filter(x => !isNaN(x) && x > 0);
+  return m.length >= 2 ? [m[0], m[1]] : [];
+}
 async function applyRequirements() {
-  if (!ENG.live) { openConnect(); return; }
   const text = $('#reqText').value.trim();
-  const ids = Array.from(S.selectedReqs);
-  const packs = Array.from(S.selectedPacks);
-  if (!text && !ids.length && !packs.length) { toast('先勾一套规矩，或写一句你的要求'); return; }
-  const nRules = S.preview ? S.preview.rule_count : '少量';
+  const hits = (S.preview && S.preview.hits) || [];
+  const newRules = [];
+  const seen = new Set((S.appliedRules || []).map(r => r.id));
+  hits.forEach(h => (h.rules || []).forEach(r => {
+    const id = r.id || (h.id + '-' + newRules.length);
+    if (seen.has(id)) return; seen.add(id);
+    newRules.push({ id, title: r.title || id, statement: r.statement || '', group: '补充要求 · ' + (h.title || h.id) });
+  }));
+  if (!hits.length && text) {
+    const id = 'CUSTOM-001';
+    if (!seen.has(id)) newRules.push({ id, title: '我补充的要求（原件照录）', statement: text, group: '补充要求 · 自定义' });
+  }
+  const dp = S.designParams || {};
+  const hasDp = !!(S.tplId || dp.signal_class || dp.layers || dp.power || dp.size || dp.note);
+  if (!newRules.length && !S.selectedPacks.size && !hasDp) { toast('先勾一套规矩、选个模板，或写一句你的要求再点“翻译成规则”'); return; }
+  const tInfo = S.tplId ? (S.templates.find(x => x.id === S.tplId) || {}).name || S.tplId : '';
   const ok = await confirmDialog({
-    icon: 'save', title: '把这几条规矩写进这块板子？', ok: '确认采用',
-    text: `<p>会做两件事：</p><ul class="modal-list"><li>勾上现成规矩 <b>${packs.length}</b> 套</li><li>把补充要求转成 <b>${nRules}</b> 条规则记下来</li></ul><p>原来的规则文件会先备份一份，后悔了可以找回来。</p>`,
+    icon: 'save', title: '把这些加入我的规则清单？', ok: '加入清单',
+    text: `<p>会记下这些内容（只存在当前浏览器里）：</p><ul class="modal-list"><li>模板：<b>${tInfo ? esc(tInfo) : '不用模板'}</b>${S.tplAddons.size ? '（加装 ' + S.tplAddons.size + ' 个模块）' : ''}</li><li>设计参数：<b>${esc(dp.signal_class === 'high' ? '高速板' : dp.signal_class === 'low' ? '低速板' : '先跳过')}${dp.layers ? ' · ' + esc(dp.layers) + ' 层' : ''}${dp.power ? ' · ' + esc(dp.power) : ''}</b></li><li>勾上规则包 <b>${S.selectedPacks.size}</b> 套，常见要求 <b>${S.selectedReqs.size}</b> 条</li><li>新增补充规则 <b>${newRules.length}</b> 条</li></ul>`,
   });
   if (!ok) return;
-  const body = { project: S.project, packs, requirements: ids, text, note: text, confirm: 'I_UNDERSTAND' };
-  $('#btnApply').disabled = true;
-  try {
-    const res = await api('/api/wizard/apply', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
-    const r = res.resolver || {};
-    let msg = `已采用：${(res.packs || []).length} 套现成规矩，新增 ${(res.addition_ids || []).length} 条补充规则。`;
-    if (r.ran) {
-      msg += r.overall_pass === false
-        ? ` 规则合并：共 ${r.rule_count} 条，有 ${(r.failed_checks || []).length} 处要处理。`
-        : ` 规则合并：共 ${r.rule_count} 条，全部解析成功。`;
-    } else if (r.error) { msg += ` 规则合并没跑成：${r.error}`; }
-    toast(msg, 'ok');
-    await refreshState();
-    $('#reqPreview').innerHTML = `<div class="notice ok">${icon('tick')}<div><b>${esc(msg)}</b><span>改前备份在：${esc(res.backup || '')}</span></div></div>`;
-  } catch (e) {
-    toast('采用失败：' + e.message, 'bad');
-    $('#reqPreview').innerHTML += `<div class="notice warn">${icon('alert')}<div>采用失败：${esc(e.message)}</div></div>`;
-  } finally { if (ENG.live) $('#btnApply').disabled = false; }
+  if (newRules.length) S.appliedRules = (S.appliedRules || []).concat(newRules);
+  saveDraft();
+  renderApplied();
+  syncBadges();
+  renderStep4();
+  toast(`已加入规则清单：新增 ${newRules.length} 条补充规则`, 'ok');
+  $('#reqPreview').innerHTML = `<div class="notice ok">${icon('tick')}<div><b>已加入清单。</b><span>到「核对」页可以逐条对照勾选。</span></div></div>`;
+}
+
+function checklistItems() {
+  const items = []; const seen = new Set();
+  const cat = S.catalog || {};
+  (cat.packs || []).forEach(p => {
+    if (!S.selectedPacks.has(p.spec)) return;
+    const full = S.packRules && S.packRules[p.spec];
+    const group = '规则包 · ' + (p.title || p.spec);
+    if (full && full.rules && full.rules.length) {
+      full.rules.forEach(r => {
+        if (r.id && seen.has(r.id)) return; if (r.id) seen.add(r.id);
+        items.push({ id: r.id || (p.spec + '-' + items.length), title: r.title || r.id, statement: r.statement || '', how: r.how || '', group });
+      });
+    } else {
+      items.push({ id: 'PACK-' + p.spec, title: p.title || p.spec, statement: p.desc || '', how: '包含 ' + (p.rule_count || 0) + ' 条规则', group });
+    }
+  });
+  (cat.requirements || []).forEach(r => {
+    if (!S.selectedReqs.has(r.id)) return;
+    const group = '常见要求 · ' + (r.title || r.id);
+    (r.rules || []).forEach(x => {
+      if (x.id && seen.has(x.id)) return; if (x.id) seen.add(x.id);
+      items.push({ id: x.id || (r.id + '-' + items.length), title: x.title || x.id, statement: x.statement || '', how: (x.verification && x.verification.record) || '', group });
+    });
+  });
+  (S.appliedRules || []).forEach(x => {
+    if (x.id && seen.has(x.id)) return; if (x.id) seen.add(x.id);
+    items.push({ id: x.id || ('ADD-' + items.length), title: x.title || x.id, statement: x.statement || '', group: x.group || '补充要求' });
+  });
+  return items;
 }
 
 function renderStep4() {
   const b4 = $('#s4Badge');
-  if (!ENG.live) {
-    $('#verifyBtns').innerHTML = ''; $('#simBtns').innerHTML = '';
-    if (b4) { b4.textContent = '需要连本机'; b4.className = 'badge lock'; }
-    return;
-  }
-  const st = S.state; if (!st) return;
-  const v = st.verify_steps || [], sim = st.sim_steps || [];
-  $('#verifyBtns').innerHTML = v.length
-    ? v.map(x => `<button class="btn ghost small" type="button" data-verify="${x.index}">${icon('play')}${esc(x.label)}</button>`).join('')
-    : '<span class="muted small">这块板子没有设置自动核对步骤，可以直接跳过。</span>';
-  $('#simBtns').innerHTML = sim.length
-    ? sim.map(x => `<button class="btn ghost small" type="button" data-sim="${x.index}">${icon('play')}${esc(x.label)}</button>`).join('')
-    : '<span class="muted small">这块板子没有设置仿真步骤，可以直接跳过。</span>';
-  $$('#verifyBtns [data-verify]').forEach(b => b.onclick = () => runManifest('manifest_verify', +b.dataset.verify, '按规矩核对 · ' + b.textContent.trim()));
-  $$('#simBtns [data-sim]').forEach(b => b.onclick = () => runManifest('manifest_sim', +b.dataset.sim, '算一算 · ' + b.textContent.trim()));
-  const c = (st.cards || []).find(x => x.key === 'check');
-  if (b4) { b4.textContent = c && c.tone !== 'idle' ? c.value : '未开始'; b4.className = 'badge' + (c && c.tone === 'ok' ? ' done' : ''); }
+  if (!b4) return;
+  const n = checklistItems().length;
+  b4.textContent = n ? '共 ' + n + ' 条' : '待生成';
+  b4.className = 'badge' + (n ? ' done' : '');
 }
+function updateLocks() { /* 纯静态站点：无锁定态 */ }
 
-function updateLocks() {
-  const live = ENG.live;
-  $$('#actGrid .act').forEach(b => { b.disabled = !live; b.classList.toggle('locked', !live); });
-  $('#step3Lock').classList.toggle('hidden', live);
-  $('#step4Lock').classList.toggle('hidden', live);
-  const chk = $('#chkAutoroute'); if (chk) chk.disabled = !live;
-  const b3 = $('#s3Badge');
-  if (b3) { b3.textContent = live ? '看板子 / 体检 / 检查' : '需要连本机'; b3.className = 'badge' + (live ? '' : ' lock'); }
-  if (!live) $('#btnApply').disabled = true;
-}
-
-/* ================================================================ 跑任务（调本地软件） */
-function showJobBar(text) { $('#jobBar').classList.remove('hidden'); $('#jobText').textContent = text; }
-function hideJobBar() { $('#jobBar').classList.add('hidden'); }
-function showLog(lines) {
-  $('#jobLogWrap').classList.remove('hidden');
-  const el = $('#jobLog');
-  el.textContent = (lines || []).join('\n');
-  el.scrollTop = el.scrollHeight;
-}
-function resetLog() { $('#jobLogWrap').classList.remove('hidden'); $('#jobLog').textContent = ''; }
-
-function pollJob(id) {
-  return new Promise((resolve) => {
-    const tick = async () => {
-      try {
-        const j = await api('/api/job?id=' + encodeURIComponent(id));
-        showLog(j.lines || []);
-        if (j.status === 'done' || j.status === 'error') { resolve(j); return; }
-      } catch (e) { /* 单次轮询失败忽略 */ }
-      setTimeout(tick, 700);
-    };
-    tick();
-  });
-}
-
-async function runJob(action, params, title) {
-  if (!ENG.live) { openConnect(); return null; }
-  if (S.jobRunning) { toast('上一个动作还在做，等一下…'); return null; }
-  S.jobRunning = true;
-  showJobBar(title || '正在做…');
-  resetLog();
-  try {
-    const res = await api('/api/run', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ project: S.project, action, params: params || {} }) });
-    const job = await pollJob(res.job_id);
-    hideJobBar();
-    if (job.status === 'done') toast('做完了', 'ok');
-    else toast('没做成：' + (job.error || '看下面的输出'), 'bad');
-    return job;
-  } catch (e) {
-    hideJobBar();
-    showLog(['没能开始：' + e.message]);
-    toast('没能开始：' + e.message, 'bad');
-    return null;
-  } finally { S.jobRunning = false; }
-}
-
-async function runManifest(action, index, title) {
-  const job = await runJob(action, { index }, title);
-  if (job) refreshState();
-}
-
-function bindActions() {
-  $('#actGrid').addEventListener('click', async (e) => {
-    const b = e.target.closest('button.act'); if (!b || b.disabled) return;
-    const act = b.dataset.act;
-    if (act === 'snapshot') {
-      const job = await runJob('eda_snapshot', {}, '正在让绘图软件抓图…');
-      if (job && job.status === 'done' && job.result && job.result.image_url) {
-        const url = engUrl(job.result.image_url) + '&t=' + Date.now();
-        $('#designSnap').innerHTML = `<img class="snap" src="${esc(url)}" alt="板子快照"><div class="small muted" style="margin-top:8px">抓图成功，也可以回「首页」看。</div>`;
-        refreshState();
-      }
-      return;
-    }
-    if (act === 'check') { await runJob('eda_pcb_check', {}, '正在体检…'); return; }
-    if (act === 'drc') { await runJob('eda_pcb_drc', {}, '正在跑板厂规则检查（可能要等一两分钟）…'); return; }
-    if (act === 'place-plan') { await runJob('eda_auto_place_plan', {}, '正在预演怎么摆小零件（不动板子）…'); return; }
-    if (act === 'save') {
-      const ok = await confirmDialog({ icon: 'save', title: '把当前板子保存下来？', tone: 'warn', ok: '保存', text: '<p>把现在画好的内容存进文件。改动前的旧文件会自动备份一份，后悔了可以找回来。</p>' });
-      if (!ok) return;
-      await runJob('pcb_save', { confirm: 'I_UNDERSTAND' }, '正在保存…');
-      return;
-    }
-    if (act === 'place') {
-      const ok = await confirmDialog({ icon: 'layers', title: '要真的移动板子上的小零件吗？', tone: 'warn', ok: '开始摆', text: '<p>这一步会真的移动板子上的小电容、小电阻。开始前会自动备份；摆完还要自己跑检查。</p>' });
-      if (!ok) return;
-      const job = await runJob('eda_auto_place', { confirm: 'I_UNDERSTAND' }, '正在摆小零件…');
-      if (job && job.status === 'done') toast('摆好了。建议：先保存，再跑检查和自动布线。', 'ok');
-      return;
-    }
-    if (act === 'autoroute') {
-      if (!$('#chkAutoroute').checked) { toast('请先勾选下面那行“我确认：允许自动布线”'); return; }
-      const ok = await confirmDialog({ icon: 'zap', title: '要开始自动布线吗？', tone: 'warn', ok: '开始布线', text: '<p>自动布线会改动板子上的走线（开始前会自动备份），可能要跑几分钟，也可能布不通。</p>' });
-      if (!ok) return;
-      const job = await runJob('eda_autoroute', { confirm: 'I_UNDERSTAND', user_requested: '用户在本页面勾选确认：允许对当前板子自动布线', timeout: '10m' }, '正在自动布线（可能要几分钟，别关页面）…');
-      if (job && job.status === 'done') toast('布线跑完了。记得保存，再重跑板厂规则检查。', 'ok');
-      return;
-    }
-  });
-}
-
-/* ================================================================ 检查页 */
-function renderCheckStatic() {
-  $('#checkVerdict').innerHTML = `<div class="hero tone-idle">
-    <div class="hero-main">
-      <div class="hero-eyebrow">${icon('lock')}<span>公开浏览版</span></div>
-      <h1>连上本机小助手后，这里会显示检查结果</h1>
-      <p>检查记录只保存在你自己的电脑上，不会发布到网上。</p>
-      <div class="hero-actions">
-        <button class="btn on-hero" type="button" id="btnConnC">${icon('plug')}连接本机小助手</button>
-        <button class="btn ghost on-hero" type="button" id="btnLearnC">先去学一学${icon('arrow')}</button>
-      </div>
-    </div>
-  </div>`;
-  $('#btnConnC').onclick = openConnect;
-  $('#btnLearnC').onclick = () => switchTab('learn');
-  $('#checkBody').classList.add('hidden');
-  const box = $('#checkStatic'); box.classList.remove('hidden');
-  box.innerHTML = `<div class="card">
-    <div class="card-h"><h2>连上之后这里会有什么</h2><p class="lead">一句话：板子现在过没过、哪些事要你拍板，全在这。</p></div>
-    <div class="act-grid">
-      <div class="act static"><span class="act-ic">${icon('check')}</span><div><b>通过了几项</b><em>自动检查逐项列出，只显示“通过 / 没通过”。</em></div></div>
-      <div class="act static"><span class="act-ic">${icon('bell')}</span><div><b>要你处理的事</b><em>卡住的地方会翻成一句人话，并给一个“去处理”按钮。</em></div></div>
-      <div class="act static"><span class="act-ic">${icon('activity')}</span><div><b>每次核对的留档</b><em>每次检查、算电压电流发热的结果都留一份，点开能看原始数字。</em></div></div>
-      <div class="act static"><span class="act-ic">${icon('camera')}</span><div><b>板子的照片</b><em>从绘图软件里抓的图，和几张整体预览图。</em></div></div>
-    </div>
-  </div>`;
-}
-
-async function refreshCheck() {
-  if (!ENG.live) { renderCheckStatic(); return; }
-  $('#checkStatic').classList.add('hidden');
-  $('#checkBody').classList.remove('hidden');
-  if (!S.project) {
-    $('#checkVerdict').innerHTML = `<div class="hero tone-idle"><div class="hero-msg">${icon('info')}<span>还没有找到板子。</span></div></div>`;
-    $('#checkGates').innerHTML = ''; $('#checkReports').innerHTML = ''; $('#checkPreviews').innerHTML = ''; $('#checkTodos').innerHTML = '';
-    return;
-  }
-  try {
-    const [st, ov] = await Promise.all([
-      api('/api/wizard/state?project=' + encodeURIComponent(S.project)),
-      api('/api/overview?project=' + encodeURIComponent(S.project)),
-    ]);
-    S.state = st; S.overview = ov;
-    renderCheck(st, ov);
-  } catch (e) {
-    $('#checkVerdict').innerHTML = `<div class="hero tone-warn"><div class="hero-msg">${icon('alert')}<span>读取检查结果失败：${esc(e.message)}</span></div></div>`;
-  }
-}
-
-function renderCheck(st, ov) {
-  const gates = ov.gates || [];
-  const total = gates.length;
-  const failed = gates.filter(g => !g.ok).length;
-  let cls = 'tone-idle', ic = 'compass', eyebrow = '还没开始';
-  let head = '这块板子还没有检查记录', sub = '到「开始设计」第 4 步让机器查一遍，或先让软件体检、跑板厂规则检查。';
+/* ================================================================ 核对清单页 */
+function renderChecklist() {
+  const items = checklistItems();
+  const done = items.filter(it => S.checkDone.has(it.id)).length;
+  const total = items.length;
+  const ring = total ? ringSvg(done, total) : '';
+  let cls = 'tone-idle', ic = 'compass', eb = '还没选规矩', head = '还没有可核对的规矩';
+  let sub = '到「设计」页套一套模板、勾几套规则包或写一句补充要求，这里会自动生成逐条核对清单。';
   if (total) {
-    if (failed === 0) { cls = 'tone-ok'; ic = 'tick'; eyebrow = '检查通过'; head = `自动检查全部通过（${total}/${total}）`; sub = '所有自动检查项都通过了。'; }
-    else { cls = 'tone-warn'; ic = 'alert'; eyebrow = '还有没过项'; head = `还有 ${failed} 项没过（共 ${total} 项）`; sub = '看下面“逐项自动检查”和“检查与仿真结果”，逐条处理后再重跑。'; }
+    if (done === total) { cls = 'tone-ok'; ic = 'tick'; eb = '全部核对完成'; head = `${total} 条规矩全部核对通过`; sub = '最后再在在线 EDA 里跑一遍板厂规则检查确认。'; }
+    else { cls = ''; ic = 'check'; eb = `已核对 ${done} / ${total}`; head = `还有 ${total - done} 条没核对`; sub = '画完板子后照着下面逐条确认，没问题就勾上。'; }
   }
-  const ring = total ? ringSvg(total - failed, total) : '';
   $('#checkVerdict').innerHTML = `<div class="hero ${cls}">
     <div class="hero-main">
-      <div class="hero-eyebrow">${icon(ic)}<span>${esc(eyebrow)}</span></div>
+      <div class="hero-eyebrow">${icon(ic)}<span>${esc(eb)}</span></div>
       <h1>${esc(head)}</h1><p>${esc(sub)}</p>
-      <div class="hero-actions"><button class="btn on-hero" type="button" id="btnCdDesign">${icon('refresh')}回「开始设计」重跑</button></div>
+      <div class="hero-actions"><button class="btn on-hero" type="button" id="btnCkDesign">${icon('compass')}回「设计」${total ? '改规矩' : '选规矩'}</button></div>
     </div>
-    ${ring ? `<div class="hero-ring">${ring}<span>项通过</span></div>` : ''}
+    ${ring ? `<div class="hero-ring">${ring}<span>条已核对</span></div>` : ''}
   </div>`;
-  $('#btnCdDesign').onclick = () => switchTab('design');
-
-  renderTodos('#checkTodos', st.todos);
-
-  $('#checkGates').innerHTML = gates.length
-    ? gates.map((g, i) => `<div class="gate ${g.ok ? 'ok' : 'bad'}">
-        <span class="gate-ic">${icon(g.ok ? 'tick' : 'x')}</span>
-        <div><b>自动检查第 ${i + 1} 项</b><span>${g.ok ? '通过' : '没通过 · 改完再重跑'}</span></div>
-      </div>`).join('')
-    : '<div class="muted small">这块板子没有配置自动检查项。</div>';
-
-  const reps = st.reports_plain || [];
-  $('#checkReports').innerHTML = reps.length
-    ? reps.map(r => `<div class="report">
-        <div class="report-top">
-          <span class="report-kind">${esc(r.kind)}</span>
-          <span class="pill ${esc(r.tone)}">${r.tone === 'ok' ? '通过' : r.tone === 'warn' ? '没过' : '待你看'}</span>
-          <span class="report-text">${esc(r.text)}</span>
-          <span class="report-when">${esc(fmtTime(r.when))}</span>
-        </div>
-        <div class="small muted" style="margin-top:4px">文件：${esc(r.file)}</div>
-        <details><summary>看看原始数字</summary><pre data-raw="${esc(r.file)}">点开后读取…</pre></details>
-      </div>`).join('')
-    : '<div class="muted small" style="margin-top:12px">还没有任何检查或仿真结果。</div>';
-  $$('#checkReports details').forEach(d => d.addEventListener('toggle', async () => {
-    if (!d.open) return;
-    const pre = d.querySelector('pre'); if (pre.dataset.loaded) return;
-    try {
-      const data = await api('/api/report?project=' + encodeURIComponent(S.project) + '&file=' + encodeURIComponent(pre.dataset.raw));
-      const txt = JSON.stringify(data.data, null, 1);
-      pre.textContent = txt.length > 8000 ? txt.slice(0, 8000) + '\n…（太长已截断）' : txt;
-      pre.dataset.loaded = '1';
-    } catch (e) { pre.textContent = '读取失败：' + e.message; }
+  $('#btnCkDesign').onclick = () => switchTab('design');
+  const box = $('#checkList');
+  if (!total) {
+    box.innerHTML = `<div class="notice idle">${icon('info')}<div>还没有选任何规矩。可以先在「模板」里挑一套现成模板（会自动勾好默认规矩），或到「设计」页勾选规则包。</div></div>`;
+    return;
+  }
+  let lastGroup = '';
+  box.innerHTML = items.map(it => {
+    const on = S.checkDone.has(it.id);
+    const head = it.group !== lastGroup ? `<div class="plabel" style="font-weight:800;color:var(--ink-2);margin:14px 0 6px">${esc(it.group)}</div>` : '';
+    lastGroup = it.group;
+    return `${head}<label class="todo" style="cursor:pointer;align-items:flex-start;${on ? 'opacity:.72' : ''}">
+      <input type="checkbox" data-ck="${esc(it.id)}" ${on ? 'checked' : ''} style="margin-top:3px;width:18px;height:18px;flex:none">
+      <div style="flex:1;min-width:0"><div class="todo-t" style="${on ? 'text-decoration:line-through' : ''}">${esc(it.title)}</div><div class="todo-d">${esc(it.statement || '')}</div>${it.how ? `<div class="small muted">怎么核对：${esc(it.how)}</div>` : ''}</div>
+    </label>`;
+  }).join('');
+  $$('#checkList input[data-ck]').forEach(cb => cb.addEventListener('change', () => {
+    const id = cb.dataset.ck;
+    if (cb.checked) S.checkDone.add(id); else S.checkDone.delete(id);
+    saveCheckDone();
+    renderChecklist();
   }));
-
-  const imgs = [];
-  (ov.artifacts || []).forEach(a => imgs.push({ url: engUrl('/api/artifact?project=' + encodeURIComponent(S.project) + '&path=' + encodeURIComponent(a.path)), note: '抓图 ' + fmtTime(a.mtime) }));
-  (ov.previews || []).forEach(p => imgs.push({ url: engUrl('/api/artifact?project=' + encodeURIComponent(S.project) + '&path=' + encodeURIComponent(p.path)), note: p.dir + ' / ' + p.name }));
-  $('#checkPreviews').innerHTML = imgs.length
-    ? imgs.map(i => `<figure><img src="${esc(i.url)}" alt="${esc(i.note)}" loading="lazy"><figcaption>${esc(i.note)}</figcaption></figure>`).join('')
-    : '<div class="muted small" style="margin-top:12px">还没有图片。到「开始设计」里点“看看板子现在长什么样”。</div>';
+}
+function resetChecklist() { S.checkDone = new Set(); saveCheckDone(); renderChecklist(); toast('勾选已清空'); }
+function downloadChecklist() {
+  const items = checklistItems();
+  if (!items.length) { toast('还没有可下载的清单'); return; }
+  const lines = ['# 电路板核对清单', '', '共 ' + items.length + ' 条；已核对 ' + items.filter(it => S.checkDone.has(it.id)).length + ' 条', ''];
+  let last = '';
+  items.forEach(it => {
+    if (it.group !== last) { lines.push('## ' + it.group, ''); last = it.group; }
+    lines.push('- [' + (S.checkDone.has(it.id) ? 'x' : ' ') + '] ' + (it.title || it.id), '  ' + (it.statement || ''));
+  });
+  try {
+    const blob = new Blob([lines.join('\n')], { type: 'text/markdown;charset=utf-8' });
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = '电路板核对清单.md';
+    document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 800);
+  } catch (e) { toast('下载失败：' + e.message, 'bad'); }
 }
 
-/* ================================================================ 学习页（白话指南） */
+/* ================================================================ 学习页（入门指南） */
 function inlineMd(s) {
   let x = esc(s);
   x = x.replace(/`([^`]+)`/g, '<code>$1</code>');
@@ -1697,12 +1580,7 @@ async function loadGuides() {
   S.currentGuide = '';
   try {
     let list = [];
-    if (ENG.live) {
-      const d = await api('/api/wizard/guides');
-      list = d.guides || [];
-    } else {
-      try { const r = await fetch('data/guides.json'); if (r.ok) list = (await r.json()).guides || []; } catch (e) { list = []; }
-    }
+    try { const r = await fetch('data/guides.json'); if (r.ok) list = (await r.json()).guides || []; } catch (e) { list = []; }
     S.guides = list;
   } catch (e) {
     S.guides = [];
@@ -1713,7 +1591,7 @@ async function loadGuides() {
 function renderGuideList() {
   const box = $('#guideList');
   if (!box) return;
-  if (!S.guides.length) { box.innerHTML = '<div class="muted small" style="padding:8px">知识库里还没有白话指南。</div>'; return; }
+  if (!S.guides.length) { box.innerHTML = '<div class="muted small" style="padding:8px">知识库里还没有入门指南。</div>'; return; }
   box.innerHTML = S.guides.map((g, i) => `
     <button type="button" class="gitem ${S.currentGuide === g.file ? 'on' : ''}" data-file="${esc(g.file)}">
       <span class="gnum">${i + 1}</span>
@@ -1728,14 +1606,9 @@ async function openGuide(file) {
   body.innerHTML = '<div class="skel"><i></i><i></i><i></i><i></i><i></i><i></i></div>';
   try {
     let text = '';
-    if (ENG.live) {
-      const d = await api('/api/doc?path=' + encodeURIComponent(file));
-      text = d.text || '';
-    } else {
-      const r = await fetch('data/guides/' + encodeURIComponent(file.split('/').pop()));
-      if (!r.ok) throw new Error('找不到这篇（' + r.status + '）');
-      text = await r.text();
-    }
+    const r = await fetch('data/guides/' + encodeURIComponent(file.split('/').pop()));
+    if (!r.ok) throw new Error('找不到这篇（' + r.status + '）');
+    text = await r.text();
     body.innerHTML = renderMarkdown(text);
     postProcessGuide();
   } catch (e) {
@@ -1760,54 +1633,570 @@ function loadFirstGuide() {
   openGuide(S.guides[0].file);
 }
 
-/* ================================================================ 找元件 */
-function renderParts() {
-  const live = ENG.live;
-  $('#partsForm').classList.toggle('hidden', !live);
-  const box = $('#partsStatic');
-  box.classList.toggle('hidden', live);
-  if (live) return;
-  box.innerHTML = `<div class="card">
-    <div class="card-h"><h2>找元件要连本机小助手</h2><p class="lead">元件库和立创编号查询是在你电脑上查的，公开版网页查不了。</p></div>
-    <div class="notice idle" style="margin-top:14px">${icon('info')}<div>连上本机小助手后，这里可以按立创编号（C 开头）查一颗料的资料，或按型号、参数搜本地元件库。</div></div>
-    <div class="btnrow"><button class="btn" type="button" id="btnConnP">${icon('plug')}连接本机小助手</button></div>
-  </div>`;
-  $('#btnConnP').onclick = openConnect;
+/* ================================================================ 模板库 */
+function tplCats() {
+  const set = ['全部'];
+  S.templates.forEach(t => { const c = t.category || '其他'; if (set.indexOf(c) < 0) set.push(c); });
+  return set;
+}
+function renderTemplates() {
+  const cats = tplCats();
+  if (cats.indexOf(S.tplCat) < 0) S.tplCat = '全部';
+  const cb = $('#tplCats');
+  if (cb) {
+    cb.innerHTML = cats.map(c => `<button type="button" class="chip ${S.tplCat === c ? 'on' : ''}" data-cat="${esc(c)}">${esc(c)}</button>`).join('');
+    $$('.chip', cb).forEach(b => b.onclick = () => { S.tplCat = b.dataset.cat; renderTemplates(); });
+  }
+  const q = (S.tplQuery || '').trim().toLowerCase();
+  const list = S.templates.filter(t => {
+    if (S.tplCat !== '全部' && (t.category || '其他') !== S.tplCat) return false;
+    if (!q) return true;
+    const blob = [t.name, t.tagline, t.why, (t.chips || []).join(' '), (t.tags || []).join(' '), t.id, t.category, t.level].join(' ').toLowerCase();
+    return q.split(/\s+/).every(w => blob.indexOf(w) >= 0);
+  });
+  const cnt = $('#tplCount'); if (cnt) cnt.textContent = '共 ' + S.templates.length + ' 套 · 当前显示 ' + list.length + ' 套';
+  const grid = $('#tplGrid'); if (!grid) return;
+  if (!S.templates.length) {
+    grid.innerHTML = `<div class="notice idle" style="grid-column:1/-1">${icon('info')}<div>还没有读到模板库数据（需要 data/templates.json）。</div></div>`;
+  } else if (!list.length) {
+    grid.innerHTML = `<div class="notice idle" style="grid-column:1/-1">${icon('info')}<div>没找到匹配的模板，换个词试试，或把分类切回“全部”。</div></div>`;
+  } else {
+    grid.innerHTML = list.map(t => `<button type="button" class="tplcard ${S.tplId === t.id ? 'on' : ''}" data-tpl="${esc(t.id)}">
+      <span class="tplcard-h"><span class="tplcard-ic">${icon('cpu')}</span><span style="min-width:0"><b>${esc(t.name)}</b><span class="tplcard-tag">${esc(t.category || '')} · ${esc(t.level || '入门')}</span></span></span>
+      <p>${esc(t.tagline || '')}</p>
+      <span class="tplcard-meta">${(t.chips || []).slice(0, 3).map(c => `<span class="tag brand">${esc(c)}</span>`).join('')}<span class="tag">${esc(t.layers || 2)} 层</span><span class="tag">${t.part_count} 个元件</span></span>
+      <span class="tplcard-foot"><span>${S.tplId === t.id ? '✓ 当前已选 · ' : ''}${esc((t.tags || []).slice(0, 3).join(' · '))}</span><span class="btn small soft" style="margin:0">看详情${icon('arrow')}</span></span>
+    </button>`).join('');
+    $$('.tplcard', grid).forEach(el => el.onclick = () => openTemplate(el.dataset.tpl));
+  }
+  const ab = $('#addonList');
+  if (ab) ab.innerHTML = S.addons.length
+    ? S.addons.map(a => `<div class="addon" style="cursor:default"><div><b>${esc(a.name)}</b><span>${esc(a.desc || '')} · ${(a.parts || []).length} 个元件</span></div></div>`).join('')
+    : '<span class="muted small">没有加装模块。</span>';
+}
+async function getTemplateDetail(tid) {
+  if (S.tplDetailCache[tid]) return S.tplDetailCache[tid];
+  const d = await jsonFetch('data/templates/' + encodeURIComponent(tid) + '.json');
+  S.tplDetailCache[tid] = d;
+  return d;
+}
+async function openTemplate(tid) {
+  S.tplDetail = null; S._tplAddonTmp = new Set();
+  $('#tplBody').innerHTML = '<div class="skel"><i></i><i></i><i></i><i></i><i></i><i></i></div>';
+  $('#tplModal').classList.remove('hidden');
+  try {
+    const d = await getTemplateDetail(tid);
+    S.tplDetail = d;
+    S._tplAddonTmp = new Set(tid === S.tplId ? Array.from(S.tplAddons) : []);
+    renderTemplateDetail();
+  } catch (e) {
+    $('#tplBody').innerHTML = `<div class="notice warn">${icon('alert')}<div>读取模板详情失败：${esc(e.message)}</div></div>`;
+  }
+}
+function closeTemplate() { $('#tplModal').classList.add('hidden'); }
+let _tplSchSeq = 0;
+async function renderTplDetailSch() {
+  const box = $('#tplDetailSch'); if (!box || !S.tplDetail) return;
+  const tid = (S.tplDetail.template || S.tplDetail).id;
+  const addons = Array.from(S._tplAddonTmp || []);
+  const seq = ++_tplSchSeq;
+  box.innerHTML = `<h4 style="margin:14px 0 4px;font-size:14px">原理图预览（初稿）</h4><div class="muted small">正在生成…</div>`;
+  try {
+    const res = await genSchematic(tid, addons, S.tplDetail.template || S.tplDetail);
+    if (seq !== _tplSchSeq) return;
+    if (!res || !res.ok) throw new Error((res && res.error) || '生成失败');
+    box.innerHTML = `<h4 style="margin:14px 0 4px;font-size:14px">原理图预览（同名同色的网络就是连在一起的）</h4><div class="tpl-sch-box">${res.svg}</div><div class="small muted" style="margin-top:6px">${res.stats.parts} 个元件 · ${res.stats.nets} 个网络${res.warnings && res.warnings.length ? ' · <span style="color:var(--warn)">' + esc(res.warnings[0]) + '</span>' : ''}</div>`;
+  } catch (e) {
+    if (seq !== _tplSchSeq) return;
+    box.innerHTML = `<h4 style="margin:14px 0 4px;font-size:14px">原理图预览</h4><div class="notice warn">${icon('alert')}<div>生成失败：${esc(e.message)}</div></div>`;
+  }
+}
+function renderTemplateDetail() {
+  const d = S.tplDetail; if (!d) return;
+  const t = d.template || d; const b = t.board || {};
+  const tmpAddons = S._tplAddonTmp || new Set();
+  const addonsHtml = S.addons.map(a => `<label class="addon ${tmpAddons.has(a.id) ? 'on' : ''}"><input type="checkbox" data-addon="${esc(a.id)}" ${tmpAddons.has(a.id) ? 'checked' : ''}><span style="min-width:0"><b>${esc(a.name)}</b><span>${esc(a.desc || '')}</span></span></label>`).join('');
+  const parts = t.parts || [];
+  const sz = Array.isArray(b.size_mm) ? b.size_mm.join('×') : '';
+  const html = `
+    <h3 id="tplTitle" style="padding-right:36px;margin-bottom:2px">${esc(t.name)}</h3>
+    <div class="small muted">${esc(t.category || '')} · ${esc(t.level || '')} · ${esc(t.tagline || '')}</div>
+    <p class="modal-text" style="margin-top:10px">${esc(t.why || '')}</p>
+    <div class="tpl-detail-grid">
+      <div>
+        <h4 style="margin:14px 0 4px;font-size:14px">板子参数</h4>
+        <dl class="dl">
+          <dt>层数</dt><dd>${esc(b.layers || 2)} 层 · 板厚 ${esc(b.thickness_mm || 1.6)} mm · 铜厚 ${esc(b.copper_oz || 1)} oz</dd>
+          <dt>尺寸</dt><dd>${esc(sz)} mm ${b.size_note ? '· ' + esc(b.size_note) : ''}</dd>
+          <dt>线宽 / 间距</dt><dd>${esc(b.min_trace_mm || '—')} mm / ${esc(b.min_space_mm || '—')} mm · 最小孔 ${esc(b.min_hole_mm || '—')} mm</dd>
+          <dt>供电</dt><dd>${esc(b.power || '—')}</dd>
+          <dt>信号类型</dt><dd>${b.signal_class === 'high' ? '高速信号板' : '低速信号板'}${b.signal_note ? ' · ' + esc(b.signal_note) : ''}</dd>
+          <dt>主控 / 芯片</dt><dd>${esc((t.chips || []).join('、') || '—')}</dd>
+          <dt>默认规矩</dt><dd>${(t.packs || []).length} 套规则包 · ${(t.requirements || []).length} 条常见要求（套用后自动勾好）</dd>
+        </dl>
+        <h4 style="margin:16px 0 4px;font-size:14px">板子分成哪几块</h4>
+        <div class="tpl-blocks">${(t.blocks || []).map(bk => `<div class="tpl-block"><b>${esc(bk.title || '')}</b><span>${esc(bk.desc || '')}</span></div>`).join('') || '<span class="muted small">—</span>'}</div>
+        <h4 style="margin:16px 0 4px;font-size:14px">拼装步骤</h4>
+        <ol class="modal-list" style="font-size:13px;color:var(--ink-2)">${(t.steps || []).map(s => `<li>${esc(s)}</li>`).join('') || '<li>—</li>'}</ol>
+        ${(t.pitfalls || []).length ? `<h4 style="margin:14px 0 4px;font-size:14px">容易踩的坑</h4><ul class="modal-list" style="font-size:13px;color:var(--ink-2)">${t.pitfalls.map(s => `<li>${esc(s)}</li>`).join('')}</ul>` : ''}
+      </div>
+      <div>
+        <h4 style="margin:14px 0 4px;font-size:14px">加装模块（勾上会自动拼进原理图）</h4>
+        <div class="addon-grid" id="tplAddonsBox">${addonsHtml || '<span class="muted small">没有加装模块</span>'}</div>
+        <div id="tplDetailSch"></div>
+        <h4 style="margin:14px 0 4px;font-size:14px">元件清单（${parts.length} 个）</h4>
+        <div class="table-scroll"><table class="mini-table"><thead><tr><th>位号</th><th>名称</th><th>型号 / 值</th><th>封装</th></tr></thead><tbody>${parts.map(p => `<tr><td>${esc(p.ref)}</td><td>${esc(p.name || '')}</td><td>${esc(p.value || '')}</td><td>${esc(p.package || '')}</td></tr>`).join('')}</tbody></table></div>
+      </div>
+    </div>
+    <div class="modal-actions" style="justify-content:flex-start;margin-top:18px">
+      <button class="btn" type="button" id="btnUseTpl">${icon('tick')}用这套模板开始设计</button>
+      <button class="btn soft" type="button" id="btnTplSch">${icon('sch')}在原理图页打开</button>
+    </div>`;
+  $('#tplBody').innerHTML = html;
+  $$('#tplAddonsBox input[data-addon]').forEach(cb => cb.addEventListener('change', () => {
+    const id = cb.dataset.addon;
+    if (cb.checked) tmpAddons.add(id); else tmpAddons.delete(id);
+    cb.closest('.addon').classList.toggle('on', cb.checked);
+    renderTplDetailSch();
+  }));
+  renderTplDetailSch();
+  $('#btnUseTpl').onclick = () => { applyTemplate(t.id, Array.from(tmpAddons)); closeTemplate(); };
+  $('#btnTplSch').onclick = () => { closeTemplate(); S.schTpl = t.id; S.schAddons = new Set(tmpAddons); S.schResult = null; S.schBooted = true; switchTab('sch'); generateSch(); };
+}
+function applyTemplate(tid, addonIds) {
+  const t = S.templates.find(x => x.id === tid);
+  if (!t) { toast('没找到这个模板'); return; }
+  S.tplId = tid; S.tplAddons = new Set(addonIds || []);
+  const catPacks = (S.catalog && S.catalog.packs) || [];
+  const pk = new Set();
+  (t.packs || []).forEach(pid => { const p = catPacks.find(x => x.pack_id === pid || x.spec === pid); pk.add(p ? p.spec : pid); });
+  S.selectedPacks = pk;
+  S.selectedReqs = new Set(t.requirements || []);
+  S.designParams = {
+    signal_class: (t.signal_class === 'high' || t.signal_class === 'low') ? t.signal_class : '',
+    layers: t.layers ? String(t.layers) : '',
+    power: t.power || '',
+    size: Array.isArray(t.size_mm) ? t.size_mm.join('×') : '',
+    note: '', skipped: false, layersTouched: false,
+  };
+  S.paramsInit = true; S.preview = null;
+  $('#reqPreview').innerHTML = ''; if ($('#reqText')) $('#reqText').value = '';
+  switchTab('design');
+  toast('已套用模板：' + t.name + '，默认规矩和参数都带好了', 'ok');
 }
 
-async function partSearch() {
-  if (!ENG.live) { openConnect(); return; }
-  const mode = $('#partMode').value;
-  const q = $('#partQuery').value.trim();
-  if (!q) { toast('先输入编号或关键词'); return; }
-  const out = $('#partOut'), term = $('#partTerm');
-  term.classList.remove('hidden');
-  out.textContent = '正在查…';
-  try {
-    let action, params;
-    if (mode === 'lcsc') {
-      if (!/^C\d+$/i.test(q)) { toast('立创编号是 C 开头加数字，例如 C435835'); out.textContent = ''; return; }
-      action = 'component_lookup'; params = { lcsc: q.toUpperCase() };
-    } else {
-      action = 'eda_lib_search'; params = { query: q, limit: 8 };
-    }
-    const r = await api('/api/run', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ project: S.project, action, params }) });
-    const job = await pollJobTo(r.job_id, out);
-    out.textContent = (job.lines || []).join('\n') || '（没有输出）';
-  } catch (e) { out.textContent = '查询失败：' + e.message; }
+/* ================================================================ 原理图页 */
+function setSchMode(m) {
+  S.schMode = m;
+  $$('#schModeTabs .subtab').forEach(b => b.classList.toggle('on', b.dataset.schmode === m));
+  $('#schGenPanel').classList.toggle('hidden', m !== 'gen');
+  $('#schImpPanel').classList.toggle('hidden', m !== 'imp');
 }
-function pollJobTo(id, el) {
-  return new Promise((resolve) => {
-    const tick = async () => {
-      try {
-        const j = await api('/api/job?id=' + encodeURIComponent(id));
-        if (el) { el.textContent = (j.lines || []).join('\n'); el.scrollTop = el.scrollHeight; }
-        if (j.status === 'done' || j.status === 'error') { resolve(j); return; }
-      } catch (e) {}
-      setTimeout(tick, 700);
-    };
-    tick();
+function renderSch() {
+  setSchMode(S.schMode || 'gen');
+  const sel = $('#schTemplate');
+  if (sel) {
+    if (!S.templates.length) sel.innerHTML = '<option value="">正在读取模板…</option>';
+    else {
+      if (!S.schTpl || !S.templates.some(t => t.id === S.schTpl)) S.schTpl = (S.tplId && S.templates.some(t => t.id === S.tplId)) ? S.tplId : S.templates[0].id;
+      sel.innerHTML = S.templates.map(t => `<option value="${esc(t.id)}">${esc(t.name)}（${esc(t.category || '')}）</option>`).join('');
+      sel.value = S.schTpl;
+    }
+  }
+  renderSchAddonChips();
+  if (S.schResult) renderSchResult(S.schResult);
+  if (!S.schBooted && S.templates.length && S.schTpl) { S.schBooted = true; generateSch(); }
+}
+function renderSchAddonChips() {
+  const box = $('#schAddons'); if (!box) return;
+  if (!S.addons.length) { box.innerHTML = '<span class="muted small">没有加装模块</span>'; return; }
+  box.innerHTML = S.addons.map(a => `<label class="addon ${S.schAddons.has(a.id) ? 'on' : ''}"><input type="checkbox" data-schaddon="${esc(a.id)}" ${S.schAddons.has(a.id) ? 'checked' : ''}><span style="min-width:0"><b>${esc(a.name)}</b><span>${esc(a.desc || '')}</span></span></label>`).join('');
+  $$('input[data-schaddon]', box).forEach(cb => cb.addEventListener('change', () => {
+    const id = cb.dataset.schaddon;
+    if (cb.checked) S.schAddons.add(id); else S.schAddons.delete(id);
+    cb.closest('.addon').classList.toggle('on', cb.checked);
+    generateSch();
+  }));
+}
+async function genSchematic(tid, addons, detailOverride) {
+  let tpl = detailOverride || null;
+  if (!tpl) {
+    try { const d = await getTemplateDetail(tid); tpl = d.template || d; }
+    catch (e) { return { ok: false, error: '读取模板失败：' + e.message }; }
+  }
+  return schGenJS(tpl, addons || []);
+}
+let _schSeq = 0;
+async function generateSch() {
+  const tid = S.schTpl; if (!tid) { toast('先选一套模板'); return; }
+  const seq = ++_schSeq;
+  $('#schMeta').innerHTML = `<div class="notice idle" style="margin-top:12px">${icon('info')}<div>正在生成原理图…</div></div>`;
+  const res = await genSchematic(tid, Array.from(S.schAddons));
+  if (seq !== _schSeq) return;
+  if (!res || !res.ok) { $('#schMeta').innerHTML = `<div class="notice warn" style="margin-top:12px">${icon('alert')}<div>生成失败：${esc((res && res.error) || '未知错误')}</div></div>`; return; }
+  S.schResult = res;
+  renderSchResult(res);
+}
+function renderSchResult(res) {
+  $('#schMeta').innerHTML = `<div class="imp-stat"><span class="stat-chip">元件 <b>${res.stats.parts}</b></span><span class="stat-chip">网络 <b>${res.stats.nets}</b></span><span class="stat-chip">引脚连接 <b>${res.stats.pins}</b></span>${res.addons && res.addons.length ? `<span class="stat-chip">加装 <b>${esc(res.addons.join('、'))}</b></span>` : ''}</div>
+    ${(res.warnings || []).map(w => `<div class="notice warn" style="margin-top:10px">${icon('alert')}<div>${esc(w)}</div></div>`).join('')}
+    ${(res.blocks || []).length ? `<div class="tpl-blocks">${res.blocks.map(b => `<div class="tpl-block"><b>${esc(b.title || '')}</b><span>${esc(b.desc || '')}</span></div>`).join('')}</div>` : ''}`;
+  const box = $('#schSvg'); box.classList.remove('hidden'); box.innerHTML = res.svg;
+  $('#schActions').classList.remove('hidden');
+  $('#schExtra').innerHTML = `${(res.steps || []).length ? `<div class="card" style="margin:0;box-shadow:none;padding:16px"><div class="card-h"><h2 style="font-size:15px">照着做</h2></div><ol class="modal-list" style="font-size:13px;color:var(--ink-2);margin-top:8px">${res.steps.map(s => `<li>${esc(s)}</li>`).join('')}</ol></div>` : ''}
+    ${(res.pitfalls || []).length ? `<div class="card" style="margin:0;box-shadow:none;padding:16px"><div class="card-h"><h2 style="font-size:15px">容易踩的坑</h2></div><ul class="modal-list" style="font-size:13px;color:var(--ink-2);margin-top:8px">${res.pitfalls.map(s => `<li>${esc(s)}</li>`).join('')}</ul></div>` : ''}`;
+  const bom = res.bom || [];
+  $('#schBom').innerHTML = `<h4 style="margin:16px 0 2px;font-size:14px">元件清单（共 ${res.stats.parts} 个，合并同型号后 ${bom.length} 行）</h4>
+    <div class="table-scroll" style="max-height:320px"><table class="mini-table"><thead><tr><th>数量</th><th>型号 / 值</th><th>名称</th><th>封装</th><th>位号</th></tr></thead><tbody>${bom.map(g => `<tr><td>${g.qty}</td><td>${esc(g.value)}</td><td>${esc(g.name || '')}</td><td>${esc(g.package || '')}</td><td>${esc((g.refs || []).join(' '))}</td></tr>`).join('')}</tbody></table></div>`;
+}
+function downloadSchSvg() {
+  if (!S.schResult || !S.schResult.svg) { toast('先生成一张原理图'); return; }
+  try {
+    const blob = new Blob([S.schResult.svg], { type: 'image/svg+xml;charset=utf-8' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = (S.schResult.template_id || 'schematic') + '_原理图.svg';
+    document.body.appendChild(a); a.click();
+    setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 800);
+  } catch (e) { toast('下载失败：' + e.message, 'bad'); }
+}
+
+/* ---------- 浏览器端原理图生成（离线用，逻辑与后端 schematic_gen.py 一致） ---------- */
+const SCH_ORDER = ['U', 'Y', 'K', 'Q', 'D', 'BZ', 'J', 'SW', 'LED', 'L', 'F', 'R', 'C'];
+const SCH_POWER = ['3V3', '+3V3', '5V', '+5V', 'GND', 'VCC', 'VBUS', 'VIN', 'VIN12', 'VIN7V4', 'BATT', 'VM', 'BAT', 'BAT_POS'];
+const SCH_GREY = ['GND', 'AGND', 'PGND', 'DGND'];
+const SCH_COLORS = ['#4f46e5', '#0891b2', '#7c3aed', '#c2410c', '#15803d', '#be185d', '#0e7490', '#a16207', '#4338ca', '#047857', '#9f1239', '#1d4ed8'];
+function schDepth(o) { return JSON.parse(JSON.stringify(o)); }
+function schPrefix(ref) { let p = ''; for (const ch of String(ref || '')) { if (/[A-Za-z]/.test(ch)) p += ch; else break; } return p; }
+function schSortKey(p) { const pre = schPrefix(p.ref); let idx = SCH_ORDER.indexOf(pre); if (idx < 0) idx = SCH_ORDER.length; const num = parseInt(String(p.ref).replace(/^[A-Za-z]+/, ''), 10); return [idx, isNaN(num) ? 0 : num, String(p.ref)]; }
+function schShort(s, n) { s = String(s == null ? '' : s); return s.length <= n ? s : s.slice(0, n - 1) + '…'; }
+function schCmp(a, b) { const x = schSortKey(a), y = schSortKey(b); return x[0] - y[0] || x[1] - y[1] || (x[2] < y[2] ? -1 : x[2] > y[2] ? 1 : 0); }
+function schGenJS(tpl, addonIds) {
+  const m = schDepth(tpl); const parts = m.parts || []; const nets = m.nets || [];
+  const pm = {}; parts.forEach(p => pm[p.ref] = 1); const nm = {}; nets.forEach(n => nm[n.name] = n);
+  const warns = [], used = [];
+  (S.addons || []).forEach(a => {
+    if ((addonIds || []).indexOf(a.id) < 0) return; used.push(a.id);
+    (a.parts || []).forEach(p => { if (pm[p.ref]) { warns.push('加装模块 ' + a.id + ' 的位号 ' + p.ref + ' 与模板冲突，已跳过'); return; } pm[p.ref] = 1; parts.push(schDepth(p)); });
+    (a.nets || []).forEach(n => { if (nm[n.name]) { (n.pins || []).forEach(pin => { if (nm[n.name].pins.indexOf(pin) < 0) nm[n.name].pins.push(pin); }); } else { const nn = schDepth(n); nm[n.name] = nn; nets.push(nn); } });
   });
+  m._addons = used;
+  const loose = nets.filter(n => (n.pins || []).length === 1).map(n => n.name);
+  if (loose.length) warns.push('这些网络只连了一个引脚，画 PCB 前要接到主控对应引脚：' + loose.slice(0, 12).join('、') + (loose.length > 12 ? '…' : ''));
+  parts.sort(schCmp);
+  if (!parts.length) return { ok: false, error: '模板没有元件' };
+  const pinsOf = {}; parts.forEach(p => pinsOf[p.ref] = []);
+  nets.forEach(n => (n.pins || []).forEach(pin => {
+    const i = String(pin).indexOf('.'); if (i < 0) return;
+    const ref = pin.slice(0, i), pn = pin.slice(i + 1);
+    if (!pinsOf[ref]) return;
+    if (!pinsOf[ref].some(e => e[0] === pn && e[1] === n.name)) pinsOf[ref].push([pn, n.name]);
+  }));
+  const cmap = {}; let ci = 0;
+  nets.forEach(n => {
+    const name = n.name, up = String(name).toUpperCase();
+    if (SCH_GREY.indexOf(up) >= 0 || up.slice(-3) === 'GND') cmap[name] = '#475569';
+    else if (SCH_POWER.indexOf(name) >= 0 || up.indexOf('3V3') === 0 || up.indexOf('5V') === 0 || up.indexOf('+5') === 0 || up.indexOf('+3') === 0 || up.indexOf('VIN') >= 0 || up.indexOf('VBUS') >= 0) cmap[name] = '#dc2626';
+    else { cmap[name] = SCH_COLORS[ci % SCH_COLORS.length]; ci++; }
+  });
+  const W = 1480, MX = 36, TOP = 96, BW = 196, GX = 26, GY = 22, HH = 44, RH = 19;
+  let x = MX, y = TOP, rowH = 0; const placed = [];
+  parts.forEach(p => {
+    const plist = pinsOf[p.ref] || [];
+    const left = plist.filter((_, i) => i % 2 === 0), right = plist.filter((_, i) => i % 2 === 1);
+    const rows = Math.max(1, left.length, right.length); const h = HH + rows * RH + 10;
+    if (x + BW > W - MX) { x = MX; y += rowH + GY; rowH = 0; }
+    placed.push({ p, x, y, h, left, right }); x += BW + GX; rowH = Math.max(rowH, h);
+  });
+  const H = y + rowH + 132;
+  const o = [];
+  const title = m.name || '原理图'; const b = m.board || {}; const sz = Array.isArray(b.size_mm) ? b.size_mm.join('×') : '';
+  o.push(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" font-family="-apple-system,PingFang SC,Microsoft YaHei,Segoe UI,sans-serif" role="img" aria-label="${esc(title)} 原理图">`);
+  o.push(`<rect x="0" y="0" width="${W}" height="${H}" fill="#ffffff"/>`);
+  o.push(`<rect x="12" y="12" width="${W - 24}" height="${H - 24}" rx="10" fill="none" stroke="#cbd5e1" stroke-width="1.2"/>`);
+  o.push(`<text x="${MX}" y="46" font-size="22" font-weight="800" fill="#0f172a">${esc(title)} · 原理图</text>`);
+  o.push(`<text x="${MX}" y="68" font-size="12.5" fill="#64748b">${esc(b.layers || 2)} 层板 · ${esc(sz)} mm · ${esc(b.power || '')} · 共 ${parts.length} 个元件 / ${nets.length} 个网络</text>`);
+  o.push(`<text x="${W - MX}" y="46" text-anchor="end" font-size="12" fill="#64748b">网络标签式原理图：同名网络即相连 · 同色同名为一根线</text>`);
+  if (used.length) o.push(`<text x="${W - MX}" y="68" text-anchor="end" font-size="12" fill="#4f46e5">已加装：${esc(used.join('、'))}</text>`);
+  o.push(`<line x1="${MX}" y1="82" x2="${W - MX}" y2="82" stroke="#e2e8f0" stroke-width="1"/>`);
+  placed.forEach(it => {
+    const p = it.p, px = it.x, py = it.y, pw = BW, ph = it.h, ref = p.ref || '';
+    o.push('<g>');
+    o.push(`<rect x="${px}" y="${py}" width="${pw}" height="${ph}" rx="7" fill="#ffffff" stroke="#334155" stroke-width="1.4"/>`);
+    o.push(`<path d="M${px + 7},${py} h${pw - 14} a7,7 0 0 1 7,7 v${HH - 7} h-${pw} v-${HH - 7} a7,7 0 0 1 7,-7 z" fill="#eef2ff" stroke="none"/>`);
+    o.push(`<line x1="${px}" y1="${py + HH}" x2="${px + pw}" y2="${py + HH}" stroke="#cbd5e1" stroke-width="1"/>`);
+    o.push(`<text x="${px + 9}" y="${py + 17}" font-size="13" font-weight="800" fill="#1e1b4b">${esc(ref)}</text>`);
+    o.push(`<text x="${px + pw - 8}" y="${py + 17}" text-anchor="end" font-size="11" font-weight="700" fill="#3730a3">${esc(schShort(p.value || p.name || '', 20))}</text>`);
+    o.push(`<text x="${px + 9}" y="${py + 35}" font-size="10.5" fill="#475569">${esc(schShort(p.name || '', 26))} · ${esc(schShort(p.package || '', 16))}</text>`);
+    const pin = (pn, net, side, idx) => {
+      const cy = py + HH + 10 + idx * RH + 5, col = cmap[net] || '#2563eb';
+      if (side === 'L') {
+        o.push(`<line x1="${px - 18}" y1="${cy}" x2="${px}" y2="${cy}" stroke="${col}" stroke-width="1.4"/>`);
+        o.push(`<circle cx="${px}" cy="${cy}" r="3.2" fill="#ffffff" stroke="${col}" stroke-width="1.6"/>`);
+        o.push(`<text x="${px + 6}" y="${cy + 3.6}" font-size="10.2" fill="#334155">${esc(schShort(pn, 10))}</text>`);
+        o.push(`<text x="${px - 22}" y="${cy + 3.6}" text-anchor="end" font-size="10.2" font-weight="700" fill="${col}">${esc(schShort(net, 14))}</text>`);
+      } else {
+        o.push(`<line x1="${px + pw}" y1="${cy}" x2="${px + pw + 18}" y2="${cy}" stroke="${col}" stroke-width="1.4"/>`);
+        o.push(`<circle cx="${px + pw}" cy="${cy}" r="3.2" fill="#ffffff" stroke="${col}" stroke-width="1.6"/>`);
+        o.push(`<text x="${px + pw - 6}" y="${cy + 3.6}" text-anchor="end" font-size="10.2" fill="#334155">${esc(schShort(pn, 10))}</text>`);
+        o.push(`<text x="${px + pw + 22}" y="${cy + 3.6}" font-size="10.2" font-weight="700" fill="${col}">${esc(schShort(net, 14))}</text>`);
+      }
+    };
+    it.left.forEach((e, i) => pin(e[0], e[1], 'L', i));
+    it.right.forEach((e, i) => pin(e[0], e[1], 'R', i));
+    if (!it.left.length && !it.right.length) o.push(`<text x="${px + pw / 2}" y="${py + HH + 22}" text-anchor="middle" font-size="10.5" fill="#94a3b8">未连接</text>`);
+    o.push('</g>');
+  });
+  const tw = 430, th = 84, tx = W - MX - tw, ty = H - 34 - th;
+  o.push(`<rect x="${tx}" y="${ty}" width="${tw}" height="${th}" rx="6" fill="#f8fafc" stroke="#94a3b8"/>`);
+  o.push(`<line x1="${tx}" y1="${ty + 26}" x2="${tx + tw}" y2="${ty + 26}" stroke="#94a3b8"/><line x1="${tx}" y1="${ty + 55}" x2="${tx + tw}" y2="${ty + 55}" stroke="#94a3b8"/><line x1="${tx + 210}" y1="${ty + 26}" x2="${tx + 210}" y2="${ty + th}" stroke="#94a3b8"/>`);
+  o.push(`<text x="${tx + 10}" y="${ty + 18}" font-size="12" font-weight="800" fill="#0f172a">${esc(schShort(title, 26))} 原理图</text>`);
+  o.push(`<text x="${tx + 10}" y="${ty + 46}" font-size="11" fill="#334155">图号：${esc(m.id || '')}</text>`);
+  o.push(`<text x="${tx + 10}" y="${ty + 74}" font-size="11" fill="#334155">元件 ${parts.length} · 网络 ${nets.length}</text>`);
+  o.push(`<text x="${tx + 220}" y="${ty + 46}" font-size="11" fill="#334155">层数：${esc(b.layers || 2)} 层 / 板厚 ${esc(b.thickness_mm || 1.6)}mm</text>`);
+  o.push(`<text x="${tx + 220}" y="${ty + 74}" font-size="11" fill="#334155">电路板小助手自动生成（初稿，请核对）</text>`);
+  o.push(`<text x="${MX}" y="${H - 42}" font-size="11.5" fill="#64748b">提示：这是按模板自动生成的原理图初稿，正式投板前请在 EDA 里逐脚核对，并补全封装与 ERC。</text>`);
+  o.push('</svg>');
+  const groups = {}, bom = [];
+  parts.forEach(p => {
+    const k = (p.value || p.name || '') + '\u0001' + (p.package || '');
+    let g = groups[k]; if (!g) { g = { value: p.value || p.name || '', name: p.name || '', package: p.package || '', qty: 0, refs: [] }; groups[k] = g; bom.push(g); }
+    g.qty++; g.refs.push(p.ref);
+  });
+  bom.sort((a, b) => b.qty - a.qty || (a.value < b.value ? -1 : a.value > b.value ? 1 : 0));
+  let npins = 0; Object.keys(pinsOf).forEach(k => npins += pinsOf[k].length);
+  return {
+    ok: true, template_id: m.id || '', title, addons: used, board: b, svg: o.join('\n'), width: W, height: H, bom,
+    blocks: m.blocks || [], steps: m.steps || [], pitfalls: m.pitfalls || [], warnings: warns,
+    stats: { parts: parts.length, nets: nets.length, pins: npins },
+    nets: nets.map(n => ({ name: n.name, pins: (n.pins || []).slice(), count: (n.pins || []).length })),
+  };
+}
+
+/* ---------- 浏览器端原理图/网表识别（离线用，逻辑与后端 schematic_import.py 对齐） ---------- */
+function sexpParse(text) {
+  const re = /"(?:[^"\\]|\\.)*"|[()]|[^\s()]+/g; let root = null; const stack = []; let m;
+  while ((m = re.exec(text))) {
+    const tok = m[0];
+    if (tok[0] === '"') { if (stack.length) stack[stack.length - 1].push(tok.slice(1, -1).replace(/\\"/g, '"').replace(/\\\\/g, '\\')); }
+    else if (tok === '(') { const arr = []; if (stack.length) stack[stack.length - 1].push(arr); else if (!root) root = arr; stack.push(arr); }
+    else if (tok === ')') { stack.pop(); }
+    else if (stack.length) stack[stack.length - 1].push(tok);
+  }
+  return root;
+}
+function skids(n, head) { return (n || []).filter(c => Array.isArray(c) && c[0] === head); }
+function skid(n, head) { return skids(n, head)[0] || null; }
+function sval(n, head, def) { const a = skid(n, head); return a && typeof a[1] === 'string' ? a[1] : (def || ''); }
+function csvRows(text) {
+  const rows = []; let row = [], cur = '', q = false;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (q) { if (ch === '"') { if (text[i + 1] === '"') { cur += '"'; i++; } else q = false; } else cur += ch; }
+    else if (ch === '"') q = true;
+    else if (ch === ',') { row.push(cur); cur = ''; }
+    else if (ch === '\n') { row.push(cur); cur = ''; rows.push(row); row = []; }
+    else if (ch !== '\r') cur += ch;
+  }
+  if (cur !== '' || row.length) { row.push(cur); rows.push(row); }
+  return rows.filter(r => r.some(c => c.trim()));
+}
+function impDedupe(a) { const s = {}, o = []; (a || []).forEach(x => { if (x && !s[x]) { s[x] = 1; o.push(x); } }); return o; }
+function impSuggest(comps, nets) {
+  const blob = comps.map(c => [c.value, c.name || '', c.package, c.lib_id || '', c.footprint || ''].join(' ')).join(' ') + ' ' + nets.map(n => n.name || '').join(' ');
+  const low = blob.toLowerCase(), up = blob.toUpperCase();
+  const kwIn = (kw) => {
+    kw = String(kw || '').toLowerCase().trim(); if (!kw) return false;
+    if (/^[a-z0-9_+.\-]+$/.test(kw)) { const e = kw.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); return new RegExp('(^|[^a-z0-9])' + e + '($|[^a-z0-9])').test(low); }
+    return low.indexOf(kw) >= 0;
+  };
+  const pat = {};
+  const add = (rid, why) => { (pat[rid] = pat[rid] || []); if (pat[rid].indexOf(why) < 0) pat[rid].push(why); };
+  comps.forEach(c => {
+    const r = String(c.ref || '').toUpperCase();
+    if (r.indexOf('LED') === 0) add('REQ-LED-IND', '位号 ' + r);
+    else if (r.indexOf('SW') === 0 || r.indexOf('KEY') === 0 || r.indexOf('BTN') === 0) add('REQ-BUTTON', '位号 ' + r);
+    else if (r.indexOf('BZ') === 0) add('REQ-BUZZER', '位号 ' + r);
+    else if (r.indexOf('RY') === 0 || r.indexOf('RLY') === 0 || r.indexOf('RELAY') === 0) { add('REQ-RELAY', '位号 ' + r); add('REQ-MOTOR', '位号 ' + r); }
+    else if (/^(H|MH|MOUNT|HOLE)\d/.test(r)) add('REQ-MOUNTING', '位号 ' + r);
+    else if (r.indexOf('MIC') === 0 || r.indexOf('MK') === 0) add('REQ-ANALOG', '位号 ' + r);
+  });
+  if (/\b(SWDIO|SWCLK|SWD)\b/.test(up)) add('REQ-SWD', '网络 SWD');
+  if (up.indexOf('USB') >= 0 || up.indexOf('TYPE-C') >= 0 || up.indexOf('TYPEC') >= 0) add('REQ-USB', 'USB 器件/网络');
+  const rules = [
+    ['REQ-CH340-UART', ['CH340', 'CP2102', 'FT232', 'USB-UART', 'USB转串口']],
+    ['REQ-OLED-SCREEN', ['OLED', 'SSD1306', 'SH1106', 'LCD', 'ST7789', 'EPD', '墨水屏']],
+    ['REQ-TEMP-HUMID', ['SHT3', 'SHT2', 'DHT11', 'DHT22', 'BH1750', 'DS18B20', 'BME280', 'AHT']],
+    ['REQ-SD-CARD', ['MICROSD', 'TF-CARD', 'TF_CARD', 'SD-CARD', 'TF卡', 'SD卡', 'W25Q', 'AT24C']],
+    ['REQ-CAN-RS485', ['MAX485', 'SP3485', 'RS485', 'TJA1050', 'SN65HVD', 'CAN_TX', 'CAN_RX', 'CANH', 'CANL']],
+    ['REQ-RELAY', ['RELAY', 'SRD-05', 'JQC-3F', '继电器']],
+    ['REQ-BUZZER', ['BUZZER', '蜂鸣器']],
+    ['REQ-KEYPAD', ['KEYPAD', 'MATRIX', '矩阵键盘', '4X4', '4*4']],
+    ['REQ-MOTOR', ['TB6612', 'L298', 'DRV8833', 'A4988', '电机', 'MOTOR']],
+    ['REQ-BATTERY', ['TP4056', 'DW01', '18650', '锂电池', 'BAT+', 'BAT-']],
+    ['REQ-WIRELESS', ['ESP32', 'ESP8266', 'WS63', 'NRF24', 'HC-05', 'BLE', 'WIFI', 'LORA']],
+    ['REQ-HIGHSPEED', ['DDR', 'MIPI', 'HDMI', 'LVDS', 'PCIE', 'USB3', 'RGMII', '千兆', 'W25Q64']],
+    ['REQ-ANALOG', ['HX711', 'ADS1115', 'ADS1', 'LM358', 'OPA', 'ADC', '称重']],
+    ['REQ-CURRENT-2A', ['LM2596', 'AMS1117', 'LM7805', 'MP1584', 'TPS5', 'TPS6', 'BUCK', 'LDO', 'DC-DC']],
+    ['REQ-THERMAL', ['LM2596', 'AMS1117-5', 'LM7805', 'MOSFET', 'IRF', 'AO3400', '散热']],
+    ['REQ-ENCLOSURE', ['MOUNT', 'HOLE', '固定孔']],
+  ];
+  rules.forEach(([rid, toks]) => { for (const t of toks) { if (up.indexOf(t) >= 0) { add(rid, '识别到 ' + t); break; } } });
+  const cat = (S.catalog && S.catalog.requirements) || [];
+  const hits = [];
+  cat.forEach(r => {
+    const matched = [];
+    (r.keywords || []).forEach(k => { if (kwIn(k)) matched.push(String(k)); });
+    (pat[r.id] || []).forEach(w => { if (matched.indexOf(w) < 0) matched.unshift(w); });
+    if (matched.length) hits.push({ id: r.id, title: r.title || '', matched: matched.slice(0, 4), rule_count: (r.rules || []).length || r.rule_count || 0 });
+  });
+  const HS = ['DDR', 'MIPI', 'HDMI', 'LVDS', 'PCIE', 'USB3', '千兆', 'ETHERNET', '以太网', 'RGMII', 'W25Q64'];
+  const high = HS.some(k => up.indexOf(k) >= 0);
+  const ncomp = comps.length, layers = (high || ncomp >= 70) ? 4 : 2;
+  const packs = ['hc-sch-baseline'];
+  if (high) packs.push('hc-emc-kicad-happy'); else packs.push('hc-low-speed-mcu');
+  const hasPower = pat['REQ-CURRENT-2A'] || pat['REQ-THERMAL'] || pat['REQ-MOTOR'] || pat['REQ-BATTERY'] || hits.some(h => h.id === 'REQ-USB');
+  if (hasPower) packs.push('hc-power-entry');
+  const notes = [];
+  if (high) notes.push('检测到高速相关关键词，已按高速板建议：至少 4 层、参考层完整、阻抗与等长约束需人工确认。');
+  else if (ncomp >= 70) notes.push('元件数量较多（' + ncomp + ' 个），建议按 4 层板起步。');
+  else notes.push('共识别 ' + ncomp + ' 个元件，按常规低速 2 层板起步；如后续加高速接口请切到高速参数。');
+  if (!comps.length) notes.push('没有识别到元件，规则建议仅基于网络名，仅供参考。');
+  return { requirements: hits, packs, signal_class: high ? 'high' : 'low', layers_hint: layers, notes };
+}
+function impJS(filename, text) {
+  text = String(text || ''); if (!text.trim()) return { ok: false, error: '文件是空的' };
+  const low = (filename || '').toLowerCase(); const head = text.replace(/^\s+/, '').slice(0, 4000);
+  let fmt;
+  if (head[0] === '{' || head[0] === '[') fmt = 'json';
+  else if (head.indexOf('(kicad_sch') >= 0 || /\.kicad_sch$/.test(low)) fmt = 'kicad_sch';
+  else if (((head.indexOf('(export') >= 0 || head.indexOf('(kicad_netlist') >= 0) && text.indexOf('(nets') >= 0) || /\.(net|netlist)$/.test(low)) fmt = 'kicad_net';
+  else if (/\.csv$/.test(low) || (head.slice(0, 300).split(',').length >= 3 && head.indexOf('\n') >= 0)) fmt = 'csv';
+  else fmt = 'text';
+  let comps = [], nets = [], labels = [], warns = [], wires = 0;
+  try {
+    if (fmt === 'json') {
+      let data = JSON.parse(text); if (Array.isArray(data)) data = { parts: data };
+      (data.parts || data.components || data.bom || []).forEach(p => { if (!p || typeof p !== 'object') return; const ref = p.ref || p.designator || p.reference || ''; if (!ref) return; comps.push({ ref: String(ref), value: String(p.value || p.name || ''), package: String(p.package || p.footprint || ''), lib_id: String(p.lib_id || p.library || ''), source: 'json' }); });
+      (data.nets || data.netlist || []).forEach((n, i) => {
+        if (typeof n === 'string') { nets.push({ name: n, pins: [], count: 0 }); return; }
+        if (!n || typeof n !== 'object') return;
+        let pins = Array.isArray(n.pins) ? n.pins.map(String) : (typeof n.pins === 'string' ? n.pins.split(/[\s,;]+/).filter(Boolean) : []);
+        pins = impDedupe(pins);
+        nets.push({ name: String(n.name || n.net || ('NET_' + (i + 1))), pins, count: pins.length });
+      });
+      if (!comps.length && data.schematics) warns.push('看起来像嘉立创/EasyEDA 的整包 JSON，本页暂不解析这种格式；请在 EDA 里导出 KiCad 网表或 BOM CSV 再导入。');
+    } else if (fmt === 'kicad_sch') {
+      const root = sexpParse(text);
+      if (!Array.isArray(root)) return { ok: false, error: 'KiCad 原理图解析失败（不是有效的 S 表达式）', format: fmt };
+      root.forEach(c => {
+        if (!Array.isArray(c)) return; const h = c[0];
+        if (h === 'lib_symbols') return;
+        if (h === 'symbol') {
+          const lib = sval(c, 'lib_id'), props = {};
+          skids(c, 'property').forEach(pr => { if (pr.length >= 3) props[String(pr[1])] = pr[2]; });
+          const ref = String(props.Reference || ''), val = String(props.Value || ''), fp = String(props.Footprint || '');
+          if (ref[0] === '#') { if (val) labels.push(val); return; }
+          if (ref) comps.push({ ref, value: val, package: fp.split(':').pop() || '', lib_id: lib, footprint: fp, source: 'kicad_sch' });
+          return;
+        }
+        if (['label', 'global_label', 'hierarchical_label', 'netclass_flag'].indexOf(h) >= 0) { if (typeof c[1] === 'string') labels.push(c[1]); return; }
+        if (h === 'wire') wires++;
+      });
+      labels = impDedupe(labels);
+      nets = labels.map(lb => ({ name: lb, pins: [], count: 0, note: '原理图网络标签' }));
+      warns.push('KiCad 原理图里只抽出了元件和网络标签；引脚级连接请在 KiCad 里导出网表（.net）再导入，识别会更完整。');
+    } else if (fmt === 'kicad_net') {
+      const root = sexpParse(text);
+      if (!Array.isArray(root)) return { ok: false, error: 'KiCad 网表解析失败（不是有效的 S 表达式）', format: fmt };
+      const cn = skid(root, 'components');
+      skids(cn, 'comp').forEach(c => { const ref = sval(c, 'ref'); if (!ref) return; const fp = sval(c, 'footprint'); comps.push({ ref, value: sval(c, 'value'), package: fp.split(':').pop() || '', footprint: fp, lib_id: sval(c, 'libsource') || sval(c, 'lib_id'), source: 'kicad_net' }); });
+      const nn = skid(root, 'nets');
+      skids(nn, 'net').forEach(n => {
+        const name = sval(n, 'name') || ('NET_' + sval(n, 'code', '0'));
+        const pins = impDedupe(skids(n, 'node').map(nd => { const r = sval(nd, 'ref'), p = sval(nd, 'pin'); return r && p ? r + '.' + p : ''; }).filter(Boolean));
+        nets.push({ name, pins, count: pins.length });
+      });
+      if (!comps.length && !nets.length) warns.push('没在网表里找到 components/nets 节点。');
+    } else if (fmt === 'csv') {
+      const rows = csvRows(text); if (!rows.length) return { ok: false, error: 'CSV 是空的', format: fmt };
+      const header = rows[0].map(c => c.trim().toLowerCase());
+      const findCol = (...names) => { for (const n of names) { const i = header.findIndex(h => h.indexOf(n) >= 0); if (i >= 0) return i; } return -1; };
+      const cref = findCol('ref', 'designator', '位号', '编号'), cval = findCol('value', 'comment', '型号', '值', '参数'), cpkg = findCol('package', 'footprint', '封装'), cnote = findCol('note', '备注', 'description');
+      const has = cref >= 0; const body = has ? rows.slice(1) : rows;
+      body.forEach(r => {
+        const ref = String((has && cref < r.length ? r[cref] : r[0]) || '').trim(); if (!ref) return;
+        comps.push({ ref, value: String((has && cval >= 0 && cval < r.length ? r[cval] : (r[1] || ''))).trim(), package: String((has && cpkg >= 0 && cpkg < r.length ? r[cpkg] : (r[2] || ''))).trim(), lib_id: '', note: String((has && cnote >= 0 && cnote < r.length ? r[cnote] : '')).trim(), source: 'csv' });
+      });
+    } else {
+      text.replace(/\r/g, '').split('\n').forEach(line => {
+        const s = line.trim(); if (!s || s[0] === '#' || s.indexOf('//') === 0) return;
+        let m = /^(?:net|网络|NET)\s*[:=：]\s*([^\s:：]+)\s*[:：]?\s*(.*)$/i.exec(s);
+        if (!m) m = /^([A-Za-z0-9_+\-]{1,24})\s*[:：]\s*(.+)$/.exec(s);
+        if (m && /[A-Za-z]+\d+\.[A-Za-z0-9_]+/.test(m[2])) {
+          const pins = impDedupe(m[2].trim().split(/[\s,;]+/).filter(x => /^[A-Za-z]+\d+\.[A-Za-z0-9_]+$/.test(x)));
+          if (pins.length) { nets.push({ name: m[1], pins, count: pins.length }); return; }
+        }
+        const toks = s.split(/[\s,;]+/);
+        if (toks.length && /^[A-Za-z]{1,4}\d+[A-Za-z]?$/.test(toks[0])) comps.push({ ref: toks[0], value: toks[1] || '', package: toks[2] || '', lib_id: '', source: 'text' });
+      });
+      if (!comps.length && !nets.length) warns.push('纯文本里没有识别到元件或网络。支持两种行：`网络名: R1.1 C1.2` 和 `R1 10k 0805`。');
+    }
+  } catch (e) { return { ok: false, error: '解析失败：' + e.message, format: fmt }; }
+  labels = impDedupe(labels);
+  const refs = comps.map(c => c.ref);
+  const dup = Array.from(new Set(refs.filter((r, i) => refs.indexOf(r) !== i)));
+  if (dup.length) warns.push('有重复位号：' + dup.slice(0, 8).join('、'));
+  if (!comps.length && !nets.length && !labels.length) return { ok: false, error: '没识别出元件或网络。支持 KiCad .kicad_sch / .net、JSON、CSV、纯文本网络表。', format: fmt, warnings: warns };
+  return { ok: true, format: fmt, filename, stats: { components: comps.length, nets: nets.length, labels: labels.length, wires }, components: comps, nets, labels, warnings: warns, suggestions: impSuggest(comps, nets) };
+}
+function renderImpResult(res) {
+  const box = $('#impResult'); if (!box) return;
+  if (!res) { box.innerHTML = ''; return; }
+  if (!res.ok) { box.innerHTML = `<div class="notice warn" style="margin-top:12px">${icon('alert')}<div>识别失败：${esc(res.error || '未知错误')}</div></div>`; return; }
+  const sg = res.suggestions || {}, cList = res.components || [], nList = res.nets || [];
+  const packNames = (sg.packs || []).map(pid => { const p = ((S.catalog && S.catalog.packs) || []).find(x => x.pack_id === pid); return p ? p.title : pid; });
+  box.innerHTML = `
+    <div class="imp-stat"><span class="stat-chip">格式 <b>${esc(res.format)}</b></span><span class="stat-chip">元件 <b>${res.stats.components}</b></span><span class="stat-chip">网络 <b>${res.stats.nets}</b></span>${res.stats.labels ? `<span class="stat-chip">网络标签 <b>${res.stats.labels}</b></span>` : ''}${res.stats.wires ? `<span class="stat-chip">连线 <b>${res.stats.wires}</b></span>` : ''}</div>
+    ${(res.warnings || []).map(w => `<div class="notice warn" style="margin-top:10px">${icon('alert')}<div>${esc(w)}</div></div>`).join('')}
+    <div class="two-col">
+      <div><h4 style="margin:6px 0 6px;font-size:14px">识别出的元件（${cList.length}）</h4><div class="table-scroll"><table class="mini-table"><thead><tr><th>位号</th><th>型号 / 值</th><th>封装</th></tr></thead><tbody>${cList.slice(0, 200).map(c => `<tr><td>${esc(c.ref)}</td><td>${esc(c.value || '')}</td><td>${esc(c.package || '')}</td></tr>`).join('')}</tbody></table></div></div>
+      <div><h4 style="margin:6px 0 6px;font-size:14px">识别出的网络（${nList.length}）</h4><div class="table-scroll"><table class="mini-table"><thead><tr><th>网络名</th><th>连到的引脚</th></tr></thead><tbody>${nList.length ? nList.slice(0, 200).map(n => `<tr><td>${esc(n.name)}</td><td>${esc((n.pins || []).slice(0, 12).join(' ') || '—')}${(n.pins || []).length > 12 ? ' …' : ''}</td></tr>`).join('') : '<tr><td colspan="2" class="muted">这个文件里没有引脚级的网络信息（比如 CSV 元件清单）</td></tr>'}</tbody></table></div></div>
+    </div>
+    <h4 style="margin:16px 0 6px;font-size:14px">建议带上的规矩</h4>
+    ${(sg.notes || []).map(n => `<div class="notice idle" style="margin-top:6px">${icon('info')}<div>${esc(n)}</div></div>`).join('')}
+    <div class="chips" style="margin-top:10px">${(sg.requirements || []).map(r => `<span class="chip on" title="${esc((r.matched || []).join('、'))}">${icon('tick')}<span>${esc(r.title || r.id)}</span></span>`).join('') || '<span class="muted small">没有自动匹配到常见要求，可以到「设计」页手动勾。</span>'}</div>
+    <div class="small muted">建议规则包：${esc(packNames.join('、'))} · 层数建议：${esc(sg.layers_hint || 2)} 层 · 信号类型：${sg.signal_class === 'high' ? '高速' : '低速'}</div>`;
+  $('#btnImpApply').classList.remove('hidden');
+}
+async function runImport(name, text) {
+  $('#impHint').textContent = '正在识别…';
+  $('#btnImpApply').classList.add('hidden');
+  const res = impJS(name, text);
+  S.impResult = res; S.impName = name || '';
+  $('#impHint').textContent = '';
+  renderImpResult(res);
+}
+async function handleImpFile(f) {
+  if (!f) return;
+  if (f.size > 3 * 1024 * 1024) { toast('文件太大（超过 3MB），请先导出网表或 BOM 再导入', 'bad'); return; }
+  const text = await f.text();
+  S.impName = f.name;
+  $('#impFileHint').textContent = '已选择：' + f.name + '（' + Math.max(1, Math.round(f.size / 1024)) + ' KB）';
+  if (text.length <= 200000) $('#impText').value = text; else $('#impText').value = '';
+  await runImport(f.name, text);
+}
+function applyImportSuggestions() {
+  const res = S.impResult;
+  if (!res || !res.ok) { toast('先识别一个文件'); return; }
+  const sg = res.suggestions || {};
+  (sg.requirements || []).forEach(r => S.selectedReqs.add(r.id));
+  const catPacks = (S.catalog && S.catalog.packs) || [];
+  (sg.packs || []).forEach(pid => { const p = catPacks.find(x => x.pack_id === pid || x.spec === pid); S.selectedPacks.add(p ? p.spec : pid); });
+  if (!S.designParams.signal_class && sg.signal_class) { S.designParams.signal_class = sg.signal_class; S.designParams.skipped = false; }
+  if (!S.designParams.layers && sg.layers_hint) S.designParams.layers = String(sg.layers_hint);
+  switchTab('design');
+  toast('已把 ' + (sg.requirements || []).length + ' 条常见要求和 ' + (sg.packs || []).length + ' 套规则包带回设计页', 'ok');
 }
 
 /* ================================================================ 事件绑定 */
@@ -1816,24 +2205,65 @@ function wire() {
     const b = e.target.closest('button[data-tab]'); if (!b) return;
     switchTab(b.dataset.tab);
   });
-  $('#projectSel').addEventListener('change', e => {
-    S.project = e.target.value; S.initialized = false; S.preview = null;
-    $('#designSnap').innerHTML = '';
-    refreshState();
-    if (S.tab === 'check') refreshCheck();
+
+  // 设计参数（第 1 步）
+  $('#sigPick').addEventListener('click', e => {
+    const b = e.target.closest('.pick'); if (!b) return;
+    setSignal(b.dataset.sig || '');
+    renderParams();
   });
+  $('#pLayers').addEventListener('change', e => { S.designParams.layers = e.target.value; S.designParams.layersTouched = true; syncBadges(); });
+  $('#pPower').addEventListener('input', e => { S.designParams.power = e.target.value; saveDraft(); });
+  $('#pSize').addEventListener('input', e => { S.designParams.size = e.target.value; saveDraft(); });
+  $('#pNote').addEventListener('input', e => { S.designParams.note = e.target.value; saveDraft(); });
+  $('#btnGoTempl').onclick = () => switchTab('templ');
+  $('#btnGoSch').onclick = () => { if (S.tplId) { S.schTpl = S.tplId; S.schAddons = new Set(S.tplAddons); } S.schResult = null; switchTab('sch'); if (S.schTpl) generateSch(); };
+  $('#btnGoCheck').onclick = () => switchTab('check');
+
+  // 模板库
+  $('#tplSearch').addEventListener('input', e => { S.tplQuery = e.target.value; renderTemplates(); });
+  $('#tplClose').onclick = closeTemplate;
+  $('#tplModal').addEventListener('click', e => { if (e.target === $('#tplModal')) closeTemplate(); });
+
+  // 原理图页
+  $('#schModeTabs').addEventListener('click', e => {
+    const b = e.target.closest('.subtab'); if (!b) return;
+    setSchMode(b.dataset.schmode || 'gen');
+  });
+  $('#schTemplate').addEventListener('change', e => {
+    S.schTpl = e.target.value; S.schResult = null; generateSch();
+  });
+  $('#btnSchGen').onclick = () => generateSch();
+  $('#btnSchApply').onclick = () => {
+    const tid = S.schResult && S.schResult.template_id ? S.schResult.template_id : S.schTpl;
+    const adds = S.schResult && S.schResult.addons ? S.schResult.addons : Array.from(S.schAddons);
+    if (!tid) { toast('先选一套模板'); return; }
+    applyTemplate(tid, adds);
+  };
+  $('#btnSchDl').onclick = downloadSchSvg;
+  $('#impFile').addEventListener('change', e => { const f = e.target.files && e.target.files[0]; handleImpFile(f); });
+  $('#impText').addEventListener('input', () => { S.impName = S.impName || '粘贴内容.txt'; });
+  $('#btnImpGo').onclick = () => {
+    const t = $('#impText').value;
+    if (!t.trim()) { toast('先选一个文件，或把内容粘贴到框里'); return; }
+    runImport(S.impName || '粘贴内容.txt', t);
+  };
+  $('#btnImpApply').onclick = applyImportSuggestions;
+  const drop = $('#impDrop');
+  ['dragenter', 'dragover'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.style.borderColor = 'var(--brand)'; drop.style.background = 'var(--brand-soft)'; }));
+  ['dragleave', 'drop'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.style.borderColor = ''; drop.style.background = ''; }));
+  drop.addEventListener('drop', e => { const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]; handleImpFile(f); });
   $('#themeBtn').addEventListener('click', () => {
     const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
     applyTheme(next);
   });
-  $('#enginePill').addEventListener('click', () => {
-    if (ENG.kind === 'local') toast('你正在本机小助手里直接打开，已经是连接状态');
-    else openConnect();
-  });
   $('#btnPreview').onclick = previewRequirements;
   $('#btnApply').onclick = applyRequirements;
-  $('#btnPartGo').onclick = partSearch;
-  $('#partQuery').addEventListener('keydown', e => { if (e.key === 'Enter') partSearch(); });
+
+  // 核对清单页
+  $('#btnCheckReset').onclick = resetChecklist;
+  $('#btnCheckDesign').onclick = () => switchTab('design');
+  $('#btnCheckDl').onclick = downloadChecklist;
 
   // 弹窗
   $('#modalOk').onclick = () => closeModal(true);
@@ -1842,59 +2272,20 @@ function wire() {
   document.addEventListener('keydown', e => {
     if (e.key !== 'Escape') return;
     if (!$('#modal').classList.contains('hidden')) closeModal(false);
-    else if (!$('#connModal').classList.contains('hidden')) closeConnect();
+    else if (!$('#tplModal').classList.contains('hidden')) closeTemplate();
   });
-
-  // 连接弹窗
-  $('#connClose').onclick = closeConnect;
-  $('#connModal').addEventListener('click', e => { if (e.target === $('#connModal')) closeConnect(); });
-  $('#connGo').onclick = tryConnectFromModal;
-  $('#connOff').onclick = disconnectEngine;
-  $('#connUrl').addEventListener('keydown', e => { if (e.key === 'Enter') tryConnectFromModal(); });
-  $('#btnConn3').onclick = openConnect;
-  $('#btnConn4').onclick = openConnect;
-
-  bindActions();
 }
 
-/* ================================================================ 启动 */
+/* ================================================================ 启动（纯静态，无需任何后端） */
 (async function boot() {
   initTheme();
   wire();
+  loadDraft();
   const hTab = (location.hash || '').replace(/^#/, '');
-  if (['home', 'design', 'check', 'learn', 'parts'].indexOf(hTab) >= 0) S.tab = hTab;
+  if (['home', 'templ', 'design', 'sch', 'check', 'learn'].indexOf(hTab) >= 0) S.tab = hTab;
   setTabDom(S.tab);
-  renderHeader();
-
-  // 1) file:// 直接双击打开
-  if (location.protocol === 'file:') {
-    ENG.kind = 'static'; ENG.live = false;
-    await loadStaticData();
-    renderAll();
-    return;
-  }
-  // 2) 本机服务打开（同源）
-  if (isLocalHost()) {
-    ENG.kind = 'local'; ENG.base = ''; ENG.live = true;
-    renderHeader();
-    await bootLive();
-    return;
-  }
-  // 3) 托管页面（GitHub Pages 等）：先渲染公开版内容，再尝试自动连本机小助手
-  ENG.kind = 'static'; ENG.live = false;
   await loadStaticData();
   renderAll();
-  let off = false, saved = '';
-  try { off = localStorage.getItem(ENG_OFF_KEY) === '1'; saved = localStorage.getItem(ENG_KEY) || ''; } catch (e) {}
-  if (off) return;
-  const cand = (saved || 'http://127.0.0.1:8765').replace(/\/+$/, '');
-  const ok = await probeEngine(cand, 1600);
-  if (ok) {
-    ENG.base = cand; ENG.kind = 'remote'; ENG.live = true;
-    renderHeader();
-    await bootLive();
-    toast('已自动连上本机小助手', 'ok');
-  }
 })();
 </script>
 </body>

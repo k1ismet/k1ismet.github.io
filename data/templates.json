@@ -1,0 +1,1576 @@
+{
+ "templates": [
+  {
+   "id": "arduino-uno-lite",
+   "name": "Arduino UNO 风格学习板",
+   "category": "单片机",
+   "level": "入门",
+   "tagline": "ATmega328P 直插主控 + 5V 稳压 + 排针全引出",
+   "why": "课堂和社团最常接触的板型，直插主控可以拔下来换，焊坏了也不心疼。",
+   "chips": [
+    "ATmega328P",
+    "CH340C"
+   ],
+   "tags": [
+    "课堂",
+    "UNO",
+    "直插"
+   ],
+   "layers": 2,
+   "size_mm": [
+    70,
+    53
+   ],
+   "signal_class": "low",
+   "power": "DC 7-12V → 5V / 800mA",
+   "part_count": 24,
+   "net_count": 17,
+   "packs": [
+    "hc-sch-baseline",
+    "hc-low-speed-mcu",
+    "hc-power-entry"
+   ],
+   "requirements": [
+    "REQ-HANDSOLDER",
+    "REQ-FIRST-BOARD",
+    "REQ-USB",
+    "REQ-DEBUG",
+    "REQ-LED-IND"
+   ]
+  },
+  {
+   "id": "esp32-s3-dev",
+   "name": "ESP32-S3 开发板",
+   "category": "无线",
+   "level": "入门",
+   "tagline": "Wi-Fi + 蓝牙 + 原生 USB，带板载 RGB 灯",
+   "why": "物联网和竞赛最常用的无线主控，学会它的烧录、供电和天线净空就够用了。",
+   "chips": [
+    "ESP32-S3-WROOM-1"
+   ],
+   "tags": [
+    "Wi-Fi",
+    "BLE",
+    "物联网",
+    "竞赛"
+   ],
+   "layers": 2,
+   "size_mm": [
+    60,
+    35
+   ],
+   "signal_class": "low",
+   "power": "USB-C 5V → 3.3V / 1A",
+   "part_count": 22,
+   "net_count": 18,
+   "packs": [
+    "hc-sch-baseline",
+    "hc-low-speed-mcu",
+    "hc-emc-kicad-happy"
+   ],
+   "requirements": [
+    "REQ-WIRELESS",
+    "REQ-USB",
+    "REQ-HANDSOLDER",
+    "REQ-DEBUG",
+    "REQ-LED-IND"
+   ]
+  },
+  {
+   "id": "esp32-sensor-node",
+   "name": "ESP32-C3 电池温湿度节点",
+   "category": "无线",
+   "level": "进阶",
+   "tagline": "锂电池充电 + 温湿度 + 光照 + OLED 小屏，做一个能贴墙的传感节点",
+   "why": "综合练电源路径、I2C 总线、小尺寸布局，适合物联网课设。",
+   "chips": [
+    "ESP32-C3-MINI-1",
+    "SHT30",
+    "BH1750"
+   ],
+   "tags": [
+    "电池",
+    "温湿度",
+    "I2C",
+    "OLED"
+   ],
+   "layers": 2,
+   "size_mm": [
+    50,
+    35
+   ],
+   "signal_class": "low",
+   "power": "锂电池 3.7V / USB-C 5V 充电",
+   "part_count": 28,
+   "net_count": 14,
+   "packs": [
+    "hc-sch-baseline",
+    "hc-low-speed-mcu",
+    "hc-emc-kicad-happy"
+   ],
+   "requirements": [
+    "REQ-WIRELESS",
+    "REQ-BATTERY",
+    "REQ-USB",
+    "REQ-TEMP-HUMID",
+    "REQ-OLED-SCREEN",
+    "REQ-LOWCOST"
+   ]
+  },
+  {
+   "id": "esp8266-nodemcu",
+   "name": "ESP8266 NodeMCU 风格板",
+   "category": "无线",
+   "level": "入门",
+   "tagline": "ESP-12F + CH340C 一键下载 + USB-C 供电，最便宜的 Wi-Fi 板",
+   "why": "做联网小开关、温湿度上报这类项目够用，电路简单、成本低。",
+   "chips": [
+    "ESP-12F",
+    "CH340C"
+   ],
+   "tags": [
+    "Wi-Fi",
+    "低成本",
+    "ESP8266"
+   ],
+   "layers": 2,
+   "size_mm": [
+    58,
+    32
+   ],
+   "signal_class": "low",
+   "power": "USB-C 5V → 3.3V / 600mA",
+   "part_count": 21,
+   "net_count": 17,
+   "packs": [
+    "hc-sch-baseline",
+    "hc-low-speed-mcu",
+    "hc-emc-kicad-happy"
+   ],
+   "requirements": [
+    "REQ-WIRELESS",
+    "REQ-USB",
+    "REQ-HANDSOLDER",
+    "REQ-DEBUG"
+   ]
+  },
+  {
+   "id": "keypad-4x4",
+   "name": "4×4 矩阵键盘模块",
+   "category": "接口",
+   "level": "入门",
+   "tagline": "16 个按键只用 8 根线，排针直接插到单片机",
+   "why": "学行列扫描，密码锁、计算器、小键盘都要用。",
+   "chips": [
+    "轻触按键 ×16"
+   ],
+   "tags": [
+    "按键",
+    "矩阵",
+    "扫描"
+   ],
+   "layers": 2,
+   "size_mm": [
+    50,
+    50
+   ],
+   "signal_class": "low",
+   "power": "无源，不需要供电",
+   "part_count": 17,
+   "net_count": 8,
+   "packs": [
+    "hc-sch-baseline",
+    "hc-low-speed-mcu"
+   ],
+   "requirements": [
+    "REQ-BUTTON",
+    "REQ-HANDSOLDER",
+    "REQ-LOWCOST",
+    "REQ-FIRST-BOARD"
+   ]
+  },
+  {
+   "id": "led-matrix-8x8",
+   "name": "8×8 LED 点阵模块",
+   "category": "驱动",
+   "level": "进阶",
+   "tagline": "MAX7219 驱动 8×8 点阵，只要 3 根线就能显示图案",
+   "why": "做小游戏、时钟、字幕屏的经典电路，练矩阵扫描和动态显示。",
+   "chips": [
+    "MAX7219"
+   ],
+   "tags": [
+    "点阵",
+    "MAX7219",
+    "显示"
+   ],
+   "layers": 2,
+   "size_mm": [
+    50,
+    50
+   ],
+   "signal_class": "low",
+   "power": "5V / 300mA",
+   "part_count": 6,
+   "net_count": 22,
+   "packs": [
+    "hc-sch-baseline",
+    "hc-power-entry"
+   ],
+   "requirements": [
+    "REQ-CURRENT-2A",
+    "REQ-DEBUG",
+    "REQ-HANDSOLDER",
+    "REQ-LOWCOST"
+   ]
+  },
+  {
+   "id": "mcu-51-min",
+   "name": "51 单片机最小系统板",
+   "category": "单片机",
+   "level": "入门",
+   "tagline": "STC89C52RC + 晶振 + 复位 + 串口下载，最经典的入门第一块板",
+   "why": "认识单片机最小系统四件套（电源、时钟、复位、下载口），元件全是直插或大贴片，手焊轻松。",
+   "chips": [
+    "STC89C52RC"
+   ],
+   "tags": [
+    "经典",
+    "直插友好",
+    "第一次"
+   ],
+   "layers": 2,
+   "size_mm": [
+    60,
+    45
+   ],
+   "signal_class": "low",
+   "power": "DC 5V 输入",
+   "part_count": 12,
+   "net_count": 9,
+   "packs": [
+    "hc-sch-baseline",
+    "hc-low-speed-mcu"
+   ],
+   "requirements": [
+    "REQ-HANDSOLDER",
+    "REQ-FIRST-BOARD",
+    "REQ-LED-IND",
+    "REQ-DEBUG"
+   ]
+  },
+  {
+   "id": "motor-driver-tb6612",
+   "name": "TB6612 双路直流电机驱动板",
+   "category": "驱动",
+   "level": "入门",
+   "tagline": "两路电机正反转 + PWM 调速，逻辑和电机电源分开",
+   "why": "智能小车、风扇、水泵控制都靠它，学一次就能驱动各种小电机。",
+   "chips": [
+    "TB6612FNG"
+   ],
+   "tags": [
+    "电机",
+    "智能小车",
+    "PWM"
+   ],
+   "layers": 2,
+   "size_mm": [
+    45,
+    35
+   ],
+   "signal_class": "low",
+   "power": "逻辑 3.3V / 电机 VM 2.5-13.5V",
+   "part_count": 9,
+   "net_count": 14,
+   "packs": [
+    "hc-sch-baseline",
+    "hc-power-entry"
+   ],
+   "requirements": [
+    "REQ-MOTOR",
+    "REQ-CURRENT-2A",
+    "REQ-DEBUG",
+    "REQ-HANDSOLDER"
+   ]
+  },
+  {
+   "id": "power-buck-12v-5v",
+   "name": "12V 转 5V 降压电源板（3A）",
+   "category": "电源",
+   "level": "进阶",
+   "tagline": "LM2596 + 33uH 电感 + 续流二极管，12V 电池/适配器降压到 5V",
+   "why": "给电机、灯带、路由器这些 12V 设备供电的必备模块。",
+   "chips": [
+    "LM2596S-5"
+   ],
+   "tags": [
+    "电源",
+    "降压",
+    "大电流"
+   ],
+   "layers": 2,
+   "size_mm": [
+    42,
+    30
+   ],
+   "signal_class": "low",
+   "power": "12V 输入 → 5V / 3A 输出",
+   "part_count": 11,
+   "net_count": 5,
+   "packs": [
+    "hc-sch-baseline",
+    "hc-power-entry"
+   ],
+   "requirements": [
+    "REQ-CURRENT-2A",
+    "REQ-THERMAL",
+    "REQ-LOWCOST",
+    "REQ-DEBUG"
+   ]
+  },
+  {
+   "id": "power-usbc-5v-3v3",
+   "name": "USB-C 5V 转 3.3V 电源模块",
+   "category": "电源",
+   "level": "入门",
+   "tagline": "USB-C 取电 + 自恢复保险丝 + 防反接 + 3.3V 稳压 + 指示灯",
+   "why": "所有板子都要电源，先把这块画熟，后面画什么都有底气。",
+   "chips": [
+    "AMS1117-3.3"
+   ],
+   "tags": [
+    "电源",
+    "USB-C",
+    "模块"
+   ],
+   "layers": 2,
+   "size_mm": [
+    30,
+    22
+   ],
+   "signal_class": "low",
+   "power": "USB-C 5V 输入，3.3V / 800mA 输出",
+   "part_count": 13,
+   "net_count": 7,
+   "packs": [
+    "hc-sch-baseline",
+    "hc-power-entry"
+   ],
+   "requirements": [
+    "REQ-CURRENT-2A",
+    "REQ-USB",
+    "REQ-DEBUG",
+    "REQ-LED-IND",
+    "REQ-LOWCOST"
+   ]
+  },
+  {
+   "id": "relay-4ch",
+   "name": "4 路继电器模块",
+   "category": "驱动",
+   "level": "入门",
+   "tagline": "4 路 5V 继电器 + 三极管驱动 + 续流二极管，单片机 IO 直接控",
+   "why": "做智能家居、浇水、灯光控制都绕不开；学清楚“弱电控强电”的隔离思路。",
+   "chips": [
+    "SRD-05VDC-SL-C",
+    "S8050"
+   ],
+   "tags": [
+    "继电器",
+    "强电",
+    "4路"
+   ],
+   "layers": 2,
+   "size_mm": [
+    70,
+    50
+   ],
+   "signal_class": "low",
+   "power": "线圈 5V / 控制 5V",
+   "part_count": 29,
+   "net_count": 30,
+   "packs": [
+    "hc-sch-baseline",
+    "hc-power-entry"
+   ],
+   "requirements": [
+    "REQ-RELAY",
+    "REQ-MOTOR",
+    "REQ-INDUSTRIAL",
+    "REQ-DEBUG"
+   ]
+  },
+  {
+   "id": "rp2040-min",
+   "name": "RP2040 最小系统板（树莓派 Pico 风格）",
+   "category": "单片机",
+   "level": "进阶",
+   "tagline": "双核 Cortex-M0+ + 外挂 Flash + USB-C + BOOTSEL 键",
+   "why": "学 QFN 封装、外部 Flash、1.1V 内核电压这些新东西。",
+   "chips": [
+    "RP2040",
+    "W25Q32"
+   ],
+   "tags": [
+    "树莓派",
+    "QFN",
+    "QSPI"
+   ],
+   "layers": 2,
+   "size_mm": [
+    51,
+    21
+   ],
+   "signal_class": "low",
+   "power": "USB-C 5V → 3.3V",
+   "part_count": 25,
+   "net_count": 29,
+   "packs": [
+    "hc-sch-baseline",
+    "hc-low-speed-mcu"
+   ],
+   "requirements": [
+    "REQ-USB",
+    "REQ-DEBUG",
+    "REQ-HANDSOLDER",
+    "REQ-LED-IND",
+    "REQ-FIRST-BOARD"
+   ]
+  },
+  {
+   "id": "rs485-can-node",
+   "name": "RS485 + CAN 通信节点板",
+   "category": "接口",
+   "level": "进阶",
+   "tagline": "MAX3485 + TJA1050 + 120Ω 终端电阻 + TVS 防护",
+   "why": "工业控制、机器人总线、比赛通信都用得到，搞懂它就不怕“通信不稳”。",
+   "chips": [
+    "MAX3485",
+    "TJA1050"
+   ],
+   "tags": [
+    "RS485",
+    "CAN",
+    "工业",
+    "总线"
+   ],
+   "layers": 2,
+   "size_mm": [
+    50,
+    35
+   ],
+   "signal_class": "low",
+   "power": "3.3V 逻辑供电",
+   "part_count": 14,
+   "net_count": 11,
+   "packs": [
+    "hc-sch-baseline",
+    "hc-power-entry",
+    "hc-emc-kicad-happy"
+   ],
+   "requirements": [
+    "REQ-CAN-RS485",
+    "REQ-INDUSTRIAL",
+    "REQ-DEBUG",
+    "REQ-HANDSOLDER"
+   ]
+  },
+  {
+   "id": "sensor-i2c-board",
+   "name": "I2C 传感器扩展板（温湿度 + 光照 + 屏幕）",
+   "category": "传感器",
+   "level": "入门",
+   "tagline": "一条 I2C 总线挂 SHT30、BH1750 和 OLED 屏，4P 排针一进一出",
+   "why": "学会多器件挂同一总线、地址选择、上拉电阻该怎么放。",
+   "chips": [
+    "SHT30",
+    "BH1750"
+   ],
+   "tags": [
+    "I2C",
+    "传感器",
+    "OLED"
+   ],
+   "layers": 2,
+   "size_mm": [
+    45,
+    30
+   ],
+   "signal_class": "low",
+   "power": "3.3V 输入",
+   "part_count": 9,
+   "net_count": 4,
+   "packs": [
+    "hc-sch-baseline",
+    "hc-low-speed-mcu"
+   ],
+   "requirements": [
+    "REQ-TEMP-HUMID",
+    "REQ-OLED-SCREEN",
+    "REQ-ANALOG",
+    "REQ-DEBUG",
+    "REQ-HANDSOLDER"
+   ]
+  },
+  {
+   "id": "stm32-smartcar-main",
+   "name": "STM32 智能小车控制板",
+   "category": "教学/竞赛",
+   "level": "进阶",
+   "tagline": "STM32 + 电源降压 + 双路电机 + 循迹/超声波/蓝牙/OLED 接口",
+   "why": "电子设计竞赛、智能车比赛的标准主板，一块板把所有外设都连上。",
+   "chips": [
+    "STM32F103C8T6",
+    "TB6612FNG",
+    "LM2596S-5"
+   ],
+   "tags": [
+    "智能小车",
+    "竞赛",
+    "TB6612",
+    "电源链"
+   ],
+   "layers": 2,
+   "size_mm": [
+    95,
+    70
+   ],
+   "signal_class": "low",
+   "power": "2S 锂电池 7.4V → 5V / 3.3V；电机 VM 直取 7.4V",
+   "part_count": 44,
+   "net_count": 38,
+   "packs": [
+    "hc-sch-baseline",
+    "hc-power-entry",
+    "hc-low-speed-mcu"
+   ],
+   "requirements": [
+    "REQ-MOTOR",
+    "REQ-CURRENT-2A",
+    "REQ-BATTERY",
+    "REQ-DEBUG",
+    "REQ-HANDSOLDER",
+    "REQ-OLED-SCREEN"
+   ]
+  },
+  {
+   "id": "stm32f103-learn",
+   "name": "STM32F103 学习扩展板",
+   "category": "单片机",
+   "level": "入门",
+   "tagline": "最小系统 + 串口下载 + OLED 屏 + 按键 + 蜂鸣器 + 温湿度接口",
+   "why": "课程设计和自学常用：一块板把输入、输出、显示、传感器都练一遍。",
+   "chips": [
+    "STM32F103C8T6",
+    "CH340C"
+   ],
+   "tags": [
+    "课程设计",
+    "OLED",
+    "按键",
+    "蜂鸣器"
+   ],
+   "layers": 2,
+   "size_mm": [
+    90,
+    65
+   ],
+   "signal_class": "low",
+   "power": "USB-C 5V → 3.3V",
+   "part_count": 40,
+   "net_count": 29,
+   "packs": [
+    "hc-sch-baseline",
+    "hc-low-speed-mcu"
+   ],
+   "requirements": [
+    "REQ-HANDSOLDER",
+    "REQ-USB",
+    "REQ-DEBUG",
+    "REQ-OLED-SCREEN",
+    "REQ-BUTTON",
+    "REQ-LED-IND",
+    "REQ-TEMP-HUMID"
+   ]
+  },
+  {
+   "id": "stm32f103-min",
+   "name": "STM32F103C8T6 最小系统板",
+   "category": "单片机",
+   "level": "入门",
+   "tagline": "“蓝版”同款：USB-C 供电 + 3.3V 稳压 + 晶振 + SWD 下载",
+   "why": "STM32 入门绕不开的一块板，学会它就会画后面绝大多数单片机板子。",
+   "chips": [
+    "STM32F103C8T6"
+   ],
+   "tags": [
+    "蓝版",
+    "面包板",
+    "入门必做"
+   ],
+   "layers": 2,
+   "size_mm": [
+    53,
+    30
+   ],
+   "signal_class": "low",
+   "power": "USB-C 5V → 3.3V / 500mA",
+   "part_count": 24,
+   "net_count": 15,
+   "packs": [
+    "hc-sch-baseline",
+    "hc-low-speed-mcu"
+   ],
+   "requirements": [
+    "REQ-HANDSOLDER",
+    "REQ-FIRST-BOARD",
+    "REQ-USB",
+    "REQ-DEBUG",
+    "REQ-LED-IND"
+   ]
+  },
+  {
+   "id": "stm32f407-dev",
+   "name": "STM32F407VET6 开发板",
+   "category": "单片机",
+   "level": "进阶",
+   "tagline": "100 脚高性能主控 + 四层板 + USB-C + TF 卡 + 调试口",
+   "why": "想学四层板、高性能 MCU、SD 卡这类稍复杂设计时练手。",
+   "chips": [
+    "STM32F407VET6"
+   ],
+   "tags": [
+    "四层板",
+    "进阶",
+    "TF卡"
+   ],
+   "layers": 4,
+   "size_mm": [
+    100,
+    75
+   ],
+   "signal_class": "low",
+   "power": "USB-C 5V → 3.3V / 800mA",
+   "part_count": 36,
+   "net_count": 26,
+   "packs": [
+    "hc-sch-baseline",
+    "hc-low-speed-mcu",
+    "hc-emc-kicad-happy"
+   ],
+   "requirements": [
+    "REQ-HIGHSPEED",
+    "REQ-USB",
+    "REQ-DEBUG",
+    "REQ-SD-CARD",
+    "REQ-LED-IND",
+    "REQ-ENCLOSURE"
+   ]
+  },
+  {
+   "id": "usb-c-li-charger",
+   "name": "USB-C 锂电池充电保护板",
+   "category": "电源",
+   "level": "进阶",
+   "tagline": "TP4056 充电 + DW01 保护 + 8205A 双 MOS，5V 给 3.7V 锂电池充电",
+   "why": "电池供电项目的前置模块，学一次以后电池供电都不怕。",
+   "chips": [
+    "TP4056",
+    "DW01A",
+    "FS8205A"
+   ],
+   "tags": [
+    "电池",
+    "充电",
+    "保护"
+   ],
+   "layers": 2,
+   "size_mm": [
+    35,
+    22
+   ],
+   "signal_class": "low",
+   "power": "USB-C 5V 输入，锂电池 3.7V，负载输出 3.7V",
+   "part_count": 17,
+   "net_count": 14,
+   "packs": [
+    "hc-sch-baseline",
+    "hc-power-entry"
+   ],
+   "requirements": [
+    "REQ-BATTERY",
+    "REQ-USB",
+    "REQ-LED-IND",
+    "REQ-LOWCOST"
+   ]
+  },
+  {
+   "id": "ws63-core",
+   "name": "WS63 星闪核心开发板",
+   "category": "无线",
+   "level": "入门",
+   "tagline": "WS63 主控 + 星闪/Wi-Fi + 光照传感器 + 墨水屏接口 + 调试串口",
+   "why": "对应星闪/鸿蒙教学套件的核心板，直接拿来练项目主线。",
+   "chips": [
+    "WS63"
+   ],
+   "tags": [
+    "星闪",
+    "鸿蒙",
+    "墨水屏",
+    "BH1750"
+   ],
+   "layers": 2,
+   "size_mm": [
+    55,
+    40
+   ],
+   "signal_class": "low",
+   "power": "USB-C 5V → 3.3V / 600mA",
+   "part_count": 20,
+   "net_count": 18,
+   "packs": [
+    "hc-sch-baseline",
+    "hc-low-speed-mcu",
+    "hc-emc-kicad-happy"
+   ],
+   "requirements": [
+    "REQ-WIRELESS",
+    "REQ-HANDSOLDER",
+    "REQ-DEBUG",
+    "REQ-LED-IND",
+    "REQ-TEMP-HUMID"
+   ]
+  }
+ ],
+ "addons": [
+  {
+   "id": "usb-c-power",
+   "name": "USB-C 5V 取电",
+   "desc": "USB-C 6P 取电 + CC 5.1k + 保险丝 + TVS，给整板供 5V",
+   "tag": "电源",
+   "parts": [
+    {
+     "ref": "XJ1",
+     "name": "USB-C 母座",
+     "value": "16P",
+     "package": "USB-C-16P",
+     "lcsc": "",
+     "note": ""
+    },
+    {
+     "ref": "XF1",
+     "name": "自恢复保险丝",
+     "value": "500mA",
+     "package": "0805",
+     "lcsc": "",
+     "note": ""
+    },
+    {
+     "ref": "XD1",
+     "name": "TVS 二极管",
+     "value": "SMF5.0A",
+     "package": "SOD-123",
+     "lcsc": "",
+     "note": ""
+    },
+    {
+     "ref": "XR1",
+     "name": "CC 电阻",
+     "value": "5.1kΩ",
+     "package": "0805",
+     "lcsc": "",
+     "note": ""
+    },
+    {
+     "ref": "XR2",
+     "name": "CC 电阻",
+     "value": "5.1kΩ",
+     "package": "0805",
+     "lcsc": "",
+     "note": ""
+    },
+    {
+     "ref": "XC1",
+     "name": "输入电容",
+     "value": "10uF/16V",
+     "package": "0805",
+     "lcsc": "",
+     "note": ""
+    },
+    {
+     "ref": "XC2",
+     "name": "输入电容",
+     "value": "0.1uF",
+     "package": "0805",
+     "lcsc": "",
+     "note": ""
+    }
+   ],
+   "nets": [
+    {
+     "name": "5V",
+     "pins": [
+      "XJ1.1",
+      "XF1.1",
+      "XC1.1",
+      "XC2.1"
+     ]
+    },
+    {
+     "name": "GND",
+     "pins": [
+      "XJ1.2",
+      "XR1.2",
+      "XR2.2",
+      "XD1.A",
+      "XC1.2",
+      "XC2.2"
+     ]
+    },
+    {
+     "name": "CC1",
+     "pins": [
+      "XJ1.3",
+      "XR1.1"
+     ]
+    },
+    {
+     "name": "CC2",
+     "pins": [
+      "XJ1.4",
+      "XR2.1"
+     ]
+    }
+   ],
+   "requirements": [
+    "REQ-USB"
+   ]
+  },
+  {
+   "id": "ch340-uart",
+   "name": "CH340C USB 转串口下载",
+   "desc": "USB-C 直连 CH340C，提供串口下载/调试",
+   "tag": "下载",
+   "parts": [
+    {
+     "ref": "XU1",
+     "name": "USB 转串口",
+     "value": "CH340C",
+     "package": "SOP-16",
+     "lcsc": "",
+     "note": ""
+    },
+    {
+     "ref": "XJ2",
+     "name": "USB-C 母座",
+     "value": "16P",
+     "package": "USB-C-16P",
+     "lcsc": "",
+     "note": ""
+    },
+    {
+     "ref": "XR3",
+     "name": "CC 电阻",
+     "value": "5.1kΩ",
+     "package": "0805",
+     "lcsc": "",
+     "note": ""
+    },
+    {
+     "ref": "XR4",
+     "name": "CC 电阻",
+     "value": "5.1kΩ",
+     "package": "0805",
+     "lcsc": "",
+     "note": ""
+    },
+    {
+     "ref": "XC3",
+     "name": "V3 电容",
+     "value": "0.1uF",
+     "package": "0805",
+     "lcsc": "",
+     "note": ""
+    }
+   ],
+   "nets": [
+    {
+     "name": "5V",
+     "pins": [
+      "XJ2.1",
+      "XU1.VCC",
+      "XU1.V3",
+      "XC3.1"
+     ]
+    },
+    {
+     "name": "GND",
+     "pins": [
+      "XJ2.2",
+      "XR3.2",
+      "XR4.2",
+      "XU1.GND",
+      "XC3.2"
+     ]
+    },
+    {
+     "name": "CC1",
+     "pins": [
+      "XJ2.3",
+      "XR3.1"
+     ]
+    },
+    {
+     "name": "CC2",
+     "pins": [
+      "XJ2.4",
+      "XR4.1"
+     ]
+    },
+    {
+     "name": "USB_DP",
+     "pins": [
+      "XJ2.5",
+      "XU1.UD+"
+     ]
+    },
+    {
+     "name": "USB_DM",
+     "pins": [
+      "XJ2.6",
+      "XU1.UD-"
+     ]
+    },
+    {
+     "name": "UART_TX",
+     "pins": [
+      "XU1.TXD"
+     ]
+    },
+    {
+     "name": "UART_RX",
+     "pins": [
+      "XU1.RXD"
+     ]
+    }
+   ],
+   "requirements": [
+    "REQ-DEBUG"
+   ]
+  },
+  {
+   "id": "oled-i2c",
+   "name": "0.96 寸 OLED 屏（I2C）",
+   "desc": "4P 排针 + 上拉电阻，接主控 I2C",
+   "tag": "显示",
+   "parts": [
+    {
+     "ref": "XJ3",
+     "name": "OLED 排针",
+     "value": "4P 2.54",
+     "package": "H4-2.54",
+     "lcsc": "",
+     "note": ""
+    },
+    {
+     "ref": "XR5",
+     "name": "上拉电阻",
+     "value": "4.7kΩ",
+     "package": "0805",
+     "lcsc": "",
+     "note": ""
+    },
+    {
+     "ref": "XR6",
+     "name": "上拉电阻",
+     "value": "4.7kΩ",
+     "package": "0805",
+     "lcsc": "",
+     "note": ""
+    },
+    {
+     "ref": "XC4",
+     "name": "去耦电容",
+     "value": "0.1uF",
+     "package": "0805",
+     "lcsc": "",
+     "note": ""
+    }
+   ],
+   "nets": [
+    {
+     "name": "3V3",
+     "pins": [
+      "XJ3.1",
+      "XR5.1",
+      "XR6.1",
+      "XC4.1"
+     ]
+    },
+    {
+     "name": "GND",
+     "pins": [
+      "XJ3.2",
+      "XC4.2"
+     ]
+    },
+    {
+     "name": "I2C_SDA",
+     "pins": [
+      "XJ3.4",
+      "XR5.2"
+     ]
+    },
+    {
+     "name": "I2C_SCL",
+     "pins": [
+      "XJ3.3",
+      "XR6.2"
+     ]
+    }
+   ],
+   "requirements": [
+    "REQ-OLED-SCREEN"
+   ]
+  },
+  {
+   "id": "battery-charger",
+   "name": "锂电池充电接口（TP4056）",
+   "desc": "USB-C 5V 给锂电池充电，带充电/充满指示灯",
+   "tag": "电池",
+   "parts": [
+    {
+     "ref": "XU2",
+     "name": "充电芯片",
+     "value": "TP4056",
+     "package": "SOP-8",
+     "lcsc": "",
+     "note": ""
+    },
+    {
+     "ref": "XJ4",
+     "name": "电池座",
+     "value": "2P 2.54",
+     "package": "H2-2.54",
+     "lcsc": "",
+     "note": ""
+    },
+    {
+     "ref": "XR7",
+     "name": "编程电阻",
+     "value": "1.2kΩ",
+     "package": "0805",
+     "lcsc": "",
+     "note": ""
+    },
+    {
+     "ref": "XR8",
+     "name": "限流电阻",
+     "value": "1kΩ",
+     "package": "0805",
+     "lcsc": "",
+     "note": ""
+    },
+    {
+     "ref": "XR9",
+     "name": "限流电阻",
+     "value": "1kΩ",
+     "package": "0805",
+     "lcsc": "",
+     "note": ""
+    },
+    {
+     "ref": "XLED1",
+     "name": "充电灯",
+     "value": "0805 红光",
+     "package": "0805",
+     "lcsc": "",
+     "note": ""
+    },
+    {
+     "ref": "XLED2",
+     "name": "充满灯",
+     "value": "0805 绿光",
+     "package": "0805",
+     "lcsc": "",
+     "note": ""
+    },
+    {
+     "ref": "XC5",
+     "name": "输入电容",
+     "value": "10uF/16V",
+     "package": "0805",
+     "lcsc": "",
+     "note": ""
+    }
+   ],
+   "nets": [
+    {
+     "name": "5V",
+     "pins": [
+      "XU2.VCC",
+      "XU2.CE",
+      "XC5.1",
+      "XR8.1",
+      "XR9.1"
+     ]
+    },
+    {
+     "name": "GND",
+     "pins": [
+      "XU2.GND",
+      "XU2.TEMP",
+      "XR7.2",
+      "XC5.2",
+      "XJ4.2"
+     ]
+    },
+    {
+     "name": "XPROG",
+     "pins": [
+      "XU2.PROG",
+      "XR7.1"
+     ]
+    },
+    {
+     "name": "XLED1_A",
+     "pins": [
+      "XR8.2",
+      "XLED1.1"
+     ]
+    },
+    {
+     "name": "XCHRG",
+     "pins": [
+      "XLED1.2",
+      "XU2.CHRG"
+     ]
+    },
+    {
+     "name": "XLED2_A",
+     "pins": [
+      "XR9.2",
+      "XLED2.1"
+     ]
+    },
+    {
+     "name": "XSTDBY",
+     "pins": [
+      "XLED2.2",
+      "XU2.STDBY"
+     ]
+    },
+    {
+     "name": "XBAT",
+     "pins": [
+      "XU2.BAT",
+      "XJ4.1"
+     ]
+    }
+   ],
+   "requirements": [
+    "REQ-BATTERY"
+   ]
+  },
+  {
+   "id": "relay-1ch",
+   "name": "单路继电器输出",
+   "desc": "S8050 驱动 + 续流二极管 + 3P 强电端子",
+   "tag": "驱动",
+   "parts": [
+    {
+     "ref": "XK1",
+     "name": "继电器",
+     "value": "SRD-05VDC-SL-C",
+     "package": "SRD-05",
+     "lcsc": "",
+     "note": ""
+    },
+    {
+     "ref": "XQ1",
+     "name": "三极管",
+     "value": "S8050",
+     "package": "SOT-23",
+     "lcsc": "",
+     "note": ""
+    },
+    {
+     "ref": "XR10",
+     "name": "基极电阻",
+     "value": "1kΩ",
+     "package": "0805",
+     "lcsc": "",
+     "note": ""
+    },
+    {
+     "ref": "XR11",
+     "name": "限流电阻",
+     "value": "1kΩ",
+     "package": "0805",
+     "lcsc": "",
+     "note": ""
+    },
+    {
+     "ref": "XLED3",
+     "name": "动作灯",
+     "value": "0805 红光",
+     "package": "0805",
+     "lcsc": "",
+     "note": ""
+    },
+    {
+     "ref": "XD2",
+     "name": "续流二极管",
+     "value": "1N4148",
+     "package": "SOD-123",
+     "lcsc": "",
+     "note": ""
+    },
+    {
+     "ref": "XJ5",
+     "name": "输出端子",
+     "value": "3P 5.08",
+     "package": "KF301-3P",
+     "lcsc": "",
+     "note": ""
+    }
+   ],
+   "nets": [
+    {
+     "name": "5V",
+     "pins": [
+      "XK1.COIL1",
+      "XD2.K",
+      "XR11.1"
+     ]
+    },
+    {
+     "name": "GND",
+     "pins": [
+      "XQ1.E"
+     ]
+    },
+    {
+     "name": "XIN",
+     "pins": [
+      "XR10.1"
+     ]
+    },
+    {
+     "name": "XQ_B",
+     "pins": [
+      "XR10.2",
+      "XQ1.B"
+     ]
+    },
+    {
+     "name": "XQ_DRV",
+     "pins": [
+      "XQ1.C",
+      "XK1.COIL2",
+      "XD2.A",
+      "XLED3.2"
+     ]
+    },
+    {
+     "name": "XLED3_A",
+     "pins": [
+      "XR11.2",
+      "XLED3.1"
+     ]
+    },
+    {
+     "name": "XCOM",
+     "pins": [
+      "XK1.COM",
+      "XJ5.1"
+     ]
+    },
+    {
+     "name": "XNO",
+     "pins": [
+      "XK1.NO",
+      "XJ5.2"
+     ]
+    },
+    {
+     "name": "XNC",
+     "pins": [
+      "XK1.NC",
+      "XJ5.3"
+     ]
+    }
+   ],
+   "requirements": [
+    "REQ-RELAY"
+   ]
+  },
+  {
+   "id": "rs485",
+   "name": "RS485 接口（MAX3485）",
+   "desc": "MAX3485 + 120Ω + TVS + 2P 端子",
+   "tag": "接口",
+   "parts": [
+    {
+     "ref": "XU3",
+     "name": "RS485 收发器",
+     "value": "MAX3485",
+     "package": "SOP-8",
+     "lcsc": "",
+     "note": ""
+    },
+    {
+     "ref": "XR12",
+     "name": "终端电阻",
+     "value": "120Ω",
+     "package": "0805",
+     "lcsc": "",
+     "note": ""
+    },
+    {
+     "ref": "XD3",
+     "name": "485 防护",
+     "value": "SM712",
+     "package": "SOT-23",
+     "lcsc": "",
+     "note": ""
+    },
+    {
+     "ref": "XJ6",
+     "name": "485 端子",
+     "value": "2P 5.08",
+     "package": "KF301-2P",
+     "lcsc": "",
+     "note": ""
+    },
+    {
+     "ref": "XC6",
+     "name": "去耦电容",
+     "value": "0.1uF",
+     "package": "0805",
+     "lcsc": "",
+     "note": ""
+    }
+   ],
+   "nets": [
+    {
+     "name": "3V3",
+     "pins": [
+      "XU3.VCC",
+      "XC6.1"
+     ]
+    },
+    {
+     "name": "GND",
+     "pins": [
+      "XU3.GND",
+      "XC6.2",
+      "XD3.3"
+     ]
+    },
+    {
+     "name": "UART_TX",
+     "pins": [
+      "XU3.DI"
+     ]
+    },
+    {
+     "name": "UART_RX",
+     "pins": [
+      "XU3.RO"
+     ]
+    },
+    {
+     "name": "RS485_DE",
+     "pins": [
+      "XU3.DE",
+      "XU3.RE"
+     ]
+    },
+    {
+     "name": "XA",
+     "pins": [
+      "XU3.A",
+      "XR12.1",
+      "XD3.1",
+      "XJ6.1"
+     ]
+    },
+    {
+     "name": "XB",
+     "pins": [
+      "XU3.B",
+      "XR12.2",
+      "XD3.2",
+      "XJ6.2"
+     ]
+    }
+   ],
+   "requirements": [
+    "REQ-CAN-RS485"
+   ]
+  },
+  {
+   "id": "swd-header",
+   "name": "SWD 下载调试口",
+   "desc": "4P 排针：3V3 / SWDIO / SWCLK / GND",
+   "tag": "调试",
+   "parts": [
+    {
+     "ref": "XJ7",
+     "name": "排针",
+     "value": "4P 2.54",
+     "package": "H4-2.54",
+     "lcsc": "",
+     "note": ""
+    }
+   ],
+   "nets": [
+    {
+     "name": "3V3",
+     "pins": [
+      "XJ7.1"
+     ]
+    },
+    {
+     "name": "SWDIO",
+     "pins": [
+      "XJ7.2"
+     ]
+    },
+    {
+     "name": "SWCLK",
+     "pins": [
+      "XJ7.3"
+     ]
+    },
+    {
+     "name": "GND",
+     "pins": [
+      "XJ7.4"
+     ]
+    }
+   ],
+   "requirements": [
+    "REQ-DEBUG"
+   ]
+  },
+  {
+   "id": "key-button",
+   "name": "两个轻触按键",
+   "desc": "接地按键 + 内部上拉即可，方便写交互",
+   "tag": "交互",
+   "parts": [
+    {
+     "ref": "XSW1",
+     "name": "轻触按键",
+     "value": "6×6",
+     "package": "SW-6x6",
+     "lcsc": "",
+     "note": ""
+    },
+    {
+     "ref": "XSW2",
+     "name": "轻触按键",
+     "value": "6×6",
+     "package": "SW-6x6",
+     "lcsc": "",
+     "note": ""
+    }
+   ],
+   "nets": [
+    {
+     "name": "KEY1",
+     "pins": [
+      "XSW1.1"
+     ]
+    },
+    {
+     "name": "KEY2",
+     "pins": [
+      "XSW2.1"
+     ]
+    },
+    {
+     "name": "GND",
+     "pins": [
+      "XSW1.2",
+      "XSW2.2"
+     ]
+    }
+   ],
+   "requirements": [
+    "REQ-BUTTON"
+   ]
+  },
+  {
+   "id": "led-indicator",
+   "name": "两路 LED 指示灯",
+   "desc": "两颗 0805 LED + 1k 限流电阻",
+   "tag": "指示",
+   "parts": [
+    {
+     "ref": "XLED4",
+     "name": "绿灯",
+     "value": "0805 绿光",
+     "package": "0805",
+     "lcsc": "",
+     "note": ""
+    },
+    {
+     "ref": "XLED5",
+     "name": "红灯",
+     "value": "0805 红光",
+     "package": "0805",
+     "lcsc": "",
+     "note": ""
+    },
+    {
+     "ref": "XR13",
+     "name": "限流电阻",
+     "value": "1kΩ",
+     "package": "0805",
+     "lcsc": "",
+     "note": ""
+    },
+    {
+     "ref": "XR14",
+     "name": "限流电阻",
+     "value": "1kΩ",
+     "package": "0805",
+     "lcsc": "",
+     "note": ""
+    }
+   ],
+   "nets": [
+    {
+     "name": "XLED4_A",
+     "pins": [
+      "XR13.2",
+      "XLED4.1"
+     ]
+    },
+    {
+     "name": "XLED5_A",
+     "pins": [
+      "XR14.2",
+      "XLED5.1"
+     ]
+    },
+    {
+     "name": "GND",
+     "pins": [
+      "XLED4.2",
+      "XLED5.2"
+     ]
+    }
+   ],
+   "requirements": [
+    "REQ-LED-IND"
+   ]
+  }
+ ],
+ "generated_at": "2026-12-26T04:25:34+08:00"
+}

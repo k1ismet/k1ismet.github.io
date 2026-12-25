@@ -1,0 +1,633 @@
+{
+ "packs": [
+  {
+   "spec": "hc-dfm-jlc-6l@1.0.0",
+   "pack_id": "hc-dfm-jlc-6l",
+   "title": "嘉立创 6 层板 DFM 通用硬约束基线",
+   "version": "1.0.0",
+   "rules": [
+    {
+     "id": "HC-DFM-001",
+     "title": "最小走线宽度",
+     "statement": "信号走线宽度不得小于基线值；电源/大电流路径按载流与温升另行加宽。",
+     "how": "verify_all"
+    },
+    {
+     "id": "HC-DFM-002",
+     "title": "最小铜皮间距",
+     "statement": "同层铜特征（走线/焊盘/铺铜）间距不得小于基线值。",
+     "how": "verify_all"
+    },
+    {
+     "id": "HC-DFM-003",
+     "title": "平面层最小间距",
+     "statement": "参考平面/电源平面净空与铜皮间距不得小于基线值。",
+     "how": "verify_all"
+    },
+    {
+     "id": "HC-DFM-004",
+     "title": "孔边最小间距",
+     "statement": "机械孔/过孔之间的孔边间距不得小于基线值。",
+     "how": "verify_all"
+    },
+    {
+     "id": "HC-DFM-005",
+     "title": "铜特征到板边最小间距",
+     "statement": "铜皮/走线/焊盘到板框边缘间距不得小于基线值，避免铣边露铜。",
+     "how": "verify_all"
+    },
+    {
+     "id": "HC-DFM-006",
+     "title": "丝印到焊盘间距",
+     "statement": "丝印字符/图形与焊盘保持间距，不得压焊盘。",
+     "how": "verify_all"
+    },
+    {
+     "id": "HC-DFM-007",
+     "title": "丝印到过孔间距",
+     "statement": "丝印与过孔/开窗保持间距。",
+     "how": "verify_all"
+    },
+    {
+     "id": "HC-DFM-008",
+     "title": "丝印到板边间距",
+     "statement": "丝印距板边不得小于基线值，避免铣边截断字符。",
+     "how": "verify_all"
+    },
+    {
+     "id": "HC-DFM-009",
+     "title": "丝印字符间距",
+     "statement": "丝印字符之间保持最小间距，保证可读性。",
+     "how": "verify_all"
+    },
+    {
+     "id": "HC-DFM-010",
+     "title": "丝印最小字高",
+     "statement": "丝印字高不得小于基线值（mil）。",
+     "how": "verify_all"
+    },
+    {
+     "id": "HC-DFM-011",
+     "title": "丝印最小线宽",
+     "statement": "丝印笔画宽度不得小于基线值（mil）。",
+     "how": "verify_all"
+    },
+    {
+     "id": "HC-DFM-012",
+     "title": "铺铜内缩/外扩基线",
+     "statement": "铺铜与障碍物间距按基线值生成，避免细碎铜与跨分割。",
+     "how": "verify_all"
+    },
+    {
+     "id": "HC-DFM-013",
+     "title": "去耦电容最大距离",
+     "statement": "去耦电容到对应 IC 电源脚的最大距离不得超过基线值。",
+     "how": "verify_all"
+    },
+    {
+     "id": "HC-DFM-014",
+     "title": "走线允许转折角",
+     "statement": "走线优先 45° 出线与 45°/90° 转折；任意角/圆弧仅在极小转弯处按项目白名单例外，且不得牺牲电气间距。",
+     "how": "verify_all"
+    },
+    {
+     "id": "HC-DFM-015",
+     "title": "任意角度走线最大长度",
+     "statement": "非 0/45/90° 的走线段长度超过基线值时判为不合规（极小转弯/圆弧例外须记录）。",
+     "how": "verify_all"
+    }
+   ]
+  },
+  {
+   "spec": "hc-emc-kicad-happy@1.0.0",
+   "pack_id": "hc-emc-kicad-happy",
+   "title": "PCB EMC 设计通用硬约束基线（抽取自 kicad-happy PCB EMC 规则）",
+   "version": "1.0.0",
+   "rules": [
+    {
+     "id": "HC-EMC-GP-001",
+     "title": "Signal crossing ground plane void",
+     "statement": "Reference plane coverage <95% for any signal net",
+     "how": "G5 EMC 专项核查（对照 kicad-happy EMC analyzer 规则；项目按实际叠层/接口/速率取值）"
+    },
+    {
+     "id": "HC-EMC-GP-002",
+     "title": "No ground plane zones",
+     "statement": "Board has 2 or more copper layers but no ground zone (the recommendation differs below 4 layers: a B.Cu pour instead of an inner-layer plane)",
+     "how": "G5 EMC 专项核查（对照 kicad-happy EMC analyzer 规则；项目按实际叠层/接口/速率取值）"
+    },
+    {
+     "id": "HC-EMC-GP-003",
+     "title": "Fragmented ground plane",
+     "statement": "Ground zone has >3 disconnected islands",
+     "how": "G5 EMC 专项核查（对照 kicad-happy EMC analyzer 规则；项目按实际叠层/接口/速率取值）"
+    },
+    {
+     "id": "HC-EMC-GP-004",
+     "title": "Low ground plane fill ratio",
+     "statement": "Ground zone fill ratio <60%",
+     "how": "G5 EMC 专项核查（对照 kicad-happy EMC analyzer 规则；项目按实际叠层/接口/速率取值）"
+    },
+    {
+     "id": "HC-EMC-GP-005",
+     "title": "Multiple ground domains",
+     "statement": "More than one ground domain detected",
+     "how": "G5 EMC 专项核查（对照 kicad-happy EMC analyzer 规则；项目按实际叠层/接口/速率取值）"
+    },
+    {
+     "id": "HC-EMC-DC-001",
+     "title": "Decoupling cap distance",
+     "statement": "5mm warning, 8mm critical",
+     "how": "G5 EMC 专项核查（对照 kicad-happy EMC analyzer 规则；项目按实际叠层/接口/速率取值）"
+    },
+    {
+     "id": "HC-EMC-DC-002",
+     "title": "Missing decoupling",
+     "statement": "IC (U/IC prefix) with no capacitor (`C` prefix) within 10mm, measured from the IC's power and ground-net pads to the capacitor's pads (footprint centres if no such pad exists), that shares a non-ground net with the IC other than the IC's own signal-pin nets. Skipped: parts the schematic types as something other than an IC or oscillator (a connector, test point, crystal or motor on a U reference), ICs the schematic analyzer lists as protection devices other than fuses, values containing `esd`, `tvs`, `test` or `net_tie`, `tpd<n>` values and a `tp` value token. An IC whose value starts with an ESD/TVS part prefix such as `usblc`, `prtr`, `sp05` or `rclamp` is not skipped: it passes with a capacitor within 10mm on any shared non-ground net (its own signal nets are not excluded)",
+     "how": "G5 EMC 专项核查（对照 kicad-happy EMC analyzer 规则；项目按实际叠层/接口/速率取值）"
+    },
+    {
+     "id": "HC-EMC-DC-003",
+     "title": "Decoupling cap far from via",
+     "statement": "Decoupling cap footprint centre >3mm from the nearest via of any net. Skipped when the cap sits inside a same-layer pour of one of its own nets, on 2-layer boards, and when the PCB has no vias",
+     "how": "G5 EMC 专项核查（对照 kicad-happy EMC analyzer 规则；项目按实际叠层/接口/速率取值）"
+    },
+    {
+     "id": "HC-EMC-IO-001",
+     "title": "No EMC filtering near connector",
+     "statement": "No ferrite bead, CM choke, or ESD/TVS device within 25mm, and no schematic protection device (fuses, reverse-polarity diodes and DNP parts excluded) on one of the connector's signal nets, as named on its PCB pads or its schematic pins (any net an ESD array lists). DNP connectors are not checked",
+     "how": "G5 EMC 专项核查（对照 kicad-happy EMC analyzer 规则；项目按实际叠层/接口/速率取值）"
+    },
+    {
+     "id": "HC-EMC-IO-002",
+     "title": "Insufficient ground pins on connector",
+     "statement": "Ground pins < max(2, signal_pins / 4) for connectors with >2 signal pins",
+     "how": "G5 EMC 专项核查（对照 kicad-happy EMC analyzer 规则；项目按实际叠层/接口/速率取值）"
+    },
+    {
+     "id": "HC-EMC-SW-001",
+     "title": "Harmonic overlap with emission bands",
+     "statement": "Any switching frequency harmonic falling in 30–960 MHz test range",
+     "how": "G5 EMC 专项核查（对照 kicad-happy EMC analyzer 规则；项目按实际叠层/接口/速率取值）"
+    },
+    {
+     "id": "HC-EMC-SW-002",
+     "title": "Large switching node copper area",
+     "statement": "Total copper area on SW/PH/LX net ≥25 mm² (zone fill, or the outline of an unfilled zone, plus traces)",
+     "how": "G5 EMC 专项核查（对照 kicad-happy EMC analyzer 规则；项目按实际叠层/接口/速率取值）"
+    },
+    {
+     "id": "HC-EMC-SW-003",
+     "title": "Large input capacitor hot loop",
+     "statement": "Pad-loop area ≥25 mm². The loop runs input-cap supply pad → regulator supply pad, regulator SW pad → inductor SW pad, regulator ground pad → input-cap ground pad; `analyze_pcb.py --schematic` measures it (`switching_loop_areas`, `method: \"pad\"`).",
+     "how": "G5 EMC 专项核查（对照 kicad-happy EMC analyzer 规则；项目按实际叠层/接口/速率取值）"
+    },
+    {
+     "id": "HC-EMC-CK-001",
+     "title": "Clock on outer layer",
+     "statement": ">50% of clock routing on F.Cu/B.Cu when an inner copper layer is not a reference plane (see SU-001), so stripline routing is available",
+     "how": "G5 EMC 专项核查（对照 kicad-happy EMC analyzer 规则；项目按实际叠层/接口/速率取值）"
+    },
+    {
+     "id": "HC-EMC-CK-002",
+     "title": "Long clock trace",
+     "statement": "Clock net >100mm",
+     "how": "G5 EMC 专项核查（对照 kicad-happy EMC analyzer 规则；项目按实际叠层/接口/速率取值）"
+    },
+    {
+     "id": "HC-EMC-CK-003",
+     "title": "Clock routed near connector",
+     "statement": "Clock net trace segment within 10mm of an external connector",
+     "how": "G5 EMC 专项核查（对照 kicad-happy EMC analyzer 规则；项目按实际叠层/接口/速率取值）"
+    },
+    {
+     "id": "HC-EMC-CK-004",
+     "title": "No ground pour near crystal",
+     "statement": "No ground zone whose filled (or outline) bounding box, extended by 5mm, contains the crystal's footprint position. Crystals come from the schematic's `crystal_circuits`.",
+     "how": "G5 EMC 专项核查（对照 kicad-happy EMC analyzer 规则；项目按实际叠层/接口/速率取值）"
+    },
+    {
+     "id": "HC-EMC-VS-001",
+     "title": "Insufficient via stitching",
+     "statement": "Average via spacing > 2× required λ/20 spacing",
+     "how": "G5 EMC 专项核查（对照 kicad-happy EMC analyzer 规则；项目按实际叠层/接口/速率取值）"
+    },
+    {
+     "id": "HC-EMC-SU-001",
+     "title": "Adjacent signal layers",
+     "statement": "Two adjacent copper layers, neither a reference plane. An inner layer with ground or power zone fill is a plane when the fill of its ground and power nets together covers at least 25 % of the board's bounding box (of the boards' summed outline area when the file holds several boards), whatever its KiCad layer type (KiCad types a new inner layer `signal`). On a layer typed `power` or `mixed` that has such fill, pours on other named nets (a split-plane island KiCad named after a pad) add to it; they do not enlarge the summed outline area. An outer layer, or an inner layer without ground or power fill, is a plane when its KiCad type is `power` or `mixed`.",
+     "how": "G5 EMC 专项核查（对照 kicad-happy EMC analyzer 规则；项目按实际叠层/接口/速率取值）"
+    },
+    {
+     "id": "HC-EMC-SU-002",
+     "title": "Signal layer far from reference",
+     "statement": "Signal layer >0.3mm from nearest reference plane (planes as in SU-001)",
+     "how": "G5 EMC 专项核查（对照 kicad-happy EMC analyzer 规则；项目按实际叠层/接口/速率取值）"
+    },
+    {
+     "id": "HC-EMC-SU-003",
+     "title": "Power/ground plane pair spacing",
+     "statement": "Power/ground dielectric >0.2mm",
+     "how": "G5 EMC 专项核查（对照 kicad-happy EMC analyzer 规则；项目按实际叠层/接口/速率取值）"
+    },
+    {
+     "id": "HC-EMC-EE-001",
+     "title": "Board cavity resonance",
+     "statement": "f_mn = (c / 2√εr) × √((m/L)² + (n/W)²)",
+     "how": "G5 EMC 专项核查（对照 kicad-happy EMC analyzer 规则；项目按实际叠层/接口/速率取值）"
+    },
+    {
+     "id": "HC-EMC-EE-002",
+     "title": "Switching harmonic envelope",
+     "statement": "Trapezoidal spectrum with corners at f₁ = 1/(πτ) and f₂ = 1/(πt_r)",
+     "how": "G5 EMC 专项核查（对照 kicad-happy EMC analyzer 规则；项目按实际叠层/接口/速率取值）"
+    },
+    {
+     "id": "HC-EMC-DP-001",
+     "title": "Intra-pair skew",
+     "statement": "Protocol-specific — USB HS: 25 ps, USB SS: 5 ps, Ethernet: 50 ps, HDMI: 20 ps, PCIe: 5 ps",
+     "how": "G5 EMC 专项核查（对照 kicad-happy EMC analyzer 规则；项目按实际叠层/接口/速率取值）"
+    },
+    {
+     "id": "HC-EMC-DP-002",
+     "title": "Skew-induced CM radiation",
+     "statement": "`V_CM = V_diff × Δt / (2 × T_rise)`. CM current: `I_CM = V_CM / Z_cable`. Radiation from `cm_radiation_dbuv_m()`.",
+     "how": "G5 EMC 专项核查（对照 kicad-happy EMC analyzer 规则；项目按实际叠层/接口/速率取值）"
+    },
+    {
+     "id": "HC-EMC-DP-003",
+     "title": "Reference plane change under diff pair",
+     "statement": "Any layer transition on a differential pair net",
+     "how": "G5 EMC 专项核查（对照 kicad-happy EMC analyzer 规则；项目按实际叠层/接口/速率取值）"
+    },
+    {
+     "id": "HC-EMC-DP-004",
+     "title": "Diff pair on outer layer",
+     "statement": ">50% of diff pair routing on F.Cu/B.Cu when an inner copper layer is not a reference plane (see SU-001)",
+     "how": "G5 EMC 专项核查（对照 kicad-happy EMC analyzer 规则；项目按实际叠层/接口/速率取值）"
+    },
+    {
+     "id": "HC-EMC-BE-001",
+     "title": "Signal trace near board edge",
+     "statement": "Signal trace on outer layer within 1× dielectric height of board edge",
+     "how": "G5 EMC 专项核查（对照 kicad-happy EMC analyzer 规则；项目按实际叠层/接口/速率取值）"
+    },
+    {
+     "id": "HC-EMC-BE-002",
+     "title": "Ground pour ring coverage",
+     "statement": "<90% of board perimeter has ground zone within 2mm",
+     "how": "G5 EMC 专项核查（对照 kicad-happy EMC analyzer 规则；项目按实际叠层/接口/速率取值）"
+    },
+    {
+     "id": "HC-EMC-BE-003",
+     "title": "Connector area via stitching",
+     "statement": "Via spacing in 10mm radius exceeds 2× λ/20 for the connector's highest-frequency signal",
+     "how": "G5 EMC 专项核查（对照 kicad-happy EMC analyzer 规则；项目按实际叠层/接口/速率取值）"
+    },
+    {
+     "id": "HC-EMC-PD-001",
+     "title": "PDN anti-resonance exceeds target",
+     "statement": "Parallel capacitor network impedance exceeds Z_target = V × 5% / (0.5 × I_transient) at any anti-resonance peak, where I_transient defaults to 2× the regulator's estimated output current (capped at 5 A), or 0.5 A if regulator current is unavailable. When set in `.kicad-happy.json`, `project.pdn_transient_current_a` overrides the default. Capacitances are reported in engineering units (µF, nF, pF).",
+     "how": "G5 EMC 专项核查（对照 kicad-happy EMC analyzer 规则；项目按实际叠层/接口/速率取值）"
+    },
+    {
+     "id": "HC-EMC-PD-002",
+     "title": "PDN anti-resonances within target",
+     "statement": "Anti-resonance peaks exist but all within target impedance",
+     "how": "G5 EMC 专项核查（对照 kicad-happy EMC analyzer 规则；项目按实际叠层/接口/速率取值）"
+    },
+    {
+     "id": "HC-EMC-PD-003",
+     "title": "Distributed rail impedance at IC load point",
+     "statement": "Z(f) at worst-case IC exceeds Z_target, accounting for trace R+L between regulator and IC",
+     "how": "G5 EMC 专项核查（对照 kicad-happy EMC analyzer 规则；项目按实际叠层/接口/速率取值）"
+    },
+    {
+     "id": "HC-EMC-PD-004",
+     "title": "Cross-rail PDN coupling",
+     "statement": "Upstream rail impedance exceeds adjusted target at downstream switching frequency",
+     "how": "G5 EMC 专项核查（对照 kicad-happy EMC analyzer 规则；项目按实际叠层/接口/速率取值）"
+    },
+    {
+     "id": "HC-EMC-RP-001",
+     "title": "Missing stitching via at layer transition",
+     "statement": "Signal via transitions layers without a ground stitching via within max(2 × dielectric_height, 1.0 mm)",
+     "how": "G5 EMC 专项核查（对照 kicad-happy EMC analyzer 规则；项目按实际叠层/接口/速率取值）"
+    },
+    {
+     "id": "HC-EMC-XT-001",
+     "title": "Trace spacing violation (3H rule)",
+     "statement": "Parallel trace coupling length ≥5mm with spacing < 3 × dielectric height on outer layers",
+     "how": "G5 EMC 专项核查（对照 kicad-happy EMC analyzer 规则；项目按实际叠层/接口/速率取值）"
+    },
+    {
+     "id": "HC-EMC-EF-001",
+     "title": "Filter cutoff too close to switching frequency",
+     "statement": "f_sw / f_cutoff < 5",
+     "how": "G5 EMC 专项核查（对照 kicad-happy EMC analyzer 规则；项目按实际叠层/接口/速率取值）"
+    },
+    {
+     "id": "HC-EMC-EF-002",
+     "title": "Filter cutoff verified (passing check)",
+     "statement": "f_sw / f_cutoff ≥ 5",
+     "how": "G5 EMC 专项核查（对照 kicad-happy EMC analyzer 规则；项目按实际叠层/接口/速率取值）"
+    },
+    {
+     "id": "HC-EMC-ES-001",
+     "title": "ESD device far from connector",
+     "statement": "TVS/ESD protection device (discrete TVS diode, ESD array or varistor) >15mm (footprint centre to centre) from the nearest detected connector; not checked when no connector is within 50mm or when the nearest one is DNP",
+     "how": "G5 EMC 专项核查（对照 kicad-happy EMC analyzer 规则；项目按实际叠层/接口/速率取值）"
+    },
+    {
+     "id": "HC-EMC-ES-002",
+     "title": "Insufficient ground vias near ESD device",
+     "statement": "<2 ground stitching vias within 3mm of the TVS footprint centre; checked only for a device within 50mm of a detected connector, and only when the PCB JSON has vias",
+     "how": "G5 EMC 专项核查（对照 kicad-happy EMC analyzer 规则；项目按实际叠层/接口/速率取值）"
+    },
+    {
+     "id": "HC-EMC-TH-001",
+     "title": "MLCC DC bias derating",
+     "statement": "Effective capacitance <50% of nominal due to DC bias",
+     "how": "G5 EMC 专项核查（对照 kicad-happy EMC analyzer 规则；项目按实际叠层/接口/速率取值）"
+    },
+    {
+     "id": "HC-EMC-TH-002",
+     "title": "Ferrite bead near heat source",
+     "statement": "Ferrite bead within 10mm of a switching regulator",
+     "how": "G5 EMC 专项核查（对照 kicad-happy EMC analyzer 规则；项目按实际叠层/接口/速率取值）"
+    },
+    {
+     "id": "HC-EMC-SH-001",
+     "title": "Connector aperture slot resonance",
+     "statement": "Slot resonance frequency (f = c / 2L) within ±20% of a board emission source (crystal harmonics, switching harmonics)",
+     "how": "G5 EMC 专项核查（对照 kicad-happy EMC analyzer 规则；项目按实际叠层/接口/速率取值）"
+    },
+    {
+     "id": "HC-EMC-ML-001",
+     "title": "Switching inductor near sensitive circuit",
+     "statement": "An inductor of a switching regulator (switching, buck, boost, buck-boost or SEPIC) that is unshielded, or of unknown shielding (treated as unshielded), within 15mm of an ADC, op-amp, instrumentation amplifier, crystal (or the IC it drives) or RF-chain part that has a PCB position. Inductors classified as shielded are skipped.",
+     "how": "G5 EMC 专项核查（对照 kicad-happy EMC analyzer 规则；项目按实际叠层/接口/速率取值）"
+    }
+   ]
+  },
+  {
+   "spec": "hc-low-speed-mcu@1.0.0",
+   "pack_id": "hc-low-speed-mcu",
+   "title": "低速单片机入门板通用做法（2~4 层，无高速信号）",
+   "version": "1.0.0",
+   "rules": [
+    {
+     "id": "HC-LSM-001",
+     "title": "每颗芯片的每个电源脚就近一颗 0.1uF 去耦电容",
+     "statement": "每个 VDD/VDDA/VCC 引脚在 2~3 毫米内放一颗 0.1uF（或 datasheet 指定值）电容，电容地脚就近打过孔到完整地平面；整板电源入口另放 10uF 以上储能电容。",
+     "how": "原理图/布局核对：逐个电源脚列出对应去耦电容位号与距离"
+    },
+    {
+     "id": "HC-LSM-002",
+     "title": "复位脚不悬空：上拉 + 可选电容 + 按键",
+     "statement": "NRST/RESET 类复位脚必须有确定电平（上拉或专用复位芯片），并留按键或测试点；复位电容不可过大导致下载失败。",
+     "how": "原理图核对：标出复位上拉、电容、按键位号"
+    },
+    {
+     "id": "HC-LSM-003",
+     "title": "启动/BOOT 脚有确定电平",
+     "statement": "BOOT0、BOOT1、IO0、IO15 等启动配置脚必须经电阻上拉/下拉到确定电平，需要切换时用跳线或按键，不允许悬空。",
+     "how": "原理图核对：逐个启动脚列出上下拉电阻与跳线位号"
+    },
+    {
+     "id": "HC-LSM-004",
+     "title": "未用引脚显式处理",
+     "statement": "未使用的输入脚、使能脚、中断脚不得悬空：按手册接地、接电源或配置为输出；未用输出脚可留测试点但要有明确标注。",
+     "how": "原理图核对：列出所有未用引脚及处理方式"
+    },
+    {
+     "id": "HC-LSM-005",
+     "title": "晶振/时钟走线短、包地、下方完整地",
+     "statement": "晶振与负载电容紧贴芯片时钟脚（≤5 毫米），走线不跨层、不换层、不分叉；晶振区域顶层铺地并打地过孔围一圈，下方所有层不切地。",
+     "how": "布局/布线核对：晶振与电容位置、包围地孔数量"
+    },
+    {
+     "id": "HC-LSM-006",
+     "title": "两/四层板的参考地完整不割裂",
+     "statement": "双层板尽量一层走线、一层大面积铺地；四层板 L2 为完整地平面（至少 L2/L3 之一完整）；不允许信号线长距离横穿地平面缺口。",
+     "how": "叠层/铺铜核对：标出地平面缺口与跨分割走线"
+    },
+    {
+     "id": "HC-LSM-007",
+     "title": "下载/调试口引出且顺序正确",
+     "statement": "至少引出 SWD（3V3/SWDIO/SWCLK/GND）或串口下载排针（UART 交叉连接：对端 TX 接 RX）；排针丝印写清每脚定义。",
+     "how": "原理图/丝印核对：下载口引脚表与丝印截图"
+    },
+    {
+     "id": "HC-LSM-008",
+     "title": "电源入口与分配：每路电源都有滤波与保护",
+     "statement": "外部电源入口（USB/DC/电池）必须有滤波电容，并按需配置保险丝/自恢复保险丝、防反接或 TVS；3.3V/5V 分支在负载端另放 0.1uF。",
+     "how": "原理图核对：逐路电源列出入口保护与滤波器件"
+    },
+    {
+     "id": "HC-LSM-009",
+     "title": "USB-C 接口 CC 脚必须各下拉 5.1k",
+     "statement": "USB-C 从设备（受电）在 CC1、CC2 上各接 5.1kΩ 下拉到 GND；不得两个 CC 共用一个电阻；需要 USB 2.0 数据时 D+/D- 成对等长走线。",
+     "how": "原理图核对：CC1/CC2 电阻位号与阻值"
+    },
+    {
+     "id": "HC-LSM-010",
+     "title": "接口/排针放板边、丝印标清",
+     "statement": "对外排针、座子、按键、指示灯靠板边或面板方向布置；每个接口旁丝印标出电压与信号名（如 3V3/GND/TX/RX），极性件标出正负或 Pin1。",
+     "how": "布局/丝印核对：接口位置清单与丝印截图"
+    },
+    {
+     "id": "HC-LSM-011",
+     "title": "LED 必须串限流电阻",
+     "statement": "所有 LED 串联限流电阻（3.3V 一般 330Ω~1kΩ），不得直接并在 IO 或电源上；状态灯尽量用 IO 灌电流（低电平点亮）。",
+     "how": "原理图核对：逐颗 LED 列出限流电阻位号与阻值"
+    },
+    {
+     "id": "HC-LSM-012",
+     "title": "大电流路径加粗，信号线不绕远路",
+     "statement": "电源/电机/继电器路径线宽按电流加粗（每安培至少 0.4~0.5mm，1oz 铜），关键路径用铺铜；普通信号线短直、避免长距离绕行和 90° 直角。",
+     "how": "布线核对：列出电源/大电流网络线宽与铜厚"
+    }
+   ]
+  },
+  {
+   "spec": "hc-power-entry@1.0.0",
+   "pack_id": "hc-power-entry",
+   "title": "电源入口与接口防护通用做法",
+   "version": "1.0.0",
+   "rules": [
+    {
+     "id": "HC-PWR-001",
+     "title": "电源入口先保护后滤波再进芯片",
+     "statement": "外部电源入口的顺序：保险丝/自恢复保险丝或反接保护 → TVS/滤波电容 → 稳压或负载；TVS 和保险丝紧靠接口放置，回路面积尽量小。",
+     "how": "原理图/布局核对：画出入口保护链并标出器件位置"
+    },
+    {
+     "id": "HC-PWR-002",
+     "title": "稳压芯片输入输出电容按手册取值并靠脚",
+     "statement": "LDO/DC-DC 的输入、输出电容容值与类型按手册推荐（不能省、不能减），布局上紧贴芯片引脚，反馈/输出取样线从输出电容之后引出。",
+     "how": "原理图/布局核对：芯片手册推荐电路对照表"
+    },
+    {
+     "id": "HC-PWR-003",
+     "title": "LDO 压差与功耗核算",
+     "statement": "线性稳压的功耗 =(输入电压-输出电压)×负载电流，必须核对封装是否扛得住（一般 SOT-223 在无散热铜时不超过 1W）；压差不够时要换 LDO 或改方案。",
+     "how": "热核算：列出输入/输出电压、电流、估算功耗与温升"
+    },
+    {
+     "id": "HC-PWR-004",
+     "title": "开关电源（Buck）关键环路最小化",
+     "statement": "Buck 电路的输入电容、开关管/芯片、续流二极管、电感构成的开关环路面积尽量小且短粗；SW 节点铜皮够过流即可，不向外延伸；FB 反馈线远离电感和大电流节点。",
+     "how": "布局核对：标出输入电容—二极管—电感环路，反馈线路径"
+    },
+    {
+     "id": "HC-PWR-005",
+     "title": "电感/二极管按峰值电流留余量",
+     "statement": "Buck 电感饱和电流大于最大负载电流的 1.3~1.5 倍，续流二极管反向耐压和正向电流留 50% 余量；电感下方不走高速/敏感信号。",
+     "how": "选型核对：列出电感饱和电流、二极管耐压/电流选型"
+    },
+    {
+     "id": "HC-PWR-006",
+     "title": "电源走线/铺铜按载流量与温升核算",
+     "statement": "每条电源路径按实际电流、铜厚和允许温升核算最小线宽或铺铜宽度（1oz 外层建议每安培 0.5mm 以上并铺铜），换层处并联足够过孔；开关电源和电机路径优先铺铜。",
+     "how": "载流核算表：逐条电源/大电流网络列出电流、线宽/铜厚、过孔数"
+    },
+    {
+     "id": "HC-PWR-007",
+     "title": "电池接入有保护和防反接",
+     "statement": "锂电池必须使用带保护板的电芯，或板上做 DW01+8205A 类保护；电池正负极不得接反，充电芯片与保护电路按推荐电路连接。",
+     "how": "原理图核对：保护芯片、MOS、电池座极性"
+    },
+    {
+     "id": "HC-PWR-008",
+     "title": "多电源/长地线场景要共地单点汇接",
+     "statement": "大电流功率地（电机/继电器/DC-DC）与信号地分区布置，在电源入口或电源输出电容处单点汇接；不得让功率电流穿过传感器或基准地。",
+     "how": "布局核对：标出功率地路径与单点汇接位置"
+    },
+    {
+     "id": "HC-PWR-009",
+     "title": "功率器件散热：铺铜 + 过孔阵列",
+     "statement": "稳压、MOS、驱动芯片的散热焊盘铺铜面积按功耗估算，必要时打过孔阵列连到底层铜；温度敏感器件（温湿度传感器、基准源）远离发热器件 5 毫米以上。",
+     "how": "热设计核对：列出功耗器件、散热铜面积、热敏感器件距离"
+    },
+    {
+     "id": "HC-PWR-010",
+     "title": "接口防护器件靠接口放置",
+     "statement": "TVS/ESD 保护器件放在连接器入口 3 毫米内，走线先经过保护器件再去芯片（“穿过去”而不是“分叉出去”）；USB/外接排针上的保护器件接地到完整地平面。",
+     "how": "布局/布线核对：逐个外部接口确认保护器件位置与走线顺序"
+    }
+   ]
+  },
+  {
+   "spec": "hc-sch-baseline@1.0.0",
+   "pack_id": "hc-sch-baseline",
+   "title": "原理图设计通用硬约束基线（由 V10.3 SR-01–SR-17 抽象）",
+   "version": "1.0.0",
+   "rules": [
+    {
+     "id": "HC-SCH-001",
+     "title": "ERC 0 error；未用引脚显式 no-connect 或按 SR-05；网表与 `…",
+     "statement": "ERC 0 error；未用引脚显式 no-connect 或按 SR-05；网表与 `v10_netlist.json` 完全一致；每颗 IC 电源/地脚全连",
+     "how": "G1 网表比对脚本 + ERC"
+    },
+    {
+     "id": "HC-SCH-002",
+     "title": "每个 IC 电源脚就近一颗 100 nF（或去耦表值）并排去耦，符合 16 条去耦表",
+     "statement": "每个 IC 电源脚就近一颗 100 nF（或去耦表值）并排去耦，符合 16 条去耦表",
+     "how": "profile decoupling + verify_v10_extra"
+    },
+    {
+     "id": "HC-SCH-003",
+     "title": "复位脚（NRST 类）不得悬空：上拉 + 可选 0.1 µF；BOOT/Strappin…",
+     "statement": "复位脚（NRST 类）不得悬空：上拉 + 可选 0.1 µF；BOOT/Strapping 脚必须电阻拉到确定电平，复位窗口不被其他信号抢电平",
+     "how": "原理图核对项（G1 记录）"
+    },
+    {
+     "id": "HC-SCH-004",
+     "title": "开漏/中断/使能/OE/片选等控制脚用电阻上拉或下拉到默认无效态，禁止直接硬接电源或地；…",
+     "statement": "开漏/中断/使能/OE/片选等控制脚用电阻上拉或下拉到默认无效态，禁止直接硬接电源或地；同网只一处上下拉并靠近接收端",
+     "how": "原理图核对项"
+    },
+    {
+     "id": "HC-SCH-005",
+     "title": "未用数字输入不得悬空（内部无上下拉时）；未用 I/O 引测试点或软件设输出低；DNP 不…",
+     "statement": "未用数字输入不得悬空（内部无上下拉时）；未用 I/O 引测试点或软件设输出低；DNP 不造成下游输入悬空",
+     "how": "原理图核对项"
+    },
+    {
+     "id": "HC-SCH-006",
+     "title": "功率/执行器控制脚（Q3_G、Q8_BASE、SS_GATE、VEX_GATE、CH34…",
+     "statement": "功率/执行器控制脚（Q3_G、Q8_BASE、SS_GATE、VEX_GATE、CH340_GATE、PWR_ON）上电/复位期间必须有确定电平（上/下拉）",
+     "how": "原理图核对项 + 首板实测"
+    },
+    {
+     "id": "HC-SCH-007",
+     "title": "外部模拟输入先限幅到 0–VDDA 再进 ADC；ADC 引脚前 RC 低通且 C≥0.…",
+     "statement": "外部模拟输入先限幅到 0–VDDA 再进 ADC；ADC 引脚前 RC 低通且 C≥0.1 µF 或按 C_FLT≥10×C_SH；RC 紧靠 MCU；τ 满足采样建立",
+     "how": "原理图核对 + 参数计算表"
+    },
+    {
+     "id": "HC-SCH-008",
+     "title": "每个出板接口有 ESD/TVS 且靠近连接器并直通；USB VBUS 有 PTC+TVS…",
+     "statement": "每个出板接口有 ESD/TVS 且靠近连接器并直通；USB VBUS 有 PTC+TVS；Type-C sink 的 CC 5.1 kΩ 由转接板承担（主板不装 R19/R20，改 C-to-C 时必需）",
+     "how": "profile pad_nets/U6 核对"
+    },
+    {
+     "id": "HC-SCH-009",
+     "title": "LDO 输出/输入电容按 datasheet 稳定要求（容值+ESR/类型）；换型或换电…",
+     "statement": "LDO 输出/输入电容按 datasheet 稳定要求（容值+ESR/类型）；换型或换电容必须重核稳定区",
+     "how": "规则 8 + 数据手册核对"
+    },
+    {
+     "id": "HC-SCH-010",
+     "title": "晶振负载电容按 CL 计算、C0G/NP0；晶振紧靠芯片下方不走线（U3 模组内置晶振，…",
+     "statement": "晶振负载电容按 CL 计算、C0G/NP0；晶振紧靠芯片下方不走线（U3 模组内置晶振，外置晶振不适用）",
+     "how": "数据手册核对"
+    },
+    {
+     "id": "HC-SCH-011",
+     "title": "LED 必串限流；电阻功耗 ≥50% 余量、电容耐压 ≥25% 余量（入口 2× 按规则…",
+     "statement": "LED 必串限流；电阻功耗 ≥50% 余量、电容耐压 ≥25% 余量（入口 2× 按规则 8）；MOS 栅极不悬空且核对 V_GS/R_DS(on)；感性负载加续流二极管",
+     "how": "G1 器件核算表"
+    },
+    {
+     "id": "HC-SCH-012",
+     "title": "位号按功能分组；元件值写\"数值+耐压/功率\"；网络名与 profile 完全一致；标注统…",
+     "statement": "位号按功能分组；元件值写\"数值+耐压/功率\"；网络名与 profile 完全一致；标注统一位置、不压引脚走线",
+     "how": "原理图评审记录"
+    },
+    {
+     "id": "HC-SCH-013",
+     "title": "测试点（21 TP）在原理图阶段定义并接入；USB_DP/USB_DM、晶振脚不放 TP",
+     "statement": "测试点（21 TP）在原理图阶段定义并接入；USB_DP/USB_DM、晶振脚不放 TP",
+     "how": "profile 测试点表"
+    },
+    {
+     "id": "HC-SCH-014",
+     "title": "出图前评审三遍（缺 / 架构 / 冷读）；逐颗 IC 对照 datasheet 核对引脚…",
+     "statement": "出图前评审三遍（缺 / 架构 / 冷读）；逐颗 IC 对照 datasheet 核对引脚号/极性/pin1/封装；BOM 料号可采购",
+     "how": "G1 评审记录 + BOM 核对"
+    },
+    {
+     "id": "HC-SCH-015",
+     "title": "符号/封装/引脚号三方核对：符号引脚号=datasheet；封装按 datasheet …",
+     "statement": "符号/封装/引脚号三方核对：符号引脚号=datasheet；封装按 datasheet land pattern；排针↔排母配对；1 脚/极性双向可见；核对记录（位号—手册页码—结论）留档",
+     "how": "G1 评审记录 + 封装核对"
+    },
+    {
+     "id": "HC-SCH-016",
+     "title": "网表可追溯：改图后导出网表与上一版 diff 逐条确认；仅改画法时网表差异必须为 0；E…",
+     "statement": "网表可追溯：改图后导出网表与上一版 diff 逐条确认；仅改画法时网表差异必须为 0；ERC 警告逐条解释",
+     "how": "G1 网表 diff + ERC"
+    },
+    {
+     "id": "HC-SCH-017",
+     "title": "选型生命周期与降额记录：BOM 无 NRND/EOL（或注明替代）；关键料第二货源；电阻…",
+     "statement": "选型生命周期与降额记录：BOM 无 NRND/EOL（或注明替代）；关键料第二货源；电阻功率 ≤1/2 标称；电容耐压 ≥1.5×（入口 2× 按规则 8）；MLCC 看 DC-bias",
+     "how": "G1 器件核算表 + BOM 核对"
+    }
+   ]
+  }
+ ],
+ "generated_at": "2026-12-26T04:25:34+08:00"
+}

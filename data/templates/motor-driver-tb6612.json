@@ -1,0 +1,804 @@
+{
+ "ok": true,
+ "template": {
+  "schema": "pcb-board-template/v1",
+  "id": "motor-driver-tb6612",
+  "name": "TB6612 双路直流电机驱动板",
+  "category": "驱动",
+  "level": "入门",
+  "tagline": "两路电机正反转 + PWM 调速，逻辑和电机电源分开",
+  "why": "智能小车、风扇、水泵控制都靠它，学一次就能驱动各种小电机。",
+  "chips": [
+   "TB6612FNG"
+  ],
+  "board": {
+   "size_mm": [
+    45,
+    35
+   ],
+   "layers": 2,
+   "thickness_mm": 1.6,
+   "copper_oz": 1,
+   "min_trace_mm": 0.254,
+   "min_space_mm": 0.254,
+   "min_hole_mm": 0.3,
+   "power": "逻辑 3.3V / 电机 VM 2.5-13.5V",
+   "signal_class": "low",
+   "signal_note": "PWM 最高几十 kHz，按低速大电流处理",
+   "size_note": "45×35mm"
+  },
+  "packs": [
+   "hc-sch-baseline",
+   "hc-power-entry"
+  ],
+  "requirements": [
+   "REQ-MOTOR",
+   "REQ-CURRENT-2A",
+   "REQ-DEBUG",
+   "REQ-HANDSOLDER"
+  ],
+  "parts": [
+   {
+    "ref": "U1",
+    "name": "电机驱动芯片",
+    "value": "TB6612FNG",
+    "package": "SSOP-24",
+    "lcsc": "",
+    "note": ""
+   },
+   {
+    "ref": "C1",
+    "name": "电机滤波电容",
+    "value": "10uF/25V",
+    "package": "0805",
+    "lcsc": "",
+    "note": ""
+   },
+   {
+    "ref": "C2",
+    "name": "电机滤波电容",
+    "value": "0.1uF",
+    "package": "0805",
+    "lcsc": "",
+    "note": ""
+   },
+   {
+    "ref": "C3",
+    "name": "逻辑滤波电容",
+    "value": "10uF/16V",
+    "package": "0805",
+    "lcsc": "",
+    "note": ""
+   },
+   {
+    "ref": "C4",
+    "name": "逻辑滤波电容",
+    "value": "0.1uF",
+    "package": "0805",
+    "lcsc": "",
+    "note": ""
+   },
+   {
+    "ref": "J1",
+    "name": "逻辑排针",
+    "value": "9P 2.54",
+    "package": "H9-2.54",
+    "lcsc": "",
+    "note": "VCC/GND/PWMA/AIN1/AIN2/PWMB/BIN1/BIN2/STBY"
+   },
+   {
+    "ref": "J2",
+    "name": "电机 A 输出",
+    "value": "2P 2.54 / 接线端子",
+    "package": "KF301-2P",
+    "lcsc": "",
+    "note": ""
+   },
+   {
+    "ref": "J3",
+    "name": "电机 B 输出",
+    "value": "2P 2.54 / 接线端子",
+    "package": "KF301-2P",
+    "lcsc": "",
+    "note": ""
+   },
+   {
+    "ref": "J4",
+    "name": "电机电源输入",
+    "value": "2P 5.08 (VM/GND)",
+    "package": "KF301-2P",
+    "lcsc": "",
+    "note": ""
+   }
+  ],
+  "nets": [
+   {
+    "name": "VM",
+    "pins": [
+     "J4.1",
+     "C1.1",
+     "C2.1",
+     "U1.VM"
+    ]
+   },
+   {
+    "name": "VCC",
+    "pins": [
+     "J1.1",
+     "C3.1",
+     "C4.1",
+     "U1.VCC"
+    ]
+   },
+   {
+    "name": "GND",
+    "pins": [
+     "J4.2",
+     "C1.2",
+     "C2.2",
+     "C3.2",
+     "C4.2",
+     "U1.GND",
+     "J1.2"
+    ]
+   },
+   {
+    "name": "PWMA",
+    "pins": [
+     "J1.3",
+     "U1.PWMA"
+    ]
+   },
+   {
+    "name": "AIN1",
+    "pins": [
+     "J1.4",
+     "U1.AIN1"
+    ]
+   },
+   {
+    "name": "AIN2",
+    "pins": [
+     "J1.5",
+     "U1.AIN2"
+    ]
+   },
+   {
+    "name": "PWMB",
+    "pins": [
+     "J1.6",
+     "U1.PWMB"
+    ]
+   },
+   {
+    "name": "BIN1",
+    "pins": [
+     "J1.7",
+     "U1.BIN1"
+    ]
+   },
+   {
+    "name": "BIN2",
+    "pins": [
+     "J1.8",
+     "U1.BIN2"
+    ]
+   },
+   {
+    "name": "STBY",
+    "pins": [
+     "J1.9",
+     "U1.STBY"
+    ]
+   },
+   {
+    "name": "AO1",
+    "pins": [
+     "U1.AO1",
+     "J2.1"
+    ]
+   },
+   {
+    "name": "AO2",
+    "pins": [
+     "U1.AO2",
+     "J2.2"
+    ]
+   },
+   {
+    "name": "BO1",
+    "pins": [
+     "U1.BO1",
+     "J3.1"
+    ]
+   },
+   {
+    "name": "BO2",
+    "pins": [
+     "U1.BO2",
+     "J3.2"
+    ]
+   }
+  ],
+  "blocks": [
+   {
+    "title": "逻辑侧",
+    "desc": "VCC 3.3V 与 STBY 使能；9P 排针接单片机",
+    "refs": [
+     "J1",
+     "C3",
+     "C4"
+    ]
+   },
+   {
+    "title": "电机侧",
+    "desc": "VM 接电机电源，输入 10uF+0.1uF；两路输出 J2/J3",
+    "refs": [
+     "J4",
+     "C1",
+     "C2",
+     "J2",
+     "J3"
+    ]
+   }
+  ],
+  "steps": [
+   "逻辑排针和电机端子分列板子两侧",
+   "VM 输入电容紧贴芯片",
+   "电机输出铜皮加宽"
+  ],
+  "pitfalls": [
+   "VM 绝对不能超过 13.5V",
+   "STBY 不拉高芯片不出力",
+   "电机电源和逻辑电源要共地"
+  ],
+  "tags": [
+   "电机",
+   "智能小车",
+   "PWM"
+  ]
+ },
+ "card": {
+  "id": "motor-driver-tb6612",
+  "name": "TB6612 双路直流电机驱动板",
+  "category": "驱动",
+  "level": "入门",
+  "tagline": "两路电机正反转 + PWM 调速，逻辑和电机电源分开",
+  "why": "智能小车、风扇、水泵控制都靠它，学一次就能驱动各种小电机。",
+  "chips": [
+   "TB6612FNG"
+  ],
+  "tags": [
+   "电机",
+   "智能小车",
+   "PWM"
+  ],
+  "layers": 2,
+  "size_mm": [
+   45,
+   35
+  ],
+  "signal_class": "low",
+  "power": "逻辑 3.3V / 电机 VM 2.5-13.5V",
+  "part_count": 9,
+  "net_count": 14,
+  "packs": [
+   "hc-sch-baseline",
+   "hc-power-entry"
+  ],
+  "requirements": [
+   "REQ-MOTOR",
+   "REQ-CURRENT-2A",
+   "REQ-DEBUG",
+   "REQ-HANDSOLDER"
+  ]
+ },
+ "schematic": {
+  "ok": true,
+  "template_id": "motor-driver-tb6612",
+  "title": "TB6612 双路直流电机驱动板",
+  "addons": [],
+  "board": {
+   "size_mm": [
+    45,
+    35
+   ],
+   "layers": 2,
+   "thickness_mm": 1.6,
+   "copper_oz": 1,
+   "min_trace_mm": 0.254,
+   "min_space_mm": 0.254,
+   "min_hole_mm": 0.3,
+   "power": "逻辑 3.3V / 电机 VM 2.5-13.5V",
+   "signal_class": "low",
+   "signal_note": "PWM 最高几十 kHz，按低速大电流处理",
+   "size_note": "45×35mm"
+  },
+  "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1480 510\" width=\"1480\" height=\"510\" font-family=\"-apple-system,PingFang SC,Microsoft YaHei,Segoe UI,sans-serif\" role=\"img\" aria-label=\"TB6612 双路直流电机驱动板 原理图\">\n<rect x=\"0\" y=\"0\" width=\"1480\" height=\"510\" fill=\"#ffffff\"/>\n<rect x=\"12\" y=\"12\" width=\"1456\" height=\"486\" rx=\"10\" fill=\"none\" stroke=\"#cbd5e1\" stroke-width=\"1.2\"/>\n<text x=\"36\" y=\"46\" font-size=\"22\" font-weight=\"800\" fill=\"#0f172a\">TB6612 双路直流电机驱动板 · 原理图</text>\n<text x=\"36\" y=\"68\" font-size=\"12.5\" fill=\"#64748b\">2 层板 · 45×35 mm · 逻辑 3.3V / 电机 VM 2.5-13.5V · 共 9 个元件 / 14 个网络</text>\n<text x=\"1444\" y=\"46\" text-anchor=\"end\" font-size=\"12\" fill=\"#64748b\">网络标签式原理图：同名网络即相连 · 同色同名为一根线</text>\n<line x1=\"36\" y1=\"82\" x2=\"1444\" y2=\"82\" stroke=\"#e2e8f0\" stroke-width=\"1\"/>\n<text x=\"36\" y=\"86\" font-size=\"0\" fill=\"none\">.</text>\n<g>\n<rect x=\"36\" y=\"96\" width=\"196\" height=\"187\" rx=\"7\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.4\"/>\n<path d=\"M43,96 h182 a7,7 0 0 1 7,7 v37 h-196 v-37 a7,7 0 0 1 7,-7 z\" fill=\"#eef2ff\" stroke=\"none\"/>\n<line x1=\"36\" y1=\"140\" x2=\"232\" y2=\"140\" stroke=\"#cbd5e1\" stroke-width=\"1\"/>\n<text x=\"45\" y=\"113\" font-size=\"13\" font-weight=\"800\" fill=\"#1e1b4b\">U1</text>\n<text x=\"224\" y=\"113\" text-anchor=\"end\" font-size=\"11\" font-weight=\"700\" fill=\"#3730a3\">TB6612FNG</text>\n<text x=\"45\" y=\"131\" font-size=\"10.5\" fill=\"#475569\">电机驱动芯片 · SSOP-24</text>\n<line x1=\"18\" y1=\"155\" x2=\"36\" y2=\"155\" stroke=\"#dc2626\" stroke-width=\"1.4\"/>\n<circle cx=\"36\" cy=\"155\" r=\"3.2\" fill=\"#ffffff\" stroke=\"#dc2626\" stroke-width=\"1.6\"/>\n<text x=\"42\" y=\"158.6\" font-size=\"10.2\" fill=\"#334155\">VM</text>\n<text x=\"14\" y=\"158.6\" text-anchor=\"end\" font-size=\"10.2\" font-weight=\"700\" fill=\"#dc2626\">VM</text>\n<line x1=\"18\" y1=\"174\" x2=\"36\" y2=\"174\" stroke=\"#475569\" stroke-width=\"1.4\"/>\n<circle cx=\"36\" cy=\"174\" r=\"3.2\" fill=\"#ffffff\" stroke=\"#475569\" stroke-width=\"1.6\"/>\n<text x=\"42\" y=\"177.6\" font-size=\"10.2\" fill=\"#334155\">GND</text>\n<text x=\"14\" y=\"177.6\" text-anchor=\"end\" font-size=\"10.2\" font-weight=\"700\" fill=\"#475569\">GND</text>\n<line x1=\"18\" y1=\"193\" x2=\"36\" y2=\"193\" stroke=\"#0891b2\" stroke-width=\"1.4\"/>\n<circle cx=\"36\" cy=\"193\" r=\"3.2\" fill=\"#ffffff\" stroke=\"#0891b2\" stroke-width=\"1.6\"/>\n<text x=\"42\" y=\"196.6\" font-size=\"10.2\" fill=\"#334155\">AIN1</text>\n<text x=\"14\" y=\"196.6\" text-anchor=\"end\" font-size=\"10.2\" font-weight=\"700\" fill=\"#0891b2\">AIN1</text>\n<line x1=\"18\" y1=\"212\" x2=\"36\" y2=\"212\" stroke=\"#c2410c\" stroke-width=\"1.4\"/>\n<circle cx=\"36\" cy=\"212\" r=\"3.2\" fill=\"#ffffff\" stroke=\"#c2410c\" stroke-width=\"1.6\"/>\n<text x=\"42\" y=\"215.6\" font-size=\"10.2\" fill=\"#334155\">PWMB</text>\n<text x=\"14\" y=\"215.6\" text-anchor=\"end\" font-size=\"10.2\" font-weight=\"700\" fill=\"#c2410c\">PWMB</text>\n<line x1=\"18\" y1=\"231\" x2=\"36\" y2=\"231\" stroke=\"#be185d\" stroke-width=\"1.4\"/>\n<circle cx=\"36\" cy=\"231\" r=\"3.2\" fill=\"#ffffff\" stroke=\"#be185d\" stroke-width=\"1.6\"/>\n<text x=\"42\" y=\"234.6\" font-size=\"10.2\" fill=\"#334155\">BIN2</text>\n<text x=\"14\" y=\"234.6\" text-anchor=\"end\" font-size=\"10.2\" font-weight=\"700\" fill=\"#be185d\">BIN2</text>\n<line x1=\"18\" y1=\"250\" x2=\"36\" y2=\"250\" stroke=\"#a16207\" stroke-width=\"1.4\"/>\n<circle cx=\"36\" cy=\"250\" r=\"3.2\" fill=\"#ffffff\" stroke=\"#a16207\" stroke-width=\"1.6\"/>\n<text x=\"42\" y=\"253.6\" font-size=\"10.2\" fill=\"#334155\">AO1</text>\n<text x=\"14\" y=\"253.6\" text-anchor=\"end\" font-size=\"10.2\" font-weight=\"700\" fill=\"#a16207\">AO1</text>\n<line x1=\"18\" y1=\"269\" x2=\"36\" y2=\"269\" stroke=\"#047857\" stroke-width=\"1.4\"/>\n<circle cx=\"36\" cy=\"269\" r=\"3.2\" fill=\"#ffffff\" stroke=\"#047857\" stroke-width=\"1.6\"/>\n<text x=\"42\" y=\"272.6\" font-size=\"10.2\" fill=\"#334155\">BO1</text>\n<text x=\"14\" y=\"272.6\" text-anchor=\"end\" font-size=\"10.2\" font-weight=\"700\" fill=\"#047857\">BO1</text>\n<line x1=\"232\" y1=\"155\" x2=\"250\" y2=\"155\" stroke=\"#dc2626\" stroke-width=\"1.4\"/>\n<circle cx=\"232\" cy=\"155\" r=\"3.2\" fill=\"#ffffff\" stroke=\"#dc2626\" stroke-width=\"1.6\"/>\n<text x=\"226\" y=\"158.6\" text-anchor=\"end\" font-size=\"10.2\" fill=\"#334155\">VCC</text>\n<text x=\"254\" y=\"158.6\" font-size=\"10.2\" font-weight=\"700\" fill=\"#dc2626\">VCC</text>\n<line x1=\"232\" y1=\"174\" x2=\"250\" y2=\"174\" stroke=\"#4f46e5\" stroke-width=\"1.4\"/>\n<circle cx=\"232\" cy=\"174\" r=\"3.2\" fill=\"#ffffff\" stroke=\"#4f46e5\" stroke-width=\"1.6\"/>\n<text x=\"226\" y=\"177.6\" text-anchor=\"end\" font-size=\"10.2\" fill=\"#334155\">PWMA</text>\n<text x=\"254\" y=\"177.6\" font-size=\"10.2\" font-weight=\"700\" fill=\"#4f46e5\">PWMA</text>\n<line x1=\"232\" y1=\"193\" x2=\"250\" y2=\"193\" stroke=\"#7c3aed\" stroke-width=\"1.4\"/>\n<circle cx=\"232\" cy=\"193\" r=\"3.2\" fill=\"#ffffff\" stroke=\"#7c3aed\" stroke-width=\"1.6\"/>\n<text x=\"226\" y=\"196.6\" text-anchor=\"end\" font-size=\"10.2\" fill=\"#334155\">AIN2</text>\n<text x=\"254\" y=\"196.6\" font-size=\"10.2\" font-weight=\"700\" fill=\"#7c3aed\">AIN2</text>\n<line x1=\"232\" y1=\"212\" x2=\"250\" y2=\"212\" stroke=\"#15803d\" stroke-width=\"1.4\"/>\n<circle cx=\"232\" cy=\"212\" r=\"3.2\" fill=\"#ffffff\" stroke=\"#15803d\" stroke-width=\"1.6\"/>\n<text x=\"226\" y=\"215.6\" text-anchor=\"end\" font-size=\"10.2\" fill=\"#334155\">BIN1</text>\n<text x=\"254\" y=\"215.6\" font-size=\"10.2\" font-weight=\"700\" fill=\"#15803d\">BIN1</text>\n<line x1=\"232\" y1=\"231\" x2=\"250\" y2=\"231\" stroke=\"#0e7490\" stroke-width=\"1.4\"/>\n<circle cx=\"232\" cy=\"231\" r=\"3.2\" fill=\"#ffffff\" stroke=\"#0e7490\" stroke-width=\"1.6\"/>\n<text x=\"226\" y=\"234.6\" text-anchor=\"end\" font-size=\"10.2\" fill=\"#334155\">STBY</text>\n<text x=\"254\" y=\"234.6\" font-size=\"10.2\" font-weight=\"700\" fill=\"#0e7490\">STBY</text>\n<line x1=\"232\" y1=\"250\" x2=\"250\" y2=\"250\" stroke=\"#4338ca\" stroke-width=\"1.4\"/>\n<circle cx=\"232\" cy=\"250\" r=\"3.2\" fill=\"#ffffff\" stroke=\"#4338ca\" stroke-width=\"1.6\"/>\n<text x=\"226\" y=\"253.6\" text-anchor=\"end\" font-size=\"10.2\" fill=\"#334155\">AO2</text>\n<text x=\"254\" y=\"253.6\" font-size=\"10.2\" font-weight=\"700\" fill=\"#4338ca\">AO2</text>\n<line x1=\"232\" y1=\"269\" x2=\"250\" y2=\"269\" stroke=\"#9f1239\" stroke-width=\"1.4\"/>\n<circle cx=\"232\" cy=\"269\" r=\"3.2\" fill=\"#ffffff\" stroke=\"#9f1239\" stroke-width=\"1.6\"/>\n<text x=\"226\" y=\"272.6\" text-anchor=\"end\" font-size=\"10.2\" fill=\"#334155\">BO2</text>\n<text x=\"254\" y=\"272.6\" font-size=\"10.2\" font-weight=\"700\" fill=\"#9f1239\">BO2</text>\n</g>\n<g>\n<rect x=\"258\" y=\"96\" width=\"196\" height=\"149\" rx=\"7\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.4\"/>\n<path d=\"M265,96 h182 a7,7 0 0 1 7,7 v37 h-196 v-37 a7,7 0 0 1 7,-7 z\" fill=\"#eef2ff\" stroke=\"none\"/>\n<line x1=\"258\" y1=\"140\" x2=\"454\" y2=\"140\" stroke=\"#cbd5e1\" stroke-width=\"1\"/>\n<text x=\"267\" y=\"113\" font-size=\"13\" font-weight=\"800\" fill=\"#1e1b4b\">J1</text>\n<text x=\"446\" y=\"113\" text-anchor=\"end\" font-size=\"11\" font-weight=\"700\" fill=\"#3730a3\">9P 2.54</text>\n<text x=\"267\" y=\"131\" font-size=\"10.5\" fill=\"#475569\">逻辑排针 · H9-2.54</text>\n<line x1=\"240\" y1=\"155\" x2=\"258\" y2=\"155\" stroke=\"#dc2626\" stroke-width=\"1.4\"/>\n<circle cx=\"258\" cy=\"155\" r=\"3.2\" fill=\"#ffffff\" stroke=\"#dc2626\" stroke-width=\"1.6\"/>\n<text x=\"264\" y=\"158.6\" font-size=\"10.2\" fill=\"#334155\">1</text>\n<text x=\"236\" y=\"158.6\" text-anchor=\"end\" font-size=\"10.2\" font-weight=\"700\" fill=\"#dc2626\">VCC</text>\n<line x1=\"240\" y1=\"174\" x2=\"258\" y2=\"174\" stroke=\"#4f46e5\" stroke-width=\"1.4\"/>\n<circle cx=\"258\" cy=\"174\" r=\"3.2\" fill=\"#ffffff\" stroke=\"#4f46e5\" stroke-width=\"1.6\"/>\n<text x=\"264\" y=\"177.6\" font-size=\"10.2\" fill=\"#334155\">3</text>\n<text x=\"236\" y=\"177.6\" text-anchor=\"end\" font-size=\"10.2\" font-weight=\"700\" fill=\"#4f46e5\">PWMA</text>\n<line x1=\"240\" y1=\"193\" x2=\"258\" y2=\"193\" stroke=\"#7c3aed\" stroke-width=\"1.4\"/>\n<circle cx=\"258\" cy=\"193\" r=\"3.2\" fill=\"#ffffff\" stroke=\"#7c3aed\" stroke-width=\"1.6\"/>\n<text x=\"264\" y=\"196.6\" font-size=\"10.2\" fill=\"#334155\">5</text>\n<text x=\"236\" y=\"196.6\" text-anchor=\"end\" font-size=\"10.2\" font-weight=\"700\" fill=\"#7c3aed\">AIN2</text>\n<line x1=\"240\" y1=\"212\" x2=\"258\" y2=\"212\" stroke=\"#15803d\" stroke-width=\"1.4\"/>\n<circle cx=\"258\" cy=\"212\" r=\"3.2\" fill=\"#ffffff\" stroke=\"#15803d\" stroke-width=\"1.6\"/>\n<text x=\"264\" y=\"215.6\" font-size=\"10.2\" fill=\"#334155\">7</text>\n<text x=\"236\" y=\"215.6\" text-anchor=\"end\" font-size=\"10.2\" font-weight=\"700\" fill=\"#15803d\">BIN1</text>\n<line x1=\"240\" y1=\"231\" x2=\"258\" y2=\"231\" stroke=\"#0e7490\" stroke-width=\"1.4\"/>\n<circle cx=\"258\" cy=\"231\" r=\"3.2\" fill=\"#ffffff\" stroke=\"#0e7490\" stroke-width=\"1.6\"/>\n<text x=\"264\" y=\"234.6\" font-size=\"10.2\" fill=\"#334155\">9</text>\n<text x=\"236\" y=\"234.6\" text-anchor=\"end\" font-size=\"10.2\" font-weight=\"700\" fill=\"#0e7490\">STBY</text>\n<line x1=\"454\" y1=\"155\" x2=\"472\" y2=\"155\" stroke=\"#475569\" stroke-width=\"1.4\"/>\n<circle cx=\"454\" cy=\"155\" r=\"3.2\" fill=\"#ffffff\" stroke=\"#475569\" stroke-width=\"1.6\"/>\n<text x=\"448\" y=\"158.6\" text-anchor=\"end\" font-size=\"10.2\" fill=\"#334155\">2</text>\n<text x=\"476\" y=\"158.6\" font-size=\"10.2\" font-weight=\"700\" fill=\"#475569\">GND</text>\n<line x1=\"454\" y1=\"174\" x2=\"472\" y2=\"174\" stroke=\"#0891b2\" stroke-width=\"1.4\"/>\n<circle cx=\"454\" cy=\"174\" r=\"3.2\" fill=\"#ffffff\" stroke=\"#0891b2\" stroke-width=\"1.6\"/>\n<text x=\"448\" y=\"177.6\" text-anchor=\"end\" font-size=\"10.2\" fill=\"#334155\">4</text>\n<text x=\"476\" y=\"177.6\" font-size=\"10.2\" font-weight=\"700\" fill=\"#0891b2\">AIN1</text>\n<line x1=\"454\" y1=\"193\" x2=\"472\" y2=\"193\" stroke=\"#c2410c\" stroke-width=\"1.4\"/>\n<circle cx=\"454\" cy=\"193\" r=\"3.2\" fill=\"#ffffff\" stroke=\"#c2410c\" stroke-width=\"1.6\"/>\n<text x=\"448\" y=\"196.6\" text-anchor=\"end\" font-size=\"10.2\" fill=\"#334155\">6</text>\n<text x=\"476\" y=\"196.6\" font-size=\"10.2\" font-weight=\"700\" fill=\"#c2410c\">PWMB</text>\n<line x1=\"454\" y1=\"212\" x2=\"472\" y2=\"212\" stroke=\"#be185d\" stroke-width=\"1.4\"/>\n<circle cx=\"454\" cy=\"212\" r=\"3.2\" fill=\"#ffffff\" stroke=\"#be185d\" stroke-width=\"1.6\"/>\n<text x=\"448\" y=\"215.6\" text-anchor=\"end\" font-size=\"10.2\" fill=\"#334155\">8</text>\n<text x=\"476\" y=\"215.6\" font-size=\"10.2\" font-weight=\"700\" fill=\"#be185d\">BIN2</text>\n</g>\n<g>\n<rect x=\"480\" y=\"96\" width=\"196\" height=\"73\" rx=\"7\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.4\"/>\n<path d=\"M487,96 h182 a7,7 0 0 1 7,7 v37 h-196 v-37 a7,7 0 0 1 7,-7 z\" fill=\"#eef2ff\" stroke=\"none\"/>\n<line x1=\"480\" y1=\"140\" x2=\"676\" y2=\"140\" stroke=\"#cbd5e1\" stroke-width=\"1\"/>\n<text x=\"489\" y=\"113\" font-size=\"13\" font-weight=\"800\" fill=\"#1e1b4b\">J2</text>\n<text x=\"668\" y=\"113\" text-anchor=\"end\" font-size=\"11\" font-weight=\"700\" fill=\"#3730a3\">2P 2.54 / 接线端子</text>\n<text x=\"489\" y=\"131\" font-size=\"10.5\" fill=\"#475569\">电机 A 输出 · KF301-2P</text>\n<line x1=\"462\" y1=\"155\" x2=\"480\" y2=\"155\" stroke=\"#a16207\" stroke-width=\"1.4\"/>\n<circle cx=\"480\" cy=\"155\" r=\"3.2\" fill=\"#ffffff\" stroke=\"#a16207\" stroke-width=\"1.6\"/>\n<text x=\"486\" y=\"158.6\" font-size=\"10.2\" fill=\"#334155\">1</text>\n<text x=\"458\" y=\"158.6\" text-anchor=\"end\" font-size=\"10.2\" font-weight=\"700\" fill=\"#a16207\">AO1</text>\n<line x1=\"676\" y1=\"155\" x2=\"694\" y2=\"155\" stroke=\"#4338ca\" stroke-width=\"1.4\"/>\n<circle cx=\"676\" cy=\"155\" r=\"3.2\" fill=\"#ffffff\" stroke=\"#4338ca\" stroke-width=\"1.6\"/>\n<text x=\"670\" y=\"158.6\" text-anchor=\"end\" font-size=\"10.2\" fill=\"#334155\">2</text>\n<text x=\"698\" y=\"158.6\" font-size=\"10.2\" font-weight=\"700\" fill=\"#4338ca\">AO2</text>\n</g>\n<g>\n<rect x=\"702\" y=\"96\" width=\"196\" height=\"73\" rx=\"7\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.4\"/>\n<path d=\"M709,96 h182 a7,7 0 0 1 7,7 v37 h-196 v-37 a7,7 0 0 1 7,-7 z\" fill=\"#eef2ff\" stroke=\"none\"/>\n<line x1=\"702\" y1=\"140\" x2=\"898\" y2=\"140\" stroke=\"#cbd5e1\" stroke-width=\"1\"/>\n<text x=\"711\" y=\"113\" font-size=\"13\" font-weight=\"800\" fill=\"#1e1b4b\">J3</text>\n<text x=\"890\" y=\"113\" text-anchor=\"end\" font-size=\"11\" font-weight=\"700\" fill=\"#3730a3\">2P 2.54 / 接线端子</text>\n<text x=\"711\" y=\"131\" font-size=\"10.5\" fill=\"#475569\">电机 B 输出 · KF301-2P</text>\n<line x1=\"684\" y1=\"155\" x2=\"702\" y2=\"155\" stroke=\"#047857\" stroke-width=\"1.4\"/>\n<circle cx=\"702\" cy=\"155\" r=\"3.2\" fill=\"#ffffff\" stroke=\"#047857\" stroke-width=\"1.6\"/>\n<text x=\"708\" y=\"158.6\" font-size=\"10.2\" fill=\"#334155\">1</text>\n<text x=\"680\" y=\"158.6\" text-anchor=\"end\" font-size=\"10.2\" font-weight=\"700\" fill=\"#047857\">BO1</text>\n<line x1=\"898\" y1=\"155\" x2=\"916\" y2=\"155\" stroke=\"#9f1239\" stroke-width=\"1.4\"/>\n<circle cx=\"898\" cy=\"155\" r=\"3.2\" fill=\"#ffffff\" stroke=\"#9f1239\" stroke-width=\"1.6\"/>\n<text x=\"892\" y=\"158.6\" text-anchor=\"end\" font-size=\"10.2\" fill=\"#334155\">2</text>\n<text x=\"920\" y=\"158.6\" font-size=\"10.2\" font-weight=\"700\" fill=\"#9f1239\">BO2</text>\n</g>\n<g>\n<rect x=\"924\" y=\"96\" width=\"196\" height=\"73\" rx=\"7\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.4\"/>\n<path d=\"M931,96 h182 a7,7 0 0 1 7,7 v37 h-196 v-37 a7,7 0 0 1 7,-7 z\" fill=\"#eef2ff\" stroke=\"none\"/>\n<line x1=\"924\" y1=\"140\" x2=\"1120\" y2=\"140\" stroke=\"#cbd5e1\" stroke-width=\"1\"/>\n<text x=\"933\" y=\"113\" font-size=\"13\" font-weight=\"800\" fill=\"#1e1b4b\">J4</text>\n<text x=\"1112\" y=\"113\" text-anchor=\"end\" font-size=\"11\" font-weight=\"700\" fill=\"#3730a3\">2P 5.08 (VM/GND)</text>\n<text x=\"933\" y=\"131\" font-size=\"10.5\" fill=\"#475569\">电机电源输入 · KF301-2P</text>\n<line x1=\"906\" y1=\"155\" x2=\"924\" y2=\"155\" stroke=\"#dc2626\" stroke-width=\"1.4\"/>\n<circle cx=\"924\" cy=\"155\" r=\"3.2\" fill=\"#ffffff\" stroke=\"#dc2626\" stroke-width=\"1.6\"/>\n<text x=\"930\" y=\"158.6\" font-size=\"10.2\" fill=\"#334155\">1</text>\n<text x=\"902\" y=\"158.6\" text-anchor=\"end\" font-size=\"10.2\" font-weight=\"700\" fill=\"#dc2626\">VM</text>\n<line x1=\"1120\" y1=\"155\" x2=\"1138\" y2=\"155\" stroke=\"#475569\" stroke-width=\"1.4\"/>\n<circle cx=\"1120\" cy=\"155\" r=\"3.2\" fill=\"#ffffff\" stroke=\"#475569\" stroke-width=\"1.6\"/>\n<text x=\"1114\" y=\"158.6\" text-anchor=\"end\" font-size=\"10.2\" fill=\"#334155\">2</text>\n<text x=\"1142\" y=\"158.6\" font-size=\"10.2\" font-weight=\"700\" fill=\"#475569\">GND</text>\n</g>\n<g>\n<rect x=\"1146\" y=\"96\" width=\"196\" height=\"73\" rx=\"7\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.4\"/>\n<path d=\"M1153,96 h182 a7,7 0 0 1 7,7 v37 h-196 v-37 a7,7 0 0 1 7,-7 z\" fill=\"#eef2ff\" stroke=\"none\"/>\n<line x1=\"1146\" y1=\"140\" x2=\"1342\" y2=\"140\" stroke=\"#cbd5e1\" stroke-width=\"1\"/>\n<text x=\"1155\" y=\"113\" font-size=\"13\" font-weight=\"800\" fill=\"#1e1b4b\">C1</text>\n<text x=\"1334\" y=\"113\" text-anchor=\"end\" font-size=\"11\" font-weight=\"700\" fill=\"#3730a3\">10uF/25V</text>\n<text x=\"1155\" y=\"131\" font-size=\"10.5\" fill=\"#475569\">电机滤波电容 · 0805</text>\n<line x1=\"1128\" y1=\"155\" x2=\"1146\" y2=\"155\" stroke=\"#dc2626\" stroke-width=\"1.4\"/>\n<circle cx=\"1146\" cy=\"155\" r=\"3.2\" fill=\"#ffffff\" stroke=\"#dc2626\" stroke-width=\"1.6\"/>\n<text x=\"1152\" y=\"158.6\" font-size=\"10.2\" fill=\"#334155\">1</text>\n<text x=\"1124\" y=\"158.6\" text-anchor=\"end\" font-size=\"10.2\" font-weight=\"700\" fill=\"#dc2626\">VM</text>\n<line x1=\"1342\" y1=\"155\" x2=\"1360\" y2=\"155\" stroke=\"#475569\" stroke-width=\"1.4\"/>\n<circle cx=\"1342\" cy=\"155\" r=\"3.2\" fill=\"#ffffff\" stroke=\"#475569\" stroke-width=\"1.6\"/>\n<text x=\"1336\" y=\"158.6\" text-anchor=\"end\" font-size=\"10.2\" fill=\"#334155\">2</text>\n<text x=\"1364\" y=\"158.6\" font-size=\"10.2\" font-weight=\"700\" fill=\"#475569\">GND</text>\n</g>\n<g>\n<rect x=\"36\" y=\"305\" width=\"196\" height=\"73\" rx=\"7\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.4\"/>\n<path d=\"M43,305 h182 a7,7 0 0 1 7,7 v37 h-196 v-37 a7,7 0 0 1 7,-7 z\" fill=\"#eef2ff\" stroke=\"none\"/>\n<line x1=\"36\" y1=\"349\" x2=\"232\" y2=\"349\" stroke=\"#cbd5e1\" stroke-width=\"1\"/>\n<text x=\"45\" y=\"322\" font-size=\"13\" font-weight=\"800\" fill=\"#1e1b4b\">C2</text>\n<text x=\"224\" y=\"322\" text-anchor=\"end\" font-size=\"11\" font-weight=\"700\" fill=\"#3730a3\">0.1uF</text>\n<text x=\"45\" y=\"340\" font-size=\"10.5\" fill=\"#475569\">电机滤波电容 · 0805</text>\n<line x1=\"18\" y1=\"364\" x2=\"36\" y2=\"364\" stroke=\"#dc2626\" stroke-width=\"1.4\"/>\n<circle cx=\"36\" cy=\"364\" r=\"3.2\" fill=\"#ffffff\" stroke=\"#dc2626\" stroke-width=\"1.6\"/>\n<text x=\"42\" y=\"367.6\" font-size=\"10.2\" fill=\"#334155\">1</text>\n<text x=\"14\" y=\"367.6\" text-anchor=\"end\" font-size=\"10.2\" font-weight=\"700\" fill=\"#dc2626\">VM</text>\n<line x1=\"232\" y1=\"364\" x2=\"250\" y2=\"364\" stroke=\"#475569\" stroke-width=\"1.4\"/>\n<circle cx=\"232\" cy=\"364\" r=\"3.2\" fill=\"#ffffff\" stroke=\"#475569\" stroke-width=\"1.6\"/>\n<text x=\"226\" y=\"367.6\" text-anchor=\"end\" font-size=\"10.2\" fill=\"#334155\">2</text>\n<text x=\"254\" y=\"367.6\" font-size=\"10.2\" font-weight=\"700\" fill=\"#475569\">GND</text>\n</g>\n<g>\n<rect x=\"258\" y=\"305\" width=\"196\" height=\"73\" rx=\"7\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.4\"/>\n<path d=\"M265,305 h182 a7,7 0 0 1 7,7 v37 h-196 v-37 a7,7 0 0 1 7,-7 z\" fill=\"#eef2ff\" stroke=\"none\"/>\n<line x1=\"258\" y1=\"349\" x2=\"454\" y2=\"349\" stroke=\"#cbd5e1\" stroke-width=\"1\"/>\n<text x=\"267\" y=\"322\" font-size=\"13\" font-weight=\"800\" fill=\"#1e1b4b\">C3</text>\n<text x=\"446\" y=\"322\" text-anchor=\"end\" font-size=\"11\" font-weight=\"700\" fill=\"#3730a3\">10uF/16V</text>\n<text x=\"267\" y=\"340\" font-size=\"10.5\" fill=\"#475569\">逻辑滤波电容 · 0805</text>\n<line x1=\"240\" y1=\"364\" x2=\"258\" y2=\"364\" stroke=\"#dc2626\" stroke-width=\"1.4\"/>\n<circle cx=\"258\" cy=\"364\" r=\"3.2\" fill=\"#ffffff\" stroke=\"#dc2626\" stroke-width=\"1.6\"/>\n<text x=\"264\" y=\"367.6\" font-size=\"10.2\" fill=\"#334155\">1</text>\n<text x=\"236\" y=\"367.6\" text-anchor=\"end\" font-size=\"10.2\" font-weight=\"700\" fill=\"#dc2626\">VCC</text>\n<line x1=\"454\" y1=\"364\" x2=\"472\" y2=\"364\" stroke=\"#475569\" stroke-width=\"1.4\"/>\n<circle cx=\"454\" cy=\"364\" r=\"3.2\" fill=\"#ffffff\" stroke=\"#475569\" stroke-width=\"1.6\"/>\n<text x=\"448\" y=\"367.6\" text-anchor=\"end\" font-size=\"10.2\" fill=\"#334155\">2</text>\n<text x=\"476\" y=\"367.6\" font-size=\"10.2\" font-weight=\"700\" fill=\"#475569\">GND</text>\n</g>\n<g>\n<rect x=\"480\" y=\"305\" width=\"196\" height=\"73\" rx=\"7\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.4\"/>\n<path d=\"M487,305 h182 a7,7 0 0 1 7,7 v37 h-196 v-37 a7,7 0 0 1 7,-7 z\" fill=\"#eef2ff\" stroke=\"none\"/>\n<line x1=\"480\" y1=\"349\" x2=\"676\" y2=\"349\" stroke=\"#cbd5e1\" stroke-width=\"1\"/>\n<text x=\"489\" y=\"322\" font-size=\"13\" font-weight=\"800\" fill=\"#1e1b4b\">C4</text>\n<text x=\"668\" y=\"322\" text-anchor=\"end\" font-size=\"11\" font-weight=\"700\" fill=\"#3730a3\">0.1uF</text>\n<text x=\"489\" y=\"340\" font-size=\"10.5\" fill=\"#475569\">逻辑滤波电容 · 0805</text>\n<line x1=\"462\" y1=\"364\" x2=\"480\" y2=\"364\" stroke=\"#dc2626\" stroke-width=\"1.4\"/>\n<circle cx=\"480\" cy=\"364\" r=\"3.2\" fill=\"#ffffff\" stroke=\"#dc2626\" stroke-width=\"1.6\"/>\n<text x=\"486\" y=\"367.6\" font-size=\"10.2\" fill=\"#334155\">1</text>\n<text x=\"458\" y=\"367.6\" text-anchor=\"end\" font-size=\"10.2\" font-weight=\"700\" fill=\"#dc2626\">VCC</text>\n<line x1=\"676\" y1=\"364\" x2=\"694\" y2=\"364\" stroke=\"#475569\" stroke-width=\"1.4\"/>\n<circle cx=\"676\" cy=\"364\" r=\"3.2\" fill=\"#ffffff\" stroke=\"#475569\" stroke-width=\"1.6\"/>\n<text x=\"670\" y=\"367.6\" text-anchor=\"end\" font-size=\"10.2\" fill=\"#334155\">2</text>\n<text x=\"698\" y=\"367.6\" font-size=\"10.2\" font-weight=\"700\" fill=\"#475569\">GND</text>\n</g>\n<rect x=\"1014\" y=\"392\" width=\"430\" height=\"84\" rx=\"6\" fill=\"#f8fafc\" stroke=\"#94a3b8\"/>\n<line x1=\"1014\" y1=\"418\" x2=\"1444\" y2=\"418\" stroke=\"#94a3b8\"/>\n<line x1=\"1014\" y1=\"447\" x2=\"1444\" y2=\"447\" stroke=\"#94a3b8\"/>\n<line x1=\"1224\" y1=\"418\" x2=\"1224\" y2=\"476\" stroke=\"#94a3b8\"/>\n<text x=\"1024\" y=\"410\" font-size=\"12\" font-weight=\"800\" fill=\"#0f172a\">TB6612 双路直流电机驱动板 原理图</text>\n<text x=\"1024\" y=\"438\" font-size=\"11\" fill=\"#334155\">图号：motor-driver-tb6612</text>\n<text x=\"1024\" y=\"466\" font-size=\"11\" fill=\"#334155\">元件 9 · 网络 14</text>\n<text x=\"1234\" y=\"438\" font-size=\"11\" fill=\"#334155\">层数：2 层 / 板厚 1.6mm</text>\n<text x=\"1234\" y=\"466\" font-size=\"11\" fill=\"#334155\">电路板小助手自动生成（初稿，请核对）</text>\n<text x=\"36\" y=\"468\" font-size=\"11.5\" fill=\"#64748b\">提示：这是按模板自动生成的原理图初稿，正式投板前请在 EDA 里逐脚核对，并补全封装与 ERC。</text>\n</svg>",
+  "width": 1480,
+  "height": 510,
+  "parts": [
+   {
+    "ref": "U1",
+    "name": "电机驱动芯片",
+    "value": "TB6612FNG",
+    "package": "SSOP-24",
+    "lcsc": "",
+    "note": "",
+    "pins": [
+     {
+      "pin": "VM",
+      "net": "VM"
+     },
+     {
+      "pin": "VCC",
+      "net": "VCC"
+     },
+     {
+      "pin": "GND",
+      "net": "GND"
+     },
+     {
+      "pin": "PWMA",
+      "net": "PWMA"
+     },
+     {
+      "pin": "AIN1",
+      "net": "AIN1"
+     },
+     {
+      "pin": "AIN2",
+      "net": "AIN2"
+     },
+     {
+      "pin": "PWMB",
+      "net": "PWMB"
+     },
+     {
+      "pin": "BIN1",
+      "net": "BIN1"
+     },
+     {
+      "pin": "BIN2",
+      "net": "BIN2"
+     },
+     {
+      "pin": "STBY",
+      "net": "STBY"
+     },
+     {
+      "pin": "AO1",
+      "net": "AO1"
+     },
+     {
+      "pin": "AO2",
+      "net": "AO2"
+     },
+     {
+      "pin": "BO1",
+      "net": "BO1"
+     },
+     {
+      "pin": "BO2",
+      "net": "BO2"
+     }
+    ]
+   },
+   {
+    "ref": "J1",
+    "name": "逻辑排针",
+    "value": "9P 2.54",
+    "package": "H9-2.54",
+    "lcsc": "",
+    "note": "VCC/GND/PWMA/AIN1/AIN2/PWMB/BIN1/BIN2/STBY",
+    "pins": [
+     {
+      "pin": "1",
+      "net": "VCC"
+     },
+     {
+      "pin": "2",
+      "net": "GND"
+     },
+     {
+      "pin": "3",
+      "net": "PWMA"
+     },
+     {
+      "pin": "4",
+      "net": "AIN1"
+     },
+     {
+      "pin": "5",
+      "net": "AIN2"
+     },
+     {
+      "pin": "6",
+      "net": "PWMB"
+     },
+     {
+      "pin": "7",
+      "net": "BIN1"
+     },
+     {
+      "pin": "8",
+      "net": "BIN2"
+     },
+     {
+      "pin": "9",
+      "net": "STBY"
+     }
+    ]
+   },
+   {
+    "ref": "J2",
+    "name": "电机 A 输出",
+    "value": "2P 2.54 / 接线端子",
+    "package": "KF301-2P",
+    "lcsc": "",
+    "note": "",
+    "pins": [
+     {
+      "pin": "1",
+      "net": "AO1"
+     },
+     {
+      "pin": "2",
+      "net": "AO2"
+     }
+    ]
+   },
+   {
+    "ref": "J3",
+    "name": "电机 B 输出",
+    "value": "2P 2.54 / 接线端子",
+    "package": "KF301-2P",
+    "lcsc": "",
+    "note": "",
+    "pins": [
+     {
+      "pin": "1",
+      "net": "BO1"
+     },
+     {
+      "pin": "2",
+      "net": "BO2"
+     }
+    ]
+   },
+   {
+    "ref": "J4",
+    "name": "电机电源输入",
+    "value": "2P 5.08 (VM/GND)",
+    "package": "KF301-2P",
+    "lcsc": "",
+    "note": "",
+    "pins": [
+     {
+      "pin": "1",
+      "net": "VM"
+     },
+     {
+      "pin": "2",
+      "net": "GND"
+     }
+    ]
+   },
+   {
+    "ref": "C1",
+    "name": "电机滤波电容",
+    "value": "10uF/25V",
+    "package": "0805",
+    "lcsc": "",
+    "note": "",
+    "pins": [
+     {
+      "pin": "1",
+      "net": "VM"
+     },
+     {
+      "pin": "2",
+      "net": "GND"
+     }
+    ]
+   },
+   {
+    "ref": "C2",
+    "name": "电机滤波电容",
+    "value": "0.1uF",
+    "package": "0805",
+    "lcsc": "",
+    "note": "",
+    "pins": [
+     {
+      "pin": "1",
+      "net": "VM"
+     },
+     {
+      "pin": "2",
+      "net": "GND"
+     }
+    ]
+   },
+   {
+    "ref": "C3",
+    "name": "逻辑滤波电容",
+    "value": "10uF/16V",
+    "package": "0805",
+    "lcsc": "",
+    "note": "",
+    "pins": [
+     {
+      "pin": "1",
+      "net": "VCC"
+     },
+     {
+      "pin": "2",
+      "net": "GND"
+     }
+    ]
+   },
+   {
+    "ref": "C4",
+    "name": "逻辑滤波电容",
+    "value": "0.1uF",
+    "package": "0805",
+    "lcsc": "",
+    "note": "",
+    "pins": [
+     {
+      "pin": "1",
+      "net": "VCC"
+     },
+     {
+      "pin": "2",
+      "net": "GND"
+     }
+    ]
+   }
+  ],
+  "nets": [
+   {
+    "name": "VM",
+    "pins": [
+     "J4.1",
+     "C1.1",
+     "C2.1",
+     "U1.VM"
+    ],
+    "count": 4
+   },
+   {
+    "name": "VCC",
+    "pins": [
+     "J1.1",
+     "C3.1",
+     "C4.1",
+     "U1.VCC"
+    ],
+    "count": 4
+   },
+   {
+    "name": "GND",
+    "pins": [
+     "J4.2",
+     "C1.2",
+     "C2.2",
+     "C3.2",
+     "C4.2",
+     "U1.GND",
+     "J1.2"
+    ],
+    "count": 7
+   },
+   {
+    "name": "PWMA",
+    "pins": [
+     "J1.3",
+     "U1.PWMA"
+    ],
+    "count": 2
+   },
+   {
+    "name": "AIN1",
+    "pins": [
+     "J1.4",
+     "U1.AIN1"
+    ],
+    "count": 2
+   },
+   {
+    "name": "AIN2",
+    "pins": [
+     "J1.5",
+     "U1.AIN2"
+    ],
+    "count": 2
+   },
+   {
+    "name": "PWMB",
+    "pins": [
+     "J1.6",
+     "U1.PWMB"
+    ],
+    "count": 2
+   },
+   {
+    "name": "BIN1",
+    "pins": [
+     "J1.7",
+     "U1.BIN1"
+    ],
+    "count": 2
+   },
+   {
+    "name": "BIN2",
+    "pins": [
+     "J1.8",
+     "U1.BIN2"
+    ],
+    "count": 2
+   },
+   {
+    "name": "STBY",
+    "pins": [
+     "J1.9",
+     "U1.STBY"
+    ],
+    "count": 2
+   },
+   {
+    "name": "AO1",
+    "pins": [
+     "U1.AO1",
+     "J2.1"
+    ],
+    "count": 2
+   },
+   {
+    "name": "AO2",
+    "pins": [
+     "U1.AO2",
+     "J2.2"
+    ],
+    "count": 2
+   },
+   {
+    "name": "BO1",
+    "pins": [
+     "U1.BO1",
+     "J3.1"
+    ],
+    "count": 2
+   },
+   {
+    "name": "BO2",
+    "pins": [
+     "U1.BO2",
+     "J3.2"
+    ],
+    "count": 2
+   }
+  ],
+  "bom": [
+   {
+    "value": "0.1uF",
+    "name": "电机滤波电容",
+    "package": "0805",
+    "qty": 2,
+    "refs": [
+     "C2",
+     "C4"
+    ],
+    "lcsc": "",
+    "note": ""
+   },
+   {
+    "value": "2P 2.54 / 接线端子",
+    "name": "电机 A 输出",
+    "package": "KF301-2P",
+    "qty": 2,
+    "refs": [
+     "J2",
+     "J3"
+    ],
+    "lcsc": "",
+    "note": ""
+   },
+   {
+    "value": "10uF/16V",
+    "name": "逻辑滤波电容",
+    "package": "0805",
+    "qty": 1,
+    "refs": [
+     "C3"
+    ],
+    "lcsc": "",
+    "note": ""
+   },
+   {
+    "value": "10uF/25V",
+    "name": "电机滤波电容",
+    "package": "0805",
+    "qty": 1,
+    "refs": [
+     "C1"
+    ],
+    "lcsc": "",
+    "note": ""
+   },
+   {
+    "value": "2P 5.08 (VM/GND)",
+    "name": "电机电源输入",
+    "package": "KF301-2P",
+    "qty": 1,
+    "refs": [
+     "J4"
+    ],
+    "lcsc": "",
+    "note": ""
+   },
+   {
+    "value": "9P 2.54",
+    "name": "逻辑排针",
+    "package": "H9-2.54",
+    "qty": 1,
+    "refs": [
+     "J1"
+    ],
+    "lcsc": "",
+    "note": "VCC/GND/PWMA/AIN1/AIN2/PWMB/BIN1/BIN2/STBY"
+   },
+   {
+    "value": "TB6612FNG",
+    "name": "电机驱动芯片",
+    "package": "SSOP-24",
+    "qty": 1,
+    "refs": [
+     "U1"
+    ],
+    "lcsc": "",
+    "note": ""
+   }
+  ],
+  "blocks": [
+   {
+    "title": "逻辑侧",
+    "desc": "VCC 3.3V 与 STBY 使能；9P 排针接单片机",
+    "refs": [
+     "J1",
+     "C3",
+     "C4"
+    ]
+   },
+   {
+    "title": "电机侧",
+    "desc": "VM 接电机电源，输入 10uF+0.1uF；两路输出 J2/J3",
+    "refs": [
+     "J4",
+     "C1",
+     "C2",
+     "J2",
+     "J3"
+    ]
+   }
+  ],
+  "steps": [
+   "逻辑排针和电机端子分列板子两侧",
+   "VM 输入电容紧贴芯片",
+   "电机输出铜皮加宽"
+  ],
+  "pitfalls": [
+   "VM 绝对不能超过 13.5V",
+   "STBY 不拉高芯片不出力",
+   "电机电源和逻辑电源要共地"
+  ],
+  "notes": "智能小车、风扇、水泵控制都靠它，学一次就能驱动各种小电机。",
+  "warnings": [],
+  "stats": {
+   "parts": 9,
+   "nets": 14,
+   "pins": 37
+  }
+ }
+}

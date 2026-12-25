@@ -1,0 +1,976 @@
+{
+ "ok": true,
+ "template": {
+  "schema": "pcb-board-template/v1",
+  "id": "rs485-can-node",
+  "name": "RS485 + CAN 通信节点板",
+  "category": "接口",
+  "level": "进阶",
+  "tagline": "MAX3485 + TJA1050 + 120Ω 终端电阻 + TVS 防护",
+  "why": "工业控制、机器人总线、比赛通信都用得到，搞懂它就不怕“通信不稳”。",
+  "chips": [
+   "MAX3485",
+   "TJA1050"
+  ],
+  "board": {
+   "size_mm": [
+    50,
+    35
+   ],
+   "layers": 2,
+   "thickness_mm": 1.6,
+   "copper_oz": 1,
+   "min_trace_mm": 0.254,
+   "min_space_mm": 0.254,
+   "min_hole_mm": 0.3,
+   "power": "3.3V 逻辑供电",
+   "signal_class": "low",
+   "signal_note": "485/CAN 速率 ~1Mbps 以下，注意差分对和防护",
+   "size_note": "50×35mm"
+  },
+  "packs": [
+   "hc-sch-baseline",
+   "hc-power-entry",
+   "hc-emc-kicad-happy"
+  ],
+  "requirements": [
+   "REQ-CAN-RS485",
+   "REQ-INDUSTRIAL",
+   "REQ-DEBUG",
+   "REQ-HANDSOLDER"
+  ],
+  "parts": [
+   {
+    "ref": "U1",
+    "name": "RS485 收发器",
+    "value": "MAX3485",
+    "package": "SOP-8",
+    "lcsc": "",
+    "note": ""
+   },
+   {
+    "ref": "U2",
+    "name": "CAN 收发器",
+    "value": "TJA1050",
+    "package": "SOP-8",
+    "lcsc": "",
+    "note": ""
+   },
+   {
+    "ref": "R1",
+    "name": "终端电阻",
+    "value": "120Ω",
+    "package": "0805",
+    "lcsc": "",
+    "note": ""
+   },
+   {
+    "ref": "R2",
+    "name": "终端电阻",
+    "value": "120Ω",
+    "package": "0805",
+    "lcsc": "",
+    "note": ""
+   },
+   {
+    "ref": "D1",
+    "name": "CAN 防护",
+    "value": "PESD1CAN",
+    "package": "SOT-23",
+    "lcsc": "",
+    "note": ""
+   },
+   {
+    "ref": "D2",
+    "name": "485 防护",
+    "value": "SM712",
+    "package": "SOT-23",
+    "lcsc": "",
+    "note": ""
+   },
+   {
+    "ref": "C1",
+    "name": "去耦电容",
+    "value": "0.1uF",
+    "package": "0805",
+    "lcsc": "",
+    "note": ""
+   },
+   {
+    "ref": "C2",
+    "name": "去耦电容",
+    "value": "0.1uF",
+    "package": "0805",
+    "lcsc": "",
+    "note": ""
+   },
+   {
+    "ref": "C3",
+    "name": "去耦电容",
+    "value": "0.1uF",
+    "package": "0805",
+    "lcsc": "",
+    "note": ""
+   },
+   {
+    "ref": "C4",
+    "name": "去耦电容",
+    "value": "0.1uF",
+    "package": "0805",
+    "lcsc": "",
+    "note": ""
+   },
+   {
+    "ref": "C5",
+    "name": "储能电容",
+    "value": "10uF/16V",
+    "package": "0805",
+    "lcsc": "",
+    "note": ""
+   },
+   {
+    "ref": "J1",
+    "name": "逻辑排针",
+    "value": "8P 2.54",
+    "package": "H8-2.54",
+    "lcsc": "",
+    "note": ""
+   },
+   {
+    "ref": "J2",
+    "name": "RS485 端子",
+    "value": "2P 5.08 (A/B)",
+    "package": "KF301-2P",
+    "lcsc": "",
+    "note": ""
+   },
+   {
+    "ref": "J3",
+    "name": "CAN 端子",
+    "value": "2P 5.08 (CANH/CANL)",
+    "package": "KF301-2P",
+    "lcsc": "",
+    "note": ""
+   }
+  ],
+  "nets": [
+   {
+    "name": "3V3",
+    "pins": [
+     "J1.1",
+     "J1.8",
+     "U1.VCC",
+     "U2.VCC",
+     "C1.1",
+     "C2.1",
+     "C3.1",
+     "C4.1",
+     "C5.1"
+    ]
+   },
+   {
+    "name": "GND",
+    "pins": [
+     "J1.2",
+     "U1.GND",
+     "U2.GND",
+     "U2.S",
+     "C1.2",
+     "C2.2",
+     "C3.2",
+     "C4.2",
+     "C5.2",
+     "D1.3",
+     "D2.3"
+    ]
+   },
+   {
+    "name": "UART_TX",
+    "pins": [
+     "J1.3",
+     "U1.DI"
+    ]
+   },
+   {
+    "name": "UART_RX",
+    "pins": [
+     "J1.4",
+     "U1.RO"
+    ]
+   },
+   {
+    "name": "RS485_DE",
+    "pins": [
+     "J1.5",
+     "U1.DE",
+     "U1.RE"
+    ]
+   },
+   {
+    "name": "CAN_TX",
+    "pins": [
+     "J1.6",
+     "U2.TXD"
+    ]
+   },
+   {
+    "name": "CAN_RX",
+    "pins": [
+     "J1.7",
+     "U2.RXD"
+    ]
+   },
+   {
+    "name": "RS485_A",
+    "pins": [
+     "U1.A",
+     "R1.1",
+     "D2.1",
+     "J2.1"
+    ]
+   },
+   {
+    "name": "RS485_B",
+    "pins": [
+     "U1.B",
+     "R1.2",
+     "D2.2",
+     "J2.2"
+    ]
+   },
+   {
+    "name": "CANH",
+    "pins": [
+     "U2.CANH",
+     "R2.1",
+     "D1.1",
+     "J3.1"
+    ]
+   },
+   {
+    "name": "CANL",
+    "pins": [
+     "U2.CANL",
+     "R2.2",
+     "D1.2",
+     "J3.2"
+    ]
+   }
+  ],
+  "blocks": [
+   {
+    "title": "逻辑口",
+    "desc": "8P 排针：3V3/GND/TX/RX/DE/CAN_TX/CAN_RX/3V3",
+    "refs": [
+     "J1"
+    ]
+   },
+   {
+    "title": "RS485",
+    "desc": "MAX3485 + 120Ω + SM712，A/B 出差分线到端子",
+    "refs": [
+     "U1",
+     "R1",
+     "D2",
+     "J2"
+    ]
+   },
+   {
+    "title": "CAN",
+    "desc": "TJA1050 + 120Ω + PESD1CAN，S 脚接地表示高速模式",
+    "refs": [
+     "U2",
+     "R2",
+     "D1",
+     "J3"
+    ]
+   }
+  ],
+  "steps": [
+   "逻辑排针一侧，总线端子另一侧板边",
+   "差分线 A/B、CANH/CANL 等长并排走，TVS 靠端子",
+   "120Ω 终端电阻放在靠近端子的位置"
+  ],
+  "pitfalls": [
+   "总线两端各 120Ω，中间节点不要焊",
+   "A/B 接反通信不上",
+   "485 的 RE 和 DE 通常并在一起控制"
+  ],
+  "tags": [
+   "RS485",
+   "CAN",
+   "工业",
+   "总线"
+  ]
+ },
+ "card": {
+  "id": "rs485-can-node",
+  "name": "RS485 + CAN 通信节点板",
+  "category": "接口",
+  "level": "进阶",
+  "tagline": "MAX3485 + TJA1050 + 120Ω 终端电阻 + TVS 防护",
+  "why": "工业控制、机器人总线、比赛通信都用得到，搞懂它就不怕“通信不稳”。",
+  "chips": [
+   "MAX3485",
+   "TJA1050"
+  ],
+  "tags": [
+   "RS485",
+   "CAN",
+   "工业",
+   "总线"
+  ],
+  "layers": 2,
+  "size_mm": [
+   50,
+   35
+  ],
+  "signal_class": "low",
+  "power": "3.3V 逻辑供电",
+  "part_count": 14,
+  "net_count": 11,
+  "packs": [
+   "hc-sch-baseline",
+   "hc-power-entry",
+   "hc-emc-kicad-happy"
+  ],
+  "requirements": [
+   "REQ-CAN-RS485",
+   "REQ-INDUSTRIAL",
+   "REQ-DEBUG",
+   "REQ-HANDSOLDER"
+  ]
+ },
+ "schematic": {
+  "ok": true,
+  "template_id": "rs485-can-node",
+  "title": "RS485 + CAN 通信节点板",
+  "addons": [],
+  "board": {
+   "size_mm": [
+    50,
+    35
+   ],
+   "layers": 2,
+   "thickness_mm": 1.6,
+   "copper_oz": 1,
+   "min_trace_mm": 0.254,
+   "min_space_mm": 0.254,
+   "min_hole_mm": 0.3,
+   "power": "3.3V 逻辑供电",
+   "signal_class": "low",
+   "signal_note": "485/CAN 速率 ~1Mbps 以下，注意差分对和防护",
+   "size_note": "50×35mm"
+  },
+  "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1480 548\" width=\"1480\" height=\"548\" font-family=\"-apple-system,PingFang SC,Microsoft YaHei,Segoe UI,sans-serif\" role=\"img\" aria-label=\"RS485 + CAN 通信节点板 原理图\">\n<rect x=\"0\" y=\"0\" width=\"1480\" height=\"548\" fill=\"#ffffff\"/>\n<rect x=\"12\" y=\"12\" width=\"1456\" height=\"524\" rx=\"10\" fill=\"none\" stroke=\"#cbd5e1\" stroke-width=\"1.2\"/>\n<text x=\"36\" y=\"46\" font-size=\"22\" font-weight=\"800\" fill=\"#0f172a\">RS485 + CAN 通信节点板 · 原理图</text>\n<text x=\"36\" y=\"68\" font-size=\"12.5\" fill=\"#64748b\">2 层板 · 50×35 mm · 3.3V 逻辑供电 · 共 14 个元件 / 11 个网络</text>\n<text x=\"1444\" y=\"46\" text-anchor=\"end\" font-size=\"12\" fill=\"#64748b\">网络标签式原理图：同名网络即相连 · 同色同名为一根线</text>\n<line x1=\"36\" y1=\"82\" x2=\"1444\" y2=\"82\" stroke=\"#e2e8f0\" stroke-width=\"1\"/>\n<text x=\"36\" y=\"86\" font-size=\"0\" fill=\"none\">.</text>\n<g>\n<rect x=\"36\" y=\"96\" width=\"196\" height=\"130\" rx=\"7\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.4\"/>\n<path d=\"M43,96 h182 a7,7 0 0 1 7,7 v37 h-196 v-37 a7,7 0 0 1 7,-7 z\" fill=\"#eef2ff\" stroke=\"none\"/>\n<line x1=\"36\" y1=\"140\" x2=\"232\" y2=\"140\" stroke=\"#cbd5e1\" stroke-width=\"1\"/>\n<text x=\"45\" y=\"113\" font-size=\"13\" font-weight=\"800\" fill=\"#1e1b4b\">U1</text>\n<text x=\"224\" y=\"113\" text-anchor=\"end\" font-size=\"11\" font-weight=\"700\" fill=\"#3730a3\">MAX3485</text>\n<text x=\"45\" y=\"131\" font-size=\"10.5\" fill=\"#475569\">RS485 收发器 · SOP-8</text>\n<line x1=\"18\" y1=\"155\" x2=\"36\" y2=\"155\" stroke=\"#dc2626\" stroke-width=\"1.4\"/>\n<circle cx=\"36\" cy=\"155\" r=\"3.2\" fill=\"#ffffff\" stroke=\"#dc2626\" stroke-width=\"1.6\"/>\n<text x=\"42\" y=\"158.6\" font-size=\"10.2\" fill=\"#334155\">VCC</text>\n<text x=\"14\" y=\"158.6\" text-anchor=\"end\" font-size=\"10.2\" font-weight=\"700\" fill=\"#dc2626\">3V3</text>\n<line x1=\"18\" y1=\"174\" x2=\"36\" y2=\"174\" stroke=\"#4f46e5\" stroke-width=\"1.4\"/>\n<circle cx=\"36\" cy=\"174\" r=\"3.2\" fill=\"#ffffff\" stroke=\"#4f46e5\" stroke-width=\"1.6\"/>\n<text x=\"42\" y=\"177.6\" font-size=\"10.2\" fill=\"#334155\">DI</text>\n<text x=\"14\" y=\"177.6\" text-anchor=\"end\" font-size=\"10.2\" font-weight=\"700\" fill=\"#4f46e5\">UART_TX</text>\n<line x1=\"18\" y1=\"193\" x2=\"36\" y2=\"193\" stroke=\"#7c3aed\" stroke-width=\"1.4\"/>\n<circle cx=\"36\" cy=\"193\" r=\"3.2\" fill=\"#ffffff\" stroke=\"#7c3aed\" stroke-width=\"1.6\"/>\n<text x=\"42\" y=\"196.6\" font-size=\"10.2\" fill=\"#334155\">DE</text>\n<text x=\"14\" y=\"196.6\" text-anchor=\"end\" font-size=\"10.2\" font-weight=\"700\" fill=\"#7c3aed\">RS485_DE</text>\n<line x1=\"18\" y1=\"212\" x2=\"36\" y2=\"212\" stroke=\"#be185d\" stroke-width=\"1.4\"/>\n<circle cx=\"36\" cy=\"212\" r=\"3.2\" fill=\"#ffffff\" stroke=\"#be185d\" stroke-width=\"1.6\"/>\n<text x=\"42\" y=\"215.6\" font-size=\"10.2\" fill=\"#334155\">A</text>\n<text x=\"14\" y=\"215.6\" text-anchor=\"end\" font-size=\"10.2\" font-weight=\"700\" fill=\"#be185d\">RS485_A</text>\n<line x1=\"232\" y1=\"155\" x2=\"250\" y2=\"155\" stroke=\"#475569\" stroke-width=\"1.4\"/>\n<circle cx=\"232\" cy=\"155\" r=\"3.2\" fill=\"#ffffff\" stroke=\"#475569\" stroke-width=\"1.6\"/>\n<text x=\"226\" y=\"158.6\" text-anchor=\"end\" font-size=\"10.2\" fill=\"#334155\">GND</text>\n<text x=\"254\" y=\"158.6\" font-size=\"10.2\" font-weight=\"700\" fill=\"#475569\">GND</text>\n<line x1=\"232\" y1=\"174\" x2=\"250\" y2=\"174\" stroke=\"#0891b2\" stroke-width=\"1.4\"/>\n<circle cx=\"232\" cy=\"174\" r=\"3.2\" fill=\"#ffffff\" stroke=\"#0891b2\" stroke-width=\"1.6\"/>\n<text x=\"226\" y=\"177.6\" text-anchor=\"end\" font-size=\"10.2\" fill=\"#334155\">RO</text>\n<text x=\"254\" y=\"177.6\" font-size=\"10.2\" font-weight=\"700\" fill=\"#0891b2\">UART_RX</text>\n<line x1=\"232\" y1=\"193\" x2=\"250\" y2=\"193\" stroke=\"#7c3aed\" stroke-width=\"1.4\"/>\n<circle cx=\"232\" cy=\"193\" r=\"3.2\" fill=\"#ffffff\" stroke=\"#7c3aed\" stroke-width=\"1.6\"/>\n<text x=\"226\" y=\"196.6\" text-anchor=\"end\" font-size=\"10.2\" fill=\"#334155\">RE</text>\n<text x=\"254\" y=\"196.6\" font-size=\"10.2\" font-weight=\"700\" fill=\"#7c3aed\">RS485_DE</text>\n<line x1=\"232\" y1=\"212\" x2=\"250\" y2=\"212\" stroke=\"#0e7490\" stroke-width=\"1.4\"/>\n<circle cx=\"232\" cy=\"212\" r=\"3.2\" fill=\"#ffffff\" stroke=\"#0e7490\" stroke-width=\"1.6\"/>\n<text x=\"226\" y=\"215.6\" text-anchor=\"end\" font-size=\"10.2\" fill=\"#334155\">B</text>\n<text x=\"254\" y=\"215.6\" font-size=\"10.2\" font-weight=\"700\" fill=\"#0e7490\">RS485_B</text>\n</g>\n<g>\n<rect x=\"258\" y=\"96\" width=\"196\" height=\"130\" rx=\"7\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.4\"/>\n<path d=\"M265,96 h182 a7,7 0 0 1 7,7 v37 h-196 v-37 a7,7 0 0 1 7,-7 z\" fill=\"#eef2ff\" stroke=\"none\"/>\n<line x1=\"258\" y1=\"140\" x2=\"454\" y2=\"140\" stroke=\"#cbd5e1\" stroke-width=\"1\"/>\n<text x=\"267\" y=\"113\" font-size=\"13\" font-weight=\"800\" fill=\"#1e1b4b\">U2</text>\n<text x=\"446\" y=\"113\" text-anchor=\"end\" font-size=\"11\" font-weight=\"700\" fill=\"#3730a3\">TJA1050</text>\n<text x=\"267\" y=\"131\" font-size=\"10.5\" fill=\"#475569\">CAN 收发器 · SOP-8</text>\n<line x1=\"240\" y1=\"155\" x2=\"258\" y2=\"155\" stroke=\"#dc2626\" stroke-width=\"1.4\"/>\n<circle cx=\"258\" cy=\"155\" r=\"3.2\" fill=\"#ffffff\" stroke=\"#dc2626\" stroke-width=\"1.6\"/>\n<text x=\"264\" y=\"158.6\" font-size=\"10.2\" fill=\"#334155\">VCC</text>\n<text x=\"236\" y=\"158.6\" text-anchor=\"end\" font-size=\"10.2\" font-weight=\"700\" fill=\"#dc2626\">3V3</text>\n<line x1=\"240\" y1=\"174\" x2=\"258\" y2=\"174\" stroke=\"#475569\" stroke-width=\"1.4\"/>\n<circle cx=\"258\" cy=\"174\" r=\"3.2\" fill=\"#ffffff\" stroke=\"#475569\" stroke-width=\"1.6\"/>\n<text x=\"264\" y=\"177.6\" font-size=\"10.2\" fill=\"#334155\">S</text>\n<text x=\"236\" y=\"177.6\" text-anchor=\"end\" font-size=\"10.2\" font-weight=\"700\" fill=\"#475569\">GND</text>\n<line x1=\"240\" y1=\"193\" x2=\"258\" y2=\"193\" stroke=\"#15803d\" stroke-width=\"1.4\"/>\n<circle cx=\"258\" cy=\"193\" r=\"3.2\" fill=\"#ffffff\" stroke=\"#15803d\" stroke-width=\"1.6\"/>\n<text x=\"264\" y=\"196.6\" font-size=\"10.2\" fill=\"#334155\">RXD</text>\n<text x=\"236\" y=\"196.6\" text-anchor=\"end\" font-size=\"10.2\" font-weight=\"700\" fill=\"#15803d\">CAN_RX</text>\n<line x1=\"240\" y1=\"212\" x2=\"258\" y2=\"212\" stroke=\"#4338ca\" stroke-width=\"1.4\"/>\n<circle cx=\"258\" cy=\"212\" r=\"3.2\" fill=\"#ffffff\" stroke=\"#4338ca\" stroke-width=\"1.6\"/>\n<text x=\"264\" y=\"215.6\" font-size=\"10.2\" fill=\"#334155\">CANL</text>\n<text x=\"236\" y=\"215.6\" text-anchor=\"end\" font-size=\"10.2\" font-weight=\"700\" fill=\"#4338ca\">CANL</text>\n<line x1=\"454\" y1=\"155\" x2=\"472\" y2=\"155\" stroke=\"#475569\" stroke-width=\"1.4\"/>\n<circle cx=\"454\" cy=\"155\" r=\"3.2\" fill=\"#ffffff\" stroke=\"#475569\" stroke-width=\"1.6\"/>\n<text x=\"448\" y=\"158.6\" text-anchor=\"end\" font-size=\"10.2\" fill=\"#334155\">GND</text>\n<text x=\"476\" y=\"158.6\" font-size=\"10.2\" font-weight=\"700\" fill=\"#475569\">GND</text>\n<line x1=\"454\" y1=\"174\" x2=\"472\" y2=\"174\" stroke=\"#c2410c\" stroke-width=\"1.4\"/>\n<circle cx=\"454\" cy=\"174\" r=\"3.2\" fill=\"#ffffff\" stroke=\"#c2410c\" stroke-width=\"1.6\"/>\n<text x=\"448\" y=\"177.6\" text-anchor=\"end\" font-size=\"10.2\" fill=\"#334155\">TXD</text>\n<text x=\"476\" y=\"177.6\" font-size=\"10.2\" font-weight=\"700\" fill=\"#c2410c\">CAN_TX</text>\n<line x1=\"454\" y1=\"193\" x2=\"472\" y2=\"193\" stroke=\"#a16207\" stroke-width=\"1.4\"/>\n<circle cx=\"454\" cy=\"193\" r=\"3.2\" fill=\"#ffffff\" stroke=\"#a16207\" stroke-width=\"1.6\"/>\n<text x=\"448\" y=\"196.6\" text-anchor=\"end\" font-size=\"10.2\" fill=\"#334155\">CANH</text>\n<text x=\"476\" y=\"196.6\" font-size=\"10.2\" font-weight=\"700\" fill=\"#a16207\">CANH</text>\n</g>\n<g>\n<rect x=\"480\" y=\"96\" width=\"196\" height=\"92\" rx=\"7\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.4\"/>\n<path d=\"M487,96 h182 a7,7 0 0 1 7,7 v37 h-196 v-37 a7,7 0 0 1 7,-7 z\" fill=\"#eef2ff\" stroke=\"none\"/>\n<line x1=\"480\" y1=\"140\" x2=\"676\" y2=\"140\" stroke=\"#cbd5e1\" stroke-width=\"1\"/>\n<text x=\"489\" y=\"113\" font-size=\"13\" font-weight=\"800\" fill=\"#1e1b4b\">D1</text>\n<text x=\"668\" y=\"113\" text-anchor=\"end\" font-size=\"11\" font-weight=\"700\" fill=\"#3730a3\">PESD1CAN</text>\n<text x=\"489\" y=\"131\" font-size=\"10.5\" fill=\"#475569\">CAN 防护 · SOT-23</text>\n<line x1=\"462\" y1=\"155\" x2=\"480\" y2=\"155\" stroke=\"#475569\" stroke-width=\"1.4\"/>\n<circle cx=\"480\" cy=\"155\" r=\"3.2\" fill=\"#ffffff\" stroke=\"#475569\" stroke-width=\"1.6\"/>\n<text x=\"486\" y=\"158.6\" font-size=\"10.2\" fill=\"#334155\">3</text>\n<text x=\"458\" y=\"158.6\" text-anchor=\"end\" font-size=\"10.2\" font-weight=\"700\" fill=\"#475569\">GND</text>\n<line x1=\"462\" y1=\"174\" x2=\"480\" y2=\"174\" stroke=\"#4338ca\" stroke-width=\"1.4\"/>\n<circle cx=\"480\" cy=\"174\" r=\"3.2\" fill=\"#ffffff\" stroke=\"#4338ca\" stroke-width=\"1.6\"/>\n<text x=\"486\" y=\"177.6\" font-size=\"10.2\" fill=\"#334155\">2</text>\n<text x=\"458\" y=\"177.6\" text-anchor=\"end\" font-size=\"10.2\" font-weight=\"700\" fill=\"#4338ca\">CANL</text>\n<line x1=\"676\" y1=\"155\" x2=\"694\" y2=\"155\" stroke=\"#a16207\" stroke-width=\"1.4\"/>\n<circle cx=\"676\" cy=\"155\" r=\"3.2\" fill=\"#ffffff\" stroke=\"#a16207\" stroke-width=\"1.6\"/>\n<text x=\"670\" y=\"158.6\" text-anchor=\"end\" font-size=\"10.2\" fill=\"#334155\">1</text>\n<text x=\"698\" y=\"158.6\" font-size=\"10.2\" font-weight=\"700\" fill=\"#a16207\">CANH</text>\n</g>\n<g>\n<rect x=\"702\" y=\"96\" width=\"196\" height=\"92\" rx=\"7\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.4\"/>\n<path d=\"M709,96 h182 a7,7 0 0 1 7,7 v37 h-196 v-37 a7,7 0 0 1 7,-7 z\" fill=\"#eef2ff\" stroke=\"none\"/>\n<line x1=\"702\" y1=\"140\" x2=\"898\" y2=\"140\" stroke=\"#cbd5e1\" stroke-width=\"1\"/>\n<text x=\"711\" y=\"113\" font-size=\"13\" font-weight=\"800\" fill=\"#1e1b4b\">D2</text>\n<text x=\"890\" y=\"113\" text-anchor=\"end\" font-size=\"11\" font-weight=\"700\" fill=\"#3730a3\">SM712</text>\n<text x=\"711\" y=\"131\" font-size=\"10.5\" fill=\"#475569\">485 防护 · SOT-23</text>\n<line x1=\"684\" y1=\"155\" x2=\"702\" y2=\"155\" stroke=\"#475569\" stroke-width=\"1.4\"/>\n<circle cx=\"702\" cy=\"155\" r=\"3.2\" fill=\"#ffffff\" stroke=\"#475569\" stroke-width=\"1.6\"/>\n<text x=\"708\" y=\"158.6\" font-size=\"10.2\" fill=\"#334155\">3</text>\n<text x=\"680\" y=\"158.6\" text-anchor=\"end\" font-size=\"10.2\" font-weight=\"700\" fill=\"#475569\">GND</text>\n<line x1=\"684\" y1=\"174\" x2=\"702\" y2=\"174\" stroke=\"#0e7490\" stroke-width=\"1.4\"/>\n<circle cx=\"702\" cy=\"174\" r=\"3.2\" fill=\"#ffffff\" stroke=\"#0e7490\" stroke-width=\"1.6\"/>\n<text x=\"708\" y=\"177.6\" font-size=\"10.2\" fill=\"#334155\">2</text>\n<text x=\"680\" y=\"177.6\" text-anchor=\"end\" font-size=\"10.2\" font-weight=\"700\" fill=\"#0e7490\">RS485_B</text>\n<line x1=\"898\" y1=\"155\" x2=\"916\" y2=\"155\" stroke=\"#be185d\" stroke-width=\"1.4\"/>\n<circle cx=\"898\" cy=\"155\" r=\"3.2\" fill=\"#ffffff\" stroke=\"#be185d\" stroke-width=\"1.6\"/>\n<text x=\"892\" y=\"158.6\" text-anchor=\"end\" font-size=\"10.2\" fill=\"#334155\">1</text>\n<text x=\"920\" y=\"158.6\" font-size=\"10.2\" font-weight=\"700\" fill=\"#be185d\">RS485_A</text>\n</g>\n<g>\n<rect x=\"924\" y=\"96\" width=\"196\" height=\"130\" rx=\"7\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.4\"/>\n<path d=\"M931,96 h182 a7,7 0 0 1 7,7 v37 h-196 v-37 a7,7 0 0 1 7,-7 z\" fill=\"#eef2ff\" stroke=\"none\"/>\n<line x1=\"924\" y1=\"140\" x2=\"1120\" y2=\"140\" stroke=\"#cbd5e1\" stroke-width=\"1\"/>\n<text x=\"933\" y=\"113\" font-size=\"13\" font-weight=\"800\" fill=\"#1e1b4b\">J1</text>\n<text x=\"1112\" y=\"113\" text-anchor=\"end\" font-size=\"11\" font-weight=\"700\" fill=\"#3730a3\">8P 2.54</text>\n<text x=\"933\" y=\"131\" font-size=\"10.5\" fill=\"#475569\">逻辑排针 · H8-2.54</text>\n<line x1=\"906\" y1=\"155\" x2=\"924\" y2=\"155\" stroke=\"#dc2626\" stroke-width=\"1.4\"/>\n<circle cx=\"924\" cy=\"155\" r=\"3.2\" fill=\"#ffffff\" stroke=\"#dc2626\" stroke-width=\"1.6\"/>\n<text x=\"930\" y=\"158.6\" font-size=\"10.2\" fill=\"#334155\">1</text>\n<text x=\"902\" y=\"158.6\" text-anchor=\"end\" font-size=\"10.2\" font-weight=\"700\" fill=\"#dc2626\">3V3</text>\n<line x1=\"906\" y1=\"174\" x2=\"924\" y2=\"174\" stroke=\"#475569\" stroke-width=\"1.4\"/>\n<circle cx=\"924\" cy=\"174\" r=\"3.2\" fill=\"#ffffff\" stroke=\"#475569\" stroke-width=\"1.6\"/>\n<text x=\"930\" y=\"177.6\" font-size=\"10.2\" fill=\"#334155\">2</text>\n<text x=\"902\" y=\"177.6\" text-anchor=\"end\" font-size=\"10.2\" font-weight=\"700\" fill=\"#475569\">GND</text>\n<line x1=\"906\" y1=\"193\" x2=\"924\" y2=\"193\" stroke=\"#0891b2\" stroke-width=\"1.4\"/>\n<circle cx=\"924\" cy=\"193\" r=\"3.2\" fill=\"#ffffff\" stroke=\"#0891b2\" stroke-width=\"1.6\"/>\n<text x=\"930\" y=\"196.6\" font-size=\"10.2\" fill=\"#334155\">4</text>\n<text x=\"902\" y=\"196.6\" text-anchor=\"end\" font-size=\"10.2\" font-weight=\"700\" fill=\"#0891b2\">UART_RX</text>\n<line x1=\"906\" y1=\"212\" x2=\"924\" y2=\"212\" stroke=\"#c2410c\" stroke-width=\"1.4\"/>\n<circle cx=\"924\" cy=\"212\" r=\"3.2\" fill=\"#ffffff\" stroke=\"#c2410c\" stroke-width=\"1.6\"/>\n<text x=\"930\" y=\"215.6\" font-size=\"10.2\" fill=\"#334155\">6</text>\n<text x=\"902\" y=\"215.6\" text-anchor=\"end\" font-size=\"10.2\" font-weight=\"700\" fill=\"#c2410c\">CAN_TX</text>\n<line x1=\"1120\" y1=\"155\" x2=\"1138\" y2=\"155\" stroke=\"#dc2626\" stroke-width=\"1.4\"/>\n<circle cx=\"1120\" cy=\"155\" r=\"3.2\" fill=\"#ffffff\" stroke=\"#dc2626\" stroke-width=\"1.6\"/>\n<text x=\"1114\" y=\"158.6\" text-anchor=\"end\" font-size=\"10.2\" fill=\"#334155\">8</text>\n<text x=\"1142\" y=\"158.6\" font-size=\"10.2\" font-weight=\"700\" fill=\"#dc2626\">3V3</text>\n<line x1=\"1120\" y1=\"174\" x2=\"1138\" y2=\"174\" stroke=\"#4f46e5\" stroke-width=\"1.4\"/>\n<circle cx=\"1120\" cy=\"174\" r=\"3.2\" fill=\"#ffffff\" stroke=\"#4f46e5\" stroke-width=\"1.6\"/>\n<text x=\"1114\" y=\"177.6\" text-anchor=\"end\" font-size=\"10.2\" fill=\"#334155\">3</text>\n<text x=\"1142\" y=\"177.6\" font-size=\"10.2\" font-weight=\"700\" fill=\"#4f46e5\">UART_TX</text>\n<line x1=\"1120\" y1=\"193\" x2=\"1138\" y2=\"193\" stroke=\"#7c3aed\" stroke-width=\"1.4\"/>\n<circle cx=\"1120\" cy=\"193\" r=\"3.2\" fill=\"#ffffff\" stroke=\"#7c3aed\" stroke-width=\"1.6\"/>\n<text x=\"1114\" y=\"196.6\" text-anchor=\"end\" font-size=\"10.2\" fill=\"#334155\">5</text>\n<text x=\"1142\" y=\"196.6\" font-size=\"10.2\" font-weight=\"700\" fill=\"#7c3aed\">RS485_DE</text>\n<line x1=\"1120\" y1=\"212\" x2=\"1138\" y2=\"212\" stroke=\"#15803d\" stroke-width=\"1.4\"/>\n<circle cx=\"1120\" cy=\"212\" r=\"3.2\" fill=\"#ffffff\" stroke=\"#15803d\" stroke-width=\"1.6\"/>\n<text x=\"1114\" y=\"215.6\" text-anchor=\"end\" font-size=\"10.2\" fill=\"#334155\">7</text>\n<text x=\"1142\" y=\"215.6\" font-size=\"10.2\" font-weight=\"700\" fill=\"#15803d\">CAN_RX</text>\n</g>\n<g>\n<rect x=\"1146\" y=\"96\" width=\"196\" height=\"73\" rx=\"7\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.4\"/>\n<path d=\"M1153,96 h182 a7,7 0 0 1 7,7 v37 h-196 v-37 a7,7 0 0 1 7,-7 z\" fill=\"#eef2ff\" stroke=\"none\"/>\n<line x1=\"1146\" y1=\"140\" x2=\"1342\" y2=\"140\" stroke=\"#cbd5e1\" stroke-width=\"1\"/>\n<text x=\"1155\" y=\"113\" font-size=\"13\" font-weight=\"800\" fill=\"#1e1b4b\">J2</text>\n<text x=\"1334\" y=\"113\" text-anchor=\"end\" font-size=\"11\" font-weight=\"700\" fill=\"#3730a3\">2P 5.08 (A/B)</text>\n<text x=\"1155\" y=\"131\" font-size=\"10.5\" fill=\"#475569\">RS485 端子 · KF301-2P</text>\n<line x1=\"1128\" y1=\"155\" x2=\"1146\" y2=\"155\" stroke=\"#be185d\" stroke-width=\"1.4\"/>\n<circle cx=\"1146\" cy=\"155\" r=\"3.2\" fill=\"#ffffff\" stroke=\"#be185d\" stroke-width=\"1.6\"/>\n<text x=\"1152\" y=\"158.6\" font-size=\"10.2\" fill=\"#334155\">1</text>\n<text x=\"1124\" y=\"158.6\" text-anchor=\"end\" font-size=\"10.2\" font-weight=\"700\" fill=\"#be185d\">RS485_A</text>\n<line x1=\"1342\" y1=\"155\" x2=\"1360\" y2=\"155\" stroke=\"#0e7490\" stroke-width=\"1.4\"/>\n<circle cx=\"1342\" cy=\"155\" r=\"3.2\" fill=\"#ffffff\" stroke=\"#0e7490\" stroke-width=\"1.6\"/>\n<text x=\"1336\" y=\"158.6\" text-anchor=\"end\" font-size=\"10.2\" fill=\"#334155\">2</text>\n<text x=\"1364\" y=\"158.6\" font-size=\"10.2\" font-weight=\"700\" fill=\"#0e7490\">RS485_B</text>\n</g>\n<g>\n<rect x=\"36\" y=\"248\" width=\"196\" height=\"73\" rx=\"7\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.4\"/>\n<path d=\"M43,248 h182 a7,7 0 0 1 7,7 v37 h-196 v-37 a7,7 0 0 1 7,-7 z\" fill=\"#eef2ff\" stroke=\"none\"/>\n<line x1=\"36\" y1=\"292\" x2=\"232\" y2=\"292\" stroke=\"#cbd5e1\" stroke-width=\"1\"/>\n<text x=\"45\" y=\"265\" font-size=\"13\" font-weight=\"800\" fill=\"#1e1b4b\">J3</text>\n<text x=\"224\" y=\"265\" text-anchor=\"end\" font-size=\"11\" font-weight=\"700\" fill=\"#3730a3\">2P 5.08 (CANH/CANL)</text>\n<text x=\"45\" y=\"283\" font-size=\"10.5\" fill=\"#475569\">CAN 端子 · KF301-2P</text>\n<line x1=\"18\" y1=\"307\" x2=\"36\" y2=\"307\" stroke=\"#a16207\" stroke-width=\"1.4\"/>\n<circle cx=\"36\" cy=\"307\" r=\"3.2\" fill=\"#ffffff\" stroke=\"#a16207\" stroke-width=\"1.6\"/>\n<text x=\"42\" y=\"310.6\" font-size=\"10.2\" fill=\"#334155\">1</text>\n<text x=\"14\" y=\"310.6\" text-anchor=\"end\" font-size=\"10.2\" font-weight=\"700\" fill=\"#a16207\">CANH</text>\n<line x1=\"232\" y1=\"307\" x2=\"250\" y2=\"307\" stroke=\"#4338ca\" stroke-width=\"1.4\"/>\n<circle cx=\"232\" cy=\"307\" r=\"3.2\" fill=\"#ffffff\" stroke=\"#4338ca\" stroke-width=\"1.6\"/>\n<text x=\"226\" y=\"310.6\" text-anchor=\"end\" font-size=\"10.2\" fill=\"#334155\">2</text>\n<text x=\"254\" y=\"310.6\" font-size=\"10.2\" font-weight=\"700\" fill=\"#4338ca\">CANL</text>\n</g>\n<g>\n<rect x=\"258\" y=\"248\" width=\"196\" height=\"73\" rx=\"7\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.4\"/>\n<path d=\"M265,248 h182 a7,7 0 0 1 7,7 v37 h-196 v-37 a7,7 0 0 1 7,-7 z\" fill=\"#eef2ff\" stroke=\"none\"/>\n<line x1=\"258\" y1=\"292\" x2=\"454\" y2=\"292\" stroke=\"#cbd5e1\" stroke-width=\"1\"/>\n<text x=\"267\" y=\"265\" font-size=\"13\" font-weight=\"800\" fill=\"#1e1b4b\">R1</text>\n<text x=\"446\" y=\"265\" text-anchor=\"end\" font-size=\"11\" font-weight=\"700\" fill=\"#3730a3\">120Ω</text>\n<text x=\"267\" y=\"283\" font-size=\"10.5\" fill=\"#475569\">终端电阻 · 0805</text>\n<line x1=\"240\" y1=\"307\" x2=\"258\" y2=\"307\" stroke=\"#be185d\" stroke-width=\"1.4\"/>\n<circle cx=\"258\" cy=\"307\" r=\"3.2\" fill=\"#ffffff\" stroke=\"#be185d\" stroke-width=\"1.6\"/>\n<text x=\"264\" y=\"310.6\" font-size=\"10.2\" fill=\"#334155\">1</text>\n<text x=\"236\" y=\"310.6\" text-anchor=\"end\" font-size=\"10.2\" font-weight=\"700\" fill=\"#be185d\">RS485_A</text>\n<line x1=\"454\" y1=\"307\" x2=\"472\" y2=\"307\" stroke=\"#0e7490\" stroke-width=\"1.4\"/>\n<circle cx=\"454\" cy=\"307\" r=\"3.2\" fill=\"#ffffff\" stroke=\"#0e7490\" stroke-width=\"1.6\"/>\n<text x=\"448\" y=\"310.6\" text-anchor=\"end\" font-size=\"10.2\" fill=\"#334155\">2</text>\n<text x=\"476\" y=\"310.6\" font-size=\"10.2\" font-weight=\"700\" fill=\"#0e7490\">RS485_B</text>\n</g>\n<g>\n<rect x=\"480\" y=\"248\" width=\"196\" height=\"73\" rx=\"7\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.4\"/>\n<path d=\"M487,248 h182 a7,7 0 0 1 7,7 v37 h-196 v-37 a7,7 0 0 1 7,-7 z\" fill=\"#eef2ff\" stroke=\"none\"/>\n<line x1=\"480\" y1=\"292\" x2=\"676\" y2=\"292\" stroke=\"#cbd5e1\" stroke-width=\"1\"/>\n<text x=\"489\" y=\"265\" font-size=\"13\" font-weight=\"800\" fill=\"#1e1b4b\">R2</text>\n<text x=\"668\" y=\"265\" text-anchor=\"end\" font-size=\"11\" font-weight=\"700\" fill=\"#3730a3\">120Ω</text>\n<text x=\"489\" y=\"283\" font-size=\"10.5\" fill=\"#475569\">终端电阻 · 0805</text>\n<line x1=\"462\" y1=\"307\" x2=\"480\" y2=\"307\" stroke=\"#a16207\" stroke-width=\"1.4\"/>\n<circle cx=\"480\" cy=\"307\" r=\"3.2\" fill=\"#ffffff\" stroke=\"#a16207\" stroke-width=\"1.6\"/>\n<text x=\"486\" y=\"310.6\" font-size=\"10.2\" fill=\"#334155\">1</text>\n<text x=\"458\" y=\"310.6\" text-anchor=\"end\" font-size=\"10.2\" font-weight=\"700\" fill=\"#a16207\">CANH</text>\n<line x1=\"676\" y1=\"307\" x2=\"694\" y2=\"307\" stroke=\"#4338ca\" stroke-width=\"1.4\"/>\n<circle cx=\"676\" cy=\"307\" r=\"3.2\" fill=\"#ffffff\" stroke=\"#4338ca\" stroke-width=\"1.6\"/>\n<text x=\"670\" y=\"310.6\" text-anchor=\"end\" font-size=\"10.2\" fill=\"#334155\">2</text>\n<text x=\"698\" y=\"310.6\" font-size=\"10.2\" font-weight=\"700\" fill=\"#4338ca\">CANL</text>\n</g>\n<g>\n<rect x=\"702\" y=\"248\" width=\"196\" height=\"73\" rx=\"7\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.4\"/>\n<path d=\"M709,248 h182 a7,7 0 0 1 7,7 v37 h-196 v-37 a7,7 0 0 1 7,-7 z\" fill=\"#eef2ff\" stroke=\"none\"/>\n<line x1=\"702\" y1=\"292\" x2=\"898\" y2=\"292\" stroke=\"#cbd5e1\" stroke-width=\"1\"/>\n<text x=\"711\" y=\"265\" font-size=\"13\" font-weight=\"800\" fill=\"#1e1b4b\">C1</text>\n<text x=\"890\" y=\"265\" text-anchor=\"end\" font-size=\"11\" font-weight=\"700\" fill=\"#3730a3\">0.1uF</text>\n<text x=\"711\" y=\"283\" font-size=\"10.5\" fill=\"#475569\">去耦电容 · 0805</text>\n<line x1=\"684\" y1=\"307\" x2=\"702\" y2=\"307\" stroke=\"#dc2626\" stroke-width=\"1.4\"/>\n<circle cx=\"702\" cy=\"307\" r=\"3.2\" fill=\"#ffffff\" stroke=\"#dc2626\" stroke-width=\"1.6\"/>\n<text x=\"708\" y=\"310.6\" font-size=\"10.2\" fill=\"#334155\">1</text>\n<text x=\"680\" y=\"310.6\" text-anchor=\"end\" font-size=\"10.2\" font-weight=\"700\" fill=\"#dc2626\">3V3</text>\n<line x1=\"898\" y1=\"307\" x2=\"916\" y2=\"307\" stroke=\"#475569\" stroke-width=\"1.4\"/>\n<circle cx=\"898\" cy=\"307\" r=\"3.2\" fill=\"#ffffff\" stroke=\"#475569\" stroke-width=\"1.6\"/>\n<text x=\"892\" y=\"310.6\" text-anchor=\"end\" font-size=\"10.2\" fill=\"#334155\">2</text>\n<text x=\"920\" y=\"310.6\" font-size=\"10.2\" font-weight=\"700\" fill=\"#475569\">GND</text>\n</g>\n<g>\n<rect x=\"924\" y=\"248\" width=\"196\" height=\"73\" rx=\"7\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.4\"/>\n<path d=\"M931,248 h182 a7,7 0 0 1 7,7 v37 h-196 v-37 a7,7 0 0 1 7,-7 z\" fill=\"#eef2ff\" stroke=\"none\"/>\n<line x1=\"924\" y1=\"292\" x2=\"1120\" y2=\"292\" stroke=\"#cbd5e1\" stroke-width=\"1\"/>\n<text x=\"933\" y=\"265\" font-size=\"13\" font-weight=\"800\" fill=\"#1e1b4b\">C2</text>\n<text x=\"1112\" y=\"265\" text-anchor=\"end\" font-size=\"11\" font-weight=\"700\" fill=\"#3730a3\">0.1uF</text>\n<text x=\"933\" y=\"283\" font-size=\"10.5\" fill=\"#475569\">去耦电容 · 0805</text>\n<line x1=\"906\" y1=\"307\" x2=\"924\" y2=\"307\" stroke=\"#dc2626\" stroke-width=\"1.4\"/>\n<circle cx=\"924\" cy=\"307\" r=\"3.2\" fill=\"#ffffff\" stroke=\"#dc2626\" stroke-width=\"1.6\"/>\n<text x=\"930\" y=\"310.6\" font-size=\"10.2\" fill=\"#334155\">1</text>\n<text x=\"902\" y=\"310.6\" text-anchor=\"end\" font-size=\"10.2\" font-weight=\"700\" fill=\"#dc2626\">3V3</text>\n<line x1=\"1120\" y1=\"307\" x2=\"1138\" y2=\"307\" stroke=\"#475569\" stroke-width=\"1.4\"/>\n<circle cx=\"1120\" cy=\"307\" r=\"3.2\" fill=\"#ffffff\" stroke=\"#475569\" stroke-width=\"1.6\"/>\n<text x=\"1114\" y=\"310.6\" text-anchor=\"end\" font-size=\"10.2\" fill=\"#334155\">2</text>\n<text x=\"1142\" y=\"310.6\" font-size=\"10.2\" font-weight=\"700\" fill=\"#475569\">GND</text>\n</g>\n<g>\n<rect x=\"1146\" y=\"248\" width=\"196\" height=\"73\" rx=\"7\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.4\"/>\n<path d=\"M1153,248 h182 a7,7 0 0 1 7,7 v37 h-196 v-37 a7,7 0 0 1 7,-7 z\" fill=\"#eef2ff\" stroke=\"none\"/>\n<line x1=\"1146\" y1=\"292\" x2=\"1342\" y2=\"292\" stroke=\"#cbd5e1\" stroke-width=\"1\"/>\n<text x=\"1155\" y=\"265\" font-size=\"13\" font-weight=\"800\" fill=\"#1e1b4b\">C3</text>\n<text x=\"1334\" y=\"265\" text-anchor=\"end\" font-size=\"11\" font-weight=\"700\" fill=\"#3730a3\">0.1uF</text>\n<text x=\"1155\" y=\"283\" font-size=\"10.5\" fill=\"#475569\">去耦电容 · 0805</text>\n<line x1=\"1128\" y1=\"307\" x2=\"1146\" y2=\"307\" stroke=\"#dc2626\" stroke-width=\"1.4\"/>\n<circle cx=\"1146\" cy=\"307\" r=\"3.2\" fill=\"#ffffff\" stroke=\"#dc2626\" stroke-width=\"1.6\"/>\n<text x=\"1152\" y=\"310.6\" font-size=\"10.2\" fill=\"#334155\">1</text>\n<text x=\"1124\" y=\"310.6\" text-anchor=\"end\" font-size=\"10.2\" font-weight=\"700\" fill=\"#dc2626\">3V3</text>\n<line x1=\"1342\" y1=\"307\" x2=\"1360\" y2=\"307\" stroke=\"#475569\" stroke-width=\"1.4\"/>\n<circle cx=\"1342\" cy=\"307\" r=\"3.2\" fill=\"#ffffff\" stroke=\"#475569\" stroke-width=\"1.6\"/>\n<text x=\"1336\" y=\"310.6\" text-anchor=\"end\" font-size=\"10.2\" fill=\"#334155\">2</text>\n<text x=\"1364\" y=\"310.6\" font-size=\"10.2\" font-weight=\"700\" fill=\"#475569\">GND</text>\n</g>\n<g>\n<rect x=\"36\" y=\"343\" width=\"196\" height=\"73\" rx=\"7\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.4\"/>\n<path d=\"M43,343 h182 a7,7 0 0 1 7,7 v37 h-196 v-37 a7,7 0 0 1 7,-7 z\" fill=\"#eef2ff\" stroke=\"none\"/>\n<line x1=\"36\" y1=\"387\" x2=\"232\" y2=\"387\" stroke=\"#cbd5e1\" stroke-width=\"1\"/>\n<text x=\"45\" y=\"360\" font-size=\"13\" font-weight=\"800\" fill=\"#1e1b4b\">C4</text>\n<text x=\"224\" y=\"360\" text-anchor=\"end\" font-size=\"11\" font-weight=\"700\" fill=\"#3730a3\">0.1uF</text>\n<text x=\"45\" y=\"378\" font-size=\"10.5\" fill=\"#475569\">去耦电容 · 0805</text>\n<line x1=\"18\" y1=\"402\" x2=\"36\" y2=\"402\" stroke=\"#dc2626\" stroke-width=\"1.4\"/>\n<circle cx=\"36\" cy=\"402\" r=\"3.2\" fill=\"#ffffff\" stroke=\"#dc2626\" stroke-width=\"1.6\"/>\n<text x=\"42\" y=\"405.6\" font-size=\"10.2\" fill=\"#334155\">1</text>\n<text x=\"14\" y=\"405.6\" text-anchor=\"end\" font-size=\"10.2\" font-weight=\"700\" fill=\"#dc2626\">3V3</text>\n<line x1=\"232\" y1=\"402\" x2=\"250\" y2=\"402\" stroke=\"#475569\" stroke-width=\"1.4\"/>\n<circle cx=\"232\" cy=\"402\" r=\"3.2\" fill=\"#ffffff\" stroke=\"#475569\" stroke-width=\"1.6\"/>\n<text x=\"226\" y=\"405.6\" text-anchor=\"end\" font-size=\"10.2\" fill=\"#334155\">2</text>\n<text x=\"254\" y=\"405.6\" font-size=\"10.2\" font-weight=\"700\" fill=\"#475569\">GND</text>\n</g>\n<g>\n<rect x=\"258\" y=\"343\" width=\"196\" height=\"73\" rx=\"7\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.4\"/>\n<path d=\"M265,343 h182 a7,7 0 0 1 7,7 v37 h-196 v-37 a7,7 0 0 1 7,-7 z\" fill=\"#eef2ff\" stroke=\"none\"/>\n<line x1=\"258\" y1=\"387\" x2=\"454\" y2=\"387\" stroke=\"#cbd5e1\" stroke-width=\"1\"/>\n<text x=\"267\" y=\"360\" font-size=\"13\" font-weight=\"800\" fill=\"#1e1b4b\">C5</text>\n<text x=\"446\" y=\"360\" text-anchor=\"end\" font-size=\"11\" font-weight=\"700\" fill=\"#3730a3\">10uF/16V</text>\n<text x=\"267\" y=\"378\" font-size=\"10.5\" fill=\"#475569\">储能电容 · 0805</text>\n<line x1=\"240\" y1=\"402\" x2=\"258\" y2=\"402\" stroke=\"#dc2626\" stroke-width=\"1.4\"/>\n<circle cx=\"258\" cy=\"402\" r=\"3.2\" fill=\"#ffffff\" stroke=\"#dc2626\" stroke-width=\"1.6\"/>\n<text x=\"264\" y=\"405.6\" font-size=\"10.2\" fill=\"#334155\">1</text>\n<text x=\"236\" y=\"405.6\" text-anchor=\"end\" font-size=\"10.2\" font-weight=\"700\" fill=\"#dc2626\">3V3</text>\n<line x1=\"454\" y1=\"402\" x2=\"472\" y2=\"402\" stroke=\"#475569\" stroke-width=\"1.4\"/>\n<circle cx=\"454\" cy=\"402\" r=\"3.2\" fill=\"#ffffff\" stroke=\"#475569\" stroke-width=\"1.6\"/>\n<text x=\"448\" y=\"405.6\" text-anchor=\"end\" font-size=\"10.2\" fill=\"#334155\">2</text>\n<text x=\"476\" y=\"405.6\" font-size=\"10.2\" font-weight=\"700\" fill=\"#475569\">GND</text>\n</g>\n<rect x=\"1014\" y=\"430\" width=\"430\" height=\"84\" rx=\"6\" fill=\"#f8fafc\" stroke=\"#94a3b8\"/>\n<line x1=\"1014\" y1=\"456\" x2=\"1444\" y2=\"456\" stroke=\"#94a3b8\"/>\n<line x1=\"1014\" y1=\"485\" x2=\"1444\" y2=\"485\" stroke=\"#94a3b8\"/>\n<line x1=\"1224\" y1=\"456\" x2=\"1224\" y2=\"514\" stroke=\"#94a3b8\"/>\n<text x=\"1024\" y=\"448\" font-size=\"12\" font-weight=\"800\" fill=\"#0f172a\">RS485 + CAN 通信节点板 原理图</text>\n<text x=\"1024\" y=\"476\" font-size=\"11\" fill=\"#334155\">图号：rs485-can-node</text>\n<text x=\"1024\" y=\"504\" font-size=\"11\" fill=\"#334155\">元件 14 · 网络 11</text>\n<text x=\"1234\" y=\"476\" font-size=\"11\" fill=\"#334155\">层数：2 层 / 板厚 1.6mm</text>\n<text x=\"1234\" y=\"504\" font-size=\"11\" fill=\"#334155\">电路板小助手自动生成（初稿，请核对）</text>\n<text x=\"36\" y=\"506\" font-size=\"11.5\" fill=\"#64748b\">提示：这是按模板自动生成的原理图初稿，正式投板前请在 EDA 里逐脚核对，并补全封装与 ERC。</text>\n</svg>",
+  "width": 1480,
+  "height": 548,
+  "parts": [
+   {
+    "ref": "U1",
+    "name": "RS485 收发器",
+    "value": "MAX3485",
+    "package": "SOP-8",
+    "lcsc": "",
+    "note": "",
+    "pins": [
+     {
+      "pin": "VCC",
+      "net": "3V3"
+     },
+     {
+      "pin": "GND",
+      "net": "GND"
+     },
+     {
+      "pin": "DI",
+      "net": "UART_TX"
+     },
+     {
+      "pin": "RO",
+      "net": "UART_RX"
+     },
+     {
+      "pin": "DE",
+      "net": "RS485_DE"
+     },
+     {
+      "pin": "RE",
+      "net": "RS485_DE"
+     },
+     {
+      "pin": "A",
+      "net": "RS485_A"
+     },
+     {
+      "pin": "B",
+      "net": "RS485_B"
+     }
+    ]
+   },
+   {
+    "ref": "U2",
+    "name": "CAN 收发器",
+    "value": "TJA1050",
+    "package": "SOP-8",
+    "lcsc": "",
+    "note": "",
+    "pins": [
+     {
+      "pin": "VCC",
+      "net": "3V3"
+     },
+     {
+      "pin": "GND",
+      "net": "GND"
+     },
+     {
+      "pin": "S",
+      "net": "GND"
+     },
+     {
+      "pin": "TXD",
+      "net": "CAN_TX"
+     },
+     {
+      "pin": "RXD",
+      "net": "CAN_RX"
+     },
+     {
+      "pin": "CANH",
+      "net": "CANH"
+     },
+     {
+      "pin": "CANL",
+      "net": "CANL"
+     }
+    ]
+   },
+   {
+    "ref": "D1",
+    "name": "CAN 防护",
+    "value": "PESD1CAN",
+    "package": "SOT-23",
+    "lcsc": "",
+    "note": "",
+    "pins": [
+     {
+      "pin": "3",
+      "net": "GND"
+     },
+     {
+      "pin": "1",
+      "net": "CANH"
+     },
+     {
+      "pin": "2",
+      "net": "CANL"
+     }
+    ]
+   },
+   {
+    "ref": "D2",
+    "name": "485 防护",
+    "value": "SM712",
+    "package": "SOT-23",
+    "lcsc": "",
+    "note": "",
+    "pins": [
+     {
+      "pin": "3",
+      "net": "GND"
+     },
+     {
+      "pin": "1",
+      "net": "RS485_A"
+     },
+     {
+      "pin": "2",
+      "net": "RS485_B"
+     }
+    ]
+   },
+   {
+    "ref": "J1",
+    "name": "逻辑排针",
+    "value": "8P 2.54",
+    "package": "H8-2.54",
+    "lcsc": "",
+    "note": "",
+    "pins": [
+     {
+      "pin": "1",
+      "net": "3V3"
+     },
+     {
+      "pin": "8",
+      "net": "3V3"
+     },
+     {
+      "pin": "2",
+      "net": "GND"
+     },
+     {
+      "pin": "3",
+      "net": "UART_TX"
+     },
+     {
+      "pin": "4",
+      "net": "UART_RX"
+     },
+     {
+      "pin": "5",
+      "net": "RS485_DE"
+     },
+     {
+      "pin": "6",
+      "net": "CAN_TX"
+     },
+     {
+      "pin": "7",
+      "net": "CAN_RX"
+     }
+    ]
+   },
+   {
+    "ref": "J2",
+    "name": "RS485 端子",
+    "value": "2P 5.08 (A/B)",
+    "package": "KF301-2P",
+    "lcsc": "",
+    "note": "",
+    "pins": [
+     {
+      "pin": "1",
+      "net": "RS485_A"
+     },
+     {
+      "pin": "2",
+      "net": "RS485_B"
+     }
+    ]
+   },
+   {
+    "ref": "J3",
+    "name": "CAN 端子",
+    "value": "2P 5.08 (CANH/CANL)",
+    "package": "KF301-2P",
+    "lcsc": "",
+    "note": "",
+    "pins": [
+     {
+      "pin": "1",
+      "net": "CANH"
+     },
+     {
+      "pin": "2",
+      "net": "CANL"
+     }
+    ]
+   },
+   {
+    "ref": "R1",
+    "name": "终端电阻",
+    "value": "120Ω",
+    "package": "0805",
+    "lcsc": "",
+    "note": "",
+    "pins": [
+     {
+      "pin": "1",
+      "net": "RS485_A"
+     },
+     {
+      "pin": "2",
+      "net": "RS485_B"
+     }
+    ]
+   },
+   {
+    "ref": "R2",
+    "name": "终端电阻",
+    "value": "120Ω",
+    "package": "0805",
+    "lcsc": "",
+    "note": "",
+    "pins": [
+     {
+      "pin": "1",
+      "net": "CANH"
+     },
+     {
+      "pin": "2",
+      "net": "CANL"
+     }
+    ]
+   },
+   {
+    "ref": "C1",
+    "name": "去耦电容",
+    "value": "0.1uF",
+    "package": "0805",
+    "lcsc": "",
+    "note": "",
+    "pins": [
+     {
+      "pin": "1",
+      "net": "3V3"
+     },
+     {
+      "pin": "2",
+      "net": "GND"
+     }
+    ]
+   },
+   {
+    "ref": "C2",
+    "name": "去耦电容",
+    "value": "0.1uF",
+    "package": "0805",
+    "lcsc": "",
+    "note": "",
+    "pins": [
+     {
+      "pin": "1",
+      "net": "3V3"
+     },
+     {
+      "pin": "2",
+      "net": "GND"
+     }
+    ]
+   },
+   {
+    "ref": "C3",
+    "name": "去耦电容",
+    "value": "0.1uF",
+    "package": "0805",
+    "lcsc": "",
+    "note": "",
+    "pins": [
+     {
+      "pin": "1",
+      "net": "3V3"
+     },
+     {
+      "pin": "2",
+      "net": "GND"
+     }
+    ]
+   },
+   {
+    "ref": "C4",
+    "name": "去耦电容",
+    "value": "0.1uF",
+    "package": "0805",
+    "lcsc": "",
+    "note": "",
+    "pins": [
+     {
+      "pin": "1",
+      "net": "3V3"
+     },
+     {
+      "pin": "2",
+      "net": "GND"
+     }
+    ]
+   },
+   {
+    "ref": "C5",
+    "name": "储能电容",
+    "value": "10uF/16V",
+    "package": "0805",
+    "lcsc": "",
+    "note": "",
+    "pins": [
+     {
+      "pin": "1",
+      "net": "3V3"
+     },
+     {
+      "pin": "2",
+      "net": "GND"
+     }
+    ]
+   }
+  ],
+  "nets": [
+   {
+    "name": "3V3",
+    "pins": [
+     "J1.1",
+     "J1.8",
+     "U1.VCC",
+     "U2.VCC",
+     "C1.1",
+     "C2.1",
+     "C3.1",
+     "C4.1",
+     "C5.1"
+    ],
+    "count": 9
+   },
+   {
+    "name": "GND",
+    "pins": [
+     "J1.2",
+     "U1.GND",
+     "U2.GND",
+     "U2.S",
+     "C1.2",
+     "C2.2",
+     "C3.2",
+     "C4.2",
+     "C5.2",
+     "D1.3",
+     "D2.3"
+    ],
+    "count": 11
+   },
+   {
+    "name": "UART_TX",
+    "pins": [
+     "J1.3",
+     "U1.DI"
+    ],
+    "count": 2
+   },
+   {
+    "name": "UART_RX",
+    "pins": [
+     "J1.4",
+     "U1.RO"
+    ],
+    "count": 2
+   },
+   {
+    "name": "RS485_DE",
+    "pins": [
+     "J1.5",
+     "U1.DE",
+     "U1.RE"
+    ],
+    "count": 3
+   },
+   {
+    "name": "CAN_TX",
+    "pins": [
+     "J1.6",
+     "U2.TXD"
+    ],
+    "count": 2
+   },
+   {
+    "name": "CAN_RX",
+    "pins": [
+     "J1.7",
+     "U2.RXD"
+    ],
+    "count": 2
+   },
+   {
+    "name": "RS485_A",
+    "pins": [
+     "U1.A",
+     "R1.1",
+     "D2.1",
+     "J2.1"
+    ],
+    "count": 4
+   },
+   {
+    "name": "RS485_B",
+    "pins": [
+     "U1.B",
+     "R1.2",
+     "D2.2",
+     "J2.2"
+    ],
+    "count": 4
+   },
+   {
+    "name": "CANH",
+    "pins": [
+     "U2.CANH",
+     "R2.1",
+     "D1.1",
+     "J3.1"
+    ],
+    "count": 4
+   },
+   {
+    "name": "CANL",
+    "pins": [
+     "U2.CANL",
+     "R2.2",
+     "D1.2",
+     "J3.2"
+    ],
+    "count": 4
+   }
+  ],
+  "bom": [
+   {
+    "value": "0.1uF",
+    "name": "去耦电容",
+    "package": "0805",
+    "qty": 4,
+    "refs": [
+     "C1",
+     "C2",
+     "C3",
+     "C4"
+    ],
+    "lcsc": "",
+    "note": ""
+   },
+   {
+    "value": "120Ω",
+    "name": "终端电阻",
+    "package": "0805",
+    "qty": 2,
+    "refs": [
+     "R1",
+     "R2"
+    ],
+    "lcsc": "",
+    "note": ""
+   },
+   {
+    "value": "10uF/16V",
+    "name": "储能电容",
+    "package": "0805",
+    "qty": 1,
+    "refs": [
+     "C5"
+    ],
+    "lcsc": "",
+    "note": ""
+   },
+   {
+    "value": "2P 5.08 (A/B)",
+    "name": "RS485 端子",
+    "package": "KF301-2P",
+    "qty": 1,
+    "refs": [
+     "J2"
+    ],
+    "lcsc": "",
+    "note": ""
+   },
+   {
+    "value": "2P 5.08 (CANH/CANL)",
+    "name": "CAN 端子",
+    "package": "KF301-2P",
+    "qty": 1,
+    "refs": [
+     "J3"
+    ],
+    "lcsc": "",
+    "note": ""
+   },
+   {
+    "value": "8P 2.54",
+    "name": "逻辑排针",
+    "package": "H8-2.54",
+    "qty": 1,
+    "refs": [
+     "J1"
+    ],
+    "lcsc": "",
+    "note": ""
+   },
+   {
+    "value": "MAX3485",
+    "name": "RS485 收发器",
+    "package": "SOP-8",
+    "qty": 1,
+    "refs": [
+     "U1"
+    ],
+    "lcsc": "",
+    "note": ""
+   },
+   {
+    "value": "PESD1CAN",
+    "name": "CAN 防护",
+    "package": "SOT-23",
+    "qty": 1,
+    "refs": [
+     "D1"
+    ],
+    "lcsc": "",
+    "note": ""
+   },
+   {
+    "value": "SM712",
+    "name": "485 防护",
+    "package": "SOT-23",
+    "qty": 1,
+    "refs": [
+     "D2"
+    ],
+    "lcsc": "",
+    "note": ""
+   },
+   {
+    "value": "TJA1050",
+    "name": "CAN 收发器",
+    "package": "SOP-8",
+    "qty": 1,
+    "refs": [
+     "U2"
+    ],
+    "lcsc": "",
+    "note": ""
+   }
+  ],
+  "blocks": [
+   {
+    "title": "逻辑口",
+    "desc": "8P 排针：3V3/GND/TX/RX/DE/CAN_TX/CAN_RX/3V3",
+    "refs": [
+     "J1"
+    ]
+   },
+   {
+    "title": "RS485",
+    "desc": "MAX3485 + 120Ω + SM712，A/B 出差分线到端子",
+    "refs": [
+     "U1",
+     "R1",
+     "D2",
+     "J2"
+    ]
+   },
+   {
+    "title": "CAN",
+    "desc": "TJA1050 + 120Ω + PESD1CAN，S 脚接地表示高速模式",
+    "refs": [
+     "U2",
+     "R2",
+     "D1",
+     "J3"
+    ]
+   }
+  ],
+  "steps": [
+   "逻辑排针一侧，总线端子另一侧板边",
+   "差分线 A/B、CANH/CANL 等长并排走，TVS 靠端子",
+   "120Ω 终端电阻放在靠近端子的位置"
+  ],
+  "pitfalls": [
+   "总线两端各 120Ω，中间节点不要焊",
+   "A/B 接反通信不上",
+   "485 的 RE 和 DE 通常并在一起控制"
+  ],
+  "notes": "工业控制、机器人总线、比赛通信都用得到，搞懂它就不怕“通信不稳”。",
+  "warnings": [],
+  "stats": {
+   "parts": 14,
+   "nets": 11,
+   "pins": 47
+  }
+ }
+}

@@ -1,0 +1,646 @@
+{
+ "ok": true,
+ "template": {
+  "schema": "pcb-board-template/v1",
+  "id": "sensor-i2c-board",
+  "name": "I2C 传感器扩展板（温湿度 + 光照 + 屏幕）",
+  "category": "传感器",
+  "level": "入门",
+  "tagline": "一条 I2C 总线挂 SHT30、BH1750 和 OLED 屏，4P 排针一进一出",
+  "why": "学会多器件挂同一总线、地址选择、上拉电阻该怎么放。",
+  "chips": [
+   "SHT30",
+   "BH1750"
+  ],
+  "board": {
+   "size_mm": [
+    45,
+    30
+   ],
+   "layers": 2,
+   "thickness_mm": 1.6,
+   "copper_oz": 1,
+   "min_trace_mm": 0.254,
+   "min_space_mm": 0.254,
+   "min_hole_mm": 0.3,
+   "power": "3.3V 输入",
+   "signal_class": "low",
+   "signal_note": "I2C 低速总线",
+   "size_note": "45×30mm"
+  },
+  "packs": [
+   "hc-sch-baseline",
+   "hc-low-speed-mcu"
+  ],
+  "requirements": [
+   "REQ-TEMP-HUMID",
+   "REQ-OLED-SCREEN",
+   "REQ-ANALOG",
+   "REQ-DEBUG",
+   "REQ-HANDSOLDER"
+  ],
+  "parts": [
+   {
+    "ref": "J1",
+    "name": "总线排针",
+    "value": "4P 2.54 (VCC/GND/SCL/SDA)",
+    "package": "H4-2.54",
+    "lcsc": "",
+    "note": ""
+   },
+   {
+    "ref": "U1",
+    "name": "温湿度传感器",
+    "value": "SHT30-DIS",
+    "package": "DFN-8",
+    "lcsc": "",
+    "note": ""
+   },
+   {
+    "ref": "U2",
+    "name": "光照传感器",
+    "value": "BH1750FVI",
+    "package": "贴片/模块",
+    "lcsc": "",
+    "note": ""
+   },
+   {
+    "ref": "J2",
+    "name": "OLED 排针",
+    "value": "4P 2.54",
+    "package": "H4-2.54",
+    "lcsc": "",
+    "note": ""
+   },
+   {
+    "ref": "R1",
+    "name": "上拉电阻",
+    "value": "4.7kΩ",
+    "package": "0805",
+    "lcsc": "",
+    "note": ""
+   },
+   {
+    "ref": "R2",
+    "name": "上拉电阻",
+    "value": "4.7kΩ",
+    "package": "0805",
+    "lcsc": "",
+    "note": ""
+   },
+   {
+    "ref": "C1",
+    "name": "去耦电容",
+    "value": "0.1uF",
+    "package": "0805",
+    "lcsc": "",
+    "note": ""
+   },
+   {
+    "ref": "C2",
+    "name": "去耦电容",
+    "value": "0.1uF",
+    "package": "0805",
+    "lcsc": "",
+    "note": ""
+   },
+   {
+    "ref": "C3",
+    "name": "去耦电容",
+    "value": "0.1uF",
+    "package": "0805",
+    "lcsc": "",
+    "note": ""
+   }
+  ],
+  "nets": [
+   {
+    "name": "3V3",
+    "pins": [
+     "J1.1",
+     "U1.VDD",
+     "U2.VCC",
+     "J2.1",
+     "R1.1",
+     "R2.1",
+     "C1.1",
+     "C2.1",
+     "C3.1"
+    ]
+   },
+   {
+    "name": "GND",
+    "pins": [
+     "J1.2",
+     "U1.GND",
+     "U1.ADDR",
+     "U2.GND",
+     "U2.ADDR",
+     "U2.DVI",
+     "J2.2",
+     "C1.2",
+     "C2.2",
+     "C3.2"
+    ]
+   },
+   {
+    "name": "I2C_SDA",
+    "pins": [
+     "J1.4",
+     "U1.SDA",
+     "U2.SDA",
+     "J2.3",
+     "R1.2"
+    ]
+   },
+   {
+    "name": "I2C_SCL",
+    "pins": [
+     "J1.3",
+     "U1.SCL",
+     "U2.SCL",
+     "J2.4",
+     "R2.2"
+    ]
+   }
+  ],
+  "blocks": [
+   {
+    "title": "总线",
+    "desc": "4P 排针进出：VCC / GND / SCL / SDA，SDA、SCL 各一颗 4.7k 上拉",
+    "refs": [
+     "J1",
+     "R1",
+     "R2"
+    ]
+   },
+   {
+    "title": "传感器",
+    "desc": "SHT30 和 BH1750 的 ADDR 都接地，地址不冲突",
+    "refs": [
+     "U1",
+     "U2"
+    ]
+   },
+   {
+    "title": "显示",
+    "desc": "4P 排针接 OLED",
+    "refs": [
+     "J2"
+    ]
+   }
+  ],
+  "steps": [
+   "J1 和 J2 放两侧板边方便串接",
+   "两个传感器分开放，别互相贴太近",
+   "上拉电阻放总线中段"
+  ],
+  "pitfalls": [
+   "两个器件地址一样会冲突，要查手册改 ADDR 脚",
+   "I2C 上拉只能有一组，别每块板都焊 4.7k 导致阻值太小"
+  ],
+  "tags": [
+   "I2C",
+   "传感器",
+   "OLED"
+  ]
+ },
+ "card": {
+  "id": "sensor-i2c-board",
+  "name": "I2C 传感器扩展板（温湿度 + 光照 + 屏幕）",
+  "category": "传感器",
+  "level": "入门",
+  "tagline": "一条 I2C 总线挂 SHT30、BH1750 和 OLED 屏，4P 排针一进一出",
+  "why": "学会多器件挂同一总线、地址选择、上拉电阻该怎么放。",
+  "chips": [
+   "SHT30",
+   "BH1750"
+  ],
+  "tags": [
+   "I2C",
+   "传感器",
+   "OLED"
+  ],
+  "layers": 2,
+  "size_mm": [
+   45,
+   30
+  ],
+  "signal_class": "low",
+  "power": "3.3V 输入",
+  "part_count": 9,
+  "net_count": 4,
+  "packs": [
+   "hc-sch-baseline",
+   "hc-low-speed-mcu"
+  ],
+  "requirements": [
+   "REQ-TEMP-HUMID",
+   "REQ-OLED-SCREEN",
+   "REQ-ANALOG",
+   "REQ-DEBUG",
+   "REQ-HANDSOLDER"
+  ]
+ },
+ "schematic": {
+  "ok": true,
+  "template_id": "sensor-i2c-board",
+  "title": "I2C 传感器扩展板（温湿度 + 光照 + 屏幕）",
+  "addons": [],
+  "board": {
+   "size_mm": [
+    45,
+    30
+   ],
+   "layers": 2,
+   "thickness_mm": 1.6,
+   "copper_oz": 1,
+   "min_trace_mm": 0.254,
+   "min_space_mm": 0.254,
+   "min_hole_mm": 0.3,
+   "power": "3.3V 输入",
+   "signal_class": "low",
+   "signal_note": "I2C 低速总线",
+   "size_note": "45×30mm"
+  },
+  "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1480 434\" width=\"1480\" height=\"434\" font-family=\"-apple-system,PingFang SC,Microsoft YaHei,Segoe UI,sans-serif\" role=\"img\" aria-label=\"I2C 传感器扩展板（温湿度 + 光照 + 屏幕） 原理图\">\n<rect x=\"0\" y=\"0\" width=\"1480\" height=\"434\" fill=\"#ffffff\"/>\n<rect x=\"12\" y=\"12\" width=\"1456\" height=\"410\" rx=\"10\" fill=\"none\" stroke=\"#cbd5e1\" stroke-width=\"1.2\"/>\n<text x=\"36\" y=\"46\" font-size=\"22\" font-weight=\"800\" fill=\"#0f172a\">I2C 传感器扩展板（温湿度 + 光照 + 屏幕） · 原理图</text>\n<text x=\"36\" y=\"68\" font-size=\"12.5\" fill=\"#64748b\">2 层板 · 45×30 mm · 3.3V 输入 · 共 9 个元件 / 4 个网络</text>\n<text x=\"1444\" y=\"46\" text-anchor=\"end\" font-size=\"12\" fill=\"#64748b\">网络标签式原理图：同名网络即相连 · 同色同名为一根线</text>\n<line x1=\"36\" y1=\"82\" x2=\"1444\" y2=\"82\" stroke=\"#e2e8f0\" stroke-width=\"1\"/>\n<text x=\"36\" y=\"86\" font-size=\"0\" fill=\"none\">.</text>\n<g>\n<rect x=\"36\" y=\"96\" width=\"196\" height=\"111\" rx=\"7\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.4\"/>\n<path d=\"M43,96 h182 a7,7 0 0 1 7,7 v37 h-196 v-37 a7,7 0 0 1 7,-7 z\" fill=\"#eef2ff\" stroke=\"none\"/>\n<line x1=\"36\" y1=\"140\" x2=\"232\" y2=\"140\" stroke=\"#cbd5e1\" stroke-width=\"1\"/>\n<text x=\"45\" y=\"113\" font-size=\"13\" font-weight=\"800\" fill=\"#1e1b4b\">U1</text>\n<text x=\"224\" y=\"113\" text-anchor=\"end\" font-size=\"11\" font-weight=\"700\" fill=\"#3730a3\">SHT30-DIS</text>\n<text x=\"45\" y=\"131\" font-size=\"10.5\" fill=\"#475569\">温湿度传感器 · DFN-8</text>\n<line x1=\"18\" y1=\"155\" x2=\"36\" y2=\"155\" stroke=\"#dc2626\" stroke-width=\"1.4\"/>\n<circle cx=\"36\" cy=\"155\" r=\"3.2\" fill=\"#ffffff\" stroke=\"#dc2626\" stroke-width=\"1.6\"/>\n<text x=\"42\" y=\"158.6\" font-size=\"10.2\" fill=\"#334155\">VDD</text>\n<text x=\"14\" y=\"158.6\" text-anchor=\"end\" font-size=\"10.2\" font-weight=\"700\" fill=\"#dc2626\">3V3</text>\n<line x1=\"18\" y1=\"174\" x2=\"36\" y2=\"174\" stroke=\"#475569\" stroke-width=\"1.4\"/>\n<circle cx=\"36\" cy=\"174\" r=\"3.2\" fill=\"#ffffff\" stroke=\"#475569\" stroke-width=\"1.6\"/>\n<text x=\"42\" y=\"177.6\" font-size=\"10.2\" fill=\"#334155\">ADDR</text>\n<text x=\"14\" y=\"177.6\" text-anchor=\"end\" font-size=\"10.2\" font-weight=\"700\" fill=\"#475569\">GND</text>\n<line x1=\"18\" y1=\"193\" x2=\"36\" y2=\"193\" stroke=\"#0891b2\" stroke-width=\"1.4\"/>\n<circle cx=\"36\" cy=\"193\" r=\"3.2\" fill=\"#ffffff\" stroke=\"#0891b2\" stroke-width=\"1.6\"/>\n<text x=\"42\" y=\"196.6\" font-size=\"10.2\" fill=\"#334155\">SCL</text>\n<text x=\"14\" y=\"196.6\" text-anchor=\"end\" font-size=\"10.2\" font-weight=\"700\" fill=\"#0891b2\">I2C_SCL</text>\n<line x1=\"232\" y1=\"155\" x2=\"250\" y2=\"155\" stroke=\"#475569\" stroke-width=\"1.4\"/>\n<circle cx=\"232\" cy=\"155\" r=\"3.2\" fill=\"#ffffff\" stroke=\"#475569\" stroke-width=\"1.6\"/>\n<text x=\"226\" y=\"158.6\" text-anchor=\"end\" font-size=\"10.2\" fill=\"#334155\">GND</text>\n<text x=\"254\" y=\"158.6\" font-size=\"10.2\" font-weight=\"700\" fill=\"#475569\">GND</text>\n<line x1=\"232\" y1=\"174\" x2=\"250\" y2=\"174\" stroke=\"#4f46e5\" stroke-width=\"1.4\"/>\n<circle cx=\"232\" cy=\"174\" r=\"3.2\" fill=\"#ffffff\" stroke=\"#4f46e5\" stroke-width=\"1.6\"/>\n<text x=\"226\" y=\"177.6\" text-anchor=\"end\" font-size=\"10.2\" fill=\"#334155\">SDA</text>\n<text x=\"254\" y=\"177.6\" font-size=\"10.2\" font-weight=\"700\" fill=\"#4f46e5\">I2C_SDA</text>\n</g>\n<g>\n<rect x=\"258\" y=\"96\" width=\"196\" height=\"111\" rx=\"7\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.4\"/>\n<path d=\"M265,96 h182 a7,7 0 0 1 7,7 v37 h-196 v-37 a7,7 0 0 1 7,-7 z\" fill=\"#eef2ff\" stroke=\"none\"/>\n<line x1=\"258\" y1=\"140\" x2=\"454\" y2=\"140\" stroke=\"#cbd5e1\" stroke-width=\"1\"/>\n<text x=\"267\" y=\"113\" font-size=\"13\" font-weight=\"800\" fill=\"#1e1b4b\">U2</text>\n<text x=\"446\" y=\"113\" text-anchor=\"end\" font-size=\"11\" font-weight=\"700\" fill=\"#3730a3\">BH1750FVI</text>\n<text x=\"267\" y=\"131\" font-size=\"10.5\" fill=\"#475569\">光照传感器 · 贴片/模块</text>\n<line x1=\"240\" y1=\"155\" x2=\"258\" y2=\"155\" stroke=\"#dc2626\" stroke-width=\"1.4\"/>\n<circle cx=\"258\" cy=\"155\" r=\"3.2\" fill=\"#ffffff\" stroke=\"#dc2626\" stroke-width=\"1.6\"/>\n<text x=\"264\" y=\"158.6\" font-size=\"10.2\" fill=\"#334155\">VCC</text>\n<text x=\"236\" y=\"158.6\" text-anchor=\"end\" font-size=\"10.2\" font-weight=\"700\" fill=\"#dc2626\">3V3</text>\n<line x1=\"240\" y1=\"174\" x2=\"258\" y2=\"174\" stroke=\"#475569\" stroke-width=\"1.4\"/>\n<circle cx=\"258\" cy=\"174\" r=\"3.2\" fill=\"#ffffff\" stroke=\"#475569\" stroke-width=\"1.6\"/>\n<text x=\"264\" y=\"177.6\" font-size=\"10.2\" fill=\"#334155\">ADDR</text>\n<text x=\"236\" y=\"177.6\" text-anchor=\"end\" font-size=\"10.2\" font-weight=\"700\" fill=\"#475569\">GND</text>\n<line x1=\"240\" y1=\"193\" x2=\"258\" y2=\"193\" stroke=\"#4f46e5\" stroke-width=\"1.4\"/>\n<circle cx=\"258\" cy=\"193\" r=\"3.2\" fill=\"#ffffff\" stroke=\"#4f46e5\" stroke-width=\"1.6\"/>\n<text x=\"264\" y=\"196.6\" font-size=\"10.2\" fill=\"#334155\">SDA</text>\n<text x=\"236\" y=\"196.6\" text-anchor=\"end\" font-size=\"10.2\" font-weight=\"700\" fill=\"#4f46e5\">I2C_SDA</text>\n<line x1=\"454\" y1=\"155\" x2=\"472\" y2=\"155\" stroke=\"#475569\" stroke-width=\"1.4\"/>\n<circle cx=\"454\" cy=\"155\" r=\"3.2\" fill=\"#ffffff\" stroke=\"#475569\" stroke-width=\"1.6\"/>\n<text x=\"448\" y=\"158.6\" text-anchor=\"end\" font-size=\"10.2\" fill=\"#334155\">GND</text>\n<text x=\"476\" y=\"158.6\" font-size=\"10.2\" font-weight=\"700\" fill=\"#475569\">GND</text>\n<line x1=\"454\" y1=\"174\" x2=\"472\" y2=\"174\" stroke=\"#475569\" stroke-width=\"1.4\"/>\n<circle cx=\"454\" cy=\"174\" r=\"3.2\" fill=\"#ffffff\" stroke=\"#475569\" stroke-width=\"1.6\"/>\n<text x=\"448\" y=\"177.6\" text-anchor=\"end\" font-size=\"10.2\" fill=\"#334155\">DVI</text>\n<text x=\"476\" y=\"177.6\" font-size=\"10.2\" font-weight=\"700\" fill=\"#475569\">GND</text>\n<line x1=\"454\" y1=\"193\" x2=\"472\" y2=\"193\" stroke=\"#0891b2\" stroke-width=\"1.4\"/>\n<circle cx=\"454\" cy=\"193\" r=\"3.2\" fill=\"#ffffff\" stroke=\"#0891b2\" stroke-width=\"1.6\"/>\n<text x=\"448\" y=\"196.6\" text-anchor=\"end\" font-size=\"10.2\" fill=\"#334155\">SCL</text>\n<text x=\"476\" y=\"196.6\" font-size=\"10.2\" font-weight=\"700\" fill=\"#0891b2\">I2C_SCL</text>\n</g>\n<g>\n<rect x=\"480\" y=\"96\" width=\"196\" height=\"92\" rx=\"7\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.4\"/>\n<path d=\"M487,96 h182 a7,7 0 0 1 7,7 v37 h-196 v-37 a7,7 0 0 1 7,-7 z\" fill=\"#eef2ff\" stroke=\"none\"/>\n<line x1=\"480\" y1=\"140\" x2=\"676\" y2=\"140\" stroke=\"#cbd5e1\" stroke-width=\"1\"/>\n<text x=\"489\" y=\"113\" font-size=\"13\" font-weight=\"800\" fill=\"#1e1b4b\">J1</text>\n<text x=\"668\" y=\"113\" text-anchor=\"end\" font-size=\"11\" font-weight=\"700\" fill=\"#3730a3\">4P 2.54 (VCC/GND/SC…</text>\n<text x=\"489\" y=\"131\" font-size=\"10.5\" fill=\"#475569\">总线排针 · H4-2.54</text>\n<line x1=\"462\" y1=\"155\" x2=\"480\" y2=\"155\" stroke=\"#dc2626\" stroke-width=\"1.4\"/>\n<circle cx=\"480\" cy=\"155\" r=\"3.2\" fill=\"#ffffff\" stroke=\"#dc2626\" stroke-width=\"1.6\"/>\n<text x=\"486\" y=\"158.6\" font-size=\"10.2\" fill=\"#334155\">1</text>\n<text x=\"458\" y=\"158.6\" text-anchor=\"end\" font-size=\"10.2\" font-weight=\"700\" fill=\"#dc2626\">3V3</text>\n<line x1=\"462\" y1=\"174\" x2=\"480\" y2=\"174\" stroke=\"#4f46e5\" stroke-width=\"1.4\"/>\n<circle cx=\"480\" cy=\"174\" r=\"3.2\" fill=\"#ffffff\" stroke=\"#4f46e5\" stroke-width=\"1.6\"/>\n<text x=\"486\" y=\"177.6\" font-size=\"10.2\" fill=\"#334155\">4</text>\n<text x=\"458\" y=\"177.6\" text-anchor=\"end\" font-size=\"10.2\" font-weight=\"700\" fill=\"#4f46e5\">I2C_SDA</text>\n<line x1=\"676\" y1=\"155\" x2=\"694\" y2=\"155\" stroke=\"#475569\" stroke-width=\"1.4\"/>\n<circle cx=\"676\" cy=\"155\" r=\"3.2\" fill=\"#ffffff\" stroke=\"#475569\" stroke-width=\"1.6\"/>\n<text x=\"670\" y=\"158.6\" text-anchor=\"end\" font-size=\"10.2\" fill=\"#334155\">2</text>\n<text x=\"698\" y=\"158.6\" font-size=\"10.2\" font-weight=\"700\" fill=\"#475569\">GND</text>\n<line x1=\"676\" y1=\"174\" x2=\"694\" y2=\"174\" stroke=\"#0891b2\" stroke-width=\"1.4\"/>\n<circle cx=\"676\" cy=\"174\" r=\"3.2\" fill=\"#ffffff\" stroke=\"#0891b2\" stroke-width=\"1.6\"/>\n<text x=\"670\" y=\"177.6\" text-anchor=\"end\" font-size=\"10.2\" fill=\"#334155\">3</text>\n<text x=\"698\" y=\"177.6\" font-size=\"10.2\" font-weight=\"700\" fill=\"#0891b2\">I2C_SCL</text>\n</g>\n<g>\n<rect x=\"702\" y=\"96\" width=\"196\" height=\"92\" rx=\"7\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.4\"/>\n<path d=\"M709,96 h182 a7,7 0 0 1 7,7 v37 h-196 v-37 a7,7 0 0 1 7,-7 z\" fill=\"#eef2ff\" stroke=\"none\"/>\n<line x1=\"702\" y1=\"140\" x2=\"898\" y2=\"140\" stroke=\"#cbd5e1\" stroke-width=\"1\"/>\n<text x=\"711\" y=\"113\" font-size=\"13\" font-weight=\"800\" fill=\"#1e1b4b\">J2</text>\n<text x=\"890\" y=\"113\" text-anchor=\"end\" font-size=\"11\" font-weight=\"700\" fill=\"#3730a3\">4P 2.54</text>\n<text x=\"711\" y=\"131\" font-size=\"10.5\" fill=\"#475569\">OLED 排针 · H4-2.54</text>\n<line x1=\"684\" y1=\"155\" x2=\"702\" y2=\"155\" stroke=\"#dc2626\" stroke-width=\"1.4\"/>\n<circle cx=\"702\" cy=\"155\" r=\"3.2\" fill=\"#ffffff\" stroke=\"#dc2626\" stroke-width=\"1.6\"/>\n<text x=\"708\" y=\"158.6\" font-size=\"10.2\" fill=\"#334155\">1</text>\n<text x=\"680\" y=\"158.6\" text-anchor=\"end\" font-size=\"10.2\" font-weight=\"700\" fill=\"#dc2626\">3V3</text>\n<line x1=\"684\" y1=\"174\" x2=\"702\" y2=\"174\" stroke=\"#4f46e5\" stroke-width=\"1.4\"/>\n<circle cx=\"702\" cy=\"174\" r=\"3.2\" fill=\"#ffffff\" stroke=\"#4f46e5\" stroke-width=\"1.6\"/>\n<text x=\"708\" y=\"177.6\" font-size=\"10.2\" fill=\"#334155\">3</text>\n<text x=\"680\" y=\"177.6\" text-anchor=\"end\" font-size=\"10.2\" font-weight=\"700\" fill=\"#4f46e5\">I2C_SDA</text>\n<line x1=\"898\" y1=\"155\" x2=\"916\" y2=\"155\" stroke=\"#475569\" stroke-width=\"1.4\"/>\n<circle cx=\"898\" cy=\"155\" r=\"3.2\" fill=\"#ffffff\" stroke=\"#475569\" stroke-width=\"1.6\"/>\n<text x=\"892\" y=\"158.6\" text-anchor=\"end\" font-size=\"10.2\" fill=\"#334155\">2</text>\n<text x=\"920\" y=\"158.6\" font-size=\"10.2\" font-weight=\"700\" fill=\"#475569\">GND</text>\n<line x1=\"898\" y1=\"174\" x2=\"916\" y2=\"174\" stroke=\"#0891b2\" stroke-width=\"1.4\"/>\n<circle cx=\"898\" cy=\"174\" r=\"3.2\" fill=\"#ffffff\" stroke=\"#0891b2\" stroke-width=\"1.6\"/>\n<text x=\"892\" y=\"177.6\" text-anchor=\"end\" font-size=\"10.2\" fill=\"#334155\">4</text>\n<text x=\"920\" y=\"177.6\" font-size=\"10.2\" font-weight=\"700\" fill=\"#0891b2\">I2C_SCL</text>\n</g>\n<g>\n<rect x=\"924\" y=\"96\" width=\"196\" height=\"73\" rx=\"7\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.4\"/>\n<path d=\"M931,96 h182 a7,7 0 0 1 7,7 v37 h-196 v-37 a7,7 0 0 1 7,-7 z\" fill=\"#eef2ff\" stroke=\"none\"/>\n<line x1=\"924\" y1=\"140\" x2=\"1120\" y2=\"140\" stroke=\"#cbd5e1\" stroke-width=\"1\"/>\n<text x=\"933\" y=\"113\" font-size=\"13\" font-weight=\"800\" fill=\"#1e1b4b\">R1</text>\n<text x=\"1112\" y=\"113\" text-anchor=\"end\" font-size=\"11\" font-weight=\"700\" fill=\"#3730a3\">4.7kΩ</text>\n<text x=\"933\" y=\"131\" font-size=\"10.5\" fill=\"#475569\">上拉电阻 · 0805</text>\n<line x1=\"906\" y1=\"155\" x2=\"924\" y2=\"155\" stroke=\"#dc2626\" stroke-width=\"1.4\"/>\n<circle cx=\"924\" cy=\"155\" r=\"3.2\" fill=\"#ffffff\" stroke=\"#dc2626\" stroke-width=\"1.6\"/>\n<text x=\"930\" y=\"158.6\" font-size=\"10.2\" fill=\"#334155\">1</text>\n<text x=\"902\" y=\"158.6\" text-anchor=\"end\" font-size=\"10.2\" font-weight=\"700\" fill=\"#dc2626\">3V3</text>\n<line x1=\"1120\" y1=\"155\" x2=\"1138\" y2=\"155\" stroke=\"#4f46e5\" stroke-width=\"1.4\"/>\n<circle cx=\"1120\" cy=\"155\" r=\"3.2\" fill=\"#ffffff\" stroke=\"#4f46e5\" stroke-width=\"1.6\"/>\n<text x=\"1114\" y=\"158.6\" text-anchor=\"end\" font-size=\"10.2\" fill=\"#334155\">2</text>\n<text x=\"1142\" y=\"158.6\" font-size=\"10.2\" font-weight=\"700\" fill=\"#4f46e5\">I2C_SDA</text>\n</g>\n<g>\n<rect x=\"1146\" y=\"96\" width=\"196\" height=\"73\" rx=\"7\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.4\"/>\n<path d=\"M1153,96 h182 a7,7 0 0 1 7,7 v37 h-196 v-37 a7,7 0 0 1 7,-7 z\" fill=\"#eef2ff\" stroke=\"none\"/>\n<line x1=\"1146\" y1=\"140\" x2=\"1342\" y2=\"140\" stroke=\"#cbd5e1\" stroke-width=\"1\"/>\n<text x=\"1155\" y=\"113\" font-size=\"13\" font-weight=\"800\" fill=\"#1e1b4b\">R2</text>\n<text x=\"1334\" y=\"113\" text-anchor=\"end\" font-size=\"11\" font-weight=\"700\" fill=\"#3730a3\">4.7kΩ</text>\n<text x=\"1155\" y=\"131\" font-size=\"10.5\" fill=\"#475569\">上拉电阻 · 0805</text>\n<line x1=\"1128\" y1=\"155\" x2=\"1146\" y2=\"155\" stroke=\"#dc2626\" stroke-width=\"1.4\"/>\n<circle cx=\"1146\" cy=\"155\" r=\"3.2\" fill=\"#ffffff\" stroke=\"#dc2626\" stroke-width=\"1.6\"/>\n<text x=\"1152\" y=\"158.6\" font-size=\"10.2\" fill=\"#334155\">1</text>\n<text x=\"1124\" y=\"158.6\" text-anchor=\"end\" font-size=\"10.2\" font-weight=\"700\" fill=\"#dc2626\">3V3</text>\n<line x1=\"1342\" y1=\"155\" x2=\"1360\" y2=\"155\" stroke=\"#0891b2\" stroke-width=\"1.4\"/>\n<circle cx=\"1342\" cy=\"155\" r=\"3.2\" fill=\"#ffffff\" stroke=\"#0891b2\" stroke-width=\"1.6\"/>\n<text x=\"1336\" y=\"158.6\" text-anchor=\"end\" font-size=\"10.2\" fill=\"#334155\">2</text>\n<text x=\"1364\" y=\"158.6\" font-size=\"10.2\" font-weight=\"700\" fill=\"#0891b2\">I2C_SCL</text>\n</g>\n<g>\n<rect x=\"36\" y=\"229\" width=\"196\" height=\"73\" rx=\"7\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.4\"/>\n<path d=\"M43,229 h182 a7,7 0 0 1 7,7 v37 h-196 v-37 a7,7 0 0 1 7,-7 z\" fill=\"#eef2ff\" stroke=\"none\"/>\n<line x1=\"36\" y1=\"273\" x2=\"232\" y2=\"273\" stroke=\"#cbd5e1\" stroke-width=\"1\"/>\n<text x=\"45\" y=\"246\" font-size=\"13\" font-weight=\"800\" fill=\"#1e1b4b\">C1</text>\n<text x=\"224\" y=\"246\" text-anchor=\"end\" font-size=\"11\" font-weight=\"700\" fill=\"#3730a3\">0.1uF</text>\n<text x=\"45\" y=\"264\" font-size=\"10.5\" fill=\"#475569\">去耦电容 · 0805</text>\n<line x1=\"18\" y1=\"288\" x2=\"36\" y2=\"288\" stroke=\"#dc2626\" stroke-width=\"1.4\"/>\n<circle cx=\"36\" cy=\"288\" r=\"3.2\" fill=\"#ffffff\" stroke=\"#dc2626\" stroke-width=\"1.6\"/>\n<text x=\"42\" y=\"291.6\" font-size=\"10.2\" fill=\"#334155\">1</text>\n<text x=\"14\" y=\"291.6\" text-anchor=\"end\" font-size=\"10.2\" font-weight=\"700\" fill=\"#dc2626\">3V3</text>\n<line x1=\"232\" y1=\"288\" x2=\"250\" y2=\"288\" stroke=\"#475569\" stroke-width=\"1.4\"/>\n<circle cx=\"232\" cy=\"288\" r=\"3.2\" fill=\"#ffffff\" stroke=\"#475569\" stroke-width=\"1.6\"/>\n<text x=\"226\" y=\"291.6\" text-anchor=\"end\" font-size=\"10.2\" fill=\"#334155\">2</text>\n<text x=\"254\" y=\"291.6\" font-size=\"10.2\" font-weight=\"700\" fill=\"#475569\">GND</text>\n</g>\n<g>\n<rect x=\"258\" y=\"229\" width=\"196\" height=\"73\" rx=\"7\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.4\"/>\n<path d=\"M265,229 h182 a7,7 0 0 1 7,7 v37 h-196 v-37 a7,7 0 0 1 7,-7 z\" fill=\"#eef2ff\" stroke=\"none\"/>\n<line x1=\"258\" y1=\"273\" x2=\"454\" y2=\"273\" stroke=\"#cbd5e1\" stroke-width=\"1\"/>\n<text x=\"267\" y=\"246\" font-size=\"13\" font-weight=\"800\" fill=\"#1e1b4b\">C2</text>\n<text x=\"446\" y=\"246\" text-anchor=\"end\" font-size=\"11\" font-weight=\"700\" fill=\"#3730a3\">0.1uF</text>\n<text x=\"267\" y=\"264\" font-size=\"10.5\" fill=\"#475569\">去耦电容 · 0805</text>\n<line x1=\"240\" y1=\"288\" x2=\"258\" y2=\"288\" stroke=\"#dc2626\" stroke-width=\"1.4\"/>\n<circle cx=\"258\" cy=\"288\" r=\"3.2\" fill=\"#ffffff\" stroke=\"#dc2626\" stroke-width=\"1.6\"/>\n<text x=\"264\" y=\"291.6\" font-size=\"10.2\" fill=\"#334155\">1</text>\n<text x=\"236\" y=\"291.6\" text-anchor=\"end\" font-size=\"10.2\" font-weight=\"700\" fill=\"#dc2626\">3V3</text>\n<line x1=\"454\" y1=\"288\" x2=\"472\" y2=\"288\" stroke=\"#475569\" stroke-width=\"1.4\"/>\n<circle cx=\"454\" cy=\"288\" r=\"3.2\" fill=\"#ffffff\" stroke=\"#475569\" stroke-width=\"1.6\"/>\n<text x=\"448\" y=\"291.6\" text-anchor=\"end\" font-size=\"10.2\" fill=\"#334155\">2</text>\n<text x=\"476\" y=\"291.6\" font-size=\"10.2\" font-weight=\"700\" fill=\"#475569\">GND</text>\n</g>\n<g>\n<rect x=\"480\" y=\"229\" width=\"196\" height=\"73\" rx=\"7\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.4\"/>\n<path d=\"M487,229 h182 a7,7 0 0 1 7,7 v37 h-196 v-37 a7,7 0 0 1 7,-7 z\" fill=\"#eef2ff\" stroke=\"none\"/>\n<line x1=\"480\" y1=\"273\" x2=\"676\" y2=\"273\" stroke=\"#cbd5e1\" stroke-width=\"1\"/>\n<text x=\"489\" y=\"246\" font-size=\"13\" font-weight=\"800\" fill=\"#1e1b4b\">C3</text>\n<text x=\"668\" y=\"246\" text-anchor=\"end\" font-size=\"11\" font-weight=\"700\" fill=\"#3730a3\">0.1uF</text>\n<text x=\"489\" y=\"264\" font-size=\"10.5\" fill=\"#475569\">去耦电容 · 0805</text>\n<line x1=\"462\" y1=\"288\" x2=\"480\" y2=\"288\" stroke=\"#dc2626\" stroke-width=\"1.4\"/>\n<circle cx=\"480\" cy=\"288\" r=\"3.2\" fill=\"#ffffff\" stroke=\"#dc2626\" stroke-width=\"1.6\"/>\n<text x=\"486\" y=\"291.6\" font-size=\"10.2\" fill=\"#334155\">1</text>\n<text x=\"458\" y=\"291.6\" text-anchor=\"end\" font-size=\"10.2\" font-weight=\"700\" fill=\"#dc2626\">3V3</text>\n<line x1=\"676\" y1=\"288\" x2=\"694\" y2=\"288\" stroke=\"#475569\" stroke-width=\"1.4\"/>\n<circle cx=\"676\" cy=\"288\" r=\"3.2\" fill=\"#ffffff\" stroke=\"#475569\" stroke-width=\"1.6\"/>\n<text x=\"670\" y=\"291.6\" text-anchor=\"end\" font-size=\"10.2\" fill=\"#334155\">2</text>\n<text x=\"698\" y=\"291.6\" font-size=\"10.2\" font-weight=\"700\" fill=\"#475569\">GND</text>\n</g>\n<rect x=\"1014\" y=\"316\" width=\"430\" height=\"84\" rx=\"6\" fill=\"#f8fafc\" stroke=\"#94a3b8\"/>\n<line x1=\"1014\" y1=\"342\" x2=\"1444\" y2=\"342\" stroke=\"#94a3b8\"/>\n<line x1=\"1014\" y1=\"371\" x2=\"1444\" y2=\"371\" stroke=\"#94a3b8\"/>\n<line x1=\"1224\" y1=\"342\" x2=\"1224\" y2=\"400\" stroke=\"#94a3b8\"/>\n<text x=\"1024\" y=\"334\" font-size=\"12\" font-weight=\"800\" fill=\"#0f172a\">I2C 传感器扩展板（温湿度 + 光照 + 屏幕） 原理图</text>\n<text x=\"1024\" y=\"362\" font-size=\"11\" fill=\"#334155\">图号：sensor-i2c-board</text>\n<text x=\"1024\" y=\"390\" font-size=\"11\" fill=\"#334155\">元件 9 · 网络 4</text>\n<text x=\"1234\" y=\"362\" font-size=\"11\" fill=\"#334155\">层数：2 层 / 板厚 1.6mm</text>\n<text x=\"1234\" y=\"390\" font-size=\"11\" fill=\"#334155\">电路板小助手自动生成（初稿，请核对）</text>\n<text x=\"36\" y=\"392\" font-size=\"11.5\" fill=\"#64748b\">提示：这是按模板自动生成的原理图初稿，正式投板前请在 EDA 里逐脚核对，并补全封装与 ERC。</text>\n</svg>",
+  "width": 1480,
+  "height": 434,
+  "parts": [
+   {
+    "ref": "U1",
+    "name": "温湿度传感器",
+    "value": "SHT30-DIS",
+    "package": "DFN-8",
+    "lcsc": "",
+    "note": "",
+    "pins": [
+     {
+      "pin": "VDD",
+      "net": "3V3"
+     },
+     {
+      "pin": "GND",
+      "net": "GND"
+     },
+     {
+      "pin": "ADDR",
+      "net": "GND"
+     },
+     {
+      "pin": "SDA",
+      "net": "I2C_SDA"
+     },
+     {
+      "pin": "SCL",
+      "net": "I2C_SCL"
+     }
+    ]
+   },
+   {
+    "ref": "U2",
+    "name": "光照传感器",
+    "value": "BH1750FVI",
+    "package": "贴片/模块",
+    "lcsc": "",
+    "note": "",
+    "pins": [
+     {
+      "pin": "VCC",
+      "net": "3V3"
+     },
+     {
+      "pin": "GND",
+      "net": "GND"
+     },
+     {
+      "pin": "ADDR",
+      "net": "GND"
+     },
+     {
+      "pin": "DVI",
+      "net": "GND"
+     },
+     {
+      "pin": "SDA",
+      "net": "I2C_SDA"
+     },
+     {
+      "pin": "SCL",
+      "net": "I2C_SCL"
+     }
+    ]
+   },
+   {
+    "ref": "J1",
+    "name": "总线排针",
+    "value": "4P 2.54 (VCC/GND/SCL/SDA)",
+    "package": "H4-2.54",
+    "lcsc": "",
+    "note": "",
+    "pins": [
+     {
+      "pin": "1",
+      "net": "3V3"
+     },
+     {
+      "pin": "2",
+      "net": "GND"
+     },
+     {
+      "pin": "4",
+      "net": "I2C_SDA"
+     },
+     {
+      "pin": "3",
+      "net": "I2C_SCL"
+     }
+    ]
+   },
+   {
+    "ref": "J2",
+    "name": "OLED 排针",
+    "value": "4P 2.54",
+    "package": "H4-2.54",
+    "lcsc": "",
+    "note": "",
+    "pins": [
+     {
+      "pin": "1",
+      "net": "3V3"
+     },
+     {
+      "pin": "2",
+      "net": "GND"
+     },
+     {
+      "pin": "3",
+      "net": "I2C_SDA"
+     },
+     {
+      "pin": "4",
+      "net": "I2C_SCL"
+     }
+    ]
+   },
+   {
+    "ref": "R1",
+    "name": "上拉电阻",
+    "value": "4.7kΩ",
+    "package": "0805",
+    "lcsc": "",
+    "note": "",
+    "pins": [
+     {
+      "pin": "1",
+      "net": "3V3"
+     },
+     {
+      "pin": "2",
+      "net": "I2C_SDA"
+     }
+    ]
+   },
+   {
+    "ref": "R2",
+    "name": "上拉电阻",
+    "value": "4.7kΩ",
+    "package": "0805",
+    "lcsc": "",
+    "note": "",
+    "pins": [
+     {
+      "pin": "1",
+      "net": "3V3"
+     },
+     {
+      "pin": "2",
+      "net": "I2C_SCL"
+     }
+    ]
+   },
+   {
+    "ref": "C1",
+    "name": "去耦电容",
+    "value": "0.1uF",
+    "package": "0805",
+    "lcsc": "",
+    "note": "",
+    "pins": [
+     {
+      "pin": "1",
+      "net": "3V3"
+     },
+     {
+      "pin": "2",
+      "net": "GND"
+     }
+    ]
+   },
+   {
+    "ref": "C2",
+    "name": "去耦电容",
+    "value": "0.1uF",
+    "package": "0805",
+    "lcsc": "",
+    "note": "",
+    "pins": [
+     {
+      "pin": "1",
+      "net": "3V3"
+     },
+     {
+      "pin": "2",
+      "net": "GND"
+     }
+    ]
+   },
+   {
+    "ref": "C3",
+    "name": "去耦电容",
+    "value": "0.1uF",
+    "package": "0805",
+    "lcsc": "",
+    "note": "",
+    "pins": [
+     {
+      "pin": "1",
+      "net": "3V3"
+     },
+     {
+      "pin": "2",
+      "net": "GND"
+     }
+    ]
+   }
+  ],
+  "nets": [
+   {
+    "name": "3V3",
+    "pins": [
+     "J1.1",
+     "U1.VDD",
+     "U2.VCC",
+     "J2.1",
+     "R1.1",
+     "R2.1",
+     "C1.1",
+     "C2.1",
+     "C3.1"
+    ],
+    "count": 9
+   },
+   {
+    "name": "GND",
+    "pins": [
+     "J1.2",
+     "U1.GND",
+     "U1.ADDR",
+     "U2.GND",
+     "U2.ADDR",
+     "U2.DVI",
+     "J2.2",
+     "C1.2",
+     "C2.2",
+     "C3.2"
+    ],
+    "count": 10
+   },
+   {
+    "name": "I2C_SDA",
+    "pins": [
+     "J1.4",
+     "U1.SDA",
+     "U2.SDA",
+     "J2.3",
+     "R1.2"
+    ],
+    "count": 5
+   },
+   {
+    "name": "I2C_SCL",
+    "pins": [
+     "J1.3",
+     "U1.SCL",
+     "U2.SCL",
+     "J2.4",
+     "R2.2"
+    ],
+    "count": 5
+   }
+  ],
+  "bom": [
+   {
+    "value": "0.1uF",
+    "name": "去耦电容",
+    "package": "0805",
+    "qty": 3,
+    "refs": [
+     "C1",
+     "C2",
+     "C3"
+    ],
+    "lcsc": "",
+    "note": ""
+   },
+   {
+    "value": "4.7kΩ",
+    "name": "上拉电阻",
+    "package": "0805",
+    "qty": 2,
+    "refs": [
+     "R1",
+     "R2"
+    ],
+    "lcsc": "",
+    "note": ""
+   },
+   {
+    "value": "4P 2.54",
+    "name": "OLED 排针",
+    "package": "H4-2.54",
+    "qty": 1,
+    "refs": [
+     "J2"
+    ],
+    "lcsc": "",
+    "note": ""
+   },
+   {
+    "value": "4P 2.54 (VCC/GND/SCL/SDA)",
+    "name": "总线排针",
+    "package": "H4-2.54",
+    "qty": 1,
+    "refs": [
+     "J1"
+    ],
+    "lcsc": "",
+    "note": ""
+   },
+   {
+    "value": "BH1750FVI",
+    "name": "光照传感器",
+    "package": "贴片/模块",
+    "qty": 1,
+    "refs": [
+     "U2"
+    ],
+    "lcsc": "",
+    "note": ""
+   },
+   {
+    "value": "SHT30-DIS",
+    "name": "温湿度传感器",
+    "package": "DFN-8",
+    "qty": 1,
+    "refs": [
+     "U1"
+    ],
+    "lcsc": "",
+    "note": ""
+   }
+  ],
+  "blocks": [
+   {
+    "title": "总线",
+    "desc": "4P 排针进出：VCC / GND / SCL / SDA，SDA、SCL 各一颗 4.7k 上拉",
+    "refs": [
+     "J1",
+     "R1",
+     "R2"
+    ]
+   },
+   {
+    "title": "传感器",
+    "desc": "SHT30 和 BH1750 的 ADDR 都接地，地址不冲突",
+    "refs": [
+     "U1",
+     "U2"
+    ]
+   },
+   {
+    "title": "显示",
+    "desc": "4P 排针接 OLED",
+    "refs": [
+     "J2"
+    ]
+   }
+  ],
+  "steps": [
+   "J1 和 J2 放两侧板边方便串接",
+   "两个传感器分开放，别互相贴太近",
+   "上拉电阻放总线中段"
+  ],
+  "pitfalls": [
+   "两个器件地址一样会冲突，要查手册改 ADDR 脚",
+   "I2C 上拉只能有一组，别每块板都焊 4.7k 导致阻值太小"
+  ],
+  "notes": "学会多器件挂同一总线、地址选择、上拉电阻该怎么放。",
+  "warnings": [],
+  "stats": {
+   "parts": 9,
+   "nets": 4,
+   "pins": 29
+  }
+ }
+}

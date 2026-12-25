@@ -1,0 +1,713 @@
+{
+ "ok": true,
+ "template": {
+  "schema": "pcb-board-template/v1",
+  "id": "power-buck-12v-5v",
+  "name": "12V 转 5V 降压电源板（3A）",
+  "category": "电源",
+  "level": "进阶",
+  "tagline": "LM2596 + 33uH 电感 + 续流二极管，12V 电池/适配器降压到 5V",
+  "why": "给电机、灯带、路由器这些 12V 设备供电的必备模块。",
+  "chips": [
+   "LM2596S-5"
+  ],
+  "board": {
+   "size_mm": [
+    42,
+    30
+   ],
+   "layers": 2,
+   "thickness_mm": 1.6,
+   "copper_oz": 2,
+   "min_trace_mm": 0.5,
+   "min_space_mm": 0.3,
+   "min_hole_mm": 0.4,
+   "power": "12V 输入 → 5V / 3A 输出",
+   "signal_class": "low",
+   "signal_note": "开关电源，注意大电流环路面积要紧",
+   "size_note": "42×30mm，2oz 铜厚、大面积铺铜散热"
+  },
+  "packs": [
+   "hc-sch-baseline",
+   "hc-power-entry"
+  ],
+  "requirements": [
+   "REQ-CURRENT-2A",
+   "REQ-THERMAL",
+   "REQ-LOWCOST",
+   "REQ-DEBUG"
+  ],
+  "parts": [
+   {
+    "ref": "U1",
+    "name": "降压芯片",
+    "value": "LM2596S-5",
+    "package": "TO-263-5",
+    "lcsc": "",
+    "note": ""
+   },
+   {
+    "ref": "D1",
+    "name": "肖特基二极管",
+    "value": "SS34",
+    "package": "SMA",
+    "lcsc": "",
+    "note": "3A 续流"
+   },
+   {
+    "ref": "L1",
+    "name": "功率电感",
+    "value": "33uH / 3A",
+    "package": "CD54 插件/贴片",
+    "lcsc": "",
+    "note": ""
+   },
+   {
+    "ref": "C1",
+    "name": "输入电容",
+    "value": "220uF/25V",
+    "package": "直插 φ8",
+    "lcsc": "",
+    "note": ""
+   },
+   {
+    "ref": "C2",
+    "name": "输入电容",
+    "value": "0.1uF",
+    "package": "0805",
+    "lcsc": "",
+    "note": ""
+   },
+   {
+    "ref": "C3",
+    "name": "输出电容",
+    "value": "220uF/10V",
+    "package": "直插 φ8",
+    "lcsc": "",
+    "note": ""
+   },
+   {
+    "ref": "C4",
+    "name": "输出电容",
+    "value": "0.1uF",
+    "package": "0805",
+    "lcsc": "",
+    "note": ""
+   },
+   {
+    "ref": "R1",
+    "name": "限流电阻",
+    "value": "1kΩ",
+    "package": "0805",
+    "lcsc": "",
+    "note": ""
+   },
+   {
+    "ref": "LED1",
+    "name": "电源灯",
+    "value": "0805 绿光",
+    "package": "0805",
+    "lcsc": "",
+    "note": ""
+   },
+   {
+    "ref": "J1",
+    "name": "输入接线端子",
+    "value": "2P 5.08",
+    "package": "KF301-2P",
+    "lcsc": "",
+    "note": ""
+   },
+   {
+    "ref": "J2",
+    "name": "输出接线端子",
+    "value": "2P 5.08",
+    "package": "KF301-2P",
+    "lcsc": "",
+    "note": ""
+   }
+  ],
+  "nets": [
+   {
+    "name": "VIN12",
+    "pins": [
+     "J1.1",
+     "C1.1",
+     "C2.1",
+     "U1.VIN",
+     "U1.ON/OFF"
+    ]
+   },
+   {
+    "name": "GND",
+    "pins": [
+     "J1.2",
+     "C1.2",
+     "C2.2",
+     "U1.GND",
+     "D1.A",
+     "C3.2",
+     "C4.2",
+     "J2.2",
+     "LED1.2"
+    ]
+   },
+   {
+    "name": "SW_OUT",
+    "pins": [
+     "U1.OUT",
+     "D1.K",
+     "L1.1"
+    ]
+   },
+   {
+    "name": "5V",
+    "pins": [
+     "L1.2",
+     "C3.1",
+     "C4.1",
+     "U1.FB",
+     "J2.1",
+     "R1.1"
+    ]
+   },
+   {
+    "name": "LED_A",
+    "pins": [
+     "R1.2",
+     "LED1.1"
+    ]
+   }
+  ],
+  "blocks": [
+   {
+    "title": "输入",
+    "desc": "12V 进来先并 220uF 电解 + 0.1uF 瓷片，再进芯片 VIN 和 ON/OFF",
+    "refs": [
+     "J1",
+     "C1",
+     "C2",
+     "U1"
+    ]
+   },
+   {
+    "title": "开关环路",
+    "desc": "U1 OUT → 二极管 K → 电感 → 输出；这一段环路面积越小越好",
+    "refs": [
+     "U1",
+     "D1",
+     "L1"
+    ]
+   },
+   {
+    "title": "输出",
+    "desc": "220uF + 0.1uF 滤波；FB 直接接输出脚",
+    "refs": [
+     "C3",
+     "C4",
+     "J2",
+     "R1",
+     "LED1"
+    ]
+   }
+  ],
+  "steps": [
+   "接线端子和电感、电解沿板边排开",
+   "U1 的散热焊盘铺大铜并打过孔",
+   "SW_OUT 节点铜皮短而宽",
+   "输出地回流路径短"
+  ],
+  "pitfalls": [
+   "电感饱和电流要大于 3A",
+   "续流二极管接反直接短路",
+   "SW 节点铺铜太大变成天线"
+  ],
+  "tags": [
+   "电源",
+   "降压",
+   "大电流"
+  ]
+ },
+ "card": {
+  "id": "power-buck-12v-5v",
+  "name": "12V 转 5V 降压电源板（3A）",
+  "category": "电源",
+  "level": "进阶",
+  "tagline": "LM2596 + 33uH 电感 + 续流二极管，12V 电池/适配器降压到 5V",
+  "why": "给电机、灯带、路由器这些 12V 设备供电的必备模块。",
+  "chips": [
+   "LM2596S-5"
+  ],
+  "tags": [
+   "电源",
+   "降压",
+   "大电流"
+  ],
+  "layers": 2,
+  "size_mm": [
+   42,
+   30
+  ],
+  "signal_class": "low",
+  "power": "12V 输入 → 5V / 3A 输出",
+  "part_count": 11,
+  "net_count": 5,
+  "packs": [
+   "hc-sch-baseline",
+   "hc-power-entry"
+  ],
+  "requirements": [
+   "REQ-CURRENT-2A",
+   "REQ-THERMAL",
+   "REQ-LOWCOST",
+   "REQ-DEBUG"
+  ]
+ },
+ "schematic": {
+  "ok": true,
+  "template_id": "power-buck-12v-5v",
+  "title": "12V 转 5V 降压电源板（3A）",
+  "addons": [],
+  "board": {
+   "size_mm": [
+    42,
+    30
+   ],
+   "layers": 2,
+   "thickness_mm": 1.6,
+   "copper_oz": 2,
+   "min_trace_mm": 0.5,
+   "min_space_mm": 0.3,
+   "min_hole_mm": 0.4,
+   "power": "12V 输入 → 5V / 3A 输出",
+   "signal_class": "low",
+   "signal_note": "开关电源，注意大电流环路面积要紧",
+   "size_note": "42×30mm，2oz 铜厚、大面积铺铜散热"
+  },
+  "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1480 434\" width=\"1480\" height=\"434\" font-family=\"-apple-system,PingFang SC,Microsoft YaHei,Segoe UI,sans-serif\" role=\"img\" aria-label=\"12V 转 5V 降压电源板（3A） 原理图\">\n<rect x=\"0\" y=\"0\" width=\"1480\" height=\"434\" fill=\"#ffffff\"/>\n<rect x=\"12\" y=\"12\" width=\"1456\" height=\"410\" rx=\"10\" fill=\"none\" stroke=\"#cbd5e1\" stroke-width=\"1.2\"/>\n<text x=\"36\" y=\"46\" font-size=\"22\" font-weight=\"800\" fill=\"#0f172a\">12V 转 5V 降压电源板（3A） · 原理图</text>\n<text x=\"36\" y=\"68\" font-size=\"12.5\" fill=\"#64748b\">2 层板 · 42×30 mm · 12V 输入 → 5V / 3A 输出 · 共 11 个元件 / 5 个网络</text>\n<text x=\"1444\" y=\"46\" text-anchor=\"end\" font-size=\"12\" fill=\"#64748b\">网络标签式原理图：同名网络即相连 · 同色同名为一根线</text>\n<line x1=\"36\" y1=\"82\" x2=\"1444\" y2=\"82\" stroke=\"#e2e8f0\" stroke-width=\"1\"/>\n<text x=\"36\" y=\"86\" font-size=\"0\" fill=\"none\">.</text>\n<g>\n<rect x=\"36\" y=\"96\" width=\"196\" height=\"111\" rx=\"7\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.4\"/>\n<path d=\"M43,96 h182 a7,7 0 0 1 7,7 v37 h-196 v-37 a7,7 0 0 1 7,-7 z\" fill=\"#eef2ff\" stroke=\"none\"/>\n<line x1=\"36\" y1=\"140\" x2=\"232\" y2=\"140\" stroke=\"#cbd5e1\" stroke-width=\"1\"/>\n<text x=\"45\" y=\"113\" font-size=\"13\" font-weight=\"800\" fill=\"#1e1b4b\">U1</text>\n<text x=\"224\" y=\"113\" text-anchor=\"end\" font-size=\"11\" font-weight=\"700\" fill=\"#3730a3\">LM2596S-5</text>\n<text x=\"45\" y=\"131\" font-size=\"10.5\" fill=\"#475569\">降压芯片 · TO-263-5</text>\n<line x1=\"18\" y1=\"155\" x2=\"36\" y2=\"155\" stroke=\"#dc2626\" stroke-width=\"1.4\"/>\n<circle cx=\"36\" cy=\"155\" r=\"3.2\" fill=\"#ffffff\" stroke=\"#dc2626\" stroke-width=\"1.6\"/>\n<text x=\"42\" y=\"158.6\" font-size=\"10.2\" fill=\"#334155\">VIN</text>\n<text x=\"14\" y=\"158.6\" text-anchor=\"end\" font-size=\"10.2\" font-weight=\"700\" fill=\"#dc2626\">VIN12</text>\n<line x1=\"18\" y1=\"174\" x2=\"36\" y2=\"174\" stroke=\"#475569\" stroke-width=\"1.4\"/>\n<circle cx=\"36\" cy=\"174\" r=\"3.2\" fill=\"#ffffff\" stroke=\"#475569\" stroke-width=\"1.6\"/>\n<text x=\"42\" y=\"177.6\" font-size=\"10.2\" fill=\"#334155\">GND</text>\n<text x=\"14\" y=\"177.6\" text-anchor=\"end\" font-size=\"10.2\" font-weight=\"700\" fill=\"#475569\">GND</text>\n<line x1=\"18\" y1=\"193\" x2=\"36\" y2=\"193\" stroke=\"#dc2626\" stroke-width=\"1.4\"/>\n<circle cx=\"36\" cy=\"193\" r=\"3.2\" fill=\"#ffffff\" stroke=\"#dc2626\" stroke-width=\"1.6\"/>\n<text x=\"42\" y=\"196.6\" font-size=\"10.2\" fill=\"#334155\">FB</text>\n<text x=\"14\" y=\"196.6\" text-anchor=\"end\" font-size=\"10.2\" font-weight=\"700\" fill=\"#dc2626\">5V</text>\n<line x1=\"232\" y1=\"155\" x2=\"250\" y2=\"155\" stroke=\"#dc2626\" stroke-width=\"1.4\"/>\n<circle cx=\"232\" cy=\"155\" r=\"3.2\" fill=\"#ffffff\" stroke=\"#dc2626\" stroke-width=\"1.6\"/>\n<text x=\"226\" y=\"158.6\" text-anchor=\"end\" font-size=\"10.2\" fill=\"#334155\">ON/OFF</text>\n<text x=\"254\" y=\"158.6\" font-size=\"10.2\" font-weight=\"700\" fill=\"#dc2626\">VIN12</text>\n<line x1=\"232\" y1=\"174\" x2=\"250\" y2=\"174\" stroke=\"#4f46e5\" stroke-width=\"1.4\"/>\n<circle cx=\"232\" cy=\"174\" r=\"3.2\" fill=\"#ffffff\" stroke=\"#4f46e5\" stroke-width=\"1.6\"/>\n<text x=\"226\" y=\"177.6\" text-anchor=\"end\" font-size=\"10.2\" fill=\"#334155\">OUT</text>\n<text x=\"254\" y=\"177.6\" font-size=\"10.2\" font-weight=\"700\" fill=\"#4f46e5\">SW_OUT</text>\n</g>\n<g>\n<rect x=\"258\" y=\"96\" width=\"196\" height=\"73\" rx=\"7\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.4\"/>\n<path d=\"M265,96 h182 a7,7 0 0 1 7,7 v37 h-196 v-37 a7,7 0 0 1 7,-7 z\" fill=\"#eef2ff\" stroke=\"none\"/>\n<line x1=\"258\" y1=\"140\" x2=\"454\" y2=\"140\" stroke=\"#cbd5e1\" stroke-width=\"1\"/>\n<text x=\"267\" y=\"113\" font-size=\"13\" font-weight=\"800\" fill=\"#1e1b4b\">D1</text>\n<text x=\"446\" y=\"113\" text-anchor=\"end\" font-size=\"11\" font-weight=\"700\" fill=\"#3730a3\">SS34</text>\n<text x=\"267\" y=\"131\" font-size=\"10.5\" fill=\"#475569\">肖特基二极管 · SMA</text>\n<line x1=\"240\" y1=\"155\" x2=\"258\" y2=\"155\" stroke=\"#475569\" stroke-width=\"1.4\"/>\n<circle cx=\"258\" cy=\"155\" r=\"3.2\" fill=\"#ffffff\" stroke=\"#475569\" stroke-width=\"1.6\"/>\n<text x=\"264\" y=\"158.6\" font-size=\"10.2\" fill=\"#334155\">A</text>\n<text x=\"236\" y=\"158.6\" text-anchor=\"end\" font-size=\"10.2\" font-weight=\"700\" fill=\"#475569\">GND</text>\n<line x1=\"454\" y1=\"155\" x2=\"472\" y2=\"155\" stroke=\"#4f46e5\" stroke-width=\"1.4\"/>\n<circle cx=\"454\" cy=\"155\" r=\"3.2\" fill=\"#ffffff\" stroke=\"#4f46e5\" stroke-width=\"1.6\"/>\n<text x=\"448\" y=\"158.6\" text-anchor=\"end\" font-size=\"10.2\" fill=\"#334155\">K</text>\n<text x=\"476\" y=\"158.6\" font-size=\"10.2\" font-weight=\"700\" fill=\"#4f46e5\">SW_OUT</text>\n</g>\n<g>\n<rect x=\"480\" y=\"96\" width=\"196\" height=\"73\" rx=\"7\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.4\"/>\n<path d=\"M487,96 h182 a7,7 0 0 1 7,7 v37 h-196 v-37 a7,7 0 0 1 7,-7 z\" fill=\"#eef2ff\" stroke=\"none\"/>\n<line x1=\"480\" y1=\"140\" x2=\"676\" y2=\"140\" stroke=\"#cbd5e1\" stroke-width=\"1\"/>\n<text x=\"489\" y=\"113\" font-size=\"13\" font-weight=\"800\" fill=\"#1e1b4b\">J1</text>\n<text x=\"668\" y=\"113\" text-anchor=\"end\" font-size=\"11\" font-weight=\"700\" fill=\"#3730a3\">2P 5.08</text>\n<text x=\"489\" y=\"131\" font-size=\"10.5\" fill=\"#475569\">输入接线端子 · KF301-2P</text>\n<line x1=\"462\" y1=\"155\" x2=\"480\" y2=\"155\" stroke=\"#dc2626\" stroke-width=\"1.4\"/>\n<circle cx=\"480\" cy=\"155\" r=\"3.2\" fill=\"#ffffff\" stroke=\"#dc2626\" stroke-width=\"1.6\"/>\n<text x=\"486\" y=\"158.6\" font-size=\"10.2\" fill=\"#334155\">1</text>\n<text x=\"458\" y=\"158.6\" text-anchor=\"end\" font-size=\"10.2\" font-weight=\"700\" fill=\"#dc2626\">VIN12</text>\n<line x1=\"676\" y1=\"155\" x2=\"694\" y2=\"155\" stroke=\"#475569\" stroke-width=\"1.4\"/>\n<circle cx=\"676\" cy=\"155\" r=\"3.2\" fill=\"#ffffff\" stroke=\"#475569\" stroke-width=\"1.6\"/>\n<text x=\"670\" y=\"158.6\" text-anchor=\"end\" font-size=\"10.2\" fill=\"#334155\">2</text>\n<text x=\"698\" y=\"158.6\" font-size=\"10.2\" font-weight=\"700\" fill=\"#475569\">GND</text>\n</g>\n<g>\n<rect x=\"702\" y=\"96\" width=\"196\" height=\"73\" rx=\"7\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.4\"/>\n<path d=\"M709,96 h182 a7,7 0 0 1 7,7 v37 h-196 v-37 a7,7 0 0 1 7,-7 z\" fill=\"#eef2ff\" stroke=\"none\"/>\n<line x1=\"702\" y1=\"140\" x2=\"898\" y2=\"140\" stroke=\"#cbd5e1\" stroke-width=\"1\"/>\n<text x=\"711\" y=\"113\" font-size=\"13\" font-weight=\"800\" fill=\"#1e1b4b\">J2</text>\n<text x=\"890\" y=\"113\" text-anchor=\"end\" font-size=\"11\" font-weight=\"700\" fill=\"#3730a3\">2P 5.08</text>\n<text x=\"711\" y=\"131\" font-size=\"10.5\" fill=\"#475569\">输出接线端子 · KF301-2P</text>\n<line x1=\"684\" y1=\"155\" x2=\"702\" y2=\"155\" stroke=\"#475569\" stroke-width=\"1.4\"/>\n<circle cx=\"702\" cy=\"155\" r=\"3.2\" fill=\"#ffffff\" stroke=\"#475569\" stroke-width=\"1.6\"/>\n<text x=\"708\" y=\"158.6\" font-size=\"10.2\" fill=\"#334155\">2</text>\n<text x=\"680\" y=\"158.6\" text-anchor=\"end\" font-size=\"10.2\" font-weight=\"700\" fill=\"#475569\">GND</text>\n<line x1=\"898\" y1=\"155\" x2=\"916\" y2=\"155\" stroke=\"#dc2626\" stroke-width=\"1.4\"/>\n<circle cx=\"898\" cy=\"155\" r=\"3.2\" fill=\"#ffffff\" stroke=\"#dc2626\" stroke-width=\"1.6\"/>\n<text x=\"892\" y=\"158.6\" text-anchor=\"end\" font-size=\"10.2\" fill=\"#334155\">1</text>\n<text x=\"920\" y=\"158.6\" font-size=\"10.2\" font-weight=\"700\" fill=\"#dc2626\">5V</text>\n</g>\n<g>\n<rect x=\"924\" y=\"96\" width=\"196\" height=\"73\" rx=\"7\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.4\"/>\n<path d=\"M931,96 h182 a7,7 0 0 1 7,7 v37 h-196 v-37 a7,7 0 0 1 7,-7 z\" fill=\"#eef2ff\" stroke=\"none\"/>\n<line x1=\"924\" y1=\"140\" x2=\"1120\" y2=\"140\" stroke=\"#cbd5e1\" stroke-width=\"1\"/>\n<text x=\"933\" y=\"113\" font-size=\"13\" font-weight=\"800\" fill=\"#1e1b4b\">LED1</text>\n<text x=\"1112\" y=\"113\" text-anchor=\"end\" font-size=\"11\" font-weight=\"700\" fill=\"#3730a3\">0805 绿光</text>\n<text x=\"933\" y=\"131\" font-size=\"10.5\" fill=\"#475569\">电源灯 · 0805</text>\n<line x1=\"906\" y1=\"155\" x2=\"924\" y2=\"155\" stroke=\"#475569\" stroke-width=\"1.4\"/>\n<circle cx=\"924\" cy=\"155\" r=\"3.2\" fill=\"#ffffff\" stroke=\"#475569\" stroke-width=\"1.6\"/>\n<text x=\"930\" y=\"158.6\" font-size=\"10.2\" fill=\"#334155\">2</text>\n<text x=\"902\" y=\"158.6\" text-anchor=\"end\" font-size=\"10.2\" font-weight=\"700\" fill=\"#475569\">GND</text>\n<line x1=\"1120\" y1=\"155\" x2=\"1138\" y2=\"155\" stroke=\"#0891b2\" stroke-width=\"1.4\"/>\n<circle cx=\"1120\" cy=\"155\" r=\"3.2\" fill=\"#ffffff\" stroke=\"#0891b2\" stroke-width=\"1.6\"/>\n<text x=\"1114\" y=\"158.6\" text-anchor=\"end\" font-size=\"10.2\" fill=\"#334155\">1</text>\n<text x=\"1142\" y=\"158.6\" font-size=\"10.2\" font-weight=\"700\" fill=\"#0891b2\">LED_A</text>\n</g>\n<g>\n<rect x=\"1146\" y=\"96\" width=\"196\" height=\"73\" rx=\"7\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.4\"/>\n<path d=\"M1153,96 h182 a7,7 0 0 1 7,7 v37 h-196 v-37 a7,7 0 0 1 7,-7 z\" fill=\"#eef2ff\" stroke=\"none\"/>\n<line x1=\"1146\" y1=\"140\" x2=\"1342\" y2=\"140\" stroke=\"#cbd5e1\" stroke-width=\"1\"/>\n<text x=\"1155\" y=\"113\" font-size=\"13\" font-weight=\"800\" fill=\"#1e1b4b\">L1</text>\n<text x=\"1334\" y=\"113\" text-anchor=\"end\" font-size=\"11\" font-weight=\"700\" fill=\"#3730a3\">33uH / 3A</text>\n<text x=\"1155\" y=\"131\" font-size=\"10.5\" fill=\"#475569\">功率电感 · CD54 插件/贴片</text>\n<line x1=\"1128\" y1=\"155\" x2=\"1146\" y2=\"155\" stroke=\"#4f46e5\" stroke-width=\"1.4\"/>\n<circle cx=\"1146\" cy=\"155\" r=\"3.2\" fill=\"#ffffff\" stroke=\"#4f46e5\" stroke-width=\"1.6\"/>\n<text x=\"1152\" y=\"158.6\" font-size=\"10.2\" fill=\"#334155\">1</text>\n<text x=\"1124\" y=\"158.6\" text-anchor=\"end\" font-size=\"10.2\" font-weight=\"700\" fill=\"#4f46e5\">SW_OUT</text>\n<line x1=\"1342\" y1=\"155\" x2=\"1360\" y2=\"155\" stroke=\"#dc2626\" stroke-width=\"1.4\"/>\n<circle cx=\"1342\" cy=\"155\" r=\"3.2\" fill=\"#ffffff\" stroke=\"#dc2626\" stroke-width=\"1.6\"/>\n<text x=\"1336\" y=\"158.6\" text-anchor=\"end\" font-size=\"10.2\" fill=\"#334155\">2</text>\n<text x=\"1364\" y=\"158.6\" font-size=\"10.2\" font-weight=\"700\" fill=\"#dc2626\">5V</text>\n</g>\n<g>\n<rect x=\"36\" y=\"229\" width=\"196\" height=\"73\" rx=\"7\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.4\"/>\n<path d=\"M43,229 h182 a7,7 0 0 1 7,7 v37 h-196 v-37 a7,7 0 0 1 7,-7 z\" fill=\"#eef2ff\" stroke=\"none\"/>\n<line x1=\"36\" y1=\"273\" x2=\"232\" y2=\"273\" stroke=\"#cbd5e1\" stroke-width=\"1\"/>\n<text x=\"45\" y=\"246\" font-size=\"13\" font-weight=\"800\" fill=\"#1e1b4b\">R1</text>\n<text x=\"224\" y=\"246\" text-anchor=\"end\" font-size=\"11\" font-weight=\"700\" fill=\"#3730a3\">1kΩ</text>\n<text x=\"45\" y=\"264\" font-size=\"10.5\" fill=\"#475569\">限流电阻 · 0805</text>\n<line x1=\"18\" y1=\"288\" x2=\"36\" y2=\"288\" stroke=\"#dc2626\" stroke-width=\"1.4\"/>\n<circle cx=\"36\" cy=\"288\" r=\"3.2\" fill=\"#ffffff\" stroke=\"#dc2626\" stroke-width=\"1.6\"/>\n<text x=\"42\" y=\"291.6\" font-size=\"10.2\" fill=\"#334155\">1</text>\n<text x=\"14\" y=\"291.6\" text-anchor=\"end\" font-size=\"10.2\" font-weight=\"700\" fill=\"#dc2626\">5V</text>\n<line x1=\"232\" y1=\"288\" x2=\"250\" y2=\"288\" stroke=\"#0891b2\" stroke-width=\"1.4\"/>\n<circle cx=\"232\" cy=\"288\" r=\"3.2\" fill=\"#ffffff\" stroke=\"#0891b2\" stroke-width=\"1.6\"/>\n<text x=\"226\" y=\"291.6\" text-anchor=\"end\" font-size=\"10.2\" fill=\"#334155\">2</text>\n<text x=\"254\" y=\"291.6\" font-size=\"10.2\" font-weight=\"700\" fill=\"#0891b2\">LED_A</text>\n</g>\n<g>\n<rect x=\"258\" y=\"229\" width=\"196\" height=\"73\" rx=\"7\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.4\"/>\n<path d=\"M265,229 h182 a7,7 0 0 1 7,7 v37 h-196 v-37 a7,7 0 0 1 7,-7 z\" fill=\"#eef2ff\" stroke=\"none\"/>\n<line x1=\"258\" y1=\"273\" x2=\"454\" y2=\"273\" stroke=\"#cbd5e1\" stroke-width=\"1\"/>\n<text x=\"267\" y=\"246\" font-size=\"13\" font-weight=\"800\" fill=\"#1e1b4b\">C1</text>\n<text x=\"446\" y=\"246\" text-anchor=\"end\" font-size=\"11\" font-weight=\"700\" fill=\"#3730a3\">220uF/25V</text>\n<text x=\"267\" y=\"264\" font-size=\"10.5\" fill=\"#475569\">输入电容 · 直插 φ8</text>\n<line x1=\"240\" y1=\"288\" x2=\"258\" y2=\"288\" stroke=\"#dc2626\" stroke-width=\"1.4\"/>\n<circle cx=\"258\" cy=\"288\" r=\"3.2\" fill=\"#ffffff\" stroke=\"#dc2626\" stroke-width=\"1.6\"/>\n<text x=\"264\" y=\"291.6\" font-size=\"10.2\" fill=\"#334155\">1</text>\n<text x=\"236\" y=\"291.6\" text-anchor=\"end\" font-size=\"10.2\" font-weight=\"700\" fill=\"#dc2626\">VIN12</text>\n<line x1=\"454\" y1=\"288\" x2=\"472\" y2=\"288\" stroke=\"#475569\" stroke-width=\"1.4\"/>\n<circle cx=\"454\" cy=\"288\" r=\"3.2\" fill=\"#ffffff\" stroke=\"#475569\" stroke-width=\"1.6\"/>\n<text x=\"448\" y=\"291.6\" text-anchor=\"end\" font-size=\"10.2\" fill=\"#334155\">2</text>\n<text x=\"476\" y=\"291.6\" font-size=\"10.2\" font-weight=\"700\" fill=\"#475569\">GND</text>\n</g>\n<g>\n<rect x=\"480\" y=\"229\" width=\"196\" height=\"73\" rx=\"7\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.4\"/>\n<path d=\"M487,229 h182 a7,7 0 0 1 7,7 v37 h-196 v-37 a7,7 0 0 1 7,-7 z\" fill=\"#eef2ff\" stroke=\"none\"/>\n<line x1=\"480\" y1=\"273\" x2=\"676\" y2=\"273\" stroke=\"#cbd5e1\" stroke-width=\"1\"/>\n<text x=\"489\" y=\"246\" font-size=\"13\" font-weight=\"800\" fill=\"#1e1b4b\">C2</text>\n<text x=\"668\" y=\"246\" text-anchor=\"end\" font-size=\"11\" font-weight=\"700\" fill=\"#3730a3\">0.1uF</text>\n<text x=\"489\" y=\"264\" font-size=\"10.5\" fill=\"#475569\">输入电容 · 0805</text>\n<line x1=\"462\" y1=\"288\" x2=\"480\" y2=\"288\" stroke=\"#dc2626\" stroke-width=\"1.4\"/>\n<circle cx=\"480\" cy=\"288\" r=\"3.2\" fill=\"#ffffff\" stroke=\"#dc2626\" stroke-width=\"1.6\"/>\n<text x=\"486\" y=\"291.6\" font-size=\"10.2\" fill=\"#334155\">1</text>\n<text x=\"458\" y=\"291.6\" text-anchor=\"end\" font-size=\"10.2\" font-weight=\"700\" fill=\"#dc2626\">VIN12</text>\n<line x1=\"676\" y1=\"288\" x2=\"694\" y2=\"288\" stroke=\"#475569\" stroke-width=\"1.4\"/>\n<circle cx=\"676\" cy=\"288\" r=\"3.2\" fill=\"#ffffff\" stroke=\"#475569\" stroke-width=\"1.6\"/>\n<text x=\"670\" y=\"291.6\" text-anchor=\"end\" font-size=\"10.2\" fill=\"#334155\">2</text>\n<text x=\"698\" y=\"291.6\" font-size=\"10.2\" font-weight=\"700\" fill=\"#475569\">GND</text>\n</g>\n<g>\n<rect x=\"702\" y=\"229\" width=\"196\" height=\"73\" rx=\"7\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.4\"/>\n<path d=\"M709,229 h182 a7,7 0 0 1 7,7 v37 h-196 v-37 a7,7 0 0 1 7,-7 z\" fill=\"#eef2ff\" stroke=\"none\"/>\n<line x1=\"702\" y1=\"273\" x2=\"898\" y2=\"273\" stroke=\"#cbd5e1\" stroke-width=\"1\"/>\n<text x=\"711\" y=\"246\" font-size=\"13\" font-weight=\"800\" fill=\"#1e1b4b\">C3</text>\n<text x=\"890\" y=\"246\" text-anchor=\"end\" font-size=\"11\" font-weight=\"700\" fill=\"#3730a3\">220uF/10V</text>\n<text x=\"711\" y=\"264\" font-size=\"10.5\" fill=\"#475569\">输出电容 · 直插 φ8</text>\n<line x1=\"684\" y1=\"288\" x2=\"702\" y2=\"288\" stroke=\"#475569\" stroke-width=\"1.4\"/>\n<circle cx=\"702\" cy=\"288\" r=\"3.2\" fill=\"#ffffff\" stroke=\"#475569\" stroke-width=\"1.6\"/>\n<text x=\"708\" y=\"291.6\" font-size=\"10.2\" fill=\"#334155\">2</text>\n<text x=\"680\" y=\"291.6\" text-anchor=\"end\" font-size=\"10.2\" font-weight=\"700\" fill=\"#475569\">GND</text>\n<line x1=\"898\" y1=\"288\" x2=\"916\" y2=\"288\" stroke=\"#dc2626\" stroke-width=\"1.4\"/>\n<circle cx=\"898\" cy=\"288\" r=\"3.2\" fill=\"#ffffff\" stroke=\"#dc2626\" stroke-width=\"1.6\"/>\n<text x=\"892\" y=\"291.6\" text-anchor=\"end\" font-size=\"10.2\" fill=\"#334155\">1</text>\n<text x=\"920\" y=\"291.6\" font-size=\"10.2\" font-weight=\"700\" fill=\"#dc2626\">5V</text>\n</g>\n<g>\n<rect x=\"924\" y=\"229\" width=\"196\" height=\"73\" rx=\"7\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.4\"/>\n<path d=\"M931,229 h182 a7,7 0 0 1 7,7 v37 h-196 v-37 a7,7 0 0 1 7,-7 z\" fill=\"#eef2ff\" stroke=\"none\"/>\n<line x1=\"924\" y1=\"273\" x2=\"1120\" y2=\"273\" stroke=\"#cbd5e1\" stroke-width=\"1\"/>\n<text x=\"933\" y=\"246\" font-size=\"13\" font-weight=\"800\" fill=\"#1e1b4b\">C4</text>\n<text x=\"1112\" y=\"246\" text-anchor=\"end\" font-size=\"11\" font-weight=\"700\" fill=\"#3730a3\">0.1uF</text>\n<text x=\"933\" y=\"264\" font-size=\"10.5\" fill=\"#475569\">输出电容 · 0805</text>\n<line x1=\"906\" y1=\"288\" x2=\"924\" y2=\"288\" stroke=\"#475569\" stroke-width=\"1.4\"/>\n<circle cx=\"924\" cy=\"288\" r=\"3.2\" fill=\"#ffffff\" stroke=\"#475569\" stroke-width=\"1.6\"/>\n<text x=\"930\" y=\"291.6\" font-size=\"10.2\" fill=\"#334155\">2</text>\n<text x=\"902\" y=\"291.6\" text-anchor=\"end\" font-size=\"10.2\" font-weight=\"700\" fill=\"#475569\">GND</text>\n<line x1=\"1120\" y1=\"288\" x2=\"1138\" y2=\"288\" stroke=\"#dc2626\" stroke-width=\"1.4\"/>\n<circle cx=\"1120\" cy=\"288\" r=\"3.2\" fill=\"#ffffff\" stroke=\"#dc2626\" stroke-width=\"1.6\"/>\n<text x=\"1114\" y=\"291.6\" text-anchor=\"end\" font-size=\"10.2\" fill=\"#334155\">1</text>\n<text x=\"1142\" y=\"291.6\" font-size=\"10.2\" font-weight=\"700\" fill=\"#dc2626\">5V</text>\n</g>\n<rect x=\"1014\" y=\"316\" width=\"430\" height=\"84\" rx=\"6\" fill=\"#f8fafc\" stroke=\"#94a3b8\"/>\n<line x1=\"1014\" y1=\"342\" x2=\"1444\" y2=\"342\" stroke=\"#94a3b8\"/>\n<line x1=\"1014\" y1=\"371\" x2=\"1444\" y2=\"371\" stroke=\"#94a3b8\"/>\n<line x1=\"1224\" y1=\"342\" x2=\"1224\" y2=\"400\" stroke=\"#94a3b8\"/>\n<text x=\"1024\" y=\"334\" font-size=\"12\" font-weight=\"800\" fill=\"#0f172a\">12V 转 5V 降压电源板（3A） 原理图</text>\n<text x=\"1024\" y=\"362\" font-size=\"11\" fill=\"#334155\">图号：power-buck-12v-5v</text>\n<text x=\"1024\" y=\"390\" font-size=\"11\" fill=\"#334155\">元件 11 · 网络 5</text>\n<text x=\"1234\" y=\"362\" font-size=\"11\" fill=\"#334155\">层数：2 层 / 板厚 1.6mm</text>\n<text x=\"1234\" y=\"390\" font-size=\"11\" fill=\"#334155\">电路板小助手自动生成（初稿，请核对）</text>\n<text x=\"36\" y=\"392\" font-size=\"11.5\" fill=\"#64748b\">提示：这是按模板自动生成的原理图初稿，正式投板前请在 EDA 里逐脚核对，并补全封装与 ERC。</text>\n</svg>",
+  "width": 1480,
+  "height": 434,
+  "parts": [
+   {
+    "ref": "U1",
+    "name": "降压芯片",
+    "value": "LM2596S-5",
+    "package": "TO-263-5",
+    "lcsc": "",
+    "note": "",
+    "pins": [
+     {
+      "pin": "VIN",
+      "net": "VIN12"
+     },
+     {
+      "pin": "ON/OFF",
+      "net": "VIN12"
+     },
+     {
+      "pin": "GND",
+      "net": "GND"
+     },
+     {
+      "pin": "OUT",
+      "net": "SW_OUT"
+     },
+     {
+      "pin": "FB",
+      "net": "5V"
+     }
+    ]
+   },
+   {
+    "ref": "D1",
+    "name": "肖特基二极管",
+    "value": "SS34",
+    "package": "SMA",
+    "lcsc": "",
+    "note": "3A 续流",
+    "pins": [
+     {
+      "pin": "A",
+      "net": "GND"
+     },
+     {
+      "pin": "K",
+      "net": "SW_OUT"
+     }
+    ]
+   },
+   {
+    "ref": "J1",
+    "name": "输入接线端子",
+    "value": "2P 5.08",
+    "package": "KF301-2P",
+    "lcsc": "",
+    "note": "",
+    "pins": [
+     {
+      "pin": "1",
+      "net": "VIN12"
+     },
+     {
+      "pin": "2",
+      "net": "GND"
+     }
+    ]
+   },
+   {
+    "ref": "J2",
+    "name": "输出接线端子",
+    "value": "2P 5.08",
+    "package": "KF301-2P",
+    "lcsc": "",
+    "note": "",
+    "pins": [
+     {
+      "pin": "2",
+      "net": "GND"
+     },
+     {
+      "pin": "1",
+      "net": "5V"
+     }
+    ]
+   },
+   {
+    "ref": "LED1",
+    "name": "电源灯",
+    "value": "0805 绿光",
+    "package": "0805",
+    "lcsc": "",
+    "note": "",
+    "pins": [
+     {
+      "pin": "2",
+      "net": "GND"
+     },
+     {
+      "pin": "1",
+      "net": "LED_A"
+     }
+    ]
+   },
+   {
+    "ref": "L1",
+    "name": "功率电感",
+    "value": "33uH / 3A",
+    "package": "CD54 插件/贴片",
+    "lcsc": "",
+    "note": "",
+    "pins": [
+     {
+      "pin": "1",
+      "net": "SW_OUT"
+     },
+     {
+      "pin": "2",
+      "net": "5V"
+     }
+    ]
+   },
+   {
+    "ref": "R1",
+    "name": "限流电阻",
+    "value": "1kΩ",
+    "package": "0805",
+    "lcsc": "",
+    "note": "",
+    "pins": [
+     {
+      "pin": "1",
+      "net": "5V"
+     },
+     {
+      "pin": "2",
+      "net": "LED_A"
+     }
+    ]
+   },
+   {
+    "ref": "C1",
+    "name": "输入电容",
+    "value": "220uF/25V",
+    "package": "直插 φ8",
+    "lcsc": "",
+    "note": "",
+    "pins": [
+     {
+      "pin": "1",
+      "net": "VIN12"
+     },
+     {
+      "pin": "2",
+      "net": "GND"
+     }
+    ]
+   },
+   {
+    "ref": "C2",
+    "name": "输入电容",
+    "value": "0.1uF",
+    "package": "0805",
+    "lcsc": "",
+    "note": "",
+    "pins": [
+     {
+      "pin": "1",
+      "net": "VIN12"
+     },
+     {
+      "pin": "2",
+      "net": "GND"
+     }
+    ]
+   },
+   {
+    "ref": "C3",
+    "name": "输出电容",
+    "value": "220uF/10V",
+    "package": "直插 φ8",
+    "lcsc": "",
+    "note": "",
+    "pins": [
+     {
+      "pin": "2",
+      "net": "GND"
+     },
+     {
+      "pin": "1",
+      "net": "5V"
+     }
+    ]
+   },
+   {
+    "ref": "C4",
+    "name": "输出电容",
+    "value": "0.1uF",
+    "package": "0805",
+    "lcsc": "",
+    "note": "",
+    "pins": [
+     {
+      "pin": "2",
+      "net": "GND"
+     },
+     {
+      "pin": "1",
+      "net": "5V"
+     }
+    ]
+   }
+  ],
+  "nets": [
+   {
+    "name": "VIN12",
+    "pins": [
+     "J1.1",
+     "C1.1",
+     "C2.1",
+     "U1.VIN",
+     "U1.ON/OFF"
+    ],
+    "count": 5
+   },
+   {
+    "name": "GND",
+    "pins": [
+     "J1.2",
+     "C1.2",
+     "C2.2",
+     "U1.GND",
+     "D1.A",
+     "C3.2",
+     "C4.2",
+     "J2.2",
+     "LED1.2"
+    ],
+    "count": 9
+   },
+   {
+    "name": "SW_OUT",
+    "pins": [
+     "U1.OUT",
+     "D1.K",
+     "L1.1"
+    ],
+    "count": 3
+   },
+   {
+    "name": "5V",
+    "pins": [
+     "L1.2",
+     "C3.1",
+     "C4.1",
+     "U1.FB",
+     "J2.1",
+     "R1.1"
+    ],
+    "count": 6
+   },
+   {
+    "name": "LED_A",
+    "pins": [
+     "R1.2",
+     "LED1.1"
+    ],
+    "count": 2
+   }
+  ],
+  "bom": [
+   {
+    "value": "0.1uF",
+    "name": "输入电容",
+    "package": "0805",
+    "qty": 2,
+    "refs": [
+     "C2",
+     "C4"
+    ],
+    "lcsc": "",
+    "note": ""
+   },
+   {
+    "value": "2P 5.08",
+    "name": "输入接线端子",
+    "package": "KF301-2P",
+    "qty": 2,
+    "refs": [
+     "J1",
+     "J2"
+    ],
+    "lcsc": "",
+    "note": ""
+   },
+   {
+    "value": "0805 绿光",
+    "name": "电源灯",
+    "package": "0805",
+    "qty": 1,
+    "refs": [
+     "LED1"
+    ],
+    "lcsc": "",
+    "note": ""
+   },
+   {
+    "value": "1kΩ",
+    "name": "限流电阻",
+    "package": "0805",
+    "qty": 1,
+    "refs": [
+     "R1"
+    ],
+    "lcsc": "",
+    "note": ""
+   },
+   {
+    "value": "220uF/10V",
+    "name": "输出电容",
+    "package": "直插 φ8",
+    "qty": 1,
+    "refs": [
+     "C3"
+    ],
+    "lcsc": "",
+    "note": ""
+   },
+   {
+    "value": "220uF/25V",
+    "name": "输入电容",
+    "package": "直插 φ8",
+    "qty": 1,
+    "refs": [
+     "C1"
+    ],
+    "lcsc": "",
+    "note": ""
+   },
+   {
+    "value": "33uH / 3A",
+    "name": "功率电感",
+    "package": "CD54 插件/贴片",
+    "qty": 1,
+    "refs": [
+     "L1"
+    ],
+    "lcsc": "",
+    "note": ""
+   },
+   {
+    "value": "LM2596S-5",
+    "name": "降压芯片",
+    "package": "TO-263-5",
+    "qty": 1,
+    "refs": [
+     "U1"
+    ],
+    "lcsc": "",
+    "note": ""
+   },
+   {
+    "value": "SS34",
+    "name": "肖特基二极管",
+    "package": "SMA",
+    "qty": 1,
+    "refs": [
+     "D1"
+    ],
+    "lcsc": "",
+    "note": "3A 续流"
+   }
+  ],
+  "blocks": [
+   {
+    "title": "输入",
+    "desc": "12V 进来先并 220uF 电解 + 0.1uF 瓷片，再进芯片 VIN 和 ON/OFF",
+    "refs": [
+     "J1",
+     "C1",
+     "C2",
+     "U1"
+    ]
+   },
+   {
+    "title": "开关环路",
+    "desc": "U1 OUT → 二极管 K → 电感 → 输出；这一段环路面积越小越好",
+    "refs": [
+     "U1",
+     "D1",
+     "L1"
+    ]
+   },
+   {
+    "title": "输出",
+    "desc": "220uF + 0.1uF 滤波；FB 直接接输出脚",
+    "refs": [
+     "C3",
+     "C4",
+     "J2",
+     "R1",
+     "LED1"
+    ]
+   }
+  ],
+  "steps": [
+   "接线端子和电感、电解沿板边排开",
+   "U1 的散热焊盘铺大铜并打过孔",
+   "SW_OUT 节点铜皮短而宽",
+   "输出地回流路径短"
+  ],
+  "pitfalls": [
+   "电感饱和电流要大于 3A",
+   "续流二极管接反直接短路",
+   "SW 节点铺铜太大变成天线"
+  ],
+  "notes": "给电机、灯带、路由器这些 12V 设备供电的必备模块。",
+  "warnings": [],
+  "stats": {
+   "parts": 11,
+   "nets": 5,
+   "pins": 25
+  }
+ }
+}

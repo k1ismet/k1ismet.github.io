@@ -1,0 +1,1293 @@
+{
+ "ok": true,
+ "template": {
+  "schema": "pcb-board-template/v1",
+  "id": "esp8266-nodemcu",
+  "name": "ESP8266 NodeMCU 风格板",
+  "category": "无线",
+  "level": "入门",
+  "tagline": "ESP-12F + CH340C 一键下载 + USB-C 供电，最便宜的 Wi-Fi 板",
+  "why": "做联网小开关、温湿度上报这类项目够用，电路简单、成本低。",
+  "chips": [
+   "ESP-12F",
+   "CH340C"
+  ],
+  "board": {
+   "size_mm": [
+    58,
+    32
+   ],
+   "layers": 2,
+   "thickness_mm": 1.6,
+   "copper_oz": 1,
+   "min_trace_mm": 0.254,
+   "min_space_mm": 0.254,
+   "min_hole_mm": 0.3,
+   "power": "USB-C 5V → 3.3V / 600mA",
+   "signal_class": "low",
+   "signal_note": "只有 Wi-Fi 2.4G 和串口",
+   "size_note": "58×32mm，天线伸出板边"
+  },
+  "packs": [
+   "hc-sch-baseline",
+   "hc-low-speed-mcu",
+   "hc-emc-kicad-happy"
+  ],
+  "requirements": [
+   "REQ-WIRELESS",
+   "REQ-USB",
+   "REQ-HANDSOLDER",
+   "REQ-DEBUG"
+  ],
+  "parts": [
+   {
+    "ref": "U1",
+    "name": "ESP-12F 模组",
+    "value": "ESP-12F",
+    "package": "模组 16×24",
+    "lcsc": "C95442",
+    "note": ""
+   },
+   {
+    "ref": "U2",
+    "name": "稳压芯片",
+    "value": "AMS1117-3.3",
+    "package": "SOT-223",
+    "lcsc": "C6186",
+    "note": ""
+   },
+   {
+    "ref": "U3",
+    "name": "USB 转串口",
+    "value": "CH340C",
+    "package": "SOP-16",
+    "lcsc": "",
+    "note": ""
+   },
+   {
+    "ref": "C1",
+    "name": "输入电容",
+    "value": "10uF/16V",
+    "package": "0805",
+    "lcsc": "",
+    "note": ""
+   },
+   {
+    "ref": "C2",
+    "name": "输入电容",
+    "value": "0.1uF",
+    "package": "0805",
+    "lcsc": "",
+    "note": ""
+   },
+   {
+    "ref": "C3",
+    "name": "输出电容",
+    "value": "10uF/16V",
+    "package": "0805",
+    "lcsc": "",
+    "note": ""
+   },
+   {
+    "ref": "C4",
+    "name": "输出电容",
+    "value": "0.1uF",
+    "package": "0805",
+    "lcsc": "",
+    "note": ""
+   },
+   {
+    "ref": "C5",
+    "name": "去耦电容",
+    "value": "0.1uF",
+    "package": "0805",
+    "lcsc": "",
+    "note": ""
+   },
+   {
+    "ref": "C6",
+    "name": "V3 电容",
+    "value": "0.1uF",
+    "package": "0805",
+    "lcsc": "",
+    "note": ""
+   },
+   {
+    "ref": "R1",
+    "name": "上拉电阻",
+    "value": "10kΩ",
+    "package": "0805",
+    "lcsc": "",
+    "note": ""
+   },
+   {
+    "ref": "R2",
+    "name": "上拉电阻",
+    "value": "10kΩ",
+    "package": "0805",
+    "lcsc": "",
+    "note": ""
+   },
+   {
+    "ref": "R3",
+    "name": "上拉电阻",
+    "value": "10kΩ",
+    "package": "0805",
+    "lcsc": "",
+    "note": ""
+   },
+   {
+    "ref": "R4",
+    "name": "下拉电阻",
+    "value": "10kΩ",
+    "package": "0805",
+    "lcsc": "",
+    "note": ""
+   },
+   {
+    "ref": "R5",
+    "name": "CC 电阻",
+    "value": "5.1kΩ",
+    "package": "0805",
+    "lcsc": "",
+    "note": ""
+   },
+   {
+    "ref": "R6",
+    "name": "CC 电阻",
+    "value": "5.1kΩ",
+    "package": "0805",
+    "lcsc": "",
+    "note": ""
+   },
+   {
+    "ref": "R7",
+    "name": "限流电阻",
+    "value": "1kΩ",
+    "package": "0805",
+    "lcsc": "",
+    "note": ""
+   },
+   {
+    "ref": "LED1",
+    "name": "状态灯",
+    "value": "0805 蓝光",
+    "package": "0805",
+    "lcsc": "",
+    "note": ""
+   },
+   {
+    "ref": "SW1",
+    "name": "复位键",
+    "value": "6×6",
+    "package": "SW-6x6",
+    "lcsc": "",
+    "note": ""
+   },
+   {
+    "ref": "SW2",
+    "name": "下载键",
+    "value": "6×6",
+    "package": "SW-6x6",
+    "lcsc": "",
+    "note": ""
+   },
+   {
+    "ref": "J1",
+    "name": "USB-C 母座",
+    "value": "16P",
+    "package": "USB-C-16P",
+    "lcsc": "",
+    "note": ""
+   },
+   {
+    "ref": "J2",
+    "name": "排针",
+    "value": "8P 2.54",
+    "package": "H8-2.54",
+    "lcsc": "",
+    "note": ""
+   }
+  ],
+  "nets": [
+   {
+    "name": "5V",
+    "pins": [
+     "J1.1",
+     "U2.3",
+     "C1.1",
+     "C2.1",
+     "U3.VCC",
+     "U3.V3",
+     "C6.1"
+    ]
+   },
+   {
+    "name": "3V3",
+    "pins": [
+     "U2.2",
+     "C3.1",
+     "C4.1",
+     "C5.1",
+     "U1.VCC",
+     "R1.1",
+     "R2.1",
+     "R3.1",
+     "J2.1"
+    ]
+   },
+   {
+    "name": "GND",
+    "pins": [
+     "J1.2",
+     "R5.2",
+     "R6.2",
+     "U2.1",
+     "C1.2",
+     "C2.2",
+     "C3.2",
+     "C4.2",
+     "C5.2",
+     "C6.2",
+     "U1.GND",
+     "U3.GND",
+     "SW1.2",
+     "SW2.2",
+     "R4.2",
+     "J2.2",
+     "LED1.2"
+    ]
+   },
+   {
+    "name": "USB_CC1",
+    "pins": [
+     "J1.3",
+     "R5.1"
+    ]
+   },
+   {
+    "name": "USB_CC2",
+    "pins": [
+     "J1.4",
+     "R6.1"
+    ]
+   },
+   {
+    "name": "USB_DP",
+    "pins": [
+     "J1.5",
+     "U3.UD+"
+    ]
+   },
+   {
+    "name": "USB_DM",
+    "pins": [
+     "J1.6",
+     "U3.UD-"
+    ]
+   },
+   {
+    "name": "EN",
+    "pins": [
+     "U1.EN",
+     "R1.2"
+    ]
+   },
+   {
+    "name": "RST",
+    "pins": [
+     "U1.RST",
+     "R2.2",
+     "SW1.1"
+    ]
+   },
+   {
+    "name": "IO0",
+    "pins": [
+     "U1.IO0",
+     "R3.2",
+     "SW2.1"
+    ]
+   },
+   {
+    "name": "IO15",
+    "pins": [
+     "U1.IO15",
+     "R4.1"
+    ]
+   },
+   {
+    "name": "CH_TXD",
+    "pins": [
+     "U3.TXD",
+     "U1.RXD0"
+    ]
+   },
+   {
+    "name": "CH_RXD",
+    "pins": [
+     "U3.RXD",
+     "U1.TXD0"
+    ]
+   },
+   {
+    "name": "LED_CTRL",
+    "pins": [
+     "U1.IO2",
+     "R7.1"
+    ]
+   },
+   {
+    "name": "LED_A",
+    "pins": [
+     "R7.2",
+     "LED1.1"
+    ]
+   },
+   {
+    "name": "IO4",
+    "pins": [
+     "U1.IO4",
+     "J2.3"
+    ]
+   },
+   {
+    "name": "IO5",
+    "pins": [
+     "U1.IO5",
+     "J2.4"
+    ]
+   }
+  ],
+  "blocks": [
+   {
+    "title": "模组与天线",
+    "desc": "天线端朝板外，下面全层净空",
+    "refs": [
+     "U1"
+    ]
+   },
+   {
+    "title": "供电与串口",
+    "desc": "USB-C → AMS1117；CH340C 直连 TX/RX",
+    "refs": [
+     "J1",
+     "U2",
+     "U3"
+    ]
+   },
+   {
+    "title": "下载控制",
+    "desc": "EN 上拉；IO0 上拉+下载键；IO15 下拉",
+    "refs": [
+     "R1",
+     "R2",
+     "R3",
+     "R4",
+     "SW1",
+     "SW2"
+    ]
+   }
+  ],
+  "steps": [
+   "模组放最边上，天线探出板框",
+   "USB-C 对侧板边",
+   "CH340C 靠 USB 口",
+   "按键放板边"
+  ],
+  "pitfalls": [
+   "IO15 必须下拉，否则启动模式乱",
+   "IO0 被拉低时不能正常启动",
+   "模组供电线要粗，射频瞬间电流 300mA+"
+  ],
+  "tags": [
+   "Wi-Fi",
+   "低成本",
+   "ESP8266"
+  ]
+ },
+ "card": {
+  "id": "esp8266-nodemcu",
+  "name": "ESP8266 NodeMCU 风格板",
+  "category": "无线",
+  "level": "入门",
+  "tagline": "ESP-12F + CH340C 一键下载 + USB-C 供电，最便宜的 Wi-Fi 板",
+  "why": "做联网小开关、温湿度上报这类项目够用，电路简单、成本低。",
+  "chips": [
+   "ESP-12F",
+   "CH340C"
+  ],
+  "tags": [
+   "Wi-Fi",
+   "低成本",
+   "ESP8266"
+  ],
+  "layers": 2,
+  "size_mm": [
+   58,
+   32
+  ],
+  "signal_class": "low",
+  "power": "USB-C 5V → 3.3V / 600mA",
+  "part_count": 21,
+  "net_count": 17,
+  "packs": [
+   "hc-sch-baseline",
+   "hc-low-speed-mcu",
+   "hc-emc-kicad-happy"
+  ],
+  "requirements": [
+   "REQ-WIRELESS",
+   "REQ-USB",
+   "REQ-HANDSOLDER",
+   "REQ-DEBUG"
+  ]
+ },
+ "schematic": {
+  "ok": true,
+  "template_id": "esp8266-nodemcu",
+  "title": "ESP8266 NodeMCU 风格板",
+  "addons": [],
+  "board": {
+   "size_mm": [
+    58,
+    32
+   ],
+   "layers": 2,
+   "thickness_mm": 1.6,
+   "copper_oz": 1,
+   "min_trace_mm": 0.254,
+   "min_space_mm": 0.254,
+   "min_hole_mm": 0.3,
+   "power": "USB-C 5V → 3.3V / 600mA",
+   "signal_class": "low",
+   "signal_note": "只有 Wi-Fi 2.4G 和串口",
+   "size_note": "58×32mm，天线伸出板边"
+  },
+  "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1480 681\" width=\"1480\" height=\"681\" font-family=\"-apple-system,PingFang SC,Microsoft YaHei,Segoe UI,sans-serif\" role=\"img\" aria-label=\"ESP8266 NodeMCU 风格板 原理图\">\n<rect x=\"0\" y=\"0\" width=\"1480\" height=\"681\" fill=\"#ffffff\"/>\n<rect x=\"12\" y=\"12\" width=\"1456\" height=\"657\" rx=\"10\" fill=\"none\" stroke=\"#cbd5e1\" stroke-width=\"1.2\"/>\n<text x=\"36\" y=\"46\" font-size=\"22\" font-weight=\"800\" fill=\"#0f172a\">ESP8266 NodeMCU 风格板 · 原理图</text>\n<text x=\"36\" y=\"68\" font-size=\"12.5\" fill=\"#64748b\">2 层板 · 58×32 mm · USB-C 5V → 3.3V / 600mA · 共 21 个元件 / 17 个网络</text>\n<text x=\"1444\" y=\"46\" text-anchor=\"end\" font-size=\"12\" fill=\"#64748b\">网络标签式原理图：同名网络即相连 · 同色同名为一根线</text>\n<line x1=\"36\" y1=\"82\" x2=\"1444\" y2=\"82\" stroke=\"#e2e8f0\" stroke-width=\"1\"/>\n<text x=\"36\" y=\"86\" font-size=\"0\" fill=\"none\">.</text>\n<g>\n<rect x=\"36\" y=\"96\" width=\"196\" height=\"168\" rx=\"7\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.4\"/>\n<path d=\"M43,96 h182 a7,7 0 0 1 7,7 v37 h-196 v-37 a7,7 0 0 1 7,-7 z\" fill=\"#eef2ff\" stroke=\"none\"/>\n<line x1=\"36\" y1=\"140\" x2=\"232\" y2=\"140\" stroke=\"#cbd5e1\" stroke-width=\"1\"/>\n<text x=\"45\" y=\"113\" font-size=\"13\" font-weight=\"800\" fill=\"#1e1b4b\">U1</text>\n<text x=\"224\" y=\"113\" text-anchor=\"end\" font-size=\"11\" font-weight=\"700\" fill=\"#3730a3\">ESP-12F</text>\n<text x=\"45\" y=\"131\" font-size=\"10.5\" fill=\"#475569\">ESP-12F 模组 · 模组 16×24</text>\n<line x1=\"18\" y1=\"155\" x2=\"36\" y2=\"155\" stroke=\"#dc2626\" stroke-width=\"1.4\"/>\n<circle cx=\"36\" cy=\"155\" r=\"3.2\" fill=\"#ffffff\" stroke=\"#dc2626\" stroke-width=\"1.6\"/>\n<text x=\"42\" y=\"158.6\" font-size=\"10.2\" fill=\"#334155\">VCC</text>\n<text x=\"14\" y=\"158.6\" text-anchor=\"end\" font-size=\"10.2\" font-weight=\"700\" fill=\"#dc2626\">3V3</text>\n<line x1=\"18\" y1=\"174\" x2=\"36\" y2=\"174\" stroke=\"#15803d\" stroke-width=\"1.4\"/>\n<circle cx=\"36\" cy=\"174\" r=\"3.2\" fill=\"#ffffff\" stroke=\"#15803d\" stroke-width=\"1.6\"/>\n<text x=\"42\" y=\"177.6\" font-size=\"10.2\" fill=\"#334155\">EN</text>\n<text x=\"14\" y=\"177.6\" text-anchor=\"end\" font-size=\"10.2\" font-weight=\"700\" fill=\"#15803d\">EN</text>\n<line x1=\"18\" y1=\"193\" x2=\"36\" y2=\"193\" stroke=\"#0e7490\" stroke-width=\"1.4\"/>\n<circle cx=\"36\" cy=\"193\" r=\"3.2\" fill=\"#ffffff\" stroke=\"#0e7490\" stroke-width=\"1.6\"/>\n<text x=\"42\" y=\"196.6\" font-size=\"10.2\" fill=\"#334155\">IO0</text>\n<text x=\"14\" y=\"196.6\" text-anchor=\"end\" font-size=\"10.2\" font-weight=\"700\" fill=\"#0e7490\">IO0</text>\n<line x1=\"18\" y1=\"212\" x2=\"36\" y2=\"212\" stroke=\"#4338ca\" stroke-width=\"1.4\"/>\n<circle cx=\"36\" cy=\"212\" r=\"3.2\" fill=\"#ffffff\" stroke=\"#4338ca\" stroke-width=\"1.6\"/>\n<text x=\"42\" y=\"215.6\" font-size=\"10.2\" fill=\"#334155\">RXD0</text>\n<text x=\"14\" y=\"215.6\" text-anchor=\"end\" font-size=\"10.2\" font-weight=\"700\" fill=\"#4338ca\">CH_TXD</text>\n<line x1=\"18\" y1=\"231\" x2=\"36\" y2=\"231\" stroke=\"#9f1239\" stroke-width=\"1.4\"/>\n<circle cx=\"36\" cy=\"231\" r=\"3.2\" fill=\"#ffffff\" stroke=\"#9f1239\" stroke-width=\"1.6\"/>\n<text x=\"42\" y=\"234.6\" font-size=\"10.2\" fill=\"#334155\">IO2</text>\n<text x=\"14\" y=\"234.6\" text-anchor=\"end\" font-size=\"10.2\" font-weight=\"700\" fill=\"#9f1239\">LED_CTRL</text>\n<line x1=\"18\" y1=\"250\" x2=\"36\" y2=\"250\" stroke=\"#0891b2\" stroke-width=\"1.4\"/>\n<circle cx=\"36\" cy=\"250\" r=\"3.2\" fill=\"#ffffff\" stroke=\"#0891b2\" stroke-width=\"1.6\"/>\n<text x=\"42\" y=\"253.6\" font-size=\"10.2\" fill=\"#334155\">IO5</text>\n<text x=\"14\" y=\"253.6\" text-anchor=\"end\" font-size=\"10.2\" font-weight=\"700\" fill=\"#0891b2\">IO5</text>\n<line x1=\"232\" y1=\"155\" x2=\"250\" y2=\"155\" stroke=\"#475569\" stroke-width=\"1.4\"/>\n<circle cx=\"232\" cy=\"155\" r=\"3.2\" fill=\"#ffffff\" stroke=\"#475569\" stroke-width=\"1.6\"/>\n<text x=\"226\" y=\"158.6\" text-anchor=\"end\" font-size=\"10.2\" fill=\"#334155\">GND</text>\n<text x=\"254\" y=\"158.6\" font-size=\"10.2\" font-weight=\"700\" fill=\"#475569\">GND</text>\n<line x1=\"232\" y1=\"174\" x2=\"250\" y2=\"174\" stroke=\"#be185d\" stroke-width=\"1.4\"/>\n<circle cx=\"232\" cy=\"174\" r=\"3.2\" fill=\"#ffffff\" stroke=\"#be185d\" stroke-width=\"1.6\"/>\n<text x=\"226\" y=\"177.6\" text-anchor=\"end\" font-size=\"10.2\" fill=\"#334155\">RST</text>\n<text x=\"254\" y=\"177.6\" font-size=\"10.2\" font-weight=\"700\" fill=\"#be185d\">RST</text>\n<line x1=\"232\" y1=\"193\" x2=\"250\" y2=\"193\" stroke=\"#a16207\" stroke-width=\"1.4\"/>\n<circle cx=\"232\" cy=\"193\" r=\"3.2\" fill=\"#ffffff\" stroke=\"#a16207\" stroke-width=\"1.6\"/>\n<text x=\"226\" y=\"196.6\" text-anchor=\"end\" font-size=\"10.2\" fill=\"#334155\">IO15</text>\n<text x=\"254\" y=\"196.6\" font-size=\"10.2\" font-weight=\"700\" fill=\"#a16207\">IO15</text>\n<line x1=\"232\" y1=\"212\" x2=\"250\" y2=\"212\" stroke=\"#047857\" stroke-width=\"1.4\"/>\n<circle cx=\"232\" cy=\"212\" r=\"3.2\" fill=\"#ffffff\" stroke=\"#047857\" stroke-width=\"1.6\"/>\n<text x=\"226\" y=\"215.6\" text-anchor=\"end\" font-size=\"10.2\" fill=\"#334155\">TXD0</text>\n<text x=\"254\" y=\"215.6\" font-size=\"10.2\" font-weight=\"700\" fill=\"#047857\">CH_RXD</text>\n<line x1=\"232\" y1=\"231\" x2=\"250\" y2=\"231\" stroke=\"#4f46e5\" stroke-width=\"1.4\"/>\n<circle cx=\"232\" cy=\"231\" r=\"3.2\" fill=\"#ffffff\" stroke=\"#4f46e5\" stroke-width=\"1.6\"/>\n<text x=\"226\" y=\"234.6\" text-anchor=\"end\" font-size=\"10.2\" fill=\"#334155\">IO4</text>\n<text x=\"254\" y=\"234.6\" font-size=\"10.2\" font-weight=\"700\" fill=\"#4f46e5\">IO4</text>\n</g>\n<g>\n<rect x=\"258\" y=\"96\" width=\"196\" height=\"92\" rx=\"7\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.4\"/>\n<path d=\"M265,96 h182 a7,7 0 0 1 7,7 v37 h-196 v-37 a7,7 0 0 1 7,-7 z\" fill=\"#eef2ff\" stroke=\"none\"/>\n<line x1=\"258\" y1=\"140\" x2=\"454\" y2=\"140\" stroke=\"#cbd5e1\" stroke-width=\"1\"/>\n<text x=\"267\" y=\"113\" font-size=\"13\" font-weight=\"800\" fill=\"#1e1b4b\">U2</text>\n<text x=\"446\" y=\"113\" text-anchor=\"end\" font-size=\"11\" font-weight=\"700\" fill=\"#3730a3\">AMS1117-3.3</text>\n<text x=\"267\" y=\"131\" font-size=\"10.5\" fill=\"#475569\">稳压芯片 · SOT-223</text>\n<line x1=\"240\" y1=\"155\" x2=\"258\" y2=\"155\" stroke=\"#dc2626\" stroke-width=\"1.4\"/>\n<circle cx=\"258\" cy=\"155\" r=\"3.2\" fill=\"#ffffff\" stroke=\"#dc2626\" stroke-width=\"1.6\"/>\n<text x=\"264\" y=\"158.6\" font-size=\"10.2\" fill=\"#334155\">3</text>\n<text x=\"236\" y=\"158.6\" text-anchor=\"end\" font-size=\"10.2\" font-weight=\"700\" fill=\"#dc2626\">5V</text>\n<line x1=\"240\" y1=\"174\" x2=\"258\" y2=\"174\" stroke=\"#475569\" stroke-width=\"1.4\"/>\n<circle cx=\"258\" cy=\"174\" r=\"3.2\" fill=\"#ffffff\" stroke=\"#475569\" stroke-width=\"1.6\"/>\n<text x=\"264\" y=\"177.6\" font-size=\"10.2\" fill=\"#334155\">1</text>\n<text x=\"236\" y=\"177.6\" text-anchor=\"end\" font-size=\"10.2\" font-weight=\"700\" fill=\"#475569\">GND</text>\n<line x1=\"454\" y1=\"155\" x2=\"472\" y2=\"155\" stroke=\"#dc2626\" stroke-width=\"1.4\"/>\n<circle cx=\"454\" cy=\"155\" r=\"3.2\" fill=\"#ffffff\" stroke=\"#dc2626\" stroke-width=\"1.6\"/>\n<text x=\"448\" y=\"158.6\" text-anchor=\"end\" font-size=\"10.2\" fill=\"#334155\">2</text>\n<text x=\"476\" y=\"158.6\" font-size=\"10.2\" font-weight=\"700\" fill=\"#dc2626\">3V3</text>\n</g>\n<g>\n<rect x=\"480\" y=\"96\" width=\"196\" height=\"130\" rx=\"7\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.4\"/>\n<path d=\"M487,96 h182 a7,7 0 0 1 7,7 v37 h-196 v-37 a7,7 0 0 1 7,-7 z\" fill=\"#eef2ff\" stroke=\"none\"/>\n<line x1=\"480\" y1=\"140\" x2=\"676\" y2=\"140\" stroke=\"#cbd5e1\" stroke-width=\"1\"/>\n<text x=\"489\" y=\"113\" font-size=\"13\" font-weight=\"800\" fill=\"#1e1b4b\">U3</text>\n<text x=\"668\" y=\"113\" text-anchor=\"end\" font-size=\"11\" font-weight=\"700\" fill=\"#3730a3\">CH340C</text>\n<text x=\"489\" y=\"131\" font-size=\"10.5\" fill=\"#475569\">USB 转串口 · SOP-16</text>\n<line x1=\"462\" y1=\"155\" x2=\"480\" y2=\"155\" stroke=\"#dc2626\" stroke-width=\"1.4\"/>\n<circle cx=\"480\" cy=\"155\" r=\"3.2\" fill=\"#ffffff\" stroke=\"#dc2626\" stroke-width=\"1.6\"/>\n<text x=\"486\" y=\"158.6\" font-size=\"10.2\" fill=\"#334155\">VCC</text>\n<text x=\"458\" y=\"158.6\" text-anchor=\"end\" font-size=\"10.2\" font-weight=\"700\" fill=\"#dc2626\">5V</text>\n<line x1=\"462\" y1=\"174\" x2=\"480\" y2=\"174\" stroke=\"#475569\" stroke-width=\"1.4\"/>\n<circle cx=\"480\" cy=\"174\" r=\"3.2\" fill=\"#ffffff\" stroke=\"#475569\" stroke-width=\"1.6\"/>\n<text x=\"486\" y=\"177.6\" font-size=\"10.2\" fill=\"#334155\">GND</text>\n<text x=\"458\" y=\"177.6\" text-anchor=\"end\" font-size=\"10.2\" font-weight=\"700\" fill=\"#475569\">GND</text>\n<line x1=\"462\" y1=\"193\" x2=\"480\" y2=\"193\" stroke=\"#c2410c\" stroke-width=\"1.4\"/>\n<circle cx=\"480\" cy=\"193\" r=\"3.2\" fill=\"#ffffff\" stroke=\"#c2410c\" stroke-width=\"1.6\"/>\n<text x=\"486\" y=\"196.6\" font-size=\"10.2\" fill=\"#334155\">UD-</text>\n<text x=\"458\" y=\"196.6\" text-anchor=\"end\" font-size=\"10.2\" font-weight=\"700\" fill=\"#c2410c\">USB_DM</text>\n<line x1=\"462\" y1=\"212\" x2=\"480\" y2=\"212\" stroke=\"#047857\" stroke-width=\"1.4\"/>\n<circle cx=\"480\" cy=\"212\" r=\"3.2\" fill=\"#ffffff\" stroke=\"#047857\" stroke-width=\"1.6\"/>\n<text x=\"486\" y=\"215.6\" font-size=\"10.2\" fill=\"#334155\">RXD</text>\n<text x=\"458\" y=\"215.6\" text-anchor=\"end\" font-size=\"10.2\" font-weight=\"700\" fill=\"#047857\">CH_RXD</text>\n<line x1=\"676\" y1=\"155\" x2=\"694\" y2=\"155\" stroke=\"#dc2626\" stroke-width=\"1.4\"/>\n<circle cx=\"676\" cy=\"155\" r=\"3.2\" fill=\"#ffffff\" stroke=\"#dc2626\" stroke-width=\"1.6\"/>\n<text x=\"670\" y=\"158.6\" text-anchor=\"end\" font-size=\"10.2\" fill=\"#334155\">V3</text>\n<text x=\"698\" y=\"158.6\" font-size=\"10.2\" font-weight=\"700\" fill=\"#dc2626\">5V</text>\n<line x1=\"676\" y1=\"174\" x2=\"694\" y2=\"174\" stroke=\"#7c3aed\" stroke-width=\"1.4\"/>\n<circle cx=\"676\" cy=\"174\" r=\"3.2\" fill=\"#ffffff\" stroke=\"#7c3aed\" stroke-width=\"1.6\"/>\n<text x=\"670\" y=\"177.6\" text-anchor=\"end\" font-size=\"10.2\" fill=\"#334155\">UD+</text>\n<text x=\"698\" y=\"177.6\" font-size=\"10.2\" font-weight=\"700\" fill=\"#7c3aed\">USB_DP</text>\n<line x1=\"676\" y1=\"193\" x2=\"694\" y2=\"193\" stroke=\"#4338ca\" stroke-width=\"1.4\"/>\n<circle cx=\"676\" cy=\"193\" r=\"3.2\" fill=\"#ffffff\" stroke=\"#4338ca\" stroke-width=\"1.6\"/>\n<text x=\"670\" y=\"196.6\" text-anchor=\"end\" font-size=\"10.2\" fill=\"#334155\">TXD</text>\n<text x=\"698\" y=\"196.6\" font-size=\"10.2\" font-weight=\"700\" fill=\"#4338ca\">CH_TXD</text>\n</g>\n<g>\n<rect x=\"702\" y=\"96\" width=\"196\" height=\"111\" rx=\"7\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.4\"/>\n<path d=\"M709,96 h182 a7,7 0 0 1 7,7 v37 h-196 v-37 a7,7 0 0 1 7,-7 z\" fill=\"#eef2ff\" stroke=\"none\"/>\n<line x1=\"702\" y1=\"140\" x2=\"898\" y2=\"140\" stroke=\"#cbd5e1\" stroke-width=\"1\"/>\n<text x=\"711\" y=\"113\" font-size=\"13\" font-weight=\"800\" fill=\"#1e1b4b\">J1</text>\n<text x=\"890\" y=\"113\" text-anchor=\"end\" font-size=\"11\" font-weight=\"700\" fill=\"#3730a3\">16P</text>\n<text x=\"711\" y=\"131\" font-size=\"10.5\" fill=\"#475569\">USB-C 母座 · USB-C-16P</text>\n<line x1=\"684\" y1=\"155\" x2=\"702\" y2=\"155\" stroke=\"#dc2626\" stroke-width=\"1.4\"/>\n<circle cx=\"702\" cy=\"155\" r=\"3.2\" fill=\"#ffffff\" stroke=\"#dc2626\" stroke-width=\"1.6\"/>\n<text x=\"708\" y=\"158.6\" font-size=\"10.2\" fill=\"#334155\">1</text>\n<text x=\"680\" y=\"158.6\" text-anchor=\"end\" font-size=\"10.2\" font-weight=\"700\" fill=\"#dc2626\">5V</text>\n<line x1=\"684\" y1=\"174\" x2=\"702\" y2=\"174\" stroke=\"#4f46e5\" stroke-width=\"1.4\"/>\n<circle cx=\"702\" cy=\"174\" r=\"3.2\" fill=\"#ffffff\" stroke=\"#4f46e5\" stroke-width=\"1.6\"/>\n<text x=\"708\" y=\"177.6\" font-size=\"10.2\" fill=\"#334155\">3</text>\n<text x=\"680\" y=\"177.6\" text-anchor=\"end\" font-size=\"10.2\" font-weight=\"700\" fill=\"#4f46e5\">USB_CC1</text>\n<line x1=\"684\" y1=\"193\" x2=\"702\" y2=\"193\" stroke=\"#7c3aed\" stroke-width=\"1.4\"/>\n<circle cx=\"702\" cy=\"193\" r=\"3.2\" fill=\"#ffffff\" stroke=\"#7c3aed\" stroke-width=\"1.6\"/>\n<text x=\"708\" y=\"196.6\" font-size=\"10.2\" fill=\"#334155\">5</text>\n<text x=\"680\" y=\"196.6\" text-anchor=\"end\" font-size=\"10.2\" font-weight=\"700\" fill=\"#7c3aed\">USB_DP</text>\n<line x1=\"898\" y1=\"155\" x2=\"916\" y2=\"155\" stroke=\"#475569\" stroke-width=\"1.4\"/>\n<circle cx=\"898\" cy=\"155\" r=\"3.2\" fill=\"#ffffff\" stroke=\"#475569\" stroke-width=\"1.6\"/>\n<text x=\"892\" y=\"158.6\" text-anchor=\"end\" font-size=\"10.2\" fill=\"#334155\">2</text>\n<text x=\"920\" y=\"158.6\" font-size=\"10.2\" font-weight=\"700\" fill=\"#475569\">GND</text>\n<line x1=\"898\" y1=\"174\" x2=\"916\" y2=\"174\" stroke=\"#0891b2\" stroke-width=\"1.4\"/>\n<circle cx=\"898\" cy=\"174\" r=\"3.2\" fill=\"#ffffff\" stroke=\"#0891b2\" stroke-width=\"1.6\"/>\n<text x=\"892\" y=\"177.6\" text-anchor=\"end\" font-size=\"10.2\" fill=\"#334155\">4</text>\n<text x=\"920\" y=\"177.6\" font-size=\"10.2\" font-weight=\"700\" fill=\"#0891b2\">USB_CC2</text>\n<line x1=\"898\" y1=\"193\" x2=\"916\" y2=\"193\" stroke=\"#c2410c\" stroke-width=\"1.4\"/>\n<circle cx=\"898\" cy=\"193\" r=\"3.2\" fill=\"#ffffff\" stroke=\"#c2410c\" stroke-width=\"1.6\"/>\n<text x=\"892\" y=\"196.6\" text-anchor=\"end\" font-size=\"10.2\" fill=\"#334155\">6</text>\n<text x=\"920\" y=\"196.6\" font-size=\"10.2\" font-weight=\"700\" fill=\"#c2410c\">USB_DM</text>\n</g>\n<g>\n<rect x=\"924\" y=\"96\" width=\"196\" height=\"92\" rx=\"7\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.4\"/>\n<path d=\"M931,96 h182 a7,7 0 0 1 7,7 v37 h-196 v-37 a7,7 0 0 1 7,-7 z\" fill=\"#eef2ff\" stroke=\"none\"/>\n<line x1=\"924\" y1=\"140\" x2=\"1120\" y2=\"140\" stroke=\"#cbd5e1\" stroke-width=\"1\"/>\n<text x=\"933\" y=\"113\" font-size=\"13\" font-weight=\"800\" fill=\"#1e1b4b\">J2</text>\n<text x=\"1112\" y=\"113\" text-anchor=\"end\" font-size=\"11\" font-weight=\"700\" fill=\"#3730a3\">8P 2.54</text>\n<text x=\"933\" y=\"131\" font-size=\"10.5\" fill=\"#475569\">排针 · H8-2.54</text>\n<line x1=\"906\" y1=\"155\" x2=\"924\" y2=\"155\" stroke=\"#dc2626\" stroke-width=\"1.4\"/>\n<circle cx=\"924\" cy=\"155\" r=\"3.2\" fill=\"#ffffff\" stroke=\"#dc2626\" stroke-width=\"1.6\"/>\n<text x=\"930\" y=\"158.6\" font-size=\"10.2\" fill=\"#334155\">1</text>\n<text x=\"902\" y=\"158.6\" text-anchor=\"end\" font-size=\"10.2\" font-weight=\"700\" fill=\"#dc2626\">3V3</text>\n<line x1=\"906\" y1=\"174\" x2=\"924\" y2=\"174\" stroke=\"#4f46e5\" stroke-width=\"1.4\"/>\n<circle cx=\"924\" cy=\"174\" r=\"3.2\" fill=\"#ffffff\" stroke=\"#4f46e5\" stroke-width=\"1.6\"/>\n<text x=\"930\" y=\"177.6\" font-size=\"10.2\" fill=\"#334155\">3</text>\n<text x=\"902\" y=\"177.6\" text-anchor=\"end\" font-size=\"10.2\" font-weight=\"700\" fill=\"#4f46e5\">IO4</text>\n<line x1=\"1120\" y1=\"155\" x2=\"1138\" y2=\"155\" stroke=\"#475569\" stroke-width=\"1.4\"/>\n<circle cx=\"1120\" cy=\"155\" r=\"3.2\" fill=\"#ffffff\" stroke=\"#475569\" stroke-width=\"1.6\"/>\n<text x=\"1114\" y=\"158.6\" text-anchor=\"end\" font-size=\"10.2\" fill=\"#334155\">2</text>\n<text x=\"1142\" y=\"158.6\" font-size=\"10.2\" font-weight=\"700\" fill=\"#475569\">GND</text>\n<line x1=\"1120\" y1=\"174\" x2=\"1138\" y2=\"174\" stroke=\"#0891b2\" stroke-width=\"1.4\"/>\n<circle cx=\"1120\" cy=\"174\" r=\"3.2\" fill=\"#ffffff\" stroke=\"#0891b2\" stroke-width=\"1.6\"/>\n<text x=\"1114\" y=\"177.6\" text-anchor=\"end\" font-size=\"10.2\" fill=\"#334155\">4</text>\n<text x=\"1142\" y=\"177.6\" font-size=\"10.2\" font-weight=\"700\" fill=\"#0891b2\">IO5</text>\n</g>\n<g>\n<rect x=\"1146\" y=\"96\" width=\"196\" height=\"73\" rx=\"7\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.4\"/>\n<path d=\"M1153,96 h182 a7,7 0 0 1 7,7 v37 h-196 v-37 a7,7 0 0 1 7,-7 z\" fill=\"#eef2ff\" stroke=\"none\"/>\n<line x1=\"1146\" y1=\"140\" x2=\"1342\" y2=\"140\" stroke=\"#cbd5e1\" stroke-width=\"1\"/>\n<text x=\"1155\" y=\"113\" font-size=\"13\" font-weight=\"800\" fill=\"#1e1b4b\">SW1</text>\n<text x=\"1334\" y=\"113\" text-anchor=\"end\" font-size=\"11\" font-weight=\"700\" fill=\"#3730a3\">6×6</text>\n<text x=\"1155\" y=\"131\" font-size=\"10.5\" fill=\"#475569\">复位键 · SW-6x6</text>\n<line x1=\"1128\" y1=\"155\" x2=\"1146\" y2=\"155\" stroke=\"#475569\" stroke-width=\"1.4\"/>\n<circle cx=\"1146\" cy=\"155\" r=\"3.2\" fill=\"#ffffff\" stroke=\"#475569\" stroke-width=\"1.6\"/>\n<text x=\"1152\" y=\"158.6\" font-size=\"10.2\" fill=\"#334155\">2</text>\n<text x=\"1124\" y=\"158.6\" text-anchor=\"end\" font-size=\"10.2\" font-weight=\"700\" fill=\"#475569\">GND</text>\n<line x1=\"1342\" y1=\"155\" x2=\"1360\" y2=\"155\" stroke=\"#be185d\" stroke-width=\"1.4\"/>\n<circle cx=\"1342\" cy=\"155\" r=\"3.2\" fill=\"#ffffff\" stroke=\"#be185d\" stroke-width=\"1.6\"/>\n<text x=\"1336\" y=\"158.6\" text-anchor=\"end\" font-size=\"10.2\" fill=\"#334155\">1</text>\n<text x=\"1364\" y=\"158.6\" font-size=\"10.2\" font-weight=\"700\" fill=\"#be185d\">RST</text>\n</g>\n<g>\n<rect x=\"36\" y=\"286\" width=\"196\" height=\"73\" rx=\"7\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.4\"/>\n<path d=\"M43,286 h182 a7,7 0 0 1 7,7 v37 h-196 v-37 a7,7 0 0 1 7,-7 z\" fill=\"#eef2ff\" stroke=\"none\"/>\n<line x1=\"36\" y1=\"330\" x2=\"232\" y2=\"330\" stroke=\"#cbd5e1\" stroke-width=\"1\"/>\n<text x=\"45\" y=\"303\" font-size=\"13\" font-weight=\"800\" fill=\"#1e1b4b\">SW2</text>\n<text x=\"224\" y=\"303\" text-anchor=\"end\" font-size=\"11\" font-weight=\"700\" fill=\"#3730a3\">6×6</text>\n<text x=\"45\" y=\"321\" font-size=\"10.5\" fill=\"#475569\">下载键 · SW-6x6</text>\n<line x1=\"18\" y1=\"345\" x2=\"36\" y2=\"345\" stroke=\"#475569\" stroke-width=\"1.4\"/>\n<circle cx=\"36\" cy=\"345\" r=\"3.2\" fill=\"#ffffff\" stroke=\"#475569\" stroke-width=\"1.6\"/>\n<text x=\"42\" y=\"348.6\" font-size=\"10.2\" fill=\"#334155\">2</text>\n<text x=\"14\" y=\"348.6\" text-anchor=\"end\" font-size=\"10.2\" font-weight=\"700\" fill=\"#475569\">GND</text>\n<line x1=\"232\" y1=\"345\" x2=\"250\" y2=\"345\" stroke=\"#0e7490\" stroke-width=\"1.4\"/>\n<circle cx=\"232\" cy=\"345\" r=\"3.2\" fill=\"#ffffff\" stroke=\"#0e7490\" stroke-width=\"1.6\"/>\n<text x=\"226\" y=\"348.6\" text-anchor=\"end\" font-size=\"10.2\" fill=\"#334155\">1</text>\n<text x=\"254\" y=\"348.6\" font-size=\"10.2\" font-weight=\"700\" fill=\"#0e7490\">IO0</text>\n</g>\n<g>\n<rect x=\"258\" y=\"286\" width=\"196\" height=\"73\" rx=\"7\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.4\"/>\n<path d=\"M265,286 h182 a7,7 0 0 1 7,7 v37 h-196 v-37 a7,7 0 0 1 7,-7 z\" fill=\"#eef2ff\" stroke=\"none\"/>\n<line x1=\"258\" y1=\"330\" x2=\"454\" y2=\"330\" stroke=\"#cbd5e1\" stroke-width=\"1\"/>\n<text x=\"267\" y=\"303\" font-size=\"13\" font-weight=\"800\" fill=\"#1e1b4b\">LED1</text>\n<text x=\"446\" y=\"303\" text-anchor=\"end\" font-size=\"11\" font-weight=\"700\" fill=\"#3730a3\">0805 蓝光</text>\n<text x=\"267\" y=\"321\" font-size=\"10.5\" fill=\"#475569\">状态灯 · 0805</text>\n<line x1=\"240\" y1=\"345\" x2=\"258\" y2=\"345\" stroke=\"#475569\" stroke-width=\"1.4\"/>\n<circle cx=\"258\" cy=\"345\" r=\"3.2\" fill=\"#ffffff\" stroke=\"#475569\" stroke-width=\"1.6\"/>\n<text x=\"264\" y=\"348.6\" font-size=\"10.2\" fill=\"#334155\">2</text>\n<text x=\"236\" y=\"348.6\" text-anchor=\"end\" font-size=\"10.2\" font-weight=\"700\" fill=\"#475569\">GND</text>\n<line x1=\"454\" y1=\"345\" x2=\"472\" y2=\"345\" stroke=\"#1d4ed8\" stroke-width=\"1.4\"/>\n<circle cx=\"454\" cy=\"345\" r=\"3.2\" fill=\"#ffffff\" stroke=\"#1d4ed8\" stroke-width=\"1.6\"/>\n<text x=\"448\" y=\"348.6\" text-anchor=\"end\" font-size=\"10.2\" fill=\"#334155\">1</text>\n<text x=\"476\" y=\"348.6\" font-size=\"10.2\" font-weight=\"700\" fill=\"#1d4ed8\">LED_A</text>\n</g>\n<g>\n<rect x=\"480\" y=\"286\" width=\"196\" height=\"73\" rx=\"7\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.4\"/>\n<path d=\"M487,286 h182 a7,7 0 0 1 7,7 v37 h-196 v-37 a7,7 0 0 1 7,-7 z\" fill=\"#eef2ff\" stroke=\"none\"/>\n<line x1=\"480\" y1=\"330\" x2=\"676\" y2=\"330\" stroke=\"#cbd5e1\" stroke-width=\"1\"/>\n<text x=\"489\" y=\"303\" font-size=\"13\" font-weight=\"800\" fill=\"#1e1b4b\">R1</text>\n<text x=\"668\" y=\"303\" text-anchor=\"end\" font-size=\"11\" font-weight=\"700\" fill=\"#3730a3\">10kΩ</text>\n<text x=\"489\" y=\"321\" font-size=\"10.5\" fill=\"#475569\">上拉电阻 · 0805</text>\n<line x1=\"462\" y1=\"345\" x2=\"480\" y2=\"345\" stroke=\"#dc2626\" stroke-width=\"1.4\"/>\n<circle cx=\"480\" cy=\"345\" r=\"3.2\" fill=\"#ffffff\" stroke=\"#dc2626\" stroke-width=\"1.6\"/>\n<text x=\"486\" y=\"348.6\" font-size=\"10.2\" fill=\"#334155\">1</text>\n<text x=\"458\" y=\"348.6\" text-anchor=\"end\" font-size=\"10.2\" font-weight=\"700\" fill=\"#dc2626\">3V3</text>\n<line x1=\"676\" y1=\"345\" x2=\"694\" y2=\"345\" stroke=\"#15803d\" stroke-width=\"1.4\"/>\n<circle cx=\"676\" cy=\"345\" r=\"3.2\" fill=\"#ffffff\" stroke=\"#15803d\" stroke-width=\"1.6\"/>\n<text x=\"670\" y=\"348.6\" text-anchor=\"end\" font-size=\"10.2\" fill=\"#334155\">2</text>\n<text x=\"698\" y=\"348.6\" font-size=\"10.2\" font-weight=\"700\" fill=\"#15803d\">EN</text>\n</g>\n<g>\n<rect x=\"702\" y=\"286\" width=\"196\" height=\"73\" rx=\"7\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.4\"/>\n<path d=\"M709,286 h182 a7,7 0 0 1 7,7 v37 h-196 v-37 a7,7 0 0 1 7,-7 z\" fill=\"#eef2ff\" stroke=\"none\"/>\n<line x1=\"702\" y1=\"330\" x2=\"898\" y2=\"330\" stroke=\"#cbd5e1\" stroke-width=\"1\"/>\n<text x=\"711\" y=\"303\" font-size=\"13\" font-weight=\"800\" fill=\"#1e1b4b\">R2</text>\n<text x=\"890\" y=\"303\" text-anchor=\"end\" font-size=\"11\" font-weight=\"700\" fill=\"#3730a3\">10kΩ</text>\n<text x=\"711\" y=\"321\" font-size=\"10.5\" fill=\"#475569\">上拉电阻 · 0805</text>\n<line x1=\"684\" y1=\"345\" x2=\"702\" y2=\"345\" stroke=\"#dc2626\" stroke-width=\"1.4\"/>\n<circle cx=\"702\" cy=\"345\" r=\"3.2\" fill=\"#ffffff\" stroke=\"#dc2626\" stroke-width=\"1.6\"/>\n<text x=\"708\" y=\"348.6\" font-size=\"10.2\" fill=\"#334155\">1</text>\n<text x=\"680\" y=\"348.6\" text-anchor=\"end\" font-size=\"10.2\" font-weight=\"700\" fill=\"#dc2626\">3V3</text>\n<line x1=\"898\" y1=\"345\" x2=\"916\" y2=\"345\" stroke=\"#be185d\" stroke-width=\"1.4\"/>\n<circle cx=\"898\" cy=\"345\" r=\"3.2\" fill=\"#ffffff\" stroke=\"#be185d\" stroke-width=\"1.6\"/>\n<text x=\"892\" y=\"348.6\" text-anchor=\"end\" font-size=\"10.2\" fill=\"#334155\">2</text>\n<text x=\"920\" y=\"348.6\" font-size=\"10.2\" font-weight=\"700\" fill=\"#be185d\">RST</text>\n</g>\n<g>\n<rect x=\"924\" y=\"286\" width=\"196\" height=\"73\" rx=\"7\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.4\"/>\n<path d=\"M931,286 h182 a7,7 0 0 1 7,7 v37 h-196 v-37 a7,7 0 0 1 7,-7 z\" fill=\"#eef2ff\" stroke=\"none\"/>\n<line x1=\"924\" y1=\"330\" x2=\"1120\" y2=\"330\" stroke=\"#cbd5e1\" stroke-width=\"1\"/>\n<text x=\"933\" y=\"303\" font-size=\"13\" font-weight=\"800\" fill=\"#1e1b4b\">R3</text>\n<text x=\"1112\" y=\"303\" text-anchor=\"end\" font-size=\"11\" font-weight=\"700\" fill=\"#3730a3\">10kΩ</text>\n<text x=\"933\" y=\"321\" font-size=\"10.5\" fill=\"#475569\">上拉电阻 · 0805</text>\n<line x1=\"906\" y1=\"345\" x2=\"924\" y2=\"345\" stroke=\"#dc2626\" stroke-width=\"1.4\"/>\n<circle cx=\"924\" cy=\"345\" r=\"3.2\" fill=\"#ffffff\" stroke=\"#dc2626\" stroke-width=\"1.6\"/>\n<text x=\"930\" y=\"348.6\" font-size=\"10.2\" fill=\"#334155\">1</text>\n<text x=\"902\" y=\"348.6\" text-anchor=\"end\" font-size=\"10.2\" font-weight=\"700\" fill=\"#dc2626\">3V3</text>\n<line x1=\"1120\" y1=\"345\" x2=\"1138\" y2=\"345\" stroke=\"#0e7490\" stroke-width=\"1.4\"/>\n<circle cx=\"1120\" cy=\"345\" r=\"3.2\" fill=\"#ffffff\" stroke=\"#0e7490\" stroke-width=\"1.6\"/>\n<text x=\"1114\" y=\"348.6\" text-anchor=\"end\" font-size=\"10.2\" fill=\"#334155\">2</text>\n<text x=\"1142\" y=\"348.6\" font-size=\"10.2\" font-weight=\"700\" fill=\"#0e7490\">IO0</text>\n</g>\n<g>\n<rect x=\"1146\" y=\"286\" width=\"196\" height=\"73\" rx=\"7\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.4\"/>\n<path d=\"M1153,286 h182 a7,7 0 0 1 7,7 v37 h-196 v-37 a7,7 0 0 1 7,-7 z\" fill=\"#eef2ff\" stroke=\"none\"/>\n<line x1=\"1146\" y1=\"330\" x2=\"1342\" y2=\"330\" stroke=\"#cbd5e1\" stroke-width=\"1\"/>\n<text x=\"1155\" y=\"303\" font-size=\"13\" font-weight=\"800\" fill=\"#1e1b4b\">R4</text>\n<text x=\"1334\" y=\"303\" text-anchor=\"end\" font-size=\"11\" font-weight=\"700\" fill=\"#3730a3\">10kΩ</text>\n<text x=\"1155\" y=\"321\" font-size=\"10.5\" fill=\"#475569\">下拉电阻 · 0805</text>\n<line x1=\"1128\" y1=\"345\" x2=\"1146\" y2=\"345\" stroke=\"#475569\" stroke-width=\"1.4\"/>\n<circle cx=\"1146\" cy=\"345\" r=\"3.2\" fill=\"#ffffff\" stroke=\"#475569\" stroke-width=\"1.6\"/>\n<text x=\"1152\" y=\"348.6\" font-size=\"10.2\" fill=\"#334155\">2</text>\n<text x=\"1124\" y=\"348.6\" text-anchor=\"end\" font-size=\"10.2\" font-weight=\"700\" fill=\"#475569\">GND</text>\n<line x1=\"1342\" y1=\"345\" x2=\"1360\" y2=\"345\" stroke=\"#a16207\" stroke-width=\"1.4\"/>\n<circle cx=\"1342\" cy=\"345\" r=\"3.2\" fill=\"#ffffff\" stroke=\"#a16207\" stroke-width=\"1.6\"/>\n<text x=\"1336\" y=\"348.6\" text-anchor=\"end\" font-size=\"10.2\" fill=\"#334155\">1</text>\n<text x=\"1364\" y=\"348.6\" font-size=\"10.2\" font-weight=\"700\" fill=\"#a16207\">IO15</text>\n</g>\n<g>\n<rect x=\"36\" y=\"381\" width=\"196\" height=\"73\" rx=\"7\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.4\"/>\n<path d=\"M43,381 h182 a7,7 0 0 1 7,7 v37 h-196 v-37 a7,7 0 0 1 7,-7 z\" fill=\"#eef2ff\" stroke=\"none\"/>\n<line x1=\"36\" y1=\"425\" x2=\"232\" y2=\"425\" stroke=\"#cbd5e1\" stroke-width=\"1\"/>\n<text x=\"45\" y=\"398\" font-size=\"13\" font-weight=\"800\" fill=\"#1e1b4b\">R5</text>\n<text x=\"224\" y=\"398\" text-anchor=\"end\" font-size=\"11\" font-weight=\"700\" fill=\"#3730a3\">5.1kΩ</text>\n<text x=\"45\" y=\"416\" font-size=\"10.5\" fill=\"#475569\">CC 电阻 · 0805</text>\n<line x1=\"18\" y1=\"440\" x2=\"36\" y2=\"440\" stroke=\"#475569\" stroke-width=\"1.4\"/>\n<circle cx=\"36\" cy=\"440\" r=\"3.2\" fill=\"#ffffff\" stroke=\"#475569\" stroke-width=\"1.6\"/>\n<text x=\"42\" y=\"443.6\" font-size=\"10.2\" fill=\"#334155\">2</text>\n<text x=\"14\" y=\"443.6\" text-anchor=\"end\" font-size=\"10.2\" font-weight=\"700\" fill=\"#475569\">GND</text>\n<line x1=\"232\" y1=\"440\" x2=\"250\" y2=\"440\" stroke=\"#4f46e5\" stroke-width=\"1.4\"/>\n<circle cx=\"232\" cy=\"440\" r=\"3.2\" fill=\"#ffffff\" stroke=\"#4f46e5\" stroke-width=\"1.6\"/>\n<text x=\"226\" y=\"443.6\" text-anchor=\"end\" font-size=\"10.2\" fill=\"#334155\">1</text>\n<text x=\"254\" y=\"443.6\" font-size=\"10.2\" font-weight=\"700\" fill=\"#4f46e5\">USB_CC1</text>\n</g>\n<g>\n<rect x=\"258\" y=\"381\" width=\"196\" height=\"73\" rx=\"7\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.4\"/>\n<path d=\"M265,381 h182 a7,7 0 0 1 7,7 v37 h-196 v-37 a7,7 0 0 1 7,-7 z\" fill=\"#eef2ff\" stroke=\"none\"/>\n<line x1=\"258\" y1=\"425\" x2=\"454\" y2=\"425\" stroke=\"#cbd5e1\" stroke-width=\"1\"/>\n<text x=\"267\" y=\"398\" font-size=\"13\" font-weight=\"800\" fill=\"#1e1b4b\">R6</text>\n<text x=\"446\" y=\"398\" text-anchor=\"end\" font-size=\"11\" font-weight=\"700\" fill=\"#3730a3\">5.1kΩ</text>\n<text x=\"267\" y=\"416\" font-size=\"10.5\" fill=\"#475569\">CC 电阻 · 0805</text>\n<line x1=\"240\" y1=\"440\" x2=\"258\" y2=\"440\" stroke=\"#475569\" stroke-width=\"1.4\"/>\n<circle cx=\"258\" cy=\"440\" r=\"3.2\" fill=\"#ffffff\" stroke=\"#475569\" stroke-width=\"1.6\"/>\n<text x=\"264\" y=\"443.6\" font-size=\"10.2\" fill=\"#334155\">2</text>\n<text x=\"236\" y=\"443.6\" text-anchor=\"end\" font-size=\"10.2\" font-weight=\"700\" fill=\"#475569\">GND</text>\n<line x1=\"454\" y1=\"440\" x2=\"472\" y2=\"440\" stroke=\"#0891b2\" stroke-width=\"1.4\"/>\n<circle cx=\"454\" cy=\"440\" r=\"3.2\" fill=\"#ffffff\" stroke=\"#0891b2\" stroke-width=\"1.6\"/>\n<text x=\"448\" y=\"443.6\" text-anchor=\"end\" font-size=\"10.2\" fill=\"#334155\">1</text>\n<text x=\"476\" y=\"443.6\" font-size=\"10.2\" font-weight=\"700\" fill=\"#0891b2\">USB_CC2</text>\n</g>\n<g>\n<rect x=\"480\" y=\"381\" width=\"196\" height=\"73\" rx=\"7\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.4\"/>\n<path d=\"M487,381 h182 a7,7 0 0 1 7,7 v37 h-196 v-37 a7,7 0 0 1 7,-7 z\" fill=\"#eef2ff\" stroke=\"none\"/>\n<line x1=\"480\" y1=\"425\" x2=\"676\" y2=\"425\" stroke=\"#cbd5e1\" stroke-width=\"1\"/>\n<text x=\"489\" y=\"398\" font-size=\"13\" font-weight=\"800\" fill=\"#1e1b4b\">R7</text>\n<text x=\"668\" y=\"398\" text-anchor=\"end\" font-size=\"11\" font-weight=\"700\" fill=\"#3730a3\">1kΩ</text>\n<text x=\"489\" y=\"416\" font-size=\"10.5\" fill=\"#475569\">限流电阻 · 0805</text>\n<line x1=\"462\" y1=\"440\" x2=\"480\" y2=\"440\" stroke=\"#9f1239\" stroke-width=\"1.4\"/>\n<circle cx=\"480\" cy=\"440\" r=\"3.2\" fill=\"#ffffff\" stroke=\"#9f1239\" stroke-width=\"1.6\"/>\n<text x=\"486\" y=\"443.6\" font-size=\"10.2\" fill=\"#334155\">1</text>\n<text x=\"458\" y=\"443.6\" text-anchor=\"end\" font-size=\"10.2\" font-weight=\"700\" fill=\"#9f1239\">LED_CTRL</text>\n<line x1=\"676\" y1=\"440\" x2=\"694\" y2=\"440\" stroke=\"#1d4ed8\" stroke-width=\"1.4\"/>\n<circle cx=\"676\" cy=\"440\" r=\"3.2\" fill=\"#ffffff\" stroke=\"#1d4ed8\" stroke-width=\"1.6\"/>\n<text x=\"670\" y=\"443.6\" text-anchor=\"end\" font-size=\"10.2\" fill=\"#334155\">2</text>\n<text x=\"698\" y=\"443.6\" font-size=\"10.2\" font-weight=\"700\" fill=\"#1d4ed8\">LED_A</text>\n</g>\n<g>\n<rect x=\"702\" y=\"381\" width=\"196\" height=\"73\" rx=\"7\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.4\"/>\n<path d=\"M709,381 h182 a7,7 0 0 1 7,7 v37 h-196 v-37 a7,7 0 0 1 7,-7 z\" fill=\"#eef2ff\" stroke=\"none\"/>\n<line x1=\"702\" y1=\"425\" x2=\"898\" y2=\"425\" stroke=\"#cbd5e1\" stroke-width=\"1\"/>\n<text x=\"711\" y=\"398\" font-size=\"13\" font-weight=\"800\" fill=\"#1e1b4b\">C1</text>\n<text x=\"890\" y=\"398\" text-anchor=\"end\" font-size=\"11\" font-weight=\"700\" fill=\"#3730a3\">10uF/16V</text>\n<text x=\"711\" y=\"416\" font-size=\"10.5\" fill=\"#475569\">输入电容 · 0805</text>\n<line x1=\"684\" y1=\"440\" x2=\"702\" y2=\"440\" stroke=\"#dc2626\" stroke-width=\"1.4\"/>\n<circle cx=\"702\" cy=\"440\" r=\"3.2\" fill=\"#ffffff\" stroke=\"#dc2626\" stroke-width=\"1.6\"/>\n<text x=\"708\" y=\"443.6\" font-size=\"10.2\" fill=\"#334155\">1</text>\n<text x=\"680\" y=\"443.6\" text-anchor=\"end\" font-size=\"10.2\" font-weight=\"700\" fill=\"#dc2626\">5V</text>\n<line x1=\"898\" y1=\"440\" x2=\"916\" y2=\"440\" stroke=\"#475569\" stroke-width=\"1.4\"/>\n<circle cx=\"898\" cy=\"440\" r=\"3.2\" fill=\"#ffffff\" stroke=\"#475569\" stroke-width=\"1.6\"/>\n<text x=\"892\" y=\"443.6\" text-anchor=\"end\" font-size=\"10.2\" fill=\"#334155\">2</text>\n<text x=\"920\" y=\"443.6\" font-size=\"10.2\" font-weight=\"700\" fill=\"#475569\">GND</text>\n</g>\n<g>\n<rect x=\"924\" y=\"381\" width=\"196\" height=\"73\" rx=\"7\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.4\"/>\n<path d=\"M931,381 h182 a7,7 0 0 1 7,7 v37 h-196 v-37 a7,7 0 0 1 7,-7 z\" fill=\"#eef2ff\" stroke=\"none\"/>\n<line x1=\"924\" y1=\"425\" x2=\"1120\" y2=\"425\" stroke=\"#cbd5e1\" stroke-width=\"1\"/>\n<text x=\"933\" y=\"398\" font-size=\"13\" font-weight=\"800\" fill=\"#1e1b4b\">C2</text>\n<text x=\"1112\" y=\"398\" text-anchor=\"end\" font-size=\"11\" font-weight=\"700\" fill=\"#3730a3\">0.1uF</text>\n<text x=\"933\" y=\"416\" font-size=\"10.5\" fill=\"#475569\">输入电容 · 0805</text>\n<line x1=\"906\" y1=\"440\" x2=\"924\" y2=\"440\" stroke=\"#dc2626\" stroke-width=\"1.4\"/>\n<circle cx=\"924\" cy=\"440\" r=\"3.2\" fill=\"#ffffff\" stroke=\"#dc2626\" stroke-width=\"1.6\"/>\n<text x=\"930\" y=\"443.6\" font-size=\"10.2\" fill=\"#334155\">1</text>\n<text x=\"902\" y=\"443.6\" text-anchor=\"end\" font-size=\"10.2\" font-weight=\"700\" fill=\"#dc2626\">5V</text>\n<line x1=\"1120\" y1=\"440\" x2=\"1138\" y2=\"440\" stroke=\"#475569\" stroke-width=\"1.4\"/>\n<circle cx=\"1120\" cy=\"440\" r=\"3.2\" fill=\"#ffffff\" stroke=\"#475569\" stroke-width=\"1.6\"/>\n<text x=\"1114\" y=\"443.6\" text-anchor=\"end\" font-size=\"10.2\" fill=\"#334155\">2</text>\n<text x=\"1142\" y=\"443.6\" font-size=\"10.2\" font-weight=\"700\" fill=\"#475569\">GND</text>\n</g>\n<g>\n<rect x=\"1146\" y=\"381\" width=\"196\" height=\"73\" rx=\"7\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.4\"/>\n<path d=\"M1153,381 h182 a7,7 0 0 1 7,7 v37 h-196 v-37 a7,7 0 0 1 7,-7 z\" fill=\"#eef2ff\" stroke=\"none\"/>\n<line x1=\"1146\" y1=\"425\" x2=\"1342\" y2=\"425\" stroke=\"#cbd5e1\" stroke-width=\"1\"/>\n<text x=\"1155\" y=\"398\" font-size=\"13\" font-weight=\"800\" fill=\"#1e1b4b\">C3</text>\n<text x=\"1334\" y=\"398\" text-anchor=\"end\" font-size=\"11\" font-weight=\"700\" fill=\"#3730a3\">10uF/16V</text>\n<text x=\"1155\" y=\"416\" font-size=\"10.5\" fill=\"#475569\">输出电容 · 0805</text>\n<line x1=\"1128\" y1=\"440\" x2=\"1146\" y2=\"440\" stroke=\"#dc2626\" stroke-width=\"1.4\"/>\n<circle cx=\"1146\" cy=\"440\" r=\"3.2\" fill=\"#ffffff\" stroke=\"#dc2626\" stroke-width=\"1.6\"/>\n<text x=\"1152\" y=\"443.6\" font-size=\"10.2\" fill=\"#334155\">1</text>\n<text x=\"1124\" y=\"443.6\" text-anchor=\"end\" font-size=\"10.2\" font-weight=\"700\" fill=\"#dc2626\">3V3</text>\n<line x1=\"1342\" y1=\"440\" x2=\"1360\" y2=\"440\" stroke=\"#475569\" stroke-width=\"1.4\"/>\n<circle cx=\"1342\" cy=\"440\" r=\"3.2\" fill=\"#ffffff\" stroke=\"#475569\" stroke-width=\"1.6\"/>\n<text x=\"1336\" y=\"443.6\" text-anchor=\"end\" font-size=\"10.2\" fill=\"#334155\">2</text>\n<text x=\"1364\" y=\"443.6\" font-size=\"10.2\" font-weight=\"700\" fill=\"#475569\">GND</text>\n</g>\n<g>\n<rect x=\"36\" y=\"476\" width=\"196\" height=\"73\" rx=\"7\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.4\"/>\n<path d=\"M43,476 h182 a7,7 0 0 1 7,7 v37 h-196 v-37 a7,7 0 0 1 7,-7 z\" fill=\"#eef2ff\" stroke=\"none\"/>\n<line x1=\"36\" y1=\"520\" x2=\"232\" y2=\"520\" stroke=\"#cbd5e1\" stroke-width=\"1\"/>\n<text x=\"45\" y=\"493\" font-size=\"13\" font-weight=\"800\" fill=\"#1e1b4b\">C4</text>\n<text x=\"224\" y=\"493\" text-anchor=\"end\" font-size=\"11\" font-weight=\"700\" fill=\"#3730a3\">0.1uF</text>\n<text x=\"45\" y=\"511\" font-size=\"10.5\" fill=\"#475569\">输出电容 · 0805</text>\n<line x1=\"18\" y1=\"535\" x2=\"36\" y2=\"535\" stroke=\"#dc2626\" stroke-width=\"1.4\"/>\n<circle cx=\"36\" cy=\"535\" r=\"3.2\" fill=\"#ffffff\" stroke=\"#dc2626\" stroke-width=\"1.6\"/>\n<text x=\"42\" y=\"538.6\" font-size=\"10.2\" fill=\"#334155\">1</text>\n<text x=\"14\" y=\"538.6\" text-anchor=\"end\" font-size=\"10.2\" font-weight=\"700\" fill=\"#dc2626\">3V3</text>\n<line x1=\"232\" y1=\"535\" x2=\"250\" y2=\"535\" stroke=\"#475569\" stroke-width=\"1.4\"/>\n<circle cx=\"232\" cy=\"535\" r=\"3.2\" fill=\"#ffffff\" stroke=\"#475569\" stroke-width=\"1.6\"/>\n<text x=\"226\" y=\"538.6\" text-anchor=\"end\" font-size=\"10.2\" fill=\"#334155\">2</text>\n<text x=\"254\" y=\"538.6\" font-size=\"10.2\" font-weight=\"700\" fill=\"#475569\">GND</text>\n</g>\n<g>\n<rect x=\"258\" y=\"476\" width=\"196\" height=\"73\" rx=\"7\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.4\"/>\n<path d=\"M265,476 h182 a7,7 0 0 1 7,7 v37 h-196 v-37 a7,7 0 0 1 7,-7 z\" fill=\"#eef2ff\" stroke=\"none\"/>\n<line x1=\"258\" y1=\"520\" x2=\"454\" y2=\"520\" stroke=\"#cbd5e1\" stroke-width=\"1\"/>\n<text x=\"267\" y=\"493\" font-size=\"13\" font-weight=\"800\" fill=\"#1e1b4b\">C5</text>\n<text x=\"446\" y=\"493\" text-anchor=\"end\" font-size=\"11\" font-weight=\"700\" fill=\"#3730a3\">0.1uF</text>\n<text x=\"267\" y=\"511\" font-size=\"10.5\" fill=\"#475569\">去耦电容 · 0805</text>\n<line x1=\"240\" y1=\"535\" x2=\"258\" y2=\"535\" stroke=\"#dc2626\" stroke-width=\"1.4\"/>\n<circle cx=\"258\" cy=\"535\" r=\"3.2\" fill=\"#ffffff\" stroke=\"#dc2626\" stroke-width=\"1.6\"/>\n<text x=\"264\" y=\"538.6\" font-size=\"10.2\" fill=\"#334155\">1</text>\n<text x=\"236\" y=\"538.6\" text-anchor=\"end\" font-size=\"10.2\" font-weight=\"700\" fill=\"#dc2626\">3V3</text>\n<line x1=\"454\" y1=\"535\" x2=\"472\" y2=\"535\" stroke=\"#475569\" stroke-width=\"1.4\"/>\n<circle cx=\"454\" cy=\"535\" r=\"3.2\" fill=\"#ffffff\" stroke=\"#475569\" stroke-width=\"1.6\"/>\n<text x=\"448\" y=\"538.6\" text-anchor=\"end\" font-size=\"10.2\" fill=\"#334155\">2</text>\n<text x=\"476\" y=\"538.6\" font-size=\"10.2\" font-weight=\"700\" fill=\"#475569\">GND</text>\n</g>\n<g>\n<rect x=\"480\" y=\"476\" width=\"196\" height=\"73\" rx=\"7\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.4\"/>\n<path d=\"M487,476 h182 a7,7 0 0 1 7,7 v37 h-196 v-37 a7,7 0 0 1 7,-7 z\" fill=\"#eef2ff\" stroke=\"none\"/>\n<line x1=\"480\" y1=\"520\" x2=\"676\" y2=\"520\" stroke=\"#cbd5e1\" stroke-width=\"1\"/>\n<text x=\"489\" y=\"493\" font-size=\"13\" font-weight=\"800\" fill=\"#1e1b4b\">C6</text>\n<text x=\"668\" y=\"493\" text-anchor=\"end\" font-size=\"11\" font-weight=\"700\" fill=\"#3730a3\">0.1uF</text>\n<text x=\"489\" y=\"511\" font-size=\"10.5\" fill=\"#475569\">V3 电容 · 0805</text>\n<line x1=\"462\" y1=\"535\" x2=\"480\" y2=\"535\" stroke=\"#dc2626\" stroke-width=\"1.4\"/>\n<circle cx=\"480\" cy=\"535\" r=\"3.2\" fill=\"#ffffff\" stroke=\"#dc2626\" stroke-width=\"1.6\"/>\n<text x=\"486\" y=\"538.6\" font-size=\"10.2\" fill=\"#334155\">1</text>\n<text x=\"458\" y=\"538.6\" text-anchor=\"end\" font-size=\"10.2\" font-weight=\"700\" fill=\"#dc2626\">5V</text>\n<line x1=\"676\" y1=\"535\" x2=\"694\" y2=\"535\" stroke=\"#475569\" stroke-width=\"1.4\"/>\n<circle cx=\"676\" cy=\"535\" r=\"3.2\" fill=\"#ffffff\" stroke=\"#475569\" stroke-width=\"1.6\"/>\n<text x=\"670\" y=\"538.6\" text-anchor=\"end\" font-size=\"10.2\" fill=\"#334155\">2</text>\n<text x=\"698\" y=\"538.6\" font-size=\"10.2\" font-weight=\"700\" fill=\"#475569\">GND</text>\n</g>\n<rect x=\"1014\" y=\"563\" width=\"430\" height=\"84\" rx=\"6\" fill=\"#f8fafc\" stroke=\"#94a3b8\"/>\n<line x1=\"1014\" y1=\"589\" x2=\"1444\" y2=\"589\" stroke=\"#94a3b8\"/>\n<line x1=\"1014\" y1=\"618\" x2=\"1444\" y2=\"618\" stroke=\"#94a3b8\"/>\n<line x1=\"1224\" y1=\"589\" x2=\"1224\" y2=\"647\" stroke=\"#94a3b8\"/>\n<text x=\"1024\" y=\"581\" font-size=\"12\" font-weight=\"800\" fill=\"#0f172a\">ESP8266 NodeMCU 风格板 原理图</text>\n<text x=\"1024\" y=\"609\" font-size=\"11\" fill=\"#334155\">图号：esp8266-nodemcu</text>\n<text x=\"1024\" y=\"637\" font-size=\"11\" fill=\"#334155\">元件 21 · 网络 17</text>\n<text x=\"1234\" y=\"609\" font-size=\"11\" fill=\"#334155\">层数：2 层 / 板厚 1.6mm</text>\n<text x=\"1234\" y=\"637\" font-size=\"11\" fill=\"#334155\">电路板小助手自动生成（初稿，请核对）</text>\n<text x=\"36\" y=\"639\" font-size=\"11.5\" fill=\"#64748b\">提示：这是按模板自动生成的原理图初稿，正式投板前请在 EDA 里逐脚核对，并补全封装与 ERC。</text>\n</svg>",
+  "width": 1480,
+  "height": 681,
+  "parts": [
+   {
+    "ref": "U1",
+    "name": "ESP-12F 模组",
+    "value": "ESP-12F",
+    "package": "模组 16×24",
+    "lcsc": "C95442",
+    "note": "",
+    "pins": [
+     {
+      "pin": "VCC",
+      "net": "3V3"
+     },
+     {
+      "pin": "GND",
+      "net": "GND"
+     },
+     {
+      "pin": "EN",
+      "net": "EN"
+     },
+     {
+      "pin": "RST",
+      "net": "RST"
+     },
+     {
+      "pin": "IO0",
+      "net": "IO0"
+     },
+     {
+      "pin": "IO15",
+      "net": "IO15"
+     },
+     {
+      "pin": "RXD0",
+      "net": "CH_TXD"
+     },
+     {
+      "pin": "TXD0",
+      "net": "CH_RXD"
+     },
+     {
+      "pin": "IO2",
+      "net": "LED_CTRL"
+     },
+     {
+      "pin": "IO4",
+      "net": "IO4"
+     },
+     {
+      "pin": "IO5",
+      "net": "IO5"
+     }
+    ]
+   },
+   {
+    "ref": "U2",
+    "name": "稳压芯片",
+    "value": "AMS1117-3.3",
+    "package": "SOT-223",
+    "lcsc": "C6186",
+    "note": "",
+    "pins": [
+     {
+      "pin": "3",
+      "net": "5V"
+     },
+     {
+      "pin": "2",
+      "net": "3V3"
+     },
+     {
+      "pin": "1",
+      "net": "GND"
+     }
+    ]
+   },
+   {
+    "ref": "U3",
+    "name": "USB 转串口",
+    "value": "CH340C",
+    "package": "SOP-16",
+    "lcsc": "",
+    "note": "",
+    "pins": [
+     {
+      "pin": "VCC",
+      "net": "5V"
+     },
+     {
+      "pin": "V3",
+      "net": "5V"
+     },
+     {
+      "pin": "GND",
+      "net": "GND"
+     },
+     {
+      "pin": "UD+",
+      "net": "USB_DP"
+     },
+     {
+      "pin": "UD-",
+      "net": "USB_DM"
+     },
+     {
+      "pin": "TXD",
+      "net": "CH_TXD"
+     },
+     {
+      "pin": "RXD",
+      "net": "CH_RXD"
+     }
+    ]
+   },
+   {
+    "ref": "J1",
+    "name": "USB-C 母座",
+    "value": "16P",
+    "package": "USB-C-16P",
+    "lcsc": "",
+    "note": "",
+    "pins": [
+     {
+      "pin": "1",
+      "net": "5V"
+     },
+     {
+      "pin": "2",
+      "net": "GND"
+     },
+     {
+      "pin": "3",
+      "net": "USB_CC1"
+     },
+     {
+      "pin": "4",
+      "net": "USB_CC2"
+     },
+     {
+      "pin": "5",
+      "net": "USB_DP"
+     },
+     {
+      "pin": "6",
+      "net": "USB_DM"
+     }
+    ]
+   },
+   {
+    "ref": "J2",
+    "name": "排针",
+    "value": "8P 2.54",
+    "package": "H8-2.54",
+    "lcsc": "",
+    "note": "",
+    "pins": [
+     {
+      "pin": "1",
+      "net": "3V3"
+     },
+     {
+      "pin": "2",
+      "net": "GND"
+     },
+     {
+      "pin": "3",
+      "net": "IO4"
+     },
+     {
+      "pin": "4",
+      "net": "IO5"
+     }
+    ]
+   },
+   {
+    "ref": "SW1",
+    "name": "复位键",
+    "value": "6×6",
+    "package": "SW-6x6",
+    "lcsc": "",
+    "note": "",
+    "pins": [
+     {
+      "pin": "2",
+      "net": "GND"
+     },
+     {
+      "pin": "1",
+      "net": "RST"
+     }
+    ]
+   },
+   {
+    "ref": "SW2",
+    "name": "下载键",
+    "value": "6×6",
+    "package": "SW-6x6",
+    "lcsc": "",
+    "note": "",
+    "pins": [
+     {
+      "pin": "2",
+      "net": "GND"
+     },
+     {
+      "pin": "1",
+      "net": "IO0"
+     }
+    ]
+   },
+   {
+    "ref": "LED1",
+    "name": "状态灯",
+    "value": "0805 蓝光",
+    "package": "0805",
+    "lcsc": "",
+    "note": "",
+    "pins": [
+     {
+      "pin": "2",
+      "net": "GND"
+     },
+     {
+      "pin": "1",
+      "net": "LED_A"
+     }
+    ]
+   },
+   {
+    "ref": "R1",
+    "name": "上拉电阻",
+    "value": "10kΩ",
+    "package": "0805",
+    "lcsc": "",
+    "note": "",
+    "pins": [
+     {
+      "pin": "1",
+      "net": "3V3"
+     },
+     {
+      "pin": "2",
+      "net": "EN"
+     }
+    ]
+   },
+   {
+    "ref": "R2",
+    "name": "上拉电阻",
+    "value": "10kΩ",
+    "package": "0805",
+    "lcsc": "",
+    "note": "",
+    "pins": [
+     {
+      "pin": "1",
+      "net": "3V3"
+     },
+     {
+      "pin": "2",
+      "net": "RST"
+     }
+    ]
+   },
+   {
+    "ref": "R3",
+    "name": "上拉电阻",
+    "value": "10kΩ",
+    "package": "0805",
+    "lcsc": "",
+    "note": "",
+    "pins": [
+     {
+      "pin": "1",
+      "net": "3V3"
+     },
+     {
+      "pin": "2",
+      "net": "IO0"
+     }
+    ]
+   },
+   {
+    "ref": "R4",
+    "name": "下拉电阻",
+    "value": "10kΩ",
+    "package": "0805",
+    "lcsc": "",
+    "note": "",
+    "pins": [
+     {
+      "pin": "2",
+      "net": "GND"
+     },
+     {
+      "pin": "1",
+      "net": "IO15"
+     }
+    ]
+   },
+   {
+    "ref": "R5",
+    "name": "CC 电阻",
+    "value": "5.1kΩ",
+    "package": "0805",
+    "lcsc": "",
+    "note": "",
+    "pins": [
+     {
+      "pin": "2",
+      "net": "GND"
+     },
+     {
+      "pin": "1",
+      "net": "USB_CC1"
+     }
+    ]
+   },
+   {
+    "ref": "R6",
+    "name": "CC 电阻",
+    "value": "5.1kΩ",
+    "package": "0805",
+    "lcsc": "",
+    "note": "",
+    "pins": [
+     {
+      "pin": "2",
+      "net": "GND"
+     },
+     {
+      "pin": "1",
+      "net": "USB_CC2"
+     }
+    ]
+   },
+   {
+    "ref": "R7",
+    "name": "限流电阻",
+    "value": "1kΩ",
+    "package": "0805",
+    "lcsc": "",
+    "note": "",
+    "pins": [
+     {
+      "pin": "1",
+      "net": "LED_CTRL"
+     },
+     {
+      "pin": "2",
+      "net": "LED_A"
+     }
+    ]
+   },
+   {
+    "ref": "C1",
+    "name": "输入电容",
+    "value": "10uF/16V",
+    "package": "0805",
+    "lcsc": "",
+    "note": "",
+    "pins": [
+     {
+      "pin": "1",
+      "net": "5V"
+     },
+     {
+      "pin": "2",
+      "net": "GND"
+     }
+    ]
+   },
+   {
+    "ref": "C2",
+    "name": "输入电容",
+    "value": "0.1uF",
+    "package": "0805",
+    "lcsc": "",
+    "note": "",
+    "pins": [
+     {
+      "pin": "1",
+      "net": "5V"
+     },
+     {
+      "pin": "2",
+      "net": "GND"
+     }
+    ]
+   },
+   {
+    "ref": "C3",
+    "name": "输出电容",
+    "value": "10uF/16V",
+    "package": "0805",
+    "lcsc": "",
+    "note": "",
+    "pins": [
+     {
+      "pin": "1",
+      "net": "3V3"
+     },
+     {
+      "pin": "2",
+      "net": "GND"
+     }
+    ]
+   },
+   {
+    "ref": "C4",
+    "name": "输出电容",
+    "value": "0.1uF",
+    "package": "0805",
+    "lcsc": "",
+    "note": "",
+    "pins": [
+     {
+      "pin": "1",
+      "net": "3V3"
+     },
+     {
+      "pin": "2",
+      "net": "GND"
+     }
+    ]
+   },
+   {
+    "ref": "C5",
+    "name": "去耦电容",
+    "value": "0.1uF",
+    "package": "0805",
+    "lcsc": "",
+    "note": "",
+    "pins": [
+     {
+      "pin": "1",
+      "net": "3V3"
+     },
+     {
+      "pin": "2",
+      "net": "GND"
+     }
+    ]
+   },
+   {
+    "ref": "C6",
+    "name": "V3 电容",
+    "value": "0.1uF",
+    "package": "0805",
+    "lcsc": "",
+    "note": "",
+    "pins": [
+     {
+      "pin": "1",
+      "net": "5V"
+     },
+     {
+      "pin": "2",
+      "net": "GND"
+     }
+    ]
+   }
+  ],
+  "nets": [
+   {
+    "name": "5V",
+    "pins": [
+     "J1.1",
+     "U2.3",
+     "C1.1",
+     "C2.1",
+     "U3.VCC",
+     "U3.V3",
+     "C6.1"
+    ],
+    "count": 7
+   },
+   {
+    "name": "3V3",
+    "pins": [
+     "U2.2",
+     "C3.1",
+     "C4.1",
+     "C5.1",
+     "U1.VCC",
+     "R1.1",
+     "R2.1",
+     "R3.1",
+     "J2.1"
+    ],
+    "count": 9
+   },
+   {
+    "name": "GND",
+    "pins": [
+     "J1.2",
+     "R5.2",
+     "R6.2",
+     "U2.1",
+     "C1.2",
+     "C2.2",
+     "C3.2",
+     "C4.2",
+     "C5.2",
+     "C6.2",
+     "U1.GND",
+     "U3.GND",
+     "SW1.2",
+     "SW2.2",
+     "R4.2",
+     "J2.2",
+     "LED1.2"
+    ],
+    "count": 17
+   },
+   {
+    "name": "USB_CC1",
+    "pins": [
+     "J1.3",
+     "R5.1"
+    ],
+    "count": 2
+   },
+   {
+    "name": "USB_CC2",
+    "pins": [
+     "J1.4",
+     "R6.1"
+    ],
+    "count": 2
+   },
+   {
+    "name": "USB_DP",
+    "pins": [
+     "J1.5",
+     "U3.UD+"
+    ],
+    "count": 2
+   },
+   {
+    "name": "USB_DM",
+    "pins": [
+     "J1.6",
+     "U3.UD-"
+    ],
+    "count": 2
+   },
+   {
+    "name": "EN",
+    "pins": [
+     "U1.EN",
+     "R1.2"
+    ],
+    "count": 2
+   },
+   {
+    "name": "RST",
+    "pins": [
+     "U1.RST",
+     "R2.2",
+     "SW1.1"
+    ],
+    "count": 3
+   },
+   {
+    "name": "IO0",
+    "pins": [
+     "U1.IO0",
+     "R3.2",
+     "SW2.1"
+    ],
+    "count": 3
+   },
+   {
+    "name": "IO15",
+    "pins": [
+     "U1.IO15",
+     "R4.1"
+    ],
+    "count": 2
+   },
+   {
+    "name": "CH_TXD",
+    "pins": [
+     "U3.TXD",
+     "U1.RXD0"
+    ],
+    "count": 2
+   },
+   {
+    "name": "CH_RXD",
+    "pins": [
+     "U3.RXD",
+     "U1.TXD0"
+    ],
+    "count": 2
+   },
+   {
+    "name": "LED_CTRL",
+    "pins": [
+     "U1.IO2",
+     "R7.1"
+    ],
+    "count": 2
+   },
+   {
+    "name": "LED_A",
+    "pins": [
+     "R7.2",
+     "LED1.1"
+    ],
+    "count": 2
+   },
+   {
+    "name": "IO4",
+    "pins": [
+     "U1.IO4",
+     "J2.3"
+    ],
+    "count": 2
+   },
+   {
+    "name": "IO5",
+    "pins": [
+     "U1.IO5",
+     "J2.4"
+    ],
+    "count": 2
+   }
+  ],
+  "bom": [
+   {
+    "value": "0.1uF",
+    "name": "输入电容",
+    "package": "0805",
+    "qty": 4,
+    "refs": [
+     "C2",
+     "C4",
+     "C5",
+     "C6"
+    ],
+    "lcsc": "",
+    "note": ""
+   },
+   {
+    "value": "10kΩ",
+    "name": "上拉电阻",
+    "package": "0805",
+    "qty": 4,
+    "refs": [
+     "R1",
+     "R2",
+     "R3",
+     "R4"
+    ],
+    "lcsc": "",
+    "note": ""
+   },
+   {
+    "value": "10uF/16V",
+    "name": "输入电容",
+    "package": "0805",
+    "qty": 2,
+    "refs": [
+     "C1",
+     "C3"
+    ],
+    "lcsc": "",
+    "note": ""
+   },
+   {
+    "value": "5.1kΩ",
+    "name": "CC 电阻",
+    "package": "0805",
+    "qty": 2,
+    "refs": [
+     "R5",
+     "R6"
+    ],
+    "lcsc": "",
+    "note": ""
+   },
+   {
+    "value": "6×6",
+    "name": "复位键",
+    "package": "SW-6x6",
+    "qty": 2,
+    "refs": [
+     "SW1",
+     "SW2"
+    ],
+    "lcsc": "",
+    "note": ""
+   },
+   {
+    "value": "0805 蓝光",
+    "name": "状态灯",
+    "package": "0805",
+    "qty": 1,
+    "refs": [
+     "LED1"
+    ],
+    "lcsc": "",
+    "note": ""
+   },
+   {
+    "value": "16P",
+    "name": "USB-C 母座",
+    "package": "USB-C-16P",
+    "qty": 1,
+    "refs": [
+     "J1"
+    ],
+    "lcsc": "",
+    "note": ""
+   },
+   {
+    "value": "1kΩ",
+    "name": "限流电阻",
+    "package": "0805",
+    "qty": 1,
+    "refs": [
+     "R7"
+    ],
+    "lcsc": "",
+    "note": ""
+   },
+   {
+    "value": "8P 2.54",
+    "name": "排针",
+    "package": "H8-2.54",
+    "qty": 1,
+    "refs": [
+     "J2"
+    ],
+    "lcsc": "",
+    "note": ""
+   },
+   {
+    "value": "AMS1117-3.3",
+    "name": "稳压芯片",
+    "package": "SOT-223",
+    "qty": 1,
+    "refs": [
+     "U2"
+    ],
+    "lcsc": "C6186",
+    "note": ""
+   },
+   {
+    "value": "CH340C",
+    "name": "USB 转串口",
+    "package": "SOP-16",
+    "qty": 1,
+    "refs": [
+     "U3"
+    ],
+    "lcsc": "",
+    "note": ""
+   },
+   {
+    "value": "ESP-12F",
+    "name": "ESP-12F 模组",
+    "package": "模组 16×24",
+    "qty": 1,
+    "refs": [
+     "U1"
+    ],
+    "lcsc": "C95442",
+    "note": ""
+   }
+  ],
+  "blocks": [
+   {
+    "title": "模组与天线",
+    "desc": "天线端朝板外，下面全层净空",
+    "refs": [
+     "U1"
+    ]
+   },
+   {
+    "title": "供电与串口",
+    "desc": "USB-C → AMS1117；CH340C 直连 TX/RX",
+    "refs": [
+     "J1",
+     "U2",
+     "U3"
+    ]
+   },
+   {
+    "title": "下载控制",
+    "desc": "EN 上拉；IO0 上拉+下载键；IO15 下拉",
+    "refs": [
+     "R1",
+     "R2",
+     "R3",
+     "R4",
+     "SW1",
+     "SW2"
+    ]
+   }
+  ],
+  "steps": [
+   "模组放最边上，天线探出板框",
+   "USB-C 对侧板边",
+   "CH340C 靠 USB 口",
+   "按键放板边"
+  ],
+  "pitfalls": [
+   "IO15 必须下拉，否则启动模式乱",
+   "IO0 被拉低时不能正常启动",
+   "模组供电线要粗，射频瞬间电流 300mA+"
+  ],
+  "notes": "做联网小开关、温湿度上报这类项目够用，电路简单、成本低。",
+  "warnings": [],
+  "stats": {
+   "parts": 21,
+   "nets": 17,
+   "pins": 63
+  }
+ }
+}

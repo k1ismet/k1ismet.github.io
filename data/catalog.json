@@ -38,6 +38,42 @@
    "rule_count": 44
   },
   {
+   "spec": "hc-low-speed-mcu@1.0.0",
+   "pack_id": "hc-low-speed-mcu",
+   "version": "1.0.0",
+   "title": "单片机入门板通用做法",
+   "official_title": "低速单片机入门板通用做法（2~4 层，无高速信号）",
+   "desc": "保证入门级单片机板能稳定跑起来：每个电源脚有去耦、复位和启动脚不悬空、晶振贴身、地平面完整、下载口齐全。",
+   "what": [
+    "每个芯片电源脚旁边都有一颗 0.1uF 电容",
+    "复位脚、启动脚有明确上下拉，不悬空",
+    "晶振和负载电容贴着芯片，周围包地",
+    "双面板一层走线一层铺地，四层板至少一层完整地",
+    "下载口、CC 电阻、LED 限流电阻一个都不能少"
+   ],
+   "for_who": "2~4 层、没有高速接口的单片机/无线板，入门默认勾上",
+   "suggested": true,
+   "rule_count": 12
+  },
+  {
+   "spec": "hc-power-entry@1.0.0",
+   "pack_id": "hc-power-entry",
+   "version": "1.0.0",
+   "title": "电源入口与接口防护做法",
+   "official_title": "电源入口与接口防护通用做法",
+   "desc": "保证板子供电稳、接错不烧、发热可控：入口先保护再滤波、稳压电容按手册、大电流走铜皮、电池带保护、TVS 靠接口。",
+   "what": [
+    "电源入口先过保险丝/TVS，再进芯片",
+    "LDO/降压芯片的输入输出电容按手册取值并靠脚",
+    "按电流核算线宽/铺铜，换层并联过孔",
+    "锂电池有保护与防反接，充电电路按推荐接法",
+    "TVS/ESD 保护器件放在接口 3 毫米内"
+   ],
+   "for_who": "所有带外部供电（USB/DC/电池/端子）或带电机/继电器负载的板子",
+   "suggested": false,
+   "rule_count": 10
+  },
+  {
    "spec": "hc-sch-baseline@1.0.0",
    "pack_id": "hc-sch-baseline",
    "version": "1.0.0",
@@ -614,6 +650,548 @@
     }
    ],
    "rule_count": 2
+  },
+  {
+   "id": "REQ-LED-IND",
+   "title": "要有指示灯 / 状态灯",
+   "keywords": [
+    "指示灯",
+    "led",
+    "LED",
+    "状态灯",
+    "灯",
+    "电源灯",
+    "呼吸灯"
+   ],
+   "question": "板子上需要指示灯或状态灯吗？",
+   "rules": [
+    {
+     "id": "REQ-LED-IND-01",
+     "title": "每颗 LED 都串限流电阻",
+     "statement": "所有 LED 必须串联限流电阻（3.3V 常用 330Ω~1kΩ，5V 常用 1kΩ~2kΩ），禁止直接接 IO 或电源；限流电阻按目标亮度与 LED 正向压降计算。",
+     "verification": {
+      "engine": "manual",
+      "record": "原理图核对：逐颗 LED 列出限流电阻位号、阻值与所在网络"
+     }
+    },
+    {
+     "id": "REQ-LED-IND-02",
+     "title": "电源灯与用户灯分开",
+     "statement": "至少留一颗电源指示灯（直连电源轨，上电即亮）与可编程状态灯（接主控 IO）；电源灯不要接在可被关断的路由器后。",
+     "verification": {
+      "engine": "manual",
+      "record": "原理图核对：电源灯网络与用户灯 IO 对应关系"
+     }
+    }
+   ],
+   "tips": "LED 多的话别让所有灯共用一个 IO，电流会超过芯片引脚上限。",
+   "rule_count": 2
+  },
+  {
+   "id": "REQ-BUTTON",
+   "title": "要按键 / 复位键",
+   "keywords": [
+    "按键",
+    "按钮",
+    "复位键",
+    "开关",
+    "key",
+    "交互",
+    "触控"
+   ],
+   "question": "板子上需要按键或复位键吗？",
+   "rules": [
+    {
+     "id": "REQ-BUTTON-01",
+     "title": "按键有明确电平与消抖",
+     "statement": "按键一端接地、另一端接带内部上拉的 IO（或外接 10k 上拉），并在固件/硬件端做消抖；复位键直接并联在复位脚与地之间。",
+     "verification": {
+      "engine": "manual",
+      "record": "原理图核对：每个按键的网络与上下拉/NP0 电容"
+     }
+    },
+    {
+     "id": "REQ-BUTTON-02",
+     "title": "按键位置顺手、丝印标清",
+     "statement": "常用按键靠板边或面板方向布置，按键中心距板边不小于 4 毫米；复位键与用户键区分标注，避免误触。",
+     "verification": {
+      "engine": "manual",
+      "record": "布局核对：按键坐标与板边距离、丝印标注"
+     }
+    }
+   ],
+   "tips": "复位键不要和 BOOT 键挨太近，按错会进下载模式。",
+   "rule_count": 2
+  },
+  {
+   "id": "REQ-OLED-SCREEN",
+   "title": "要接 OLED / LCD 小屏",
+   "keywords": [
+    "oled",
+    "OLED",
+    "屏幕",
+    "显示屏",
+    "lcd",
+    "LCD",
+    "彩屏",
+    "墨水屏",
+    "e-paper",
+    "显示"
+   ],
+   "question": "板子上要接显示屏吗？",
+   "rules": [
+    {
+     "id": "REQ-OLED-SCREEN-01",
+     "title": "屏幕接口独立且防插反",
+     "statement": "屏幕用独立 4P/8P 排针或 FPC 座，丝印标清 VCC/GND/SCL/SDA 或 I2C/SPI 各脚；接插件靠板边、屏体与安装孔位置对得上。",
+     "verification": {
+      "engine": "manual",
+      "record": "原理图/结构核对：屏幕接口引脚表、丝印、屏体占位"
+     }
+    },
+    {
+     "id": "REQ-OLED-SCREEN-02",
+     "title": "I2C 屏上拉只留一组，SPI 线短且包地",
+     "statement": "I2C 屏幕与同一总线其他器件共用一组上拉（4.7k）；SPI 屏的 SCK/MOSI/CS/DC/RST 走线尽量短并避免跨分割。",
+     "verification": {
+      "engine": "manual",
+      "record": "原理图/布线核对：上拉电阻数量、SPI 走线长度与参考地"
+     }
+    }
+   ],
+   "tips": "OLED 的 VCC 大多是 3.3V，别直接接 5V。",
+   "rule_count": 2
+  },
+  {
+   "id": "REQ-TEMP-HUMID",
+   "title": "要测温湿度 / 光照等数字传感器",
+   "keywords": [
+    "温湿度",
+    "温度",
+    "湿度",
+    "dht",
+    "DHT",
+    "sht",
+    "SHT",
+    "光照",
+    "bh1750",
+    "BH1750",
+    "环境",
+    "传感器节点"
+   ],
+   "question": "板子上要接温湿度、光照这类数字传感器吗？",
+   "rules": [
+    {
+     "id": "REQ-TEMP-HUMID-01",
+     "title": "传感器远离发热源并靠近板边",
+     "statement": "温湿度传感器离稳压芯片、充电芯片、MCU 等发热器件不小于 5 毫米，尽量放在板边或开窗处；必要时在传感器周围开隔热槽。",
+     "verification": {
+      "engine": "manual",
+      "record": "布局核对：传感器与发热器件距离、周围开槽/开窗"
+     }
+    },
+    {
+     "id": "REQ-TEMP-HUMID-02",
+     "title": "I2C/单总线有上拉且地址不冲突",
+     "statement": "I2C 传感器挂同一总线时地址不得冲突（通过 ADDR 脚改地址）；单总线（DHT/DS18B20）数据线需 4.7k 上拉；总线走线远离电源和电机。",
+     "verification": {
+      "engine": "manual",
+      "record": "原理图核对：每个传感器地址、上拉电阻位号"
+     }
+    }
+   ],
+   "tips": "SHT30 默认地址 0x44，BH1750 默认 0x23，一般不冲突。",
+   "rule_count": 2
+  },
+  {
+   "id": "REQ-SD-CARD",
+   "title": "要 TF 卡 / 外部存储",
+   "keywords": [
+    "tf",
+    "TF",
+    "sd卡",
+    "SD卡",
+    "存储",
+    "eeprom",
+    "EEPROM",
+    "flash",
+    "Flash",
+    "记录",
+    "日志"
+   ],
+   "question": "板子上要接 TF 卡或其他存储器吗？",
+   "rules": [
+    {
+     "id": "REQ-SD-CARD-01",
+     "title": "TF 卡座靠板边、信号线短并上拉 CS",
+     "statement": "TF 卡座沿板边放置，插拔方向无遮挡；SPI 信号线（CS/SCK/MOSI/MISO）尽量短且等长，CS 脚 10k 上拉，卡座金属外壳接地。",
+     "verification": {
+      "engine": "manual",
+      "record": "布局/布线核对：卡座位置、信号线长度、CS 上拉与外壳接地"
+     }
+    },
+    {
+     "id": "REQ-SD-CARD-02",
+     "title": "存储芯片电源去耦并留写保护",
+     "statement": "EEPROM/SPI Flash 的电源脚就近 0.1uF 去耦；有写保护（WP）或保持（HOLD）脚的按手册上拉，不留悬空。",
+     "verification": {
+      "engine": "manual",
+      "record": "原理图核对：去耦电容与 WP/HOLD 上拉位号"
+     }
+    }
+   ],
+   "tips": "TF 卡热插拔瞬间电流较大，3.3V 电源要留余量。",
+   "rule_count": 2
+  },
+  {
+   "id": "REQ-CAN-RS485",
+   "title": "要接 RS485 / CAN 总线",
+   "keywords": [
+    "rs485",
+    "RS485",
+    "485",
+    "can",
+    "CAN",
+    "总线",
+    "modbus",
+    "Modbus",
+    "工业通信"
+   ],
+   "question": "板子要接 RS485 或 CAN 这类总线吗？",
+   "rules": [
+    {
+     "id": "REQ-CAN-RS485-01",
+     "title": "总线走差分并配终端电阻",
+     "statement": "RS485 的 A/B、CAN 的 CANH/CANL 必须同层并排等长走线，两端设备各放一颗 120Ω 终端电阻（可跳线选择）；分支线尽量短。",
+     "verification": {
+      "engine": "manual",
+      "record": "原理图/布线核对：终端电阻位号、差分对走线与分支长度"
+     }
+    },
+    {
+     "id": "REQ-CAN-RS485-02",
+     "title": "总线入口加防护与共模电感",
+     "statement": "总线端子入口加 TVS（RS485 用 SM712，CAN 用 PESD1CAN）；工业环境再加共模电感/自恢复保险丝；防护器件紧靠端子。",
+     "verification": {
+      "engine": "manual",
+      "record": "原理图核对：每个总线端口的防护链与位置"
+     }
+    },
+    {
+     "id": "REQ-CAN-RS485-03",
+     "title": "RS485 的 RE/DE 有确定控制",
+     "statement": "MAX3485 等收发器的 RE 和 DE 不得悬空：半双工通常并接到同一控制 IO，上电默认接收，避免占死总线。",
+     "verification": {
+      "engine": "manual",
+      "record": "原理图核对：RE/DE 控制网络与默认电平"
+     }
+    }
+   ],
+   "tips": "A/B 接反是最常见的“通信不上”原因，丝印一定要写清。",
+   "rule_count": 3
+  },
+  {
+   "id": "REQ-RELAY",
+   "title": "要带继电器 / 强电控制",
+   "keywords": [
+    "继电器",
+    "relay",
+    "强电",
+    "220v",
+    "220V",
+    "交流",
+    "插座",
+    "灯控",
+    "电磁阀"
+   ],
+   "question": "板子上要直接控制继电器或强电吗？",
+   "rules": [
+    {
+     "id": "REQ-RELAY-01",
+     "title": "继电器线圈有续流与驱动管",
+     "statement": "继电器线圈必须并联续流二极管（反向并联），由三极管/MOS 驱动，基极串 1kΩ 电阻；禁止单片机 IO 直接驱动线圈。",
+     "verification": {
+      "engine": "manual",
+      "record": "原理图核对：每路继电器的驱动三极管、基极电阻、续流二极管位号"
+     }
+    },
+    {
+     "id": "REQ-RELAY-02",
+     "title": "强电区与弱电区物理分区、留爬电距离",
+     "statement": "强电端子与弱电电路之间保持至少 3 毫米（建议 5 毫米）爬电/电气间隙，必要时开槽；强电走线不穿过弱电区，不在继电器下方走信号线。",
+     "verification": {
+      "engine": "manual",
+      "record": "布局核对：强电区边界、间距测量与开槽"
+     }
+    },
+    {
+     "id": "REQ-RELAY-03",
+     "title": "继电器线圈电源与逻辑电源分开滤波",
+     "statement": "继电器 5V 线圈电源入口加 100uF 以上储能电容，与 MCU 3.3V 逻辑电源分开走线；必要时用光耦隔离控制信号。",
+     "verification": {
+      "engine": "manual",
+      "record": "原理图核对：线圈电源去耦与逻辑电源隔离方式"
+     }
+    }
+   ],
+   "tips": "涉及 220V 的板子第一次一定要请有经验的人复核，通电前先空载测绝缘。",
+   "rule_count": 3
+  },
+  {
+   "id": "REQ-THERMAL",
+   "title": "发热大 / 需要散热",
+   "keywords": [
+    "散热",
+    "发热",
+    "发烫",
+    "温度高",
+    "功率大",
+    "大功率",
+    "烫手",
+    "降温"
+   ],
+   "question": "板子上有发热比较明显的器件吗？",
+   "rules": [
+    {
+     "id": "REQ-THERMAL-01",
+     "title": "功耗器件留散热铜与过孔阵列",
+     "statement": "稳压、MOS、电机驱动、功率电感等发热器件的散热焊盘按功耗铺铜（至少 100mm² 或按温升估算），必要时打 2×2 以上过孔阵列连到底层铜。",
+     "verification": {
+      "engine": "manual",
+      "record": "热核算：列出功耗器件、估算温升、散热铜面积与过孔数"
+     }
+    },
+    {
+     "id": "REQ-THERMAL-02",
+     "title": "热敏感器件远离热源",
+     "statement": "温度传感器、晶振、电解电容、基准源等热敏感器件与发热器件保持 5 毫米以上距离；电解电容不要紧贴功率电阻或稳压芯片。",
+     "verification": {
+      "engine": "manual",
+      "record": "布局核对：热源与热敏感器件位置关系"
+     }
+    }
+   ],
+   "tips": "手摸发烫（>60℃）就说明散热不够，先加铜再加风扇。",
+   "rule_count": 2
+  },
+  {
+   "id": "REQ-CH340-UART",
+   "title": "要 USB 转串口下载电路",
+   "keywords": [
+    "ch340",
+    "CH340",
+    "cp2102",
+    "CP2102",
+    "usb转串口",
+    "串口下载",
+    "usb-ttl",
+    "烧录"
+   ],
+   "question": "板子需要 USB 转串口芯片来下载或调试吗？",
+   "rules": [
+    {
+     "id": "REQ-CH340-UART-01",
+     "title": "串口交叉连接且 V3 脚去耦",
+     "statement": "CH340 的 TXD 接主控 RX，RXD 接主控 TX；CH340C 的 V3 脚必须接 0.1uF 到地（不能直接接 5V）；USB D+/D- 尽量短且成对走。",
+     "verification": {
+      "engine": "manual",
+      "record": "原理图核对：TX/RX 交叉连接、V3 电容位号、D+/D- 走向"
+     }
+    },
+    {
+     "id": "REQ-CH340-UART-02",
+     "title": "下载防冲突与复位控制",
+     "statement": "CH340 的 DTR/RTS 若用于自动下载，需预留 0.1uF 耦合电容/三极管电路，并留手动 BOOT 按键兜底；串口排针与主控串口共用时留跳线或 0Ω 电阻。",
+     "verification": {
+      "engine": "manual",
+      "record": "原理图核对：DTR/RTS 电路、BOOT 按键与跳线位号"
+     }
+    }
+   ],
+   "tips": "CH340C 内置时钟，省一颗晶振，新手推荐用它。",
+   "rule_count": 2
+  },
+  {
+   "id": "REQ-SWD",
+   "title": "要 SWD / JTAG 下载调试口",
+   "keywords": [
+    "swd",
+    "SWD",
+    "jtag",
+    "JTAG",
+    "下载口",
+    "调试口",
+    "stlink",
+    "ST-Link",
+    "烧录口"
+   ],
+   "question": "板子上要留下载/调试排针吗？",
+   "rules": [
+    {
+     "id": "REQ-SWD-01",
+     "title": "下载口引脚齐全且丝印标清",
+     "statement": "SWD 至少引出 3V3、SWDIO、SWCLK、GND 四脚；必要时加 NRST；排针旁丝印逐脚标注，顺序与常用下载器一致（3V3/SWCLK/SWDIO/GND 或 3V3/SWDIO/SWCLK/GND 统一即可）。",
+     "verification": {
+      "engine": "manual",
+      "record": "原理图/丝印核对：下载口引脚表与丝印截图"
+     }
+    },
+    {
+     "id": "REQ-SWD-02",
+     "title": "下载脚附近留测试点并避免被占用",
+     "statement": "SWDIO/SWCLK 不被其他外设强驱动，走线短；在调试口旁留 GND 测试点方便探头接地。",
+     "verification": {
+      "engine": "manual",
+      "record": "原理图/布局核对：SWD 网络连接与 GND 测试点位置"
+     }
+    }
+   ],
+   "tips": "下载器接反不会坏芯片，但会找不到目标。",
+   "rule_count": 2
+  },
+  {
+   "id": "REQ-BUZZER",
+   "title": "要蜂鸣器 / 喇叭提示音",
+   "keywords": [
+    "蜂鸣器",
+    "喇叭",
+    "buzzer",
+    "声音",
+    "提示音",
+    "音响",
+    "speaker"
+   ],
+   "question": "板子上需要蜂鸣器或喇叭吗？",
+   "rules": [
+    {
+     "id": "REQ-BUZZER-01",
+     "title": "蜂鸣器经三极管驱动并配备用保护",
+     "statement": "有源/无源蜂鸣器、喇叭等电流负载必须经三极管或 MOS 驱动（基极串 1kΩ），单片机 IO 只给控制信号；电磁式蜂鸣器并联续流二极管。",
+     "verification": {
+      "engine": "manual",
+      "record": "原理图核对：驱动管、基极电阻、续流二极管位号"
+     }
+    },
+    {
+     "id": "REQ-BUZZER-02",
+     "title": "蜂鸣器电源就近储能",
+     "statement": "蜂鸣器电源脚旁加 10uF~100uF 储能电容，避免发声瞬间拉低主控电源。",
+     "verification": {
+      "engine": "manual",
+      "record": "布局核对：蜂鸣器供电去耦电容位置与容值"
+     }
+    }
+   ],
+   "tips": "无源蜂鸣器要 PWM 才能响，有源的一通电就响。",
+   "rule_count": 2
+  },
+  {
+   "id": "REQ-KEYPAD",
+   "title": "要多按键 / 矩阵键盘",
+   "keywords": [
+    "矩阵键盘",
+    "键盘",
+    "keypad",
+    "多按键",
+    "小键盘",
+    "数字键盘",
+    "按键多"
+   ],
+   "question": "板子上需要多个按键或矩阵键盘吗？",
+   "rules": [
+    {
+     "id": "REQ-KEYPAD-01",
+     "title": "按键按行列网格对齐、行列线分开走",
+     "statement": "矩阵键盘按键按等距网格排列，同一行横向连一根线、同一列纵向连一根线，行线与列线分层/分方向走，交叉处不相连。",
+     "verification": {
+      "engine": "manual",
+      "record": "原理图/布局核对：行列网络表与走线分层"
+     }
+    },
+    {
+     "id": "REQ-KEYPAD-02",
+     "title": "矩阵扫描留二极管或消抖方案",
+     "statement": "需要防鬼键时每个按键串一颗 1N4148 或在固件做消抖/上拉（20k~100k 下拉 + 内部上拉）；行列线长时加 RC 滤波。",
+     "verification": {
+      "engine": "manual",
+      "record": "原理图核对：二极管/上下拉/电容位号与数量"
+     }
+    }
+   ],
+   "tips": "键盘行列为 4×4 时正好 8 根 IO，比 16 根省一半。",
+   "rule_count": 2
+  },
+  {
+   "id": "REQ-MOUNTING",
+   "title": "要固定孔 / 安装到外壳",
+   "keywords": [
+    "固定孔",
+    "安装孔",
+    "螺丝",
+    "定位柱",
+    "铜柱",
+    "外壳孔",
+    "支架"
+   ],
+   "question": "这块板子要怎么固定到外壳或支架上？",
+   "rules": [
+    {
+     "id": "REQ-MOUNTING-01",
+     "title": "固定孔规格一致、避开铜皮与器件",
+     "statement": "固定孔按结构件选 M2/M3（孔径 = 螺丝直径 + 0.2~0.3 毫米），四角对称布置；孔周围 1.5 倍孔径内不铺铜、不放贴片器件，需要接地时用独立安装焊盘经 0Ω/磁珠连接。",
+     "verification": {
+      "engine": "manual",
+      "record": "结构核对：孔位坐标、孔径、孔周净空"
+     }
+    },
+    {
+     "id": "REQ-MOUNTING-02",
+     "title": "安装高度与限高区核对",
+     "statement": "明确外壳内限高，固定铜柱高度与最高器件高度匹配；排针/屏幕/按键不要被固定柱或外壳挡住。",
+     "verification": {
+      "engine": "manual",
+      "record": "结构核对：最高器件高度与限高对比"
+     }
+    }
+   ],
+   "tips": "固定孔别打在地平面边缘，容易裂。",
+   "rule_count": 2
+  },
+  {
+   "id": "REQ-SILK-READABLE",
+   "title": "要丝印清晰、装配不插错",
+   "keywords": [
+    "丝印",
+    "标注",
+    "防呆",
+    "防插反",
+    "装配",
+    "标识",
+    "写清楚"
+   ],
+   "question": "你希望板子焊好后不用查图也能看懂怎么接吗？",
+   "rules": [
+    {
+     "id": "REQ-SILK-READABLE-01",
+     "title": "每个接口/排针/极性件标清用途",
+     "statement": "排针和座子旁丝印标出每脚功能（如 3V3/GND/TX/RX），极性件标 + / - 或 Pin1 圆点，大芯片标 Pin1 方向；丝印字高不小于 0.8 毫米，不被焊盘或过孔压住。",
+     "verification": {
+      "engine": "manual",
+      "record": "丝印核对：接口引脚表、极性标注与丝印截图"
+     }
+    },
+    {
+     "id": "REQ-SILK-READABLE-02",
+     "title": "板名、版本号、日期上丝印",
+     "statement": "板面丝印包含项目名、版本号（如 V1.0）、日期；改版时版本号必须跟着变，便于对照焊接与调试。",
+     "verification": {
+      "engine": "manual",
+      "record": "丝印核对：板名/版本/日期文本"
+     }
+    }
+   ],
+   "tips": "丝印被焊盘吃掉是打样后最后悔的事，画完放大看一眼。",
+   "rule_count": 2
   }
  ],
  "tools": {
@@ -621,5 +1199,5 @@
   "simulation_software": true,
   "public_build": true
  },
- "generated_at": "2026-12-26T03:48:17+08:00"
+ "generated_at": "2026-12-26T04:25:34+08:00"
 }
