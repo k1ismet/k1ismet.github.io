@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#4f46e5">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='26' fill='%234f46e5'/%3E%3Cpath d='M50 18l7 21 21 7-21 7-7 21-7-21-21-7 21-7z' fill='%23fff'/%3E%3C/svg%3E">
-<title>电路板小助手</title>
+<title>PCB 设计小助手</title>
 <style>
   /* ============ 设计变量 ============ */
   :root{
@@ -481,7 +481,7 @@
     .md h2{font-size:16.5px}
     .md{font-size:14px}
   }
-/* ============ 模板库 / 设计参数 / 在线 EDA / 原理图 ============ */
+/* ============ 模板库 / 设计参数 / 原理图 ============ */
   .tpl-tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px}
   .tpl-search{flex:1;min-width:200px;font:inherit;font-size:14px;color:var(--ink);background:var(--surface-2);border:1.5px solid var(--line);border-radius:12px;padding:10px 14px}
   .tpl-search:focus{outline:none;border-color:var(--brand);background:var(--surface);box-shadow:0 0 0 4px rgba(99,102,241,.14)}
@@ -569,9 +569,54 @@
   .stat-chip b{color:var(--brand)}
   .two-col{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:12px}
   @media(max-width:860px){.tpl-detail-grid{grid-template-columns:1fr}.two-col{grid-template-columns:1fr}}
+  /* ============ 元件库 / 画板 ============ */
+  .parts-tools{margin-top:12px}
+  .parts-filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;margin-top:10px}
+  .parts-filters select,.parts-filters input{font:inherit;font-size:13px;color:var(--ink);background:var(--surface-2);border:1.5px solid var(--line);border-radius:11px;padding:9px 11px;width:100%}
+  .parts-filters select:focus,.parts-filters input:focus{outline:none;border-color:var(--brand);background:var(--surface);box-shadow:0 0 0 4px rgba(99,102,241,.14)}
+  .parts-meta{display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between;align-items:center;margin-top:10px}
+  .part-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(232px,1fr));gap:12px;margin-top:12px}
+  .part-card{display:flex;flex-direction:column;gap:5px;text-align:left;border:1.5px solid var(--line);border-radius:15px;padding:12px 13px;background:var(--surface-2);color:inherit;cursor:pointer;font:inherit;min-width:0;transition:.16s}
+  .part-card:hover{border-color:var(--brand);transform:translateY(-2px);box-shadow:var(--shadow)}
+  .pc-top{display:flex;align-items:center;justify-content:space-between;gap:6px}
+  .pc-cat{font-size:11px;font-weight:800;color:var(--brand);background:var(--brand-soft);border-radius:999px;padding:2px 8px}
+  .pc-base{font-size:10.5px;font-weight:800;color:#047857;background:#d1fae5;border-radius:999px;padding:2px 7px}
+  .pc-ext{font-size:10.5px;font-weight:700;color:#6b7280;background:var(--surface-3);border-radius:999px;padding:2px 7px}
+  .pc-mpn{font-size:14px;font-weight:800;line-height:1.35;overflow-wrap:anywhere}
+  .pc-brand{font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .pc-specs{font-size:12px;color:var(--ink-2);line-height:1.55;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .pc-foot{margin-top:auto;padding-top:8px;display:flex;gap:7px;flex-wrap:wrap;align-items:center;font-size:11px;color:var(--muted);border-top:1px dashed var(--line)}
+  .pc-pkg{font-weight:800;color:var(--ink-2);background:var(--surface-3);border-radius:6px;padding:1px 6px}
+  .part-detail{margin-top:14px;border-color:var(--brand);background:linear-gradient(180deg,var(--brand-soft),var(--surface) 55%)}
+  .pd-head{display:flex;gap:10px;align-items:flex-start;justify-content:space-between}
+  .pd-head b{font-size:17px;display:block;overflow-wrap:anywhere}
+  .pd-sub{font-size:12px;color:var(--muted);display:block;margin-top:2px}
+  .pd-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:10px}
+  .pd-k{font-size:12px;font-weight:800;color:var(--ink-2)}
+  .pd-spec{font-size:14px;font-weight:800;color:var(--brand);margin-top:3px;line-height:1.5}
+  .pd-desc{font-size:12.5px;color:var(--ink-2);line-height:1.65;margin-top:6px;overflow-wrap:anywhere}
+  .pd-stat{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+  .pd-links{display:flex;gap:12px;flex-wrap:wrap;margin-top:10px;font-size:12.5px;font-weight:700}
+  .pd-links a{color:var(--brand)}
+  .pd-table th{width:34%;white-space:nowrap}
+  .board-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:14px}
+  .board-form textarea{font:inherit;font-size:13.5px;color:var(--ink);background:var(--surface-2);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;width:100%;min-height:76px;resize:vertical;line-height:1.6}
+  .board-form textarea:focus{outline:none;border-color:var(--brand);background:var(--surface);box-shadow:0 0 0 4px rgba(99,102,241,.14)}
+  #bdResult .card{margin-top:16px}
+  .bd-sch{max-height:640px}
+  .bd-board-box{border:1px solid var(--line);border-radius:14px;overflow:auto;background:#f8fafc;max-height:620px}
+  .bd-board-box svg{display:block;min-width:780px;width:100%;height:auto}
+  .chk-list{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+  .chk-item{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--surface-2)}
+  .chk-item .chk-ic{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:900;background:#d1fae5;color:#047857;margin-top:1px}
+  .chk-item.warn .chk-ic{background:#fef3c7;color:#b45309}
+  .chk-item b{font-size:13px;display:block}
+  .chk-item p{margin:3px 0 0;font-size:12.5px;color:var(--ink-2);line-height:1.65}
+  @media(max-width:860px){.pd-grid{grid-template-columns:1fr}}
   @media(max-width:720px){
-    .tabs .tabbtn{font-size:10px;padding:6px 0;gap:2px}
+    .tabs .tabbtn{font-size:9.5px;padding:6px 0;gap:2px}
     .tabs .tabbtn .ic{width:18px;height:18px}
+    .tabs .tabbtn span{font-size:9.5px;letter-spacing:-.2px}
     .modal.xwide{padding:20px 16px 18px}
   }
 </style>
@@ -623,17 +668,18 @@
   <div class="top-in">
     <div class="brand">
       <span class="logo"><svg viewBox="0 0 24 24"><use href="#i-sparkles"/></svg></span>
-      <span class="brand-txt"><b>电路板小助手</b><i>选模板 · 看原理图 · 查规则</i></span>
+      <span class="brand-txt"><b>PCB 设计小助手</b><i>选模板 · 元件库 · 原理图 · 画板 · 核对</i></span>
     </div>
     <div class="top-tools">
-      <span class="tag-static" id="staticTag">纯静态 · 打开即用</span>
       <button class="iconbtn" id="themeBtn" type="button" title="切换深浅色" aria-label="切换深浅色"><svg class="ic"><use href="#i-moon"/></svg></button>
     </div>
   </div>
   <nav class="tabs" id="tabs" aria-label="主导航">
     <button class="tabbtn active" type="button" data-tab="home"><svg class="ic"><use href="#i-home"/></svg><span>首页</span></button>
     <button class="tabbtn" type="button" data-tab="templ"><svg class="ic"><use href="#i-grid"/></svg><span>模板</span></button>
+    <button class="tabbtn" type="button" data-tab="parts"><svg class="ic"><use href="#i-search"/></svg><span>元件库</span></button>
     <button class="tabbtn" type="button" data-tab="design"><svg class="ic"><use href="#i-compass"/></svg><span>设计</span></button>
+    <button class="tabbtn" type="button" data-tab="board"><svg class="ic"><use href="#i-layers"/></svg><span>画板</span></button>
     <button class="tabbtn" type="button" data-tab="sch"><svg class="ic"><use href="#i-sch"/></svg><span>原理图</span></button>
     <button class="tabbtn" type="button" data-tab="check"><svg class="ic"><use href="#i-check"/></svg><span>核对</span></button>
     <button class="tabbtn" type="button" data-tab="learn"><svg class="ic"><use href="#i-book"/></svg><span>学习</span></button>
@@ -650,7 +696,7 @@
     <div class="card" id="journeyCard">
       <div class="card-h">
         <h2>一步一步走到哪了</h2>
-        <p class="lead">按顺序来就行：前两步决定“做什么板子、按什么规矩做”，中间是“画出原理图和板子”，最后是“照着清单逐条确认”。</p>
+        <p class="lead">按顺序来：先确定做什么板子、按什么规矩做，再生成原理图和布局，最后按清单逐条确认。</p>
       </div>
       <div class="journey" id="homeSteps"></div>
     </div>
@@ -662,8 +708,8 @@
       <div class="wstep-head">
         <div class="stepno">1</div>
         <div class="step-title">
-          <h2>套一套模板，先把设计参数填个大概</h2>
-          <p class="lead">没有想法就去「模板」挑一套现成的板子；有想法也可以直接跳过模板。下面几个参数先填个大概，<b>不确定就选“先跳过”</b>，后面随时能改。</p>
+          <h2>选模板，填一下设计参数</h2>
+          <p class="lead">还没想法可以先去「模板」挑一套现成的板子，也可以跳过模板。下面几个参数不确定就先跳过，后面随时能改。</p>
         </div>
         <span class="badge" id="s0Badge">未选模板</span>
       </div>
@@ -690,7 +736,7 @@
         <div class="pfield">
           <label for="pPower">怎么供电？</label>
           <input id="pPower" placeholder="例如：USB-C 5V 转 3.3V / 1A" autocomplete="off">
-          <small>照着模板里的写法抄就行，留空也可以。</small>
+          <small>按模板里的写法填就行，留空也可以。</small>
         </div>
         <div class="pfield">
           <label for="pSize">板子打算做多大？</label>
@@ -745,20 +791,17 @@
       <div class="wstep-head">
         <div class="stepno">4</div>
         <div class="step-title">
-          <h2>开始画板：在线 EDA 或本机已装的 EDA 都行</h2>
-          <p class="lead">没装软件就用下面的在线 EDA；电脑上已经装了 KiCad、嘉立创 EDA 桌面版、Altium、Eagle 等也没问题——不局限于嘉立创。画完或画到一半，把工程文件 / 网表 / 元件清单从「上传本地项目」带回来，就能识别元件、网络，并给出该带上的规矩。</p>
+          <h2>在页面里直接设计，或者带本地项目回来</h2>
+          <p class="lead">不用跳到别的网站。带着前面选好的模板、参数和规矩进「画板」，页面会生成原理图、布局草稿和元件清单并自动检查；也可以在里面写一段方案描述和约束直接生成。习惯用 KiCad、嘉立创 EDA、Altium、Eagle 等软件的，画完从「上传本地项目」把工程文件或网表带进来识别即可。</p>
         </div>
-        <span class="badge done" id="s3Badge">在线 4 个 · 本地 6 款</span>
+        <span class="badge done" id="s3Badge">页内设计</span>
       </div>
-      <h3 class="sub-h" style="margin-top:14px">在线 EDA（不用安装，点开就能用）</h3>
-      <div class="eda-online" id="onlineEda"></div>
-      <h3 class="sub-h2">本机已装的 EDA（不限于嘉立创，装好直接画）<span class="pill">离线也能用</span></h3>
-      <div class="eda-online" id="localEda"></div>
       <div class="localproj-entry">
-        <div class="lp-txt"><b>已经在本机画了一部分，或者用的是别的 EDA？</b>支持上传它们的工程文件、整个项目文件夹、网表或元件清单（KiCad / 嘉立创 EDA / Altium / Eagle / 通用 CSV·JSON 等），自动识别元件和网络，并把建议的规矩带回设计页。</div>
-        <button class="btn" type="button" id="btnLocalProj"><svg class="ic"><use href="#i-upload"/></svg>上传本地项目</button>
+        <div class="lp-txt"><b>在页面里设计</b>按已选模板，或自己描述的方案和约束（信号类型、层数、板子尺寸、供电），在页面内生成原理图、布局草稿并自动核验。</div>
+        <button class="btn" type="button" id="btnGoBoard"><svg class="ic"><use href="#i-layers"/></svg>进入画板</button>
+        <button class="btn soft" type="button" id="btnLocalProj"><svg class="ic"><use href="#i-upload"/></svg>上传本地项目</button>
       </div>
-      <div class="notice idle" style="margin-top:14px"><svg class="ic"><use href="#i-info"/></svg><div><b>推荐流程：</b>在线或本机 EDA 里画 → 导出网表 / BOM，或直接上传本地项目文件夹 → 到「原理图」页识别 → 把建议带回「设计」页 → 在「核对」页照着清单逐条确认。</div></div>
+      <div class="notice idle" style="margin-top:14px"><svg class="ic"><use href="#i-info"/></svg><div><b>本地 EDA 不限于某一款：</b>电脑上装了 KiCad、嘉立创 EDA 专业版 / 标准版、Altium Designer、Autodesk Eagle / Fusion 360、Fritzing 都可以继续用，导出的原理图、网表或元件清单可以从「上传本地项目」带进来识别。页面内设计不依赖这些软件，直接打开就能用。</div></div>
     </div>
 
     <div class="wstep" data-num="05">
@@ -766,7 +809,7 @@
         <div class="stepno">5</div>
         <div class="step-title">
           <h2>把规矩整理成一张核对清单</h2>
-          <p class="lead">把选好的规则包、勾的常见要求和补充规则汇总成逐条清单，画完板子后照着一条条确认，不怕漏。</p>
+          <p class="lead">把选好的规则包、勾的常见要求和补充规则汇总成逐条清单，画完板子后逐条确认。</p>
         </div>
         <span class="badge" id="s4Badge">待生成</span>
       </div>
@@ -800,6 +843,90 @@
       </div>
       <div class="addon-grid" id="addonList"></div>
     </div>
+  </section>
+
+  <!-- ================= 元件库 ================= -->
+  <section class="tab" id="tab-parts">
+    <div class="card">
+      <div class="card-h">
+        <h2>元件库：常用元器件选型</h2>
+        <p class="lead">收录电阻、电容、二极管、三极管、电源芯片、单片机、连接器、晶振等常用器件，含封装、关键规格、库存和参考价，数据来自立创商城 / JLCPCB 的公开元件信息。按类别、封装、规格筛选，点卡片看详情。</p>
+      </div>
+      <div class="parts-tools">
+        <input class="tpl-search" id="partQuery" placeholder="搜型号、编号或用途，例如 STM32F103、AMS1117、10k 0805、C25804" autocomplete="off">
+        <div class="parts-filters">
+          <select id="partPkg"><option value="">全部封装</option></select>
+          <select id="partLib">
+            <option value="">基础库 + 扩展库</option>
+            <option value="base">只看基础库（贴片免费）</option>
+            <option value="ext">只看扩展库</option>
+          </select>
+          <select id="partSort">
+            <option value="lib">默认排序（基础库优先）</option>
+            <option value="stock">库存从多到少</option>
+            <option value="price_asc">参考价从低到高</option>
+            <option value="price_desc">参考价从高到低</option>
+          </select>
+          <input id="partSpec" placeholder="规格筛选，如 10k / 100nF / 3.3V / 0805" autocomplete="off">
+        </div>
+        <div class="tpl-cats" id="partCats"></div>
+        <div class="parts-meta"><span class="hintline" id="partCount"></span><span class="hintline" id="partLibStat"></span></div>
+      </div>
+      <div id="partDetail"></div>
+      <div class="part-grid" id="partGrid"><div class="muted small">正在读取元件库…</div></div>
+      <div class="btnrow" style="justify-content:center"><button class="btn soft" type="button" id="btnPartMore">加载更多</button></div>
+    </div>
+  </section>
+
+  <!-- ================= 画板（页内设计台） ================= -->
+  <section class="tab" id="tab-board">
+    <div class="card">
+      <div class="card-h">
+        <h2>画板：在页面里完成设计和检查</h2>
+        <p class="lead">选一套模板，或者把想要的板子用一句话说清楚并填上约束，页面会生成原理图、布局草稿、元件清单，并自动做一遍基础检查。生成后可以把参数带回「设计」页，也可以下载 SVG。</p>
+      </div>
+      <div class="board-form">
+        <div class="pfield">
+          <label for="bdTpl">从哪套模板开始？</label>
+          <select id="bdTpl"><option value="auto">自动匹配（按下面的方案描述挑最接近的）</option></select>
+        </div>
+        <div class="pfield" style="grid-column:1/-1">
+          <label for="bdDesc">方案描述（可选）</label>
+          <textarea id="bdDesc" placeholder="例如：做一个 STM32 温湿度采集板，OLED 显示，USB-C 供电，带 CH340 串口下载，板子要装进 60×40 的外壳"></textarea>
+        </div>
+        <div class="pfield">
+          <label for="bdSignal">信号类型</label>
+          <select id="bdSignal">
+            <option value="">不确定（按模板推荐）</option>
+            <option value="low">低速信号板</option>
+            <option value="high">高速信号板</option>
+          </select>
+        </div>
+        <div class="pfield">
+          <label for="bdLayers">层数</label>
+          <select id="bdLayers">
+            <option value="">按推荐</option>
+            <option value="2">2 层</option>
+            <option value="4">4 层</option>
+            <option value="6">6 层</option>
+          </select>
+        </div>
+        <div class="pfield">
+          <label for="bdSize">板子尺寸（长×宽，毫米）</label>
+          <input id="bdSize" placeholder="例如 60×40，留空按模板默认" autocomplete="off">
+        </div>
+        <div class="pfield">
+          <label for="bdPower">供电方式</label>
+          <input id="bdPower" placeholder="例如 USB-C 5V 转 3.3V，留空按模板默认" autocomplete="off">
+        </div>
+      </div>
+      <div class="btnrow">
+        <button class="btn" type="button" id="btnBoardRun"><svg class="ic"><use href="#i-wand"/></svg>生成设计</button>
+        <button class="btn ghost soft" type="button" id="btnBoardClear">清空重填</button>
+        <span class="hintline" id="bdHint">生成内容包括：原理图、布局草稿、自动检查、元件清单。</span>
+      </div>
+    </div>
+    <div id="bdResult"></div>
   </section>
 
   <!-- ================= 原理图 ================= -->
@@ -901,7 +1028,7 @@
 </main>
 
 <footer>
-  <span>选模板 · 看原理图 · 挑规矩 · 照着清单核对，一块板子的起步都在这一页。</span>
+  <span>PCB 设计小助手：选模板 · 查元件 · 看原理图 · 画板 · 逐条核对。</span>
   <span id="footLinks"></span>
 </footer>
 
@@ -938,8 +1065,7 @@ const DRAFT_KEY = 'pcb_workflow_draft';
 const CHECK_KEY = 'pcb_check_done';
 const UNKNOWN_HINT = '这句话暂时没有对应的现成条目。可以先采用为“项目专用规则”，系统会把它列进核对清单，需要你或后续人工核对时逐条确认；也可以换成更具体的说法（例如“我要手焊”“电源要过 2 安”）。';
 
-/* 纯静态工作流站点：页面只读写站内 data/ 目录和浏览器 localStorage，
-   不连接任何本地服务，也不绑定任何具体工程。 */
+/* 页面只读写站内 data/ 目录和浏览器 localStorage，不连接本地服务，也不绑定具体工程。 */
 const S = {
   tab: 'home',
   catalog: null,
@@ -1023,7 +1149,7 @@ function closeModal(v) {
 }
 
 /* ================================================================ 顶栏 & 标签页 */
-function renderHeader() { /* 纯静态站点：顶栏无需状态切换 */ }
+function renderHeader() { /* 顶栏无需状态切换 */ }
 
 function setTabDom(name) {
   $$('#tabs .tabbtn').forEach(b => b.classList.toggle('active', b.dataset.tab === name));
@@ -1032,13 +1158,15 @@ function setTabDom(name) {
 function renderTab(name) {
   if (name === 'home') renderHome();
   else if (name === 'templ') renderTemplates();
+  else if (name === 'parts') renderParts();
   else if (name === 'design') renderDesign();
+  else if (name === 'board') renderBoardTab();
   else if (name === 'sch') renderSch();
   else if (name === 'check') renderChecklist();
   else if (name === 'learn') { renderGuideList(); if (!S.currentGuide && S.guides.length) openGuide(S.guides[0].file); }
 }
 function switchTab(name) {
-  if (['home', 'templ', 'design', 'sch', 'check', 'learn'].indexOf(name) < 0) name = 'home';
+  if (['home', 'templ', 'parts', 'design', 'board', 'sch', 'check', 'learn'].indexOf(name) < 0) name = 'home';
   S.tab = name;
   setTabDom(name);
   try { window.scrollTo(0, 0); } catch (e) {}
@@ -1070,6 +1198,10 @@ async function loadStaticData() {
     S.packRules = map;
   } catch (e) { S.packRules = {}; }
   try { S.meta = await jsonFetch('data/meta.json'); } catch (e) { S.meta = null; }
+  try {
+    const cp = await jsonFetch('data/components.json');
+    S.components = cp;
+  } catch (e) { S.components = { total: 0, categories: [], packages: [], components: [] }; }
   await loadTemplatesStatic();
   await loadGuides();
 }
@@ -1133,25 +1265,27 @@ function renderHome() {
 
   $('#homeHero').innerHTML = `<div class="hero">
     <div class="hero-main">
-      <div class="hero-eyebrow">${icon('globe')}<span>电路板起步工作流 · 纯静态站点</span></div>
+      <div class="hero-eyebrow">${icon('grid')}<span>PCB 设计小助手</span></div>
       <h1>从一套现成模板开始，做一块自己的电路板</h1>
-      <p>挑模板 → 看 / 上传本地项目或导入原理图 → 填设计参数、挑规矩 → 用在线或本机 EDA 画板 → 照着核对清单逐条确认。全站在浏览器里直接跑，没有专业术语，打开就能用。</p>
+      <p>挑模板或写方案 → 在页面里生成原理图和布局草稿、自动检查 → 查元件、看原理图或导入已有工程 → 按核对清单逐条确认。全部在页面内完成，不需要安装软件。</p>
       <div class="hero-actions">
         <button class="btn on-hero" type="button" id="btnTplH">${icon('grid')}去挑模板</button>
+        <button class="btn ghost on-hero" type="button" id="btnBoardH">${icon('layers')}在页面里设计</button>
         <button class="btn ghost on-hero" type="button" id="btnSchH">${icon('sch')}看原理图</button>
-        <button class="btn ghost on-hero" type="button" id="btnLearnH">${icon('book')}先学一学</button>
       </div>
     </div>
   </div>`;
   $('#btnTplH').onclick = () => switchTab('templ');
+  $('#btnBoardH').onclick = () => switchTab('board');
   $('#btnSchH').onclick = () => switchTab('sch');
-  $('#btnLearnH').onclick = () => switchTab('learn');
 
+  const compN = (S.components && (S.components.total || (S.components.components || []).length)) || 0;
+  const catN = (S.components && (S.components.categories || []).length) || 0;
   $('#homeCards').innerHTML = [
-    { ic: 'grid', tone: '', label: '现成模板', value: tplN + ' 套', hint: 'STM32 / ESP32 / 51 / 电源 / 传感器…直接套用' },
-    { ic: 'shield', tone: '', label: '现成的规矩', value: packs.length + ' 套 · ' + ruleN + ' 条', hint: '规则包 + 常见要求加起来，模板会自动勾好' },
-    { ic: 'book', tone: '', label: '入门指南', value: guides + ' 篇', hint: '从零开始 / 设计规则 / 常见误区 / 模板与在线 EDA' },
-    { ic: 'globe', tone: 'ok', label: 'EDA 入口', value: '在线 4 + 本地 6', hint: '在线版打开就能画；也能接本机 KiCad / 嘉立创 / Altium / Eagle / Fritzing' },
+    { ic: 'grid', tone: '', label: '现成模板', value: tplN + ' 套', hint: 'STM32 / ESP32 / 51 / 电源 / 传感器等基础板，可直接套用' },
+    { ic: 'search', tone: '', label: '元件库', value: compN + ' 个', hint: catN + ' 个分类，含封装、规格、库存和参考价，支持按参数筛选' },
+    { ic: 'shield', tone: '', label: '现成的规矩', value: packs.length + ' 套 · ' + ruleN + ' 条', hint: '模板会自动带好常用规则，也可以按自己的要求补充' },
+    { ic: 'book', tone: '', label: '入门指南', value: guides + ' 篇', hint: '从零开始 / 设计规则 / 常见误区 / 原理图与元件库' },
   ].map(c => `<div class="stat ${c.tone ? 'tone-' + c.tone : ''}">
       <span class="stat-ic">${icon(c.ic)}</span>
       <div class="stat-label">${esc(c.label)}</div>
@@ -1162,10 +1296,10 @@ function renderHome() {
   $('#journeyCard').classList.remove('hidden');
   $('#homeSteps').className = 'journey cols-4';
   $('#homeSteps').innerHTML = [
-    { ic: 'grid', st: '第 1 步 · 选型', b: '挑一套模板', e: '20 套常见基础板，像点外卖一样选；没有合适的就从空白开始。' },
-    { ic: 'sch', st: '第 2 步 · 原理图', b: '自动画 / 导入原理图', e: '模板一键生成“谁连谁”的原理图，也能把别人的原理图导进来识别。' },
-    { ic: 'compass', st: '第 3 步 · 画板', b: '在线 EDA 或本机 EDA 画板', e: '网页版 EDA 点开就用，也可以接本机的 KiCad / 嘉立创 / Altium / Eagle；画完把本地项目传上来识别。' },
-    { ic: 'check', st: '第 4 步 · 核对', b: '照着清单逐条确认', e: '把选好的规矩和补充要求汇总成核对清单，一条条勾掉，不怕漏。' },
+    { ic: 'grid', st: '第 1 步 · 选型', b: '挑一套模板', e: '常见基础板都准备好了，也可以跳过模板直接写需求。' },
+    { ic: 'compass', st: '第 2 步 · 设计', b: '在页面里生成原理图和布局', e: '按模板或自己的方案描述与约束生成，自动给出元件清单和检查结果。' },
+    { ic: 'sch', st: '第 3 步 · 原理图', b: '看生成的图或导入已有项目', e: '原理图按常见 EDA 画法生成；外部原理图、网表或本地工程也可以上传识别。' },
+    { ic: 'check', st: '第 4 步 · 核对', b: '按清单逐条确认', e: '把选好的规则和补充要求汇总成清单，逐条勾选确认。' },
   ].map(s => `<div class="jstep static">
       <span class="jdot">${icon(s.ic)}</span>
       <span class="jbody"><span class="jstate">${esc(s.st)}</span><b>${esc(s.b)}</b><em>${esc(s.e)}</em></span>
@@ -1185,8 +1319,6 @@ function fmtTime(s) {
 function renderDesign() {
   renderTplChosen();
   renderParams();
-  renderOnlineEda();
-  renderLocalEda();
   renderPacks();
   renderChips();
   renderApplied();
@@ -1194,28 +1326,6 @@ function renderDesign() {
 }
 
 /* ---------- 设计参数（第 1 步） ---------- */
-const ONLINE_EDA = [
-  { name: '嘉立创 EDA 标准版', url: 'https://lceda.cn/editor', ic: 'globe', tag: '网页直接用 · 推荐新手', desc: '打开浏览器就能画原理图和电路板，不用安装；画完可以导出 KiCad 网表或元件清单带回来识别。' },
-  { name: '嘉立创 EDA 专业版', url: 'https://pro.lceda.cn/editor', ic: 'layers', tag: '功能最全 · 多层板', desc: '和桌面专业版界面一致，适合 4 层以上或元件较多的板子；需要登录嘉立创账号。' },
-  { name: '立创开源硬件平台', url: 'https://oshwhub.com', ic: 'grid', tag: '找参考 · 看开源工程', desc: '看别人做好的开源工程、封装和电路，找同款参考再改。' },
-  { name: 'KiCanvas 在线查看器', url: 'https://kicanvas.org', ic: 'sch', tag: '只看不改 · 看 KiCad 工程', desc: '在线打开 KiCad 工程看原理图和板子，适合核对别人发来的文件。' },
-];
-const LOCAL_EDA = [
-  { name: 'KiCad', url: 'https://www.kicad.org/download/', ic: 'globe', tag: '免费开源 · Win/Mac/Linux', desc: '最常用的免费专业 EDA，原理图和 PCB 都能画；画完直接把 .kicad_sch 或整个工程文件夹传上来识别。' },
-  { name: '嘉立创 EDA 专业版（桌面端）', url: 'https://pro.lceda.cn/page/download', ic: 'layers', tag: '免费 · 多层板 / 大量元件', desc: '客户端离线也能画，功能和网页专业版一致；支持导出 KiCad 网表或 BOM CSV 带回识别。' },
-  { name: '嘉立创 EDA 标准版（桌面端）', url: 'https://lceda.cn/page/download', ic: 'grid', tag: '免费 · 上手快', desc: '适合入门和中小板子；导出的网表 / CSV 可以直接上传识别。' },
-  { name: 'Altium Designer', url: 'https://www.altium.com/', ic: 'compass', tag: '商业软件 · 学校机房常见', desc: '学校或实验室常用。在软件里 文件 → 导出网表或 BOM CSV 后上传；.SchDoc 二进制文件请先导出网表。' },
-  { name: 'Autodesk Eagle / Fusion 360 Electronics', url: 'https://www.autodesk.com/products/fusion-360/electronics', ic: 'sch', tag: '商业 / 教育免费版', desc: '老牌 EDA，Eagle 的 .sch 原理图文件可以直接上传识别。' },
-  { name: 'Fritzing', url: 'https://fritzing.org/', ic: 'grid', tag: '免费 · 面包板风格入门', desc: '适合第一次接触硬件的新手；画完可导出网表或 CSV 上传。' },
-];
-function renderOnlineEda() {
-  const box = $('#onlineEda'); if (!box) return;
-  box.innerHTML = ONLINE_EDA.map(e => `<a class="eda-card" href="${e.url}" target="_blank" rel="noopener"><span class="act-ic">${icon(e.ic)}</span><b>${esc(e.name)}${icon('ext')}</b><em><b style="font-weight:700;color:var(--ink-2)">${esc(e.tag)}</b> · ${esc(e.desc)}</em><code>${esc(e.url.replace(/^https?:\/\//, ''))}</code></a>`).join('');
-}
-function renderLocalEda() {
-  const box = $('#localEda'); if (!box) return;
-  box.innerHTML = LOCAL_EDA.map(e => `<a class="eda-card" href="${e.url}" target="_blank" rel="noopener"><span class="act-ic">${icon(e.ic)}</span><b>${esc(e.name)}${icon('ext')}</b><em><b style="font-weight:700;color:var(--ink-2)">${esc(e.tag)}</b> · ${esc(e.desc)}</em><code>${esc(e.url.replace(/^https?:\/\//, ''))}</code></a>`).join('');
-}
 function renderTplChosen() {
   const box = $('#tplChosen'); if (!box) return;
   const t = S.tplId ? S.templates.find(x => x.id === S.tplId) : null;
@@ -1488,7 +1598,506 @@ function renderStep4() {
   b4.textContent = n ? '共 ' + n + ' 条' : '待生成';
   b4.className = 'badge' + (n ? ' done' : '');
 }
-function updateLocks() { /* 纯静态站点：无锁定态 */ }
+function updateLocks() { /* 无锁定态 */ }
+
+/* ================================================================ 元件库页 */
+const PART_CAT_CN = { resistor: '电阻', capacitor: '电容', protection: '保护器件', diode: '二极管', led: 'LED / 光电', transistor: '晶体管 / MOS', power: '电源芯片', mcu: '单片机 / 主控', module: '无线 / 功能模块', sensor: '传感器', ic: '其他芯片 / IC', connector: '连接器', switch: '开关 / 按键', crystal: '晶振', inductor: '电感 / 磁珠', buzzer: '蜂鸣器 / 机电' };
+function fmtStock(n) { n = +n || 0; if (n >= 1e6) return (n / 1e6).toFixed(1) + 'M'; if (n >= 1e3) return (n / 1e3).toFixed(1) + 'k'; return String(n); }
+function fmtPrice(c) { const p = c.price; if (p == null) return '—'; if (p < 0.01) return '$' + (p * 1000).toFixed(2) + '/千个'; return '$' + (p < 1 ? p.toFixed(4) : p.toFixed(3)); }
+function partCardHtml(c) {
+  const catName = PART_CAT_CN[c.cat] || c.cat || '';
+  const spec = c.spec_text || c.desc || '';
+  return `<button type="button" class="part-card" data-pid="${esc(c.id)}">
+    <div class="pc-top"><span class="pc-cat">${esc(catName)}</span>${c.lib === 'base' ? '<span class="pc-base">基础库</span>' : '<span class="pc-ext">扩展库</span>'}</div>
+    <div class="pc-mpn">${esc(c.mpn || c.id)}</div>
+    <div class="pc-brand">${esc(c.brand || '')}</div>
+    <div class="pc-specs">${esc(spec)}</div>
+    <div class="pc-foot"><span class="pc-pkg">${esc(c.pkg || '—')}</span><span>${esc(c.id)}</span><span>库存 ${esc(fmtStock(c.stock))}</span><span>${esc(fmtPrice(c))}</span></div>
+  </button>`;
+}
+function renderParts() {
+  const comps = (S.components && S.components.components) || [];
+  const box = $('#partGrid'); if (!box) return;
+  const cats = (S.components && S.components.categories) || [];
+  if (!S._partsReady && comps.length) {
+    S._partsReady = true;
+    const cnt = {}; comps.forEach(c => { if (c.pkg) cnt[c.pkg] = (cnt[c.pkg] || 0) + 1; });
+    S._partPkgs = Object.keys(cnt).sort((a, b) => cnt[b] - cnt[a]);
+    const pkgSel = $('#partPkg');
+    if (pkgSel) pkgSel.innerHTML = '<option value="">全部封装</option>' + S._partPkgs.map(p => `<option value="${esc(p)}">${esc(p)}（${cnt[p]}）</option>`).join('');
+    const catBox = $('#partCats');
+    if (catBox) catBox.innerHTML = `<button type="button" class="chip ${!S.partsCat ? 'on' : ''}" data-pcat="">全部<em>${comps.length}</em></button>` + cats.map(c => `<button type="button" class="chip ${S.partsCat === c.id ? 'on' : ''}" data-pcat="${esc(c.id)}">${esc(c.name)}<em>${c.count}</em></button>`).join('');
+  }
+  if (!comps.length) { box.innerHTML = '<div class="muted small" style="grid-column:1/-1">元件库数据还没加载出来，稍后再试。</div>'; return; }
+  const q = (S.partsQuery || '').trim().toLowerCase();
+  const catId = S.partsCat || '';
+  const spec = (S.partsSpec || '').trim().toLowerCase();
+  const pkg = S.partsPkg || '';
+  const lib = S.partsLib || '';
+  const sort = S.partsSort || 'lib';
+  const toks = q.split(/\s+/).filter(Boolean);
+  let list = comps.filter(c => {
+    if (catId && c.cat !== catId) return false;
+    if (pkg && c.pkg !== pkg) return false;
+    if (lib && c.lib !== lib) return false;
+    if (spec) {
+      const sh = (String(c.spec_text || '') + ' ' + String(c.pkg || '') + ' ' + String(c.desc || '')).toLowerCase();
+      if (sh.indexOf(spec) < 0) return false;
+    }
+    if (toks.length) {
+      const hay = [c.id, c.mpn, c.brand, c.type, c.type_cn, c.pkg, c.desc, c.spec_text].join(' ').toLowerCase();
+      if (!toks.every(t => hay.indexOf(t) >= 0)) return false;
+    }
+    return true;
+  });
+  if (sort === 'stock') list.sort((a, b) => (b.stock || 0) - (a.stock || 0));
+  else if (sort === 'price_asc') list.sort((a, b) => (a.price == null ? 1e9 : a.price) - (b.price == null ? 1e9 : b.price));
+  else if (sort === 'price_desc') list.sort((a, b) => (b.price == null ? -1 : b.price) - (a.price == null ? -1 : a.price));
+  else list.sort((a, b) => (b.lib === 'base' ? 1 : 0) - (a.lib === 'base' ? 1 : 0) || (b.stock || 0) - (a.stock || 0));
+  const limit = S.partsLimit || 60;
+  const shown = list.slice(0, limit);
+  const cntEl = $('#partCount');
+  if (cntEl) cntEl.textContent = `共 ${comps.length} 个器件，当前筛选出 ${list.length} 个` + (list.length > shown.length ? `（显示前 ${shown.length} 个）` : '');
+  const baseN = comps.filter(c => c.lib === 'base').length;
+  const libEl = $('#partLibStat'); if (libEl) libEl.textContent = `基础库 ${baseN} 个 · 扩展库 ${comps.length - baseN} 个 · 数据来自立创商城 / JLCPCB 公开信息`;
+  box.innerHTML = shown.length ? shown.map(partCardHtml).join('') : '<div class="muted small" style="grid-column:1/-1">没有匹配的器件，换个关键词或放宽筛选条件试试。</div>';
+  $$('#partGrid .part-card').forEach(el => el.addEventListener('click', () => openPartDetail(el.dataset.pid)));
+  const more = $('#btnPartMore'); if (more) more.classList.toggle('hidden', list.length <= shown.length);
+  const catBox = $('#partCats');
+  if (catBox) $$('#partCats .chip').forEach(b => b.classList.toggle('on', (b.dataset.pcat || '') === catId));
+}
+function openPartDetail(id) {
+  const c = ((S.components && S.components.components) || []).find(x => x.id === id);
+  const box = $('#partDetail'); if (!box) return;
+  if (!c) { box.innerHTML = ''; return; }
+  const catName = PART_CAT_CN[c.cat] || c.cat || '';
+  const specs = c.specs || {};
+  const specRows = Object.keys(specs).map(k => `<tr><th>${esc(k)}</th><td>${esc(specs[k])}</td></tr>`).join('');
+  const attrs = c.attrs ? Object.keys(c.attrs).map(k => `<tr><th>${esc(k)}</th><td>${esc(Array.isArray(c.attrs[k]) ? c.attrs[k].join(' / ') : c.attrs[k])}</td></tr>`).join('') : '';
+  box.innerHTML = `<div class="part-detail card">
+    <div class="pd-head"><div><b>${esc(c.mpn || c.id)}</b><span class="pd-sub">${esc(c.brand || '')} · ${esc(catName)} · 封装 ${esc(c.pkg || '—')} · 立创编号 ${esc(c.id)}</span></div><button class="btn ghost small" type="button" id="pdClose">收起</button></div>
+    <div class="pd-grid">
+      <div><div class="pd-k">关键规格</div><div class="pd-spec">${esc(c.spec_text || '—')}</div><div class="pd-desc">${esc(c.desc || '')}</div>
+        <div class="pd-stat"><span class="stat-chip">库存 <b>${esc(fmtStock(c.stock))}</b></span><span class="stat-chip">参考价 <b>${esc(fmtPrice(c))}</b></span><span class="stat-chip">${c.lib === 'base' ? '基础库（贴片免费）' : '扩展库'}</span></div>
+        <div class="pd-links">${c.ds ? `<a href="${esc(c.ds)}" target="_blank" rel="noopener">数据手册</a>` : ''}${c.url ? `<a href="${esc(c.url)}" target="_blank" rel="noopener">立创商城商品页</a>` : ''}</div>
+      </div>
+      <div class="table-scroll"><table class="mini-table pd-table"><tbody>${specRows}${attrs}</tbody></table></div>
+    </div></div>`;
+  const cl = $('#pdClose'); if (cl) cl.onclick = () => { box.innerHTML = ''; };
+  try { box.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {}
+}
+
+/* ================================================================ 画板（页内设计台） */
+const BD_KW = [
+  ['stm32f407-dev', /stm32f407|f407|\bf4\b/],
+  ['stm32f103-learn', /stm32.*(学习|教学)|学习板|教学板/],
+  ['stm32f103-min', /stm32|f103/],
+  ['esp32-s3-dev', /esp32-?s3|esp32s3/],
+  ['esp32-sensor-node', /esp32.*(传感|温湿度|采集|节点)|(传感|温湿度|采集|节点).*esp32/],
+  ['esp8266-nodemcu', /esp8266|nodemcu/],
+  ['rp2040-min', /rp2040|树莓派|pico/],
+  ['ws63-core', /ws63|星闪|鸿蒙/],
+  ['mcu-51-min', /51单片机|stc89|89c51|89c52|51最小|单片机.*51|\b51\b/],
+  ['arduino-uno-lite', /arduino|\buno\b/],
+  ['stm32-smartcar-main', /智能车|循迹|小车|smartcar/],
+  ['motor-driver-tb6612', /tb6612|电机驱动|电机|直流电机|步进/],
+  ['relay-4ch', /继电器|relay/],
+  ['rs485-can-node', /rs485|\b485\b|can总线|can节点|\bcan\b/],
+  ['led-matrix-8x8', /点阵|led.?matrix|8x8/],
+  ['keypad-4x4', /矩阵键盘|4x4|小键盘|键盘/],
+  ['power-buck-12v-5v', /\b12v\b|降压|buck|dc-?dc/],
+  ['power-usbc-5v-3v3', /usb-?c|type-?c|5v.*3\.?3|3\.?3v.*电源|供电模块/],
+  ['usb-c-li-charger', /锂电|锂电池|充电|tp4056|18650|电池/],
+  ['sensor-i2c-board', /i2c|iic|传感器|温湿度|气压|光照|采集/],
+  ['esp32-s3-dev', /esp32/],
+];
+const BD_ADDON_KW = [
+  ['oled-i2c', /oled|显示屏|屏幕|显示/],
+  ['ch340-uart', /ch340|usb转串口|串口下载|串口调试/],
+  ['battery-charger', /锂电|锂电池|充电|tp4056|18650/],
+  ['relay-1ch', /继电器/],
+  ['rs485', /rs485|\b485\b/],
+  ['swd-header', /\bswd\b/],
+  ['key-button', /按键|按钮|键盘/],
+  ['led-indicator', /指示灯|状态灯|led灯/],
+  ['usb-c-power', /usb-?c|type-?c/],
+];
+function matchBoardTemplate(desc) {
+  const s = String(desc || '').toLowerCase();
+  if (s.trim()) {
+    for (const [tid, re] of BD_KW) { if (re.test(s) && S.templates.some(t => t.id === tid)) return tid; }
+    let best = null, bs = 0;
+    const toks = s.split(/[\s,，。；;、/+]+/).filter(t => t.length >= 2);
+    S.templates.forEach(t => {
+      const blob = [t.name, t.category, t.tagline, (t.chips || []).join(' '), (t.tags || []).join(' ')].join(' ').toLowerCase();
+      let sc = 0; toks.forEach(tk => { if (blob.indexOf(tk) >= 0) sc += tk.length; });
+      if (sc > bs) { bs = sc; best = t.id; }
+    });
+    if (best) return best;
+  }
+  return S.tplId || 'stm32f103-min';
+}
+function detectBoardAddons(desc) {
+  const s = String(desc || '').toLowerCase(); const out = [];
+  BD_ADDON_KW.forEach(([id, re]) => { if (re.test(s) && S.addons.some(a => a.id === id) && out.indexOf(id) < 0) out.push(id); });
+  return out;
+}
+function parseBoardSize(txt) {
+  const m = String(txt || '').match(/(\d+(?:\.\d+)?)\s*(?:mm|毫米)?\s*[xX×*]\s*(\d+(?:\.\d+)?)/);
+  if (!m) return null;
+  let w = parseFloat(m[1]), h = parseFloat(m[2]);
+  if (!(w > 0 && h > 0)) return null;
+  if (w < h) { const t = w; w = h; h = t; }
+  return [Math.min(300, w), Math.min(300, h)];
+}
+function renderBoardTab() {
+  if (!S.templates.length) return;
+  if (!S.bd) S.bd = { tpl: 'auto', desc: '', signal: '', layers: '', size: '', power: '' };
+  if (!S.bdTouched) {
+    const dp = S.designParams || {};
+    S.bd.tpl = S.tplId || 'auto';
+    S.bd.signal = dp.signal_class || '';
+    S.bd.layers = dp.layers || '';
+    S.bd.size = dp.size || '';
+    S.bd.power = dp.power || '';
+  }
+  const sel = $('#bdTpl');
+  if (sel) {
+    sel.innerHTML = '<option value="auto">自动匹配（按下面的方案描述挑最接近的）</option>' + S.templates.map(t => `<option value="${esc(t.id)}">${esc(t.name)}（${esc(t.category || '')}）</option>`).join('');
+    sel.value = (S.bd.tpl && (S.bd.tpl === 'auto' || S.templates.some(t => t.id === S.bd.tpl))) ? S.bd.tpl : 'auto';
+  }
+  const setVal = (id, v) => { const el = $(id); if (el && document.activeElement !== el) el.value = v || ''; };
+  setVal('#bdDesc', S.bd.desc); setVal('#bdSignal', S.bd.signal); setVal('#bdLayers', S.bd.layers); setVal('#bdSize', S.bd.size); setVal('#bdPower', S.bd.power);
+  if (S.bdResult) renderBoardResult();
+}
+function readBoardInputs() {
+  const g = id => { const el = $(id); return el ? el.value : ''; };
+  S.bd = { tpl: g('#bdTpl') || 'auto', desc: g('#bdDesc'), signal: g('#bdSignal'), layers: g('#bdLayers'), size: g('#bdSize'), power: g('#bdPower') };
+  S.bdTouched = true;
+  return S.bd;
+}
+async function runBoardDesign() {
+  if (!S.templates.length) { toast('模板还没加载好，稍等一下'); return; }
+  const bd = readBoardInputs();
+  const desc = (bd.desc || '').trim();
+  const tid = (bd.tpl && bd.tpl !== 'auto') ? bd.tpl : matchBoardTemplate(desc);
+  const meta = S.templates.find(t => t.id === tid) || S.templates[0];
+  if (!meta) { toast('没有可用模板'); return; }
+  let detail; try { detail = await getTemplateDetail(meta.id); } catch (e) { toast('读取模板失败：' + e.message, 'bad'); return; }
+  const tpl = detail.template || meta;
+  const addons = detectBoardAddons(desc);
+  const res = schGenJS(tpl, addons);
+  if (!res || !res.ok) { toast((res && res.error) || '生成失败', 'bad'); return; }
+  const b = tpl.board || {};
+  const size = parseBoardSize(bd.size) || (Array.isArray(b.size_mm) ? b.size_mm.slice(0, 2).map(Number) : [80, 60]);
+  const sig = bd.signal || (b.signal_class === 'high' ? 'high' : (b.signal_class === 'low' ? 'low' : ''));
+  let layers = parseInt(bd.layers || b.layers || (sig === 'high' ? 4 : 2), 10) || 2;
+  if (!bd.layers && sig === 'high' && layers < 4) layers = 4;
+  const cons = { size, layers, signal: sig, power: (bd.power || '').trim() || b.power || '', desc };
+  const merged = res._merged || { parts: tpl.parts || [], nets: tpl.nets || [] };
+  const boardSvg = buildBoardSvg(merged.parts, merged.nets, cons, tpl);
+  const review = reviewBoard(merged.parts, merged.nets, cons, tpl, desc);
+  S.bdResult = { tid: meta.id, name: tpl.name || meta.name, addons, res, cons, boardSvg, review, desc, tpl };
+  $('#bdHint').textContent = '已生成：' + (tpl.name || meta.name) + ' · ' + cons.size.join('×') + ' mm · ' + cons.layers + ' 层';
+  renderBoardResult();
+  try { $('#bdResult').scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {}
+}
+function renderBoardResult() {
+  const r = S.bdResult; const box = $('#bdResult'); if (!box || !r) return;
+  const warnN = r.review.filter(x => x.st === 'warn').length;
+  const okN = r.review.filter(x => x.st === 'pass').length;
+  const bom = r.res.bom || [];
+  box.innerHTML = `
+    <div class="card">
+      <div class="card-h"><h2>设计结果：${esc(r.name)}</h2>
+        <p class="lead">按 ${esc(r.cons.size.join(' × '))} mm、${esc(r.cons.layers)} 层生成。${r.desc ? '方案描述：' + esc(schShort(r.desc, 120)) : '未填写方案描述，按模板默认设计。'}</p></div>
+      <div class="imp-stat">
+        <span class="stat-chip">模板 <b>${esc(r.name)}</b></span>
+        <span class="stat-chip">层数 <b>${esc(r.cons.layers)} 层</b></span>
+        <span class="stat-chip">尺寸 <b>${esc(r.cons.size.join('×'))} mm</b></span>
+        <span class="stat-chip">信号 <b>${r.cons.signal === 'high' ? '高速' : r.cons.signal === 'low' ? '低速' : '按模板'}</b></span>
+        <span class="stat-chip">元件 <b>${r.res.stats.parts}</b></span>
+        <span class="stat-chip">网络 <b>${r.res.stats.nets}</b></span>
+        ${r.addons.length ? `<span class="stat-chip">加装 <b>${esc(r.addons.join('、'))}</b></span>` : ''}
+        <span class="stat-chip">检查 <b>${okN} 项通过 / ${warnN} 项需注意</b></span>
+      </div>
+      <div class="btnrow">
+        <button class="btn" type="button" id="bdApply">${icon('compass')}把参数带回设计页</button>
+        <button class="btn soft" type="button" id="bdDlSch">${icon('save')}下载原理图 SVG</button>
+        <button class="btn soft" type="button" id="bdDlBoard">${icon('save')}下载布局 SVG</button>
+        <span class="hintline">${esc(r.cons.power ? '供电：' + r.cons.power : '')}</span>
+      </div>
+      ${(r.res.warnings || []).map(w => `<div class="notice warn" style="margin-top:10px">${icon('alert')}<div>${esc(w)}</div></div>`).join('')}
+    </div>
+    <div class="card">
+      <div class="card-h"><h2>原理图</h2><p class="lead">按常见 EDA 原理图的画法生成：有器件符号、引脚编号、导线和网络标签，电源与地用专门符号，右下角是图框标题栏。</p></div>
+      <div class="tpl-sch-box bd-sch">${r.res.svg}</div>
+    </div>
+    <div class="card">
+      <div class="card-h"><h2>布局草稿</h2><p class="lead">在 ${esc(r.cons.size.join('×'))} mm 的板框里自动摆放封装，红色是顶层走线、蓝色是底层走线（过孔换层），金色是焊盘。这是供确认的草稿，不是最终可打板文件。</p></div>
+      <div class="bd-board-box">${r.boardSvg}</div>
+    </div>
+    <div class="card">
+      <div class="card-h"><h2>自动检查</h2><p class="lead">生成后按常见设计规则做的一遍基础检查，标出需要注意的地方。</p></div>
+      <div class="chk-list">${r.review.map(x => `<div class="chk-item ${x.st}"><span class="chk-ic">${x.st === 'pass' ? '✓' : '!'}</span><div><b>${esc(x.t)}</b><p>${esc(x.d)}</p></div></div>`).join('')}</div>
+    </div>
+    <div class="card">
+      <div class="card-h"><h2>元件清单（${r.res.stats.parts} 个元件，合并同型号后 ${bom.length} 行）</h2></div>
+      <div class="table-scroll" style="max-height:360px"><table class="mini-table"><thead><tr><th>数量</th><th>型号 / 值</th><th>名称</th><th>封装</th><th>位号</th></tr></thead><tbody>${bom.map(g => `<tr><td>${g.qty}</td><td>${esc(g.value)}</td><td>${esc(g.name || '')}</td><td>${esc(g.package || '')}</td><td>${esc((g.refs || []).join(' '))}</td></tr>`).join('')}</tbody></table></div>
+      ${(r.res.blocks || []).length ? `<div class="tpl-blocks" style="margin-top:14px">${r.res.blocks.map(b => `<div class="tpl-block"><b>${esc(b.title || '')}</b><span>${esc(b.desc || '')}</span></div>`).join('')}</div>` : ''}
+    </div>`;
+  const a = $('#bdApply'); if (a) a.onclick = applyBoardToDesign;
+  const ds = $('#bdDlSch'); if (ds) ds.onclick = () => saveSvgText(r.res.svg, r.tid + '_原理图.svg');
+  const db = $('#bdDlBoard'); if (db) db.onclick = () => saveSvgText(r.boardSvg, r.tid + '_布局草图.svg');
+}
+function saveSvgText(svg, name) {
+  if (!svg) { toast('没有可下载的内容'); return; }
+  try {
+    const blob = new Blob([svg], { type: 'image/svg+xml;charset=utf-8' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = name;
+    document.body.appendChild(a); a.click();
+    setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 800);
+  } catch (e) { toast('下载失败：' + e.message, 'bad'); }
+}
+function applyBoardToDesign() {
+  const r = S.bdResult; if (!r) return;
+  S.tplId = r.tid; S.tplAddons = new Set(r.addons || []);
+  const meta = S.templates.find(x => x.id === r.tid);
+  const catPacks = (S.catalog && S.catalog.packs) || [];
+  if (meta) {
+    const pk = new Set();
+    (meta.packs || []).forEach(pid => { const p = catPacks.find(x => x.pack_id === pid || x.spec === pid); pk.add(p ? p.spec : pid); });
+    S.selectedPacks = pk; S.selectedReqs = new Set(meta.requirements || []);
+  }
+  S.designParams = {
+    signal_class: r.cons.signal || '', layers: String(r.cons.layers || ''), power: r.cons.power || '',
+    size: r.cons.size.join('×'), note: r.desc ? ('方案：' + r.desc.slice(0, 120)) : '', skipped: !r.cons.signal, layersTouched: true,
+  };
+  S.paramsInit = true; S.preview = null;
+  saveDraft(); switchTab('design');
+  toast('已把模板、参数和默认规矩带回设计页', 'ok');
+}
+
+/* ---------- PCB 布局草稿（SVG） ---------- */
+function buildBoardSvg(parts, nets, cons, tpl) {
+  const bw = Math.max(10, +cons.size[0] || 60), bh = Math.max(10, +cons.size[1] || 40);
+  const SW = 980, MARGIN = 36, TOPY = 78;
+  const s0 = Math.min((SW - 2 * MARGIN - 30) / bw, 430 / bh);
+  const pinCount = {}; nets.forEach(n => (n.pins || []).forEach(pin => { const r = String(pin).split('.')[0]; pinCount[r] = (pinCount[r] || 0) + 1; }));
+  const pre = p => schPrefix(p.ref).toUpperCase();
+  const isBoxy = p => ['U', 'MOD', 'M', 'IC', 'MCU', 'RELAY', 'RY'].includes(pre(p));
+  const isConn = p => ['J', 'P', 'CN', 'H', 'JP'].includes(pre(p));
+  const isPassive = p => ['R', 'C', 'LED', 'D', 'TVS', 'FB', 'L'].includes(pre(p));
+  const foot = p => {
+    const pk = String(p.package || '').toUpperCase(); const u = pre(p);
+    if (isBoxy(p)) {
+      if (/LQFP-?144/.test(pk)) return [20, 20]; if (/LQFP-?100/.test(pk)) return [14, 14];
+      if (/LQFP-?64/.test(pk)) return [10, 10]; if (/LQFP-?48/.test(pk)) return [7, 7];
+      if (/LQFP-?32|QFN/.test(pk)) return [6, 6]; if (/SOT-?223|TO-?252/.test(pk)) return [6.6, 3.6];
+      if (/TO-?220/.test(pk)) return [10, 4.6]; if (/SOT-?89/.test(pk)) return [4.5, 4.0];
+      if (/SOT-?23/.test(pk)) return [4.2, 3.0]; if (/SOP-?16|SOIC-?16/.test(pk)) return [10, 6];
+      if (/SOP-?8|SOIC-?8/.test(pk)) return [5, 4]; if (/DIP-?40/.test(pk)) return [50, 15];
+      if (/DIP-?28/.test(pk)) return [35, 14]; if (/DIP-?16|DIP-?14/.test(pk)) return [19, 8];
+      if (/DIP-?8/.test(pk)) return [10, 8]; if (/ESP32|WROOM/.test(pk)) return [18, 25];
+      return [9, 7];
+    }
+    if (isConn(p)) {
+      if (/TYPE-?C|USB-?C|USBC/.test(pk)) return [9, 7.5]; if (/USB/.test(pk)) return [12, 6];
+      if (/HEADER|HDR|PIN|2\.54/.test(pk)) return [10, 4]; if (/PH2|XH2|ZH2|HY2|MX/.test(pk)) return [8, 5];
+      if (/SCREW|KF301|5\.08/.test(pk)) return [10, 8]; if (/DC-?005|DCJACK/.test(pk)) return [9, 11];
+      return [8, 5];
+    }
+    if (isPassive(p)) {
+      if (/0201/.test(pk)) return [0.6, 0.3]; if (/0402/.test(pk)) return [1.0, 0.5];
+      if (/0603/.test(pk)) return [1.6, 0.8]; if (/0805/.test(pk)) return [2.0, 1.25];
+      if (/1206/.test(pk)) return [3.2, 1.6]; if (/SMA|SMB|SMC|DO-?214/.test(pk)) return [4.5, 2.7];
+      if (/TO-?92/.test(pk)) return [4.5, 4.5]; return [2.0, 1.25];
+    }
+    const u2 = pre(p);
+    if (['Y', 'X', 'XTAL'].includes(u2)) return [5.0, 3.2];
+    if (['SW', 'K', 'KEY'].includes(u2)) return [6, 6];
+    if (['L', 'FB'].includes(u2)) return [4, 4];
+    if (['BZ', 'LS', 'SPK'].includes(u2)) return [12, 12];
+    if (['Q', 'T', 'VT'].includes(u2)) return /TO-?220/.test(pk) ? [10, 4.6] : [4.5, 3.0];
+    if (/TO-?92/.test(pk)) return [4.5, 4.5];
+    return [4.5, 3.5];
+  };
+  function pack(s) {
+    const PAD = Math.max(2.4, Math.min(5, Math.min(bw, bh) * 0.035));
+    const gapPx = Math.max(3, Math.min(10, s * 1.6));
+    const items = parts.slice().sort((a, b) => {
+      const pri = p => isConn(p) ? 0 : isBoxy(p) ? 1 : (['Y', 'X', 'XTAL', 'SW', 'K', 'KEY', 'BZ', 'LS'].includes(pre(p)) ? 2 : 3);
+      return pri(a) - pri(b) || schCmp(a, b);
+    });
+    const out = []; let x = PAD, y = PAD, rowH = 0;
+    for (const p of items) {
+      const f = foot(p);
+      let w = Math.max(isPassive(p) ? 9 : 14, f[0] * s), h = Math.max(isPassive(p) ? 5 : 10, f[1] * s);
+      if (w > bw * s - 2 * PAD) w = bw * s - 2 * PAD;
+      if (x + w > bw * s - PAD) { x = PAD; y += rowH + gapPx; rowH = 0; }
+      if (y + h > bh * s - PAD) return null;
+      out.push({ p, x, y, w, h });
+      x += w + gapPx; rowH = Math.max(rowH, h);
+    }
+    return out;
+  }
+  let s = s0, items = null;
+  for (let k = 0; k < 16; k++) { items = pack(s); if (items) break; s *= 0.85; }
+  if (!items) { s = s0 * 0.35; items = pack(s) || []; }
+  const bwp = bw * s, bhp = bh * s;
+  const bx = Math.round((SW - bwp) / 2), by = TOPY;
+  const SH = Math.round(by + bhp + 74);
+  const o = [];
+  o.push(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${SW} ${SH}" width="${SW}" height="${SH}" font-family="-apple-system,PingFang SC,Microsoft YaHei,Segoe UI,sans-serif" role="img" aria-label="PCB 布局草稿">`);
+  o.push(`<defs><pattern id="pcbgrid" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M16 0H0V16" fill="none" stroke="#e8eef5" stroke-width="1"/></pattern></defs>`);
+  o.push(`<rect x="0" y="0" width="${SW}" height="${SH}" fill="#f8fafc"/><rect x="0" y="0" width="${SW}" height="${SH}" fill="url(#pcbgrid)"/>`);
+  o.push(`<text x="${MARGIN}" y="32" font-size="20" font-weight="800" fill="#0f172a">布局草稿 · ${esc(cons.size[0])} × ${esc(cons.size[1])} mm · ${esc(cons.layers)} 层</text>`);
+  o.push(`<text x="${MARGIN}" y="54" font-size="12" fill="#475569">${esc(tpl && tpl.name || '')} · ${items.length} 个封装 · 红线=顶层走线　蓝线=底层走线（圆点为过孔）　金色=焊盘　灰白字=位号</text>`);
+  // board
+  o.push(`<rect x="${bx}" y="${by}" width="${bwp.toFixed(1)}" height="${bhp.toFixed(1)}" rx="${Math.min(10, s)}" fill="#0e4d3a" stroke="#0a3628" stroke-width="2.5"/>`);
+  o.push(`<rect x="${bx + 3}" y="${by + 3}" width="${Math.max(0, bwp - 6).toFixed(1)}" height="${Math.max(0, bhp - 6).toFixed(1)}" rx="${Math.min(8, s)}" fill="none" stroke="#1f6b54" stroke-width="1"/>`);
+  // mounting holes
+  const hoff = Math.max(6, 3 * s), hr = Math.max(2.6, 1.6 * s);
+  [[bx + hoff, by + hoff], [bx + bwp - hoff, by + hoff], [bx + hoff, by + bhp - hoff], [bx + bwp - hoff, by + bhp - hoff]].forEach(([hx, hy]) => {
+    if (bwp > hoff * 3 && bhp > hoff * 3) {
+      o.push(`<circle cx="${hx.toFixed(1)}" cy="${hy.toFixed(1)}" r="${hr.toFixed(1)}" fill="#e8b45a" stroke="#8a6a2b" stroke-width="1"/>`);
+      o.push(`<circle cx="${hx.toFixed(1)}" cy="${hy.toFixed(1)}" r="${(hr * 0.5).toFixed(1)}" fill="#0a2e23"/>`);
+    }
+  });
+  // pin positions
+  const pinSeq = {}, pinMap = {};
+  function pinXY(it, idx, total) {
+    const ax = bx + it.x, ay = by + it.y, w = it.w, h = it.h;
+    const p = it.p;
+    if (isPassive(p) && total <= 2) return idx === 0 ? [ax + Math.min(4, w * 0.2), ay + h / 2] : [ax + w - Math.min(4, w * 0.2), ay + h / 2];
+    if (total <= 2) return idx === 0 ? [ax + w / 2, ay + 1] : [ax + w / 2, ay + h - 1];
+    const nL = Math.ceil(total / 2);
+    if (idx < nL) return [ax + 1, ay + (idx + 0.5) * h / nL];
+    const j = idx - nL, nR = total - nL;
+    return [ax + w - 1, ay + (j + 0.5) * h / Math.max(1, nR)];
+  }
+  const netPts = [];
+  const itemByRef = {}; items.forEach(it => itemByRef[it.p.ref] = it);
+  nets.forEach(n => {
+    const pts = [];
+    (n.pins || []).forEach(pin => {
+      const i = String(pin).indexOf('.'); if (i < 0) return;
+      const ref = pin.slice(0, i); const it = itemByRef[ref]; if (!it) return;
+      const total = Math.max(2, pinCount[ref] || 2);
+      const idx = pinSeq[ref] || 0; pinSeq[ref] = idx + 1;
+      pts.push(pinXY(it, idx, total));
+    });
+    if (pts.length >= 2) netPts.push({ name: n.name, pts });
+  });
+  // traces
+  let segs = 0;
+  netPts.forEach((net, ni) => {
+    if (segs > 90) return;
+    const isBottom = ni % 2 === 1;
+    const col = isBottom ? '#4e7fff' : '#ef5350';
+    const off = ((ni % 9) - 4) * 2.2;
+    for (let k = 0; k + 1 < net.pts.length && segs < 90; k++) {
+      const [x1, y1] = net.pts[k], [x2, y2] = net.pts[k + 1];
+      const midX = Math.round(((x1 + x2) / 2 + off) * 10) / 10;
+      o.push(`<polyline points="${x1.toFixed(1)},${y1.toFixed(1)} ${midX},${y1.toFixed(1)} ${midX},${y2.toFixed(1)} ${x2.toFixed(1)},${y2.toFixed(1)}" fill="none" stroke="${col}" stroke-width="1.5" stroke-linejoin="round" opacity="0.88"/>`);
+      if (isBottom) o.push(`<circle cx="${midX}" cy="${y2.toFixed(1)}" r="2.2" fill="none" stroke="#fbbf24" stroke-width="1.4"/>`);
+      segs++;
+    }
+  });
+  // footprints
+  items.forEach(it => {
+    const p = it.p, ax = bx + it.x, ay = by + it.y, w = it.w, h = it.h, u = pre(p);
+    const padC = '#e8b45a', padS = '#8a6a2b', bodyC = '#111827';
+    const pk = String(p.package || '').toUpperCase();
+    const padW = Math.max(2, Math.min(w * 0.22, Math.max(2, 0.85 * s)));
+    const padH = Math.max(2, Math.min(h * 0.22, Math.max(2, 0.45 * s)));
+    if (isBoxy(p)) {
+      const n = Math.min(14, Math.max(3, Math.round((pinCount[p.ref] || 8) / 2)));
+      o.push(`<rect x="${(ax + padW + 0.6).toFixed(1)}" y="${(ay + padH + 0.6).toFixed(1)}" width="${Math.max(2, w - 2 * padW - 1.2).toFixed(1)}" height="${Math.max(2, h - 2 * padH - 1.2).toFixed(1)}" rx="1.5" fill="${bodyC}" stroke="#334155" stroke-width="0.8"/>`);
+      for (let i = 0; i < n; i++) {
+        const py = ay + (i + 0.5) * h / n - padH / 2;
+        o.push(`<rect x="${(ax + 0.4).toFixed(1)}" y="${py.toFixed(1)}" width="${padW.toFixed(1)}" height="${padH.toFixed(1)}" rx="0.8" fill="${padC}" stroke="${padS}" stroke-width="0.5"/>`);
+        o.push(`<rect x="${(ax + w - padW - 0.4).toFixed(1)}" y="${py.toFixed(1)}" width="${padW.toFixed(1)}" height="${padH.toFixed(1)}" rx="0.8" fill="${padC}" stroke="${padS}" stroke-width="0.5"/>`);
+      }
+    } else if (isConn(p)) {
+      o.push(`<rect x="${ax.toFixed(1)}" y="${ay.toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" rx="1.2" fill="#1f2937" stroke="#6b7280" stroke-width="0.9"/>`);
+      const n = Math.min(8, Math.max(2, Math.round(w / Math.max(3, 1.6 * s))));
+      const pw = Math.max(1.6, Math.min(w / n * 0.62, 0.7 * s));
+      for (let i = 0; i < n; i++) {
+        const px = ax + (i + 0.5) * w / n - pw / 2;
+        o.push(`<rect x="${px.toFixed(1)}" y="${(ay + h - Math.max(2.2, padH * 1.5) - 0.6).toFixed(1)}" width="${pw.toFixed(1)}" height="${Math.max(2.2, padH * 1.5).toFixed(1)}" rx="0.7" fill="${padC}" stroke="${padS}" stroke-width="0.5"/>`);
+      }
+      o.push(`<rect x="${(ax + w * 0.15).toFixed(1)}" y="${(ay + h * 0.18).toFixed(1)}" width="${(w * 0.7).toFixed(1)}" height="${(h * 0.34).toFixed(1)}" rx="0.8" fill="#0b1220" opacity="0.75"/>`);
+    } else {
+      // 2-pin passive / discrete
+      const pw = Math.max(2, Math.min(w * 0.32, Math.max(2, 1.0 * s)));
+      const bodyTop = ay + h * 0.12, bodyH = Math.max(2, h * 0.76);
+      o.push(`<rect x="${ax.toFixed(1)}" y="${(ay + Math.max(0, (h - bodyH * 0.62) / 2)).toFixed(1)}" width="${pw.toFixed(1)}" height="${(bodyH * 0.62).toFixed(1)}" rx="0.8" fill="${padC}" stroke="${padS}" stroke-width="0.5"/>`);
+      o.push(`<rect x="${(ax + w - pw).toFixed(1)}" y="${(ay + Math.max(0, (h - bodyH * 0.62) / 2)).toFixed(1)}" width="${pw.toFixed(1)}" height="${(bodyH * 0.62).toFixed(1)}" rx="0.8" fill="${padC}" stroke="${padS}" stroke-width="0.5"/>`);
+      const bodyX = ax + pw * 0.8, bodyW = Math.max(1.5, w - pw * 1.6);
+      const bc = u === 'LED' ? '#e5e7eb' : (u === 'C' ? '#d6c39a' : (u === 'R' ? '#1f2937' : bodyC));
+      o.push(`<rect x="${bodyX.toFixed(1)}" y="${bodyTop.toFixed(1)}" width="${bodyW.toFixed(1)}" height="${bodyH.toFixed(1)}" rx="0.8" fill="${bc}" stroke="#4b5563" stroke-width="0.6"/>`);
+    }
+    // reference label
+    const showLab = !isPassive(p) || Math.max(w, h) >= 10;
+    if (showLab) {
+      const fs = Math.max(6.5, Math.min(10, Math.min(w, h) * 0.55));
+      o.push(`<text x="${ax.toFixed(1)}" y="${(ay - 1.5).toFixed(1)}" font-size="${fs.toFixed(1)}" font-weight="700" fill="#f1f5f9" paint-order="stroke" stroke="#0b2e23" stroke-width="1.4">${esc(p.ref)}</text>`);
+    }
+  });
+  // dimensions
+  const dimY = by + bhp + 28;
+  o.push(`<line x1="${bx}" y1="${dimY}" x2="${bx + bwp}" y2="${dimY}" stroke="#334155" stroke-width="1.2" marker-start="url(#arrL)" marker-end="url(#arrR)"/>`);
+  o.push(`<defs><marker id="arrR" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#334155"/></marker><marker id="arrL" markerWidth="8" markerHeight="8" refX="1" refY="4" orient="auto"><path d="M8,0 L0,4 L8,8 z" fill="#334155"/></marker></defs>`);
+  o.push(`<text x="${(bx + bwp / 2).toFixed(1)}" y="${(dimY + 16).toFixed(1)}" text-anchor="middle" font-size="12" fill="#334155">${esc(cons.size[0])} mm</text>`);
+  o.push(`<text x="${(bx - 10).toFixed(1)}" y="${(by + bhp / 2).toFixed(1)}" text-anchor="end" font-size="12" fill="#334155" transform="rotate(-90 ${(bx - 10).toFixed(1)} ${(by + bhp / 2).toFixed(1)})">${esc(cons.size[1])} mm</text>`);
+  o.push('</svg>');
+  return o.join('\n');
+}
+function reviewBoard(parts, nets, cons, tpl, desc) {
+  const items = [];
+  const push = (st, t, d) => items.push({ st, t, d });
+  const up = (desc || '').toLowerCase();
+  const ics = parts.filter(p => ['U', 'MOD', 'M', 'MCU', 'IC'].includes(schPrefix(p.ref).toUpperCase()));
+  const caps = parts.filter(p => schPrefix(p.ref).toUpperCase() === 'C');
+  if (ics.length) {
+    const ok = caps.length >= ics.length;
+    push(ok ? 'pass' : 'warn', '电源去耦电容', ok ? `板上有 ${ics.length} 个主要芯片、${caps.length} 个电容，数量上够给每个芯片配 100nF 去耦电容；布局时把电容贴近芯片电源脚。` : `目前只有 ${caps.length} 个电容供 ${ics.length} 个主要芯片使用，建议每个芯片的电源脚补一个 100nF 去耦电容。`);
+  }
+  const loose = nets.filter(n => (n.pins || []).length === 1);
+  push(loose.length ? 'warn' : 'pass', '悬空引脚网络', loose.length ? `有 ${loose.length} 个网络只连了一个引脚：${loose.slice(0, 6).map(n => n.name).join('、')}${loose.length > 6 ? ' 等' : ''}。投板前要确认它们接到主控或外设的对应引脚，否则会悬空。` : '所有网络都至少连了两个引脚，没有单脚悬空网络。');
+  const high = cons.signal === 'high' || /ddr|hdmi|千兆|以太网|usb.?3|mipi|lvds|高速/.test(up);
+  if (high) {
+    const ok = +cons.layers >= 4;
+    push(ok ? 'pass' : 'warn', '高速信号与层数', ok ? `当前 ${cons.layers} 层，适合高速信号；注意做 50Ω 阻抗控制、差分对等长，并给高速线完整参考地平面。` : `当前只有 ${cons.layers} 层，高速信号（DDR / HDMI / 千兆网等）建议至少 4 层，并留出完整参考地平面。`);
+  } else {
+    const wireless = /wifi|wi-?fi|蓝牙|ble|无线|rf|天线|4g|5g/.test(up) || parts.some(p => /esp|ws63/i.test(String(p.value || '') + ' ' + String(p.name || '')));
+    push('pass', '层数与信号类型', wireless ? `按 ${cons.layers} 层设计是合适的；带无线/射频时，天线附近不要铺铜和走电源线，板边留出净空。` : `低速信号用 ${cons.layers} 层就够，线宽、间距按模板默认值走即可。`);
+  }
+  const b = (tpl && tpl.board) || {}; const defSz = Array.isArray(b.size_mm) ? b.size_mm.map(Number) : [80, 60];
+  const area = cons.size[0] * cons.size[1], defArea = defSz[0] * defSz[1];
+  if (area < defArea * 0.55) push('warn', '板子尺寸是否够用', `当前 ${cons.size[0]}×${cons.size[1]} mm，比模板默认的 ${defSz[0]}×${defSz[1]} mm 小不少；布局会比较挤，建议放大一些或再确认外壳里能不能装下。`);
+  else push('pass', '板子尺寸', `按 ${cons.size[0]}×${cons.size[1]} mm 生成，布局草图已经按这个尺寸摆放，四周留了安装边距。`);
+  push('pass', '板框与安装孔', (cons.size[0] >= 40 || cons.size[1] >= 40) ? '布局草图四角预留了安装孔位置；打样前确认外壳铜柱的孔距和孔径（一般 M3 用 3.2mm 孔）。' : '板子较小，没有单独放安装孔；需要固定到外壳时请补 2 个 M2 / M3 孔。');
+  const hasPwrIn = nets.some(n => /^(VBUS|\+?5V|VIN\d*|DC_?IN|PWR)/i.test(n.name || ''));
+  if (hasPwrIn) push('warn', '电源入口保护', '电源入口建议加自恢复保险丝或 TVS 管；USB-C 供电时 CC1 / CC2 要各接 5.1kΩ 下拉电阻到地，否则 PD 充电器不会输出 5V。');
+  if (/手焊|自己焊|焊接/.test(desc || '')) {
+    const small = parts.filter(p => /0201|0402/.test(String(p.package || '')));
+    push(small.length ? 'warn' : 'pass', '手焊友好性', small.length ? `描述里提到要手焊，但元件里有 ${small.length} 个 0201 / 0402 封装，手焊难度大，建议换成 0603 / 0805 封装。` : '描述里提到要手焊，现有元件封装都在 0603 及以上，手焊难度不大。');
+  }
+  if (/usb-?c|type-?c/.test(up) || parts.some(p => /TYPE-?C|USB-?C/i.test(String(p.package || '')))) {
+    push('pass', 'USB-C 接口', 'USB-C 受电端检查 CC1 / CC2 是否各接 5.1kΩ 到地；用 C 口下载时确认 D+ / D- 成对走线、长度接近。');
+  }
+  const xtals = parts.filter(p => ['Y', 'X', 'XTAL'].includes(schPrefix(p.ref).toUpperCase()));
+  if (xtals.length) push(caps.length >= xtals.length * 2 ? 'pass' : 'warn', '晶振负载电容', caps.length >= xtals.length * 2 ? '板上有晶振，配套电容数量足够；负载电容值按晶振手册和芯片要求选取。' : '板上有晶振，但电容数量偏少，确认每个晶振都配了两个负载电容。');
+  const leds = parts.filter(p => schPrefix(p.ref).toUpperCase() === 'LED');
+  const rs = parts.filter(p => schPrefix(p.ref).toUpperCase() === 'R');
+  if (leds.length) push(rs.length >= leds.length ? 'pass' : 'warn', 'LED 限流电阻', rs.length >= leds.length ? 'LED 与限流电阻数量基本匹配，确认每颗 LED 都串了电阻（一般 1kΩ～4.7kΩ）。' : 'LED 数量比电阻多，确认每颗 LED 都串了限流电阻，避免直接接到 3.3V / 5V 上。');
+  if (nets.some(n => /SDA|SCL/i.test(n.name || ''))) push('warn', 'I2C 上拉', 'I2C 的 SDA / SCL 需要上拉电阻到 3.3V（常用 4.7kΩ）；如果外接模块自带上拉，可以不加。');
+  push('warn', '投板前最后一步', '这份结果是按模板和规则自动生成的初稿，原理图引脚和网络还需要对照芯片手册逐脚确认，并在真实 EDA 里跑一遍 ERC / DRC 再打样。');
+  return items;
+}
 
 /* ================================================================ 核对清单页 */
 function renderChecklist() {
@@ -1499,8 +2108,8 @@ function renderChecklist() {
   let cls = 'tone-idle', ic = 'compass', eb = '还没选规矩', head = '还没有可核对的规矩';
   let sub = '到「设计」页套一套模板、勾几套规则包或写一句补充要求，这里会自动生成逐条核对清单。';
   if (total) {
-    if (done === total) { cls = 'tone-ok'; ic = 'tick'; eb = '全部核对完成'; head = `${total} 条规矩全部核对通过`; sub = '最后再在在线 EDA 里跑一遍板厂规则检查确认。'; }
-    else { cls = ''; ic = 'check'; eb = `已核对 ${done} / ${total}`; head = `还有 ${total - done} 条没核对`; sub = '画完板子后照着下面逐条确认，没问题就勾上。'; }
+    if (done === total) { cls = 'tone-ok'; ic = 'tick'; eb = '全部核对完成'; head = `${total} 条规矩全部核对通过`; sub = '最后再到板厂下单页面核对一次工艺要求，确认能按这个参数生产。'; }
+    else { cls = ''; ic = 'check'; eb = `已核对 ${done} / ${total}`; head = `还有 ${total - done} 条没核对`; sub = '画完板子后逐条确认，没问题就勾上。'; }
   }
   $('#checkVerdict').innerHTML = `<div class="hero ${cls}">
     <div class="hero-main">
@@ -1884,7 +2493,7 @@ function renderSchResult(res) {
     ${(res.blocks || []).length ? `<div class="tpl-blocks">${res.blocks.map(b => `<div class="tpl-block"><b>${esc(b.title || '')}</b><span>${esc(b.desc || '')}</span></div>`).join('')}</div>` : ''}`;
   const box = $('#schSvg'); box.classList.remove('hidden'); box.innerHTML = res.svg;
   $('#schActions').classList.remove('hidden');
-  $('#schExtra').innerHTML = `${(res.steps || []).length ? `<div class="card" style="margin:0;box-shadow:none;padding:16px"><div class="card-h"><h2 style="font-size:15px">照着做</h2></div><ol class="modal-list" style="font-size:13px;color:var(--ink-2);margin-top:8px">${res.steps.map(s => `<li>${esc(s)}</li>`).join('')}</ol></div>` : ''}
+  $('#schExtra').innerHTML = `${(res.steps || []).length ? `<div class="card" style="margin:0;box-shadow:none;padding:16px"><div class="card-h"><h2 style="font-size:15px">操作步骤</h2></div><ol class="modal-list" style="font-size:13px;color:var(--ink-2);margin-top:8px">${res.steps.map(s => `<li>${esc(s)}</li>`).join('')}</ol></div>` : ''}
     ${(res.pitfalls || []).length ? `<div class="card" style="margin:0;box-shadow:none;padding:16px"><div class="card-h"><h2 style="font-size:15px">容易踩的坑</h2></div><ul class="modal-list" style="font-size:13px;color:var(--ink-2);margin-top:8px">${res.pitfalls.map(s => `<li>${esc(s)}</li>`).join('')}</ul></div>` : ''}`;
   const bom = res.bom || [];
   $('#schBom').innerHTML = `<h4 style="margin:16px 0 2px;font-size:14px">元件清单（共 ${res.stats.parts} 个，合并同型号后 ${bom.length} 行）</h4>
@@ -1902,17 +2511,41 @@ function downloadSchSvg() {
   } catch (e) { toast('下载失败：' + e.message, 'bad'); }
 }
 
-/* ---------- 浏览器端原理图生成（离线用，逻辑与后端 schematic_gen.py 一致） ---------- */
+/* ---------- 浏览器端原理图生成（与 pcb-core/schematic_gen.py 画法一致：真实符号 + 引脚编号 + 导线 + 网络标签 + 图框标题栏） ---------- */
 const SCH_ORDER = ['U', 'Y', 'K', 'Q', 'D', 'BZ', 'J', 'SW', 'LED', 'L', 'F', 'R', 'C'];
-const SCH_POWER = ['3V3', '+3V3', '5V', '+5V', 'GND', 'VCC', 'VBUS', 'VIN', 'VIN12', 'VIN7V4', 'BATT', 'VM', 'BAT', 'BAT_POS'];
-const SCH_GREY = ['GND', 'AGND', 'PGND', 'DGND'];
-const SCH_COLORS = ['#4f46e5', '#0891b2', '#7c3aed', '#c2410c', '#15803d', '#be185d', '#0e7490', '#a16207', '#4338ca', '#047857', '#9f1239', '#1d4ed8'];
 function schDepth(o) { return JSON.parse(JSON.stringify(o)); }
 function schPrefix(ref) { let p = ''; for (const ch of String(ref || '')) { if (/[A-Za-z]/.test(ch)) p += ch; else break; } return p; }
 function schSortKey(p) { const pre = schPrefix(p.ref); let idx = SCH_ORDER.indexOf(pre); if (idx < 0) idx = SCH_ORDER.length; const num = parseInt(String(p.ref).replace(/^[A-Za-z]+/, ''), 10); return [idx, isNaN(num) ? 0 : num, String(p.ref)]; }
 function schShort(s, n) { s = String(s == null ? '' : s); return s.length <= n ? s : s.slice(0, n - 1) + '…'; }
 function schCmp(a, b) { const x = schSortKey(a), y = schSortKey(b); return x[0] - y[0] || x[1] - y[1] || (x[2] < y[2] ? -1 : x[2] > y[2] ? 1 : 0); }
-function schGenJS(tpl, addonIds) {
+const SCH_PIN_PWR = /^(3V3|\+3V3|5V|\+5V|VCC|VDD|VBUS|VIN|VIN12|VIN7V4|VM|BATT|BAT|BAT_POS|VREF|3V3_EN|3V3_EXT)$/i;
+function schIsGnd(n) { const u = String(n || '').toUpperCase(); return u === 'GND' || u === 'AGND' || u === 'PGND' || u === 'DGND' || /GND$/.test(u); }
+function schIsPwr(n) { const u = String(n || '').toUpperCase(); return SCH_PIN_PWR.test(u) || /^(3V3|5V|VCC|VDD|VIN|VBUS)/.test(u); }
+function schPinNum(pn) { const m = String(pn).match(/^[A-Za-z_]*(\d+)/); return m ? parseInt(m[1], 10) : 999; }
+function schKindOf(p) {
+  const pre = schPrefix(p.ref).toUpperCase();
+  const blob = (String(p.value || '') + ' ' + String(p.name || '') + ' ' + String(p.package || '')).toLowerCase();
+  if (pre === 'R' || pre === 'RN') return 'resistor';
+  if (pre === 'C') return /电解|钽|polar|electro/.test(blob) || pre === 'CD' ? 'cap_pol' : 'cap';
+  if (pre === 'LED') return 'led';
+  if (pre === 'D' || pre === 'TVS' || pre === 'ESD') return 'diode';
+  if (pre === 'L' || pre === 'FB' || pre === 'TR') return 'inductor';
+  if (pre === 'F') return 'fuse';
+  if (pre === 'Y' || pre === 'X' || pre === 'XTAL') return 'crystal';
+  if (pre === 'SW' || pre === 'K' || pre === 'KEY') return 'switch';
+  if (pre === 'BZ' || pre === 'LS' || pre === 'SPK' || pre === 'BUZZER') return 'buzzer';
+  if (pre === 'Q' || pre === 'T' || pre === 'VT') return /mos|ao34|irf|si23|nmos|pmos/.test(blob) ? 'mos' : 'bjt';
+  if (pre === 'J' || pre === 'P' || pre === 'CN' || pre === 'H' || pre === 'JP') return 'connector';
+  if (pre === 'U' || pre === 'IC' || pre === 'M' || pre === 'MOD' || pre === 'N' || pre === 'MCU') return 'ic';
+  if (pre === 'K1' || pre === 'RY' || pre === 'RELAY') return 'relay';
+  return 'box';
+}
+function splitPinSides(plist) {
+  const left = [], right = [];
+  plist.forEach((e, i) => { if (i % 2 === 0) left.push(e); else right.push(e); });
+  return { left, right };
+}
+function schMergeTpl(tpl, addonIds) {
   const m = schDepth(tpl); const parts = m.parts || []; const nets = m.nets || [];
   const pm = {}; parts.forEach(p => pm[p.ref] = 1); const nm = {}; nets.forEach(n => nm[n.name] = n);
   const warns = [], used = [];
@@ -1925,79 +2558,168 @@ function schGenJS(tpl, addonIds) {
   const loose = nets.filter(n => (n.pins || []).length === 1).map(n => n.name);
   if (loose.length) warns.push('这些网络只连了一个引脚，画 PCB 前要接到主控对应引脚：' + loose.slice(0, 12).join('、') + (loose.length > 12 ? '…' : ''));
   parts.sort(schCmp);
+  return { m, parts, nets, warns, used };
+}
+function schGenJS(tpl, addonIds) {
+  const merged = schMergeTpl(tpl, addonIds);
+  const m = merged.m, parts = merged.parts, nets = merged.nets, warns = merged.warns, used = merged.used;
   if (!parts.length) return { ok: false, error: '模板没有元件' };
   const pinsOf = {}; parts.forEach(p => pinsOf[p.ref] = []);
   nets.forEach(n => (n.pins || []).forEach(pin => {
     const i = String(pin).indexOf('.'); if (i < 0) return;
     const ref = pin.slice(0, i), pn = pin.slice(i + 1);
     if (!pinsOf[ref]) return;
-    if (!pinsOf[ref].some(e => e[0] === pn && e[1] === n.name)) pinsOf[ref].push([pn, n.name]);
+    if (!pinsOf[ref].some(e => e[0] === pn)) pinsOf[ref].push([pn, n.name]);
   }));
-  const cmap = {}; let ci = 0;
-  nets.forEach(n => {
-    const name = n.name, up = String(name).toUpperCase();
-    if (SCH_GREY.indexOf(up) >= 0 || up.slice(-3) === 'GND') cmap[name] = '#475569';
-    else if (SCH_POWER.indexOf(name) >= 0 || up.indexOf('3V3') === 0 || up.indexOf('5V') === 0 || up.indexOf('+5') === 0 || up.indexOf('+3') === 0 || up.indexOf('VIN') >= 0 || up.indexOf('VBUS') >= 0) cmap[name] = '#dc2626';
-    else { cmap[name] = SCH_COLORS[ci % SCH_COLORS.length]; ci++; }
-  });
-  const W = 1480, MX = 36, TOP = 96, BW = 196, GX = 26, GY = 22, HH = 44, RH = 19;
+  Object.keys(pinsOf).forEach(ref => pinsOf[ref].sort((a, b) => schPinNum(a[0]) - schPinNum(b[0]) || (a[0] < b[0] ? -1 : 1)));
+  const W = 1680, MX = 48, TOP = 104, COLS = 5, CELL_W = 310, GAP_X = 6, GAP_Y = 26, PITCH = 21;
+  const TERM_L = 34, BODY_PAD = 16;
   let x = MX, y = TOP, rowH = 0; const placed = [];
   parts.forEach(p => {
     const plist = pinsOf[p.ref] || [];
-    const left = plist.filter((_, i) => i % 2 === 0), right = plist.filter((_, i) => i % 2 === 1);
-    const rows = Math.max(1, left.length, right.length); const h = HH + rows * RH + 10;
-    if (x + BW > W - MX) { x = MX; y += rowH + GY; rowH = 0; }
-    placed.push({ p, x, y, h, left, right }); x += BW + GX; rowH = Math.max(rowH, h);
+    const sides = splitPinSides(plist);
+    const rows = Math.max(1, sides.left.length, sides.right.length);
+    const kind = schKindOf(p);
+    const isBox = kind === 'ic' || kind === 'connector' || kind === 'relay' || kind === 'box' || (sides.left.length + sides.right.length > 2);
+    const hh = 30 + rows * PITCH + (isBox ? 22 : 44);
+    if (x + CELL_W > W - MX + GAP_X) { x = MX; y += rowH + GAP_Y; rowH = 0; }
+    placed.push({ p, x, y, h: hh, kind, isBox, left: sides.left, right: sides.right, cx: x + CELL_W / 2 });
+    x += CELL_W + GAP_X; rowH = Math.max(rowH, hh);
   });
   const H = y + rowH + 132;
   const o = [];
   const title = m.name || '原理图'; const b = m.board || {}; const sz = Array.isArray(b.size_mm) ? b.size_mm.join('×') : '';
+  const DEFS = `<defs><pattern id="schgrid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#eef2f7" stroke-width="1"/></pattern></defs>`;
   o.push(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" font-family="-apple-system,PingFang SC,Microsoft YaHei,Segoe UI,sans-serif" role="img" aria-label="${esc(title)} 原理图">`);
+  o.push(DEFS);
   o.push(`<rect x="0" y="0" width="${W}" height="${H}" fill="#ffffff"/>`);
-  o.push(`<rect x="12" y="12" width="${W - 24}" height="${H - 24}" rx="10" fill="none" stroke="#cbd5e1" stroke-width="1.2"/>`);
-  o.push(`<text x="${MX}" y="46" font-size="22" font-weight="800" fill="#0f172a">${esc(title)} · 原理图</text>`);
-  o.push(`<text x="${MX}" y="68" font-size="12.5" fill="#64748b">${esc(b.layers || 2)} 层板 · ${esc(sz)} mm · ${esc(b.power || '')} · 共 ${parts.length} 个元件 / ${nets.length} 个网络</text>`);
-  o.push(`<text x="${W - MX}" y="46" text-anchor="end" font-size="12" fill="#64748b">网络标签式原理图：同名网络即相连 · 同色同名为一根线</text>`);
-  if (used.length) o.push(`<text x="${W - MX}" y="68" text-anchor="end" font-size="12" fill="#4f46e5">已加装：${esc(used.join('、'))}</text>`);
-  o.push(`<line x1="${MX}" y1="82" x2="${W - MX}" y2="82" stroke="#e2e8f0" stroke-width="1"/>`);
-  placed.forEach(it => {
-    const p = it.p, px = it.x, py = it.y, pw = BW, ph = it.h, ref = p.ref || '';
-    o.push('<g>');
-    o.push(`<rect x="${px}" y="${py}" width="${pw}" height="${ph}" rx="7" fill="#ffffff" stroke="#334155" stroke-width="1.4"/>`);
-    o.push(`<path d="M${px + 7},${py} h${pw - 14} a7,7 0 0 1 7,7 v${HH - 7} h-${pw} v-${HH - 7} a7,7 0 0 1 7,-7 z" fill="#eef2ff" stroke="none"/>`);
-    o.push(`<line x1="${px}" y1="${py + HH}" x2="${px + pw}" y2="${py + HH}" stroke="#cbd5e1" stroke-width="1"/>`);
-    o.push(`<text x="${px + 9}" y="${py + 17}" font-size="13" font-weight="800" fill="#1e1b4b">${esc(ref)}</text>`);
-    o.push(`<text x="${px + pw - 8}" y="${py + 17}" text-anchor="end" font-size="11" font-weight="700" fill="#3730a3">${esc(schShort(p.value || p.name || '', 20))}</text>`);
-    o.push(`<text x="${px + 9}" y="${py + 35}" font-size="10.5" fill="#475569">${esc(schShort(p.name || '', 26))} · ${esc(schShort(p.package || '', 16))}</text>`);
-    const pin = (pn, net, side, idx) => {
-      const cy = py + HH + 10 + idx * RH + 5, col = cmap[net] || '#2563eb';
-      if (side === 'L') {
-        o.push(`<line x1="${px - 18}" y1="${cy}" x2="${px}" y2="${cy}" stroke="${col}" stroke-width="1.4"/>`);
-        o.push(`<circle cx="${px}" cy="${cy}" r="3.2" fill="#ffffff" stroke="${col}" stroke-width="1.6"/>`);
-        o.push(`<text x="${px + 6}" y="${cy + 3.6}" font-size="10.2" fill="#334155">${esc(schShort(pn, 10))}</text>`);
-        o.push(`<text x="${px - 22}" y="${cy + 3.6}" text-anchor="end" font-size="10.2" font-weight="700" fill="${col}">${esc(schShort(net, 14))}</text>`);
+  o.push(`<rect x="16" y="16" width="${W - 32}" height="${H - 32}" fill="url(#schgrid)" stroke="#0f172a" stroke-width="1.6"/>`);
+  o.push(`<rect x="22" y="22" width="${W - 44}" height="${H - 44}" fill="none" stroke="#0f172a" stroke-width="0.8"/>`);
+  o.push(`<text x="${MX}" y="52" font-size="24" font-weight="800" fill="#0f172a">${esc(title)} · 原理图</text>`);
+  o.push(`<text x="${MX}" y="76" font-size="13" fill="#475569">${esc(b.layers || 2)} 层板 · ${esc(sz)} mm · ${esc(b.power || '')} · 共 ${parts.length} 个元件 / ${nets.length} 个网络</text>`);
+  o.push(`<text x="${W - MX}" y="52" text-anchor="end" font-size="12.5" fill="#475569">电源 / 地 / 信号网络用标签标出，同名网络相连</text>`);
+  if (used.length) o.push(`<text x="${W - MX}" y="76" text-anchor="end" font-size="12.5" fill="#8b1a1a">已加装：${esc(used.join('、'))}</text>`);
+  o.push(`<line x1="${MX}" y1="90" x2="${W - MX}" y2="90" stroke="#0f172a" stroke-width="0.8"/>`);
+
+  function drawSym(it, sy0) {
+    const p = it.p, cx = it.cx, k = it.kind, sy = sy0;
+    const col = '#8b1a1a', wireC = '#0a7a34';
+    // body drawing helpers (centered around cx, sy is the first row center)
+    if (k === 'resistor') {
+      o.push(`<path d="M${cx - 18},${sy - 9} h5 l4,-8 l6,16 l6,-16 l6,16 l6,-16 l4,8 h5" fill="none" stroke="${col}" stroke-width="1.8" stroke-linejoin="round"/>`);
+    } else if (k === 'cap' || k === 'cap_pol') {
+      o.push(`<line x1="${cx - 5}" y1="${sy - 13}" x2="${cx - 5}" y2="${sy + 13}" stroke="${col}" stroke-width="2.2"/>`);
+      if (k === 'cap_pol') {
+        o.push(`<path d="M${cx + 5},${sy - 13} q10,13 0,26" fill="none" stroke="${col}" stroke-width="2.2"/>`);
+        o.push(`<text x="${cx - 17}" y="${sy - 8}" font-size="12" font-weight="800" fill="${col}">+</text>`);
       } else {
-        o.push(`<line x1="${px + pw}" y1="${cy}" x2="${px + pw + 18}" y2="${cy}" stroke="${col}" stroke-width="1.4"/>`);
-        o.push(`<circle cx="${px + pw}" cy="${cy}" r="3.2" fill="#ffffff" stroke="${col}" stroke-width="1.6"/>`);
-        o.push(`<text x="${px + pw - 6}" y="${cy + 3.6}" text-anchor="end" font-size="10.2" fill="#334155">${esc(schShort(pn, 10))}</text>`);
-        o.push(`<text x="${px + pw + 22}" y="${cy + 3.6}" font-size="10.2" font-weight="700" fill="${col}">${esc(schShort(net, 14))}</text>`);
+        o.push(`<line x1="${cx + 5}" y1="${sy - 13}" x2="${cx + 5}" y2="${sy + 13}" stroke="${col}" stroke-width="2.2"/>`);
+      }
+    } else if (k === 'inductor') {
+      o.push(`<path d="M${cx - 20},${sy} a5,5 0 0 1 10,0 a5,5 0 0 1 10,0 a5,5 0 0 1 10,0 a5,5 0 0 1 10,0" fill="none" stroke="${col}" stroke-width="1.8"/>`);
+    } else if (k === 'diode' || k === 'led') {
+      o.push(`<polygon points="${cx - 9},${sy - 10} ${cx - 9},${sy + 10} ${cx + 9},${sy}" fill="none" stroke="${col}" stroke-width="1.8" stroke-linejoin="round"/>`);
+      o.push(`<line x1="${cx + 9}" y1="${sy - 10}" x2="${cx + 9}" y2="${sy + 10}" stroke="${col}" stroke-width="2.2"/>`);
+      if (k === 'led') {
+        o.push(`<path d="M${cx + 2},${sy - 22} l10,-9 M${cx + 2},${sy - 22} l3,-8 M${cx + 2},${sy - 22} l8,-3" fill="none" stroke="${col}" stroke-width="1.4"/>`);
+        o.push(`<path d="M${cx + 12},${sy - 22} l10,-9 M${cx + 12},${sy - 22} l3,-8 M${cx + 12},${sy - 22} l8,-3" fill="none" stroke="${col}" stroke-width="1.4"/>`);
+      }
+    } else if (k === 'crystal') {
+      o.push(`<rect x="${cx - 9}" y="${sy - 11}" width="18" height="22" fill="none" stroke="${col}" stroke-width="1.8"/>`);
+      o.push(`<line x1="${cx - 15}" y1="${sy - 13}" x2="${cx - 15}" y2="${sy + 13}" stroke="${col}" stroke-width="2"/>`);
+      o.push(`<line x1="${cx + 15}" y1="${sy - 13}" x2="${cx + 15}" y2="${sy + 13}" stroke="${col}" stroke-width="2"/>`);
+    } else if (k === 'switch') {
+      o.push(`<circle cx="${cx - 16}" cy="${sy}" r="3.2" fill="none" stroke="${col}" stroke-width="1.8"/><circle cx="${cx + 16}" cy="${sy}" r="3.2" fill="none" stroke="${col}" stroke-width="1.8"/>`);
+      o.push(`<line x1="${cx - 13}" y1="${sy - 2}" x2="${cx + 13}" y2="${sy - 11}" stroke="${col}" stroke-width="1.8"/>`);
+    } else if (k === 'buzzer') {
+      o.push(`<circle cx="${cx}" cy="${sy}" r="16" fill="none" stroke="${col}" stroke-width="1.8"/>`);
+      o.push(`<path d="M${cx - 8},${sy - 7} a10,10 0 0 1 0,14 M${cx - 3},${sy - 4} a5,5 0 0 1 0,8" fill="none" stroke="${col}" stroke-width="1.6"/>`);
+    } else if (k === 'fuse') {
+      o.push(`<rect x="${cx - 16}" y="${sy - 6}" width="32" height="12" rx="2" fill="none" stroke="${col}" stroke-width="1.8"/><line x1="${cx - 16}" y1="${sy}" x2="${cx + 16}" y2="${sy}" stroke="${col}" stroke-width="1.4"/>`);
+    } else if (k === 'bjt' || k === 'mos') {
+      o.push(`<circle cx="${cx}" cy="${sy}" r="17" fill="none" stroke="${col}" stroke-width="1.8"/>`);
+      o.push(`<line x1="${cx - 7}" y1="${sy - 8}" x2="${cx - 7}" y2="${sy + 8}" stroke="${col}" stroke-width="2.2"/>`);
+      o.push(`<line x1="${cx - 7}" y1="${sy - 4}" x2="${cx + 8}" y2="${sy - 10}" stroke="${col}" stroke-width="1.8"/><line x1="${cx - 7}" y1="${sy + 4}" x2="${cx + 8}" y2="${sy + 10}" stroke="${col}" stroke-width="1.8"/>`);
+      if (k === 'mos') o.push(`<line x1="${cx - 1}" y1="${sy - 9}" x2="${cx - 1}" y2="${sy + 9}" stroke="${col}" stroke-width="1.6"/>`);
+    }
+  }
+
+  placed.forEach(it => {
+    const p = it.p, px = it.x, py = it.y, ref = p.ref || '', cx = it.cx;
+    const kind = it.kind, isBox = it.isBox;
+    const rows = Math.max(1, it.left.length, it.right.length);
+    const symW = (kind === 'ic' || kind === 'connector' || kind === 'relay' || kind === 'box') ? 42 : 30;
+    const sx1 = cx - symW, sx2 = cx + symW;
+    const firstY = py + 32 + (isBox ? 14 : 22);
+    const lastY = firstY + (rows - 1) * PITCH;
+    o.push(`<g data-ref="${esc(ref)}">`);
+    // 位号 + 值 标注（放在符号上方）
+    o.push(`<text x="${px + 10}" y="${py + 15}" font-size="14" font-weight="800" fill="#8b1a1a">${esc(ref)}</text>`);
+    o.push(`<text x="${px + CELL_W - 10}" y="${py + 15}" text-anchor="end" font-size="11.5" font-weight="700" fill="#0f172a">${esc(schShort(p.value || p.name || '', 22))}</text>`);
+    o.push(`<text x="${px + 10}" y="${py + 27}" font-size="9.5" fill="#64748b">${esc(schShort((p.name || '') + (p.package ? ' · ' + p.package : ''), 34))}</text>`);
+    // 元件符号
+    if (isBox) {
+      const top = firstY - BODY_PAD, bot = lastY + BODY_PAD;
+      const fill = kind === 'connector' ? '#fef3c7' : (kind === 'relay' ? '#f1f5f9' : '#ffffff');
+      const stroke = kind === 'connector' ? '#92400e' : '#0f172a';
+      o.push(`<rect x="${sx1}" y="${top}" width="${symW * 2}" height="${Math.max(34, bot - top)}" rx="3" fill="${fill}" stroke="${stroke}" stroke-width="1.8"/>`);
+      o.push(`<text x="${cx}" y="${(top + bot) / 2 + 4}" text-anchor="middle" font-size="10" font-weight="700" fill="#334155">${esc(schShort(p.name || kind, 12))}</text>`);
+    } else {
+      drawSym(it, firstY);
+    }
+    // 引脚 + 导线 + 网络标签/电源/地
+    const drawPin = (pn, net, side, idx) => {
+      const cy = firstY + idx * PITCH;
+      const gnd = schIsGnd(net), pwr = !gnd && schIsPwr(net);
+      const labCol = gnd ? '#334155' : pwr ? '#b91c1c' : '#1e3a8a';
+      if (side === 'L') {
+        const fromX = isBox ? sx1 : (kind === 'resistor' ? cx - 18 : kind === 'cap' || kind === 'cap_pol' ? cx - 5 : kind === 'inductor' ? cx - 20 : kind === 'diode' || kind === 'led' ? cx - 9 : kind === 'crystal' ? cx - 15 : kind === 'switch' ? cx - 16 : kind === 'buzzer' ? cx - 16 : kind === 'fuse' ? cx - 16 : kind === 'bjt' || kind === 'mos' ? cx - 17 : cx - symW);
+        const xEnd = fromX - TERM_L;
+        o.push(`<line x1="${xEnd}" y1="${cy}" x2="${fromX}" y2="${cy}" stroke="#0a7a34" stroke-width="1.6"/>`);
+        if (isBox) o.push(`<text x="${sx1 + 4}" y="${cy - 3}" font-size="9" fill="#475569">${esc(schShort(pn, 6))}</text>`);
+        else o.push(`<text x="${(fromX + xEnd) / 2}" y="${cy - 4}" text-anchor="middle" font-size="8.5" fill="#475569">${esc(schShort(pn, 4))}</text>`);
+        if (gnd) {
+          o.push(`<line x1="${xEnd}" y1="${cy}" x2="${xEnd}" y2="${cy + 9}" stroke="#0a7a34" stroke-width="1.6"/>`);
+          o.push(`<line x1="${xEnd - 9}" y1="${cy + 9}" x2="${xEnd + 9}" y2="${cy + 9}" stroke="#0f172a" stroke-width="1.8"/><line x1="${xEnd - 6}" y1="${cy + 13}" x2="${xEnd + 6}" y2="${cy + 13}" stroke="#0f172a" stroke-width="1.8"/><line x1="${xEnd - 3}" y1="${cy + 17}" x2="${xEnd + 3}" y2="${cy + 17}" stroke="#0f172a" stroke-width="1.8"/>`);
+          o.push(`<text x="${xEnd}" y="${cy + 31}" text-anchor="middle" font-size="9.5" font-weight="700" fill="#334155">GND</text>`);
+        } else {
+          if (pwr) o.push(`<polygon points="${xEnd - 9},${cy} ${xEnd - 1},${cy - 5} ${xEnd - 1},${cy + 5}" fill="none" stroke="#b91c1c" stroke-width="1.5"/>`);
+          o.push(`<text x="${xEnd - (pwr ? 13 : 4)}" y="${cy + 3.5}" text-anchor="end" font-size="10" font-weight="700" fill="${labCol}">${esc(schShort(net, 13))}</text>`);
+        }
+      } else {
+        const fromX = isBox ? sx2 : (kind === 'resistor' ? cx + 18 : kind === 'cap' || kind === 'cap_pol' ? cx + 5 : kind === 'inductor' ? cx + 20 : kind === 'diode' || kind === 'led' ? cx + 9 : kind === 'crystal' ? cx + 15 : kind === 'switch' ? cx + 16 : kind === 'buzzer' ? cx + 16 : kind === 'fuse' ? cx + 16 : kind === 'bjt' || kind === 'mos' ? cx + 17 : cx + symW);
+        const xEnd = fromX + TERM_L;
+        o.push(`<line x1="${fromX}" y1="${cy}" x2="${xEnd}" y2="${cy}" stroke="#0a7a34" stroke-width="1.6"/>`);
+        if (isBox) o.push(`<text x="${sx2 - 4}" y="${cy - 3}" text-anchor="end" font-size="9" fill="#475569">${esc(schShort(pn, 6))}</text>`);
+        else o.push(`<text x="${(fromX + xEnd) / 2}" y="${cy - 4}" text-anchor="middle" font-size="8.5" fill="#475569">${esc(schShort(pn, 4))}</text>`);
+        if (gnd) {
+          o.push(`<line x1="${xEnd}" y1="${cy}" x2="${xEnd}" y2="${cy + 9}" stroke="#0a7a34" stroke-width="1.6"/>`);
+          o.push(`<line x1="${xEnd - 9}" y1="${cy + 9}" x2="${xEnd + 9}" y2="${cy + 9}" stroke="#0f172a" stroke-width="1.8"/><line x1="${xEnd - 6}" y1="${cy + 13}" x2="${xEnd + 6}" y2="${cy + 13}" stroke="#0f172a" stroke-width="1.8"/><line x1="${xEnd - 3}" y1="${cy + 17}" x2="${xEnd + 3}" y2="${cy + 17}" stroke="#0f172a" stroke-width="1.8"/>`);
+          o.push(`<text x="${xEnd}" y="${cy + 31}" text-anchor="middle" font-size="9.5" font-weight="700" fill="#334155">GND</text>`);
+        } else {
+          if (pwr) o.push(`<polygon points="${xEnd + 9},${cy} ${xEnd + 1},${cy - 5} ${xEnd + 1},${cy + 5}" fill="none" stroke="#b91c1c" stroke-width="1.5"/>`);
+          o.push(`<text x="${xEnd + (pwr ? 13 : 4)}" y="${cy + 3.5}" font-size="10" font-weight="700" fill="${labCol}">${esc(schShort(net, 13))}</text>`);
+        }
       }
     };
-    it.left.forEach((e, i) => pin(e[0], e[1], 'L', i));
-    it.right.forEach((e, i) => pin(e[0], e[1], 'R', i));
-    if (!it.left.length && !it.right.length) o.push(`<text x="${px + pw / 2}" y="${py + HH + 22}" text-anchor="middle" font-size="10.5" fill="#94a3b8">未连接</text>`);
+    it.left.forEach((e, i) => drawPin(e[0], e[1], 'L', i));
+    it.right.forEach((e, i) => drawPin(e[0], e[1], 'R', i));
+    if (!it.left.length && !it.right.length) o.push(`<text x="${cx}" y="${py + 54}" text-anchor="middle" font-size="10.5" fill="#94a3b8">未连接</text>`);
     o.push('</g>');
   });
-  const tw = 430, th = 84, tx = W - MX - tw, ty = H - 34 - th;
-  o.push(`<rect x="${tx}" y="${ty}" width="${tw}" height="${th}" rx="6" fill="#f8fafc" stroke="#94a3b8"/>`);
-  o.push(`<line x1="${tx}" y1="${ty + 26}" x2="${tx + tw}" y2="${ty + 26}" stroke="#94a3b8"/><line x1="${tx}" y1="${ty + 55}" x2="${tx + tw}" y2="${ty + 55}" stroke="#94a3b8"/><line x1="${tx + 210}" y1="${ty + 26}" x2="${tx + 210}" y2="${ty + th}" stroke="#94a3b8"/>`);
-  o.push(`<text x="${tx + 10}" y="${ty + 18}" font-size="12" font-weight="800" fill="#0f172a">${esc(schShort(title, 26))} 原理图</text>`);
+
+  // 标题栏（右下）
+  const tw = 470, th = 86, tx = W - MX - tw, ty = H - 34 - th;
+  o.push(`<rect x="${tx}" y="${ty}" width="${tw}" height="${th}" fill="#ffffff" stroke="#0f172a" stroke-width="1.4"/>`);
+  o.push(`<line x1="${tx}" y1="${ty + 28}" x2="${tx + tw}" y2="${ty + 28}" stroke="#0f172a" stroke-width="0.9"/><line x1="${tx}" y1="${ty + 57}" x2="${tx + tw}" y2="${ty + 57}" stroke="#0f172a" stroke-width="0.9"/><line x1="${tx + 235}" y1="${ty + 28}" x2="${tx + 235}" y2="${ty + th}" stroke="#0f172a" stroke-width="0.9"/>`);
+  o.push(`<text x="${tx + 10}" y="${ty + 19}" font-size="12.5" font-weight="800" fill="#0f172a">${esc(schShort(title, 26))} 原理图</text>`);
   o.push(`<text x="${tx + 10}" y="${ty + 46}" font-size="11" fill="#334155">图号：${esc(m.id || '')}</text>`);
-  o.push(`<text x="${tx + 10}" y="${ty + 74}" font-size="11" fill="#334155">元件 ${parts.length} · 网络 ${nets.length}</text>`);
-  o.push(`<text x="${tx + 220}" y="${ty + 46}" font-size="11" fill="#334155">层数：${esc(b.layers || 2)} 层 / 板厚 ${esc(b.thickness_mm || 1.6)}mm</text>`);
-  o.push(`<text x="${tx + 220}" y="${ty + 74}" font-size="11" fill="#334155">电路板小助手自动生成（初稿，请核对）</text>`);
-  o.push(`<text x="${MX}" y="${H - 42}" font-size="11.5" fill="#64748b">提示：这是按模板自动生成的原理图初稿，正式投板前请在 EDA 里逐脚核对，并补全封装与 ERC。</text>`);
+  o.push(`<text x="${tx + 10}" y="${ty + 75}" font-size="11" fill="#334155">元件 ${parts.length} · 网络 ${nets.length}</text>`);
+  o.push(`<text x="${tx + 245}" y="${ty + 46}" font-size="11" fill="#334155">层数：${esc(b.layers || 2)} 层 / 板厚 ${esc(b.thickness_mm || 1.6)} mm</text>`);
+  o.push(`<text x="${tx + 245}" y="${ty + 75}" font-size="11" fill="#334155">PCB 设计小助手 · 初稿，请逐脚核对</text>`);
+  o.push(`<text x="${MX}" y="${H - 40}" font-size="11.5" fill="#64748b">说明：本图按模板与加装模块自动生成，引脚编号取自模板网表；正式投板前请逐脚核对并在 EDA 中补全封装与 ERC。</text>`);
   o.push('</svg>');
+
   const groups = {}, bom = [];
   parts.forEach(p => {
     const k = (p.value || p.name || '') + '\u0001' + (p.package || '');
@@ -2011,6 +2733,7 @@ function schGenJS(tpl, addonIds) {
     blocks: m.blocks || [], steps: m.steps || [], pitfalls: m.pitfalls || [], warnings: warns,
     stats: { parts: parts.length, nets: nets.length, pins: npins },
     nets: nets.map(n => ({ name: n.name, pins: (n.pins || []).slice(), count: (n.pins || []).length })),
+    _merged: { parts, nets },
   };
 }
 
@@ -2401,8 +3124,41 @@ function wire() {
   $('#pSize').addEventListener('input', e => { S.designParams.size = e.target.value; saveDraft(); });
   $('#pNote').addEventListener('input', e => { S.designParams.note = e.target.value; saveDraft(); });
   $('#btnGoTempl').onclick = () => switchTab('templ');
+  const btnGB = $('#btnGoBoard'); if (btnGB) btnGB.onclick = () => switchTab('board');
   $('#btnGoSch').onclick = () => { if (S.tplId) { S.schTpl = S.tplId; S.schAddons = new Set(S.tplAddons); } S.schResult = null; switchTab('sch'); if (S.schTpl) generateSch(); };
   $('#btnGoCheck').onclick = () => switchTab('check');
+
+  // 元件库
+  const pQ = $('#partQuery'); if (pQ) pQ.addEventListener('input', e => { S.partsQuery = e.target.value; S.partsLimit = 60; renderParts(); });
+  const pSpec = $('#partSpec'); if (pSpec) pSpec.addEventListener('input', e => { S.partsSpec = e.target.value; S.partsLimit = 60; renderParts(); });
+  const pPkg = $('#partPkg'); if (pPkg) pPkg.addEventListener('change', e => { S.partsPkg = e.target.value; S.partsLimit = 60; renderParts(); });
+  const pLib = $('#partLib'); if (pLib) pLib.addEventListener('change', e => { S.partsLib = e.target.value; S.partsLimit = 60; renderParts(); });
+  const pSort = $('#partSort'); if (pSort) pSort.addEventListener('change', e => { S.partsSort = e.target.value; S.partsLimit = 60; renderParts(); });
+  const pCats = $('#partCats'); if (pCats) pCats.addEventListener('click', e => {
+    const b = e.target.closest('[data-pcat]'); if (!b) return;
+    S.partsCat = b.dataset.pcat || ''; S.partsLimit = 60; renderParts();
+  });
+  const pMore = $('#btnPartMore'); if (pMore) pMore.onclick = () => { S.partsLimit = (S.partsLimit || 60) + 60; renderParts(); };
+
+  // 画板
+  const bdRead = () => {
+    if (!S.bd) S.bd = {};
+    S.bdTouched = true;
+    const g = id => { const el = $(id); return el ? el.value : ''; };
+    S.bd = { tpl: g('#bdTpl') || 'auto', desc: g('#bdDesc'), signal: g('#bdSignal'), layers: g('#bdLayers'), size: g('#bdSize'), power: g('#bdPower') };
+  };
+  ['bdTpl', 'bdDesc', 'bdSignal', 'bdLayers', 'bdSize', 'bdPower'].forEach(id => {
+    const el = $('#' + id); if (!el) return;
+    el.addEventListener(id === 'bdDesc' || id === 'bdSize' || id === 'bdPower' ? 'input' : 'change', bdRead);
+  });
+  const bdRun = $('#btnBoardRun'); if (bdRun) bdRun.onclick = runBoardDesign;
+  const bdClr = $('#btnBoardClear'); if (bdClr) bdClr.onclick = () => {
+    S.bd = { tpl: 'auto', desc: '', signal: '', layers: '', size: '', power: '' };
+    S.bdTouched = true; S.bdResult = null;
+    const d = $('#bdResult'); if (d) d.innerHTML = '';
+    const h = $('#bdHint'); if (h) h.textContent = '生成内容包括：原理图、布局草稿、自动检查、元件清单。';
+    renderBoardTab();
+  };
   const btnLP = $('#btnLocalProj');
   if (btnLP) btnLP.onclick = () => {
     switchTab('sch'); setSchMode('imp');
@@ -2488,13 +3244,13 @@ function wire() {
   });
 }
 
-/* ================================================================ 启动（纯静态，无需任何后端） */
+/* ================================================================ 启动 */
 (async function boot() {
   initTheme();
   wire();
   loadDraft();
   const hTab = (location.hash || '').replace(/^#/, '');
-  if (['home', 'templ', 'design', 'sch', 'check', 'learn'].indexOf(hTab) >= 0) S.tab = hTab;
+  if (['home', 'templ', 'parts', 'design', 'board', 'sch', 'check', 'learn'].indexOf(hTab) >= 0) S.tab = hTab;
   setTabDom(S.tab);
   await loadStaticData();
   renderAll();
