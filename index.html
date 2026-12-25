@@ -543,6 +543,16 @@
   .eda-card b .ic{width:13px;height:13px;color:var(--brand)}
   .eda-card em{font-style:normal;font-size:12px;color:var(--muted);line-height:1.55}
   .eda-card code{font-size:11px;color:var(--faint);font-family:var(--mono);overflow-wrap:anywhere}
+  .sub-h2{font-size:15px;font-weight:800;margin:20px 0 0;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .sub-h2 .pill{font-size:11px;font-weight:700;border:1px solid var(--line);border-radius:999px;padding:2px 9px;color:var(--muted);background:var(--surface-2)}
+  .localproj-entry{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:12px;padding:14px;border:1.5px solid var(--line);border-radius:16px;background:var(--surface-2)}
+  .localproj-entry .lp-txt{flex:1;min-width:200px;font-size:13px;color:var(--muted);line-height:1.6}
+  .localproj-entry .lp-txt b{display:block;color:var(--ink);font-size:14px;margin-bottom:2px}
+  .eda-tools{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+  .eda-tools .tag{cursor:default}
+  .imp-drop-actions{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;align-items:center}
+  .imp-drop-actions label{display:inline-flex;align-items:center;gap:8px;font-weight:800;color:var(--brand);cursor:pointer}
+  .imp-alt{border-top:1px dashed var(--line);margin-top:14px;padding-top:12px}
   .subtabs{display:inline-flex;gap:4px;background:var(--surface-3);padding:4px;border-radius:999px;margin-top:12px;flex-wrap:wrap}
   .subtab{border:0;background:transparent;border-radius:999px;padding:8px 16px;font-size:13.5px;font-weight:700;color:var(--ink-3)}
   .subtab.on{background:var(--surface);color:var(--brand);box-shadow:var(--shadow-sm)}
@@ -735,14 +745,20 @@
       <div class="wstep-head">
         <div class="stepno">4</div>
         <div class="step-title">
-          <h2>开始画板：用在线 EDA，打开浏览器就能画</h2>
-          <p class="lead">不用安装软件，点开下面的在线 EDA 就能画原理图和电路板。画完以后在 EDA 里导出 <b>KiCad 网表</b>或 <b>BOM CSV</b>，回到「原理图」页导入，就能识别元件、网络，并给出该带上的规矩。</p>
+          <h2>开始画板：在线 EDA 或本机已装的 EDA 都行</h2>
+          <p class="lead">没装软件就用下面的在线 EDA；电脑上已经装了 KiCad、嘉立创 EDA 桌面版、Altium、Eagle 等也没问题——不局限于嘉立创。画完或画到一半，把工程文件 / 网表 / 元件清单从「上传本地项目」带回来，就能识别元件、网络，并给出该带上的规矩。</p>
         </div>
-        <span class="badge done" id="s3Badge">4 个在线入口</span>
+        <span class="badge done" id="s3Badge">在线 4 个 · 本地 6 款</span>
       </div>
       <h3 class="sub-h" style="margin-top:14px">在线 EDA（不用安装，点开就能用）</h3>
       <div class="eda-online" id="onlineEda"></div>
-      <div class="notice idle" style="margin-top:14px"><svg class="ic"><use href="#i-info"/></svg><div><b>推荐流程：</b>在线 EDA 里画完 → 导出网表或 BOM → 到「原理图」页识别 → 把建议带回「设计」页 → 在「核对」页照着清单逐条确认。</div></div>
+      <h3 class="sub-h2">本机已装的 EDA（不限于嘉立创，装好直接画）<span class="pill">离线也能用</span></h3>
+      <div class="eda-online" id="localEda"></div>
+      <div class="localproj-entry">
+        <div class="lp-txt"><b>已经在本机画了一部分，或者用的是别的 EDA？</b>支持上传它们的工程文件、整个项目文件夹、网表或元件清单（KiCad / 嘉立创 EDA / Altium / Eagle / 通用 CSV·JSON 等），自动识别元件和网络，并把建议的规矩带回设计页。</div>
+        <button class="btn" type="button" id="btnLocalProj"><svg class="ic"><use href="#i-upload"/></svg>上传本地项目</button>
+      </div>
+      <div class="notice idle" style="margin-top:14px"><svg class="ic"><use href="#i-info"/></svg><div><b>推荐流程：</b>在线或本机 EDA 里画 → 导出网表 / BOM，或直接上传本地项目文件夹 → 到「原理图」页识别 → 把建议带回「设计」页 → 在「核对」页照着清单逐条确认。</div></div>
     </div>
 
     <div class="wstep" data-num="05">
@@ -795,7 +811,7 @@
       </div>
       <div class="subtabs" id="schModeTabs">
         <button type="button" class="subtab on" data-schmode="gen">按模板自动生成</button>
-        <button type="button" class="subtab" data-schmode="imp">导入外部原理图 / 网表</button>
+        <button type="button" class="subtab" data-schmode="imp">上传本地项目 / 导入原理图</button>
       </div>
     </div>
     <div id="schGenPanel">
@@ -821,12 +837,24 @@
     </div>
     <div id="schImpPanel" class="hidden">
       <div class="card">
-        <div class="card-h"><h2>导入外部原理图 / 网表</h2>
-          <p class="lead">把文件拖进来或粘贴内容，下面会自动识别出元件和网络，并建议该带上的规矩。<b>支持</b>：KiCad 原理图 <code>.kicad_sch</code>、KiCad 网表 <code>.net</code>、元件清单 <code>.csv</code>、<code>.json</code>、纯文本网络表。</p></div>
+        <div class="card-h"><h2>上传本地项目 / 导入外部原理图</h2>
+          <p class="lead">不管用的是哪款 EDA，都可以把本机的项目传上来：选单个文件、选整个工程文件夹，或者直接拖进来。页面会自动在文件夹里找到原理图 / 网表 / 元件清单并识别元件和网络，再建议该带上的规矩。</p>
+          <div class="eda-tools">
+            <span class="tag">KiCad：<code>.kicad_sch</code> / <code>.kicad_pro</code> / <code>.net</code></span>
+            <span class="tag">嘉立创 EDA：导出 <code>.net</code> / <code>.csv</code> / <code>.json</code></span>
+            <span class="tag">Eagle：<code>.sch</code></span>
+            <span class="tag">Altium：导出网表 / CSV</span>
+            <span class="tag">通用：<code>.csv</code> / <code>.json</code> / 纯文本网络表</span>
+          </div></div>
         <div class="imp-drop" id="impDrop">
-          <label for="impFile" style="cursor:pointer;display:inline-flex;align-items:center;gap:8px;font-weight:800;color:var(--brand)"><svg class="ic"><use href="#i-upload"/></svg>点这里选文件（也可以把文件拖到虚线框里）</label>
-          <input type="file" id="impFile" accept=".kicad_sch,.net,.netlist,.json,.csv,.txt,.md">
-          <p id="impFileHint">没有文件？在嘉立创 EDA 里导出 KiCad 网表或 BOM CSV，就能直接导进来；也可以直接在下面粘贴内容。</p>
+          <div class="imp-drop-actions">
+            <label for="impFile"><svg class="ic"><use href="#i-upload"/></svg>选一个文件</label>
+            <label for="impDir"><svg class="ic"><use href="#i-grid"/></svg>选整个项目文件夹</label>
+            <span class="muted small">也可以把文件 / 文件夹拖到虚线框里</span>
+          </div>
+          <input type="file" id="impFile" accept=".kicad_sch,.kicad_pro,.net,.netlist,.sch,.json,.epro,.schdoc,.pcbdoc,.csv,.txt,.md" multiple>
+          <input type="file" id="impDir" webkitdirectory directory multiple>
+          <p id="impFileHint">没有文件？任何一款 EDA 里导出网表 / BOM CSV，或直接把整个工程文件夹选进来，就能识别；也可以在下面粘贴内容。</p>
         </div>
         <div class="pfield" style="margin-top:12px">
           <label for="impText">或粘贴文件内容 / 手写网络表</label>
@@ -1107,7 +1135,7 @@ function renderHome() {
     <div class="hero-main">
       <div class="hero-eyebrow">${icon('globe')}<span>电路板起步工作流 · 纯静态站点</span></div>
       <h1>从一套现成模板开始，做一块自己的电路板</h1>
-      <p>挑模板 → 看 / 导入原理图 → 填设计参数、挑规矩 → 用在线 EDA 画板 → 照着核对清单逐条确认。全站在浏览器里直接跑，没有专业术语，打开就能用。</p>
+      <p>挑模板 → 看 / 上传本地项目或导入原理图 → 填设计参数、挑规矩 → 用在线或本机 EDA 画板 → 照着核对清单逐条确认。全站在浏览器里直接跑，没有专业术语，打开就能用。</p>
       <div class="hero-actions">
         <button class="btn on-hero" type="button" id="btnTplH">${icon('grid')}去挑模板</button>
         <button class="btn ghost on-hero" type="button" id="btnSchH">${icon('sch')}看原理图</button>
@@ -1123,7 +1151,7 @@ function renderHome() {
     { ic: 'grid', tone: '', label: '现成模板', value: tplN + ' 套', hint: 'STM32 / ESP32 / 51 / 电源 / 传感器…直接套用' },
     { ic: 'shield', tone: '', label: '现成的规矩', value: packs.length + ' 套 · ' + ruleN + ' 条', hint: '规则包 + 常见要求加起来，模板会自动勾好' },
     { ic: 'book', tone: '', label: '入门指南', value: guides + ' 篇', hint: '从零开始 / 设计规则 / 常见误区 / 模板与在线 EDA' },
-    { ic: 'globe', tone: 'ok', label: '在线 EDA', value: '4 个入口', hint: '嘉立创标准版 / 专业版 / 立创开源 / KiCanvas，打开就能画' },
+    { ic: 'globe', tone: 'ok', label: 'EDA 入口', value: '在线 4 + 本地 6', hint: '在线版打开就能画；也能接本机 KiCad / 嘉立创 / Altium / Eagle / Fritzing' },
   ].map(c => `<div class="stat ${c.tone ? 'tone-' + c.tone : ''}">
       <span class="stat-ic">${icon(c.ic)}</span>
       <div class="stat-label">${esc(c.label)}</div>
@@ -1136,7 +1164,7 @@ function renderHome() {
   $('#homeSteps').innerHTML = [
     { ic: 'grid', st: '第 1 步 · 选型', b: '挑一套模板', e: '20 套常见基础板，像点外卖一样选；没有合适的就从空白开始。' },
     { ic: 'sch', st: '第 2 步 · 原理图', b: '自动画 / 导入原理图', e: '模板一键生成“谁连谁”的原理图，也能把别人的原理图导进来识别。' },
-    { ic: 'compass', st: '第 3 步 · 画板', b: '用在线 EDA 画板', e: '没装软件就用网页版嘉立创 EDA，画完导出网表或 BOM 带回本页识别。' },
+    { ic: 'compass', st: '第 3 步 · 画板', b: '在线 EDA 或本机 EDA 画板', e: '网页版 EDA 点开就用，也可以接本机的 KiCad / 嘉立创 / Altium / Eagle；画完把本地项目传上来识别。' },
     { ic: 'check', st: '第 4 步 · 核对', b: '照着清单逐条确认', e: '把选好的规矩和补充要求汇总成核对清单，一条条勾掉，不怕漏。' },
   ].map(s => `<div class="jstep static">
       <span class="jdot">${icon(s.ic)}</span>
@@ -1158,6 +1186,7 @@ function renderDesign() {
   renderTplChosen();
   renderParams();
   renderOnlineEda();
+  renderLocalEda();
   renderPacks();
   renderChips();
   renderApplied();
@@ -1171,9 +1200,21 @@ const ONLINE_EDA = [
   { name: '立创开源硬件平台', url: 'https://oshwhub.com', ic: 'grid', tag: '找参考 · 看开源工程', desc: '看别人做好的开源工程、封装和电路，找同款参考再改。' },
   { name: 'KiCanvas 在线查看器', url: 'https://kicanvas.org', ic: 'sch', tag: '只看不改 · 看 KiCad 工程', desc: '在线打开 KiCad 工程看原理图和板子，适合核对别人发来的文件。' },
 ];
+const LOCAL_EDA = [
+  { name: 'KiCad', url: 'https://www.kicad.org/download/', ic: 'globe', tag: '免费开源 · Win/Mac/Linux', desc: '最常用的免费专业 EDA，原理图和 PCB 都能画；画完直接把 .kicad_sch 或整个工程文件夹传上来识别。' },
+  { name: '嘉立创 EDA 专业版（桌面端）', url: 'https://pro.lceda.cn/page/download', ic: 'layers', tag: '免费 · 多层板 / 大量元件', desc: '客户端离线也能画，功能和网页专业版一致；支持导出 KiCad 网表或 BOM CSV 带回识别。' },
+  { name: '嘉立创 EDA 标准版（桌面端）', url: 'https://lceda.cn/page/download', ic: 'grid', tag: '免费 · 上手快', desc: '适合入门和中小板子；导出的网表 / CSV 可以直接上传识别。' },
+  { name: 'Altium Designer', url: 'https://www.altium.com/', ic: 'compass', tag: '商业软件 · 学校机房常见', desc: '学校或实验室常用。在软件里 文件 → 导出网表或 BOM CSV 后上传；.SchDoc 二进制文件请先导出网表。' },
+  { name: 'Autodesk Eagle / Fusion 360 Electronics', url: 'https://www.autodesk.com/products/fusion-360/electronics', ic: 'sch', tag: '商业 / 教育免费版', desc: '老牌 EDA，Eagle 的 .sch 原理图文件可以直接上传识别。' },
+  { name: 'Fritzing', url: 'https://fritzing.org/', ic: 'grid', tag: '免费 · 面包板风格入门', desc: '适合第一次接触硬件的新手；画完可导出网表或 CSV 上传。' },
+];
 function renderOnlineEda() {
   const box = $('#onlineEda'); if (!box) return;
   box.innerHTML = ONLINE_EDA.map(e => `<a class="eda-card" href="${e.url}" target="_blank" rel="noopener"><span class="act-ic">${icon(e.ic)}</span><b>${esc(e.name)}${icon('ext')}</b><em><b style="font-weight:700;color:var(--ink-2)">${esc(e.tag)}</b> · ${esc(e.desc)}</em><code>${esc(e.url.replace(/^https?:\/\//, ''))}</code></a>`).join('');
+}
+function renderLocalEda() {
+  const box = $('#localEda'); if (!box) return;
+  box.innerHTML = LOCAL_EDA.map(e => `<a class="eda-card" href="${e.url}" target="_blank" rel="noopener"><span class="act-ic">${icon(e.ic)}</span><b>${esc(e.name)}${icon('ext')}</b><em><b style="font-weight:700;color:var(--ink-2)">${esc(e.tag)}</b> · ${esc(e.desc)}</em><code>${esc(e.url.replace(/^https?:\/\//, ''))}</code></a>`).join('');
 }
 function renderTplChosen() {
   const box = $('#tplChosen'); if (!box) return;
@@ -2064,13 +2105,105 @@ function impSuggest(comps, nets) {
   if (!comps.length) notes.push('没有识别到元件，规则建议仅基于网络名，仅供参考。');
   return { requirements: hits, packs, signal_class: high ? 'high' : 'low', layers_hint: layers, notes };
 }
+/* 本机各类 EDA 文件处理：说明不能直接读的格式 + Eagle 原理图解析 + 来源标注 */
+function impBlocked(low, head) {
+  if (/\.(schdoc|pcbdoc|intlib)$/.test(low)) return '这是 Altium Designer 的工程文件（二进制格式），浏览器里没法直接读。请在 Altium 里 文件 → 导出 → 网表（Protel / CSV），或另存为 KiCad 后再上传。';
+  if (/\.(epro|zip|rar|7z)$/.test(low)) return '这是工程压缩包 / 嘉立创专业版工程包，页面不能直接解包。请解压后上传里面的原理图，或在 EDA 里 文件 → 导出 → KiCad 网表 / BOM CSV 再上传。';
+  if (/\.kicad_pro$/.test(low)) return '这是 KiCad 的工程设置文件，不含元件信息。请同时上传同目录下的 .kicad_sch（或整个工程文件夹），或者从 KiCad 导出 .net 网表（识别最完整）。';
+  if (/\.kicad_pcb$/.test(low)) return '这是 KiCad 的板图文件，不是原理图。请上传同工程的 .kicad_sch 或导出的 .net。';
+  if (/\.sch$/.test(low) && head.indexOf('EESchema Schematic File') >= 0) return '这是旧版 KiCad 原理图格式（.sch），请用新版 KiCad 打开后另存为 .kicad_sch，或导出 .net 网表再上传。';
+  return '';
+}
+function impToolName(filename, fmt) {
+  if (fmt === 'kicad_sch') return 'KiCad 原理图';
+  if (fmt === 'kicad_net') return 'KiCad / 通用网表';
+  if (fmt === 'eagle') return 'Eagle 原理图';
+  if (fmt === 'json') return /easyeda|lceda|嘉立创/i.test(filename || '') ? '嘉立创 EDA' : 'JSON';
+  if (fmt === 'csv') return 'CSV 元件清单';
+  return '纯文本网络表';
+}
+function impEagle(text) {
+  if (typeof DOMParser === 'undefined') return null;
+  let doc;
+  try { doc = new DOMParser().parseFromString(text, 'text/xml'); } catch (e) { return null; }
+  if (!doc || !doc.getElementsByTagName) return null;
+  if (doc.getElementsByTagName('parsererror').length) return null;
+  const libs = {};
+  Array.from(doc.getElementsByTagName('library')).forEach(lib => {
+    const lname = lib.getAttribute('name') || '';
+    Array.from(lib.getElementsByTagName('deviceset')).forEach(ds => {
+      const dsname = ds.getAttribute('name') || '';
+      const devs = Array.from(ds.getElementsByTagName('device')).map(d => d.getAttribute('name') || '');
+      libs[lname + '/' + dsname] = { devices: devs };
+    });
+  });
+  const comps = [];
+  Array.from(doc.getElementsByTagName('part')).forEach(p => {
+    const name = p.getAttribute('name') || ''; if (!name) return;
+    const lib = p.getAttribute('library') || '', ds = p.getAttribute('deviceset') || '', dev = p.getAttribute('device') || '';
+    comps.push({ ref: name, value: p.getAttribute('value') || ds || '', package: dev || '', lib_id: (lib ? lib + '/' : '') + ds, footprint: dev || '', source: 'eagle' });
+  });
+  const nets = [];
+  Array.from(doc.getElementsByTagName('net')).forEach(n => {
+    const nm = n.getAttribute('name') || ''; if (!nm) return;
+    const pins = [];
+    Array.from(n.getElementsByTagName('pinref')).forEach(pr => {
+      const part = pr.getAttribute('part') || '', pin = pr.getAttribute('pin') || '';
+      if (part && pin) pins.push(part + '.' + pin);
+    });
+    const uniq = impDedupe(pins);
+    nets.push({ name: nm, pins: uniq, count: uniq.length });
+  });
+  return { comps, nets };
+}
+const IMP_PRIORITY = [
+  { re: /\.kicad_sch$/i, score: 1 },
+  { re: /\.(net|netlist)$/i, score: 2 },
+  { re: /\.sch$/i, score: 3 },
+  { re: /\.csv$/i, score: 4 },
+  { re: /\.json$/i, score: 5 },
+  { re: /\.txt$/i, score: 6 },
+];
+const IMP_SKIP_RE = /(^|\/)(\.git|node_modules|__pycache__|\.idea|\.vscode|Library|Temp)(\/|$)|\.(kicad_pcb|kicad_pro|kicad_prl|bak|zip|rar|7z|png|jpe?g|gif|pdf|docx?|xlsx?|pptx?|exe|dll|so|dylib)$/i;
+function impPathOf(f) { return (f && (f.webkitRelativePath || f.__rel || f.name)) || ''; }
+function pickProjectFiles(files) {
+  const arr = Array.from(files || []);
+  const cands = arr.map(f => ({ f, path: impPathOf(f) })).filter(x => x.path && !IMP_SKIP_RE.test(x.path) && !/(^|\/)(~\$|\._)/.test(x.path) && IMP_PRIORITY.some(p => p.re.test(x.path)));
+  cands.sort((a, b) => {
+    const sa = (IMP_PRIORITY.find(p => p.re.test(a.path)) || {}).score || 99;
+    const sb = (IMP_PRIORITY.find(p => p.re.test(b.path)) || {}).score || 99;
+    return sa - sb || a.path.localeCompare(b.path);
+  });
+  return { total: arr.length, cands };
+}
+async function readEntryFiles(entry) {
+  if (!entry) return [];
+  if (entry.isFile) {
+    return await new Promise(res => entry.file(f => { try { f.__rel = entry.fullPath || f.name; } catch (e) {} res([f]); }, () => res([])));
+  }
+  if (entry.isDirectory) {
+    const reader = entry.createReader();
+    const readBatch = () => new Promise(res => reader.readEntries(res, () => res([])));
+    let all = [], batch;
+    do { batch = await readBatch(); all = all.concat(batch); } while (batch.length);
+    let out = [];
+    for (const en of all) out = out.concat(await readEntryFiles(en));
+    if (out.length) { try { out.forEach(f => { if (!f.__rel) f.__rel = (entry.fullPath || entry.name || '') + '/' + f.name; }); } catch (e) {} }
+    return out;
+  }
+  return [];
+}
 function impJS(filename, text) {
   text = String(text || ''); if (!text.trim()) return { ok: false, error: '文件是空的' };
   const low = (filename || '').toLowerCase(); const head = text.replace(/^\s+/, '').slice(0, 4000);
+  const lowHead = head.slice(0, 400);
+  const blocked = impBlocked(low, lowHead);
+  if (blocked) return { ok: false, error: blocked, format: 'blocked' };
   let fmt;
   if (head[0] === '{' || head[0] === '[') fmt = 'json';
   else if (head.indexOf('(kicad_sch') >= 0 || /\.kicad_sch$/.test(low)) fmt = 'kicad_sch';
   else if (((head.indexOf('(export') >= 0 || head.indexOf('(kicad_netlist') >= 0) && text.indexOf('(nets') >= 0) || /\.(net|netlist)$/.test(low)) fmt = 'kicad_net';
+  else if (head.indexOf('<eagle') >= 0 || /\.sch$/.test(low)) fmt = 'eagle';
   else if (/\.csv$/.test(low) || (head.slice(0, 300).split(',').length >= 3 && head.indexOf('\n') >= 0)) fmt = 'csv';
   else fmt = 'text';
   let comps = [], nets = [], labels = [], warns = [], wires = 0;
@@ -2085,7 +2218,12 @@ function impJS(filename, text) {
         pins = impDedupe(pins);
         nets.push({ name: String(n.name || n.net || ('NET_' + (i + 1))), pins, count: pins.length });
       });
-      if (!comps.length && data.schematics) warns.push('看起来像嘉立创/EasyEDA 的整包 JSON，本页暂不解析这种格式；请在 EDA 里导出 KiCad 网表或 BOM CSV 再导入。');
+      if (!comps.length && data.schematics) warns.push('看起来像嘉立创/EasyEDA 的整包 JSON，本页暂不解析这种格式；请在 EDA 里 文件 → 导出 → KiCad 网表或 BOM CSV 再导入。');
+    } else if (fmt === 'eagle') {
+      const r = impEagle(text);
+      if (!r) return { ok: false, error: 'Eagle `.sch` 解析失败（不是有效的 Eagle XML 原理图）。可以改用「文件 → 导出 → 网表 / BOM CSV」再上传。', format: fmt };
+      comps = r.comps; nets = r.nets;
+      if (!comps.length && !nets.length) warns.push('Eagle 原理图里没找到 part / net 节点，请确认文件完整。');
     } else if (fmt === 'kicad_sch') {
       const root = sexpParse(text);
       if (!Array.isArray(root)) return { ok: false, error: 'KiCad 原理图解析失败（不是有效的 S 表达式）', format: fmt };
@@ -2147,8 +2285,8 @@ function impJS(filename, text) {
   const refs = comps.map(c => c.ref);
   const dup = Array.from(new Set(refs.filter((r, i) => refs.indexOf(r) !== i)));
   if (dup.length) warns.push('有重复位号：' + dup.slice(0, 8).join('、'));
-  if (!comps.length && !nets.length && !labels.length) return { ok: false, error: '没识别出元件或网络。支持 KiCad .kicad_sch / .net、JSON、CSV、纯文本网络表。', format: fmt, warnings: warns };
-  return { ok: true, format: fmt, filename, stats: { components: comps.length, nets: nets.length, labels: labels.length, wires }, components: comps, nets, labels, warnings: warns, suggestions: impSuggest(comps, nets) };
+  if (!comps.length && !nets.length && !labels.length) return { ok: false, error: '没识别出元件或网络。支持：KiCad .kicad_sch / .net、Eagle .sch、JSON、CSV、纯文本网络表；Altium 请先导出网表。', format: fmt, warnings: warns };
+  return { ok: true, format: fmt, filename, tool: impToolName(filename, fmt), stats: { components: comps.length, nets: nets.length, labels: labels.length, wires }, components: comps, nets, labels, warnings: warns, suggestions: impSuggest(comps, nets) };
 }
 function renderImpResult(res) {
   const box = $('#impResult'); if (!box) return;
@@ -2157,7 +2295,7 @@ function renderImpResult(res) {
   const sg = res.suggestions || {}, cList = res.components || [], nList = res.nets || [];
   const packNames = (sg.packs || []).map(pid => { const p = ((S.catalog && S.catalog.packs) || []).find(x => x.pack_id === pid); return p ? p.title : pid; });
   box.innerHTML = `
-    <div class="imp-stat"><span class="stat-chip">格式 <b>${esc(res.format)}</b></span><span class="stat-chip">元件 <b>${res.stats.components}</b></span><span class="stat-chip">网络 <b>${res.stats.nets}</b></span>${res.stats.labels ? `<span class="stat-chip">网络标签 <b>${res.stats.labels}</b></span>` : ''}${res.stats.wires ? `<span class="stat-chip">连线 <b>${res.stats.wires}</b></span>` : ''}</div>
+    <div class="imp-stat">${res.tool ? `<span class="stat-chip">来源 <b>${esc(res.tool)}</b></span>` : ''}<span class="stat-chip">格式 <b>${esc(res.format)}</b></span><span class="stat-chip">元件 <b>${res.stats.components}</b></span><span class="stat-chip">网络 <b>${res.stats.nets}</b></span>${res.stats.labels ? `<span class="stat-chip">网络标签 <b>${res.stats.labels}</b></span>` : ''}${res.stats.wires ? `<span class="stat-chip">连线 <b>${res.stats.wires}</b></span>` : ''}</div>
     ${(res.warnings || []).map(w => `<div class="notice warn" style="margin-top:10px">${icon('alert')}<div>${esc(w)}</div></div>`).join('')}
     <div class="two-col">
       <div><h4 style="margin:6px 0 6px;font-size:14px">识别出的元件（${cList.length}）</h4><div class="table-scroll"><table class="mini-table"><thead><tr><th>位号</th><th>型号 / 值</th><th>封装</th></tr></thead><tbody>${cList.slice(0, 200).map(c => `<tr><td>${esc(c.ref)}</td><td>${esc(c.value || '')}</td><td>${esc(c.package || '')}</td></tr>`).join('')}</tbody></table></div></div>
@@ -2184,7 +2322,53 @@ async function handleImpFile(f) {
   S.impName = f.name;
   $('#impFileHint').textContent = '已选择：' + f.name + '（' + Math.max(1, Math.round(f.size / 1024)) + ' KB）';
   if (text.length <= 200000) $('#impText').value = text; else $('#impText').value = '';
+  const blocked = impBlocked(f.name.toLowerCase(), text.replace(/^\s+/, '').slice(0, 400));
+  if (blocked) {
+    S.impResult = null; $('#btnImpApply').classList.add('hidden'); $('#impHint').textContent = '';
+    renderImpResult({ ok: false, error: blocked });
+    return;
+  }
   await runImport(f.name, text);
+}
+/* 整个项目文件夹 / 多个文件：自动挑最像原理图或网表的文件来识别 */
+async function handleImpDir(files) {
+  const arr = Array.from(files || []); if (!arr.length) return;
+  const { total, cands } = pickProjectFiles(arr);
+  const firstPath = impPathOf(arr[0]) || '';
+  const rootName = firstPath.indexOf('/') > 0 ? firstPath.split('/')[0] : '所选文件';
+  if (!cands.length) {
+    S.impResult = null; $('#btnImpApply').classList.add('hidden'); $('#impHint').textContent = '';
+    const exts = {};
+    arr.forEach(f => { const e = (f.name.match(/\.[^.]+$/) || ['(无后缀)'])[0].toLowerCase(); exts[e] = (exts[e] || 0) + 1; });
+    const top = Object.keys(exts).sort((a, b) => exts[b] - exts[a]).slice(0, 6).map(e => e + ' × ' + exts[e]).join('、');
+    $('#impFileHint').textContent = `「${rootName}」共 ${total} 个文件，没找到可识别的原理图 / 网表。`;
+    renderImpResult({ ok: false, error: `没在「${rootName}」里找到原理图或网表（看到的主要是：${top || '空文件夹'}）。请确认里面有 .kicad_sch / .net / .sch / .csv / .json，或者在 EDA 里 文件 → 导出 → 网表 / BOM CSV 再上传。` });
+    toast('没有找到可识别的原理图或网表', 'bad');
+    return;
+  }
+  let picked = null, skipped = 0;
+  for (const c of cands.slice(0, 8)) {
+    const f = c.f;
+    if (f.size > 5 * 1024 * 1024) { skipped++; continue; }
+    let text = '';
+    try { text = await f.text(); } catch (e) { skipped++; continue; }
+    if (!text.trim()) { skipped++; continue; }
+    if (impBlocked(f.name.toLowerCase(), text.replace(/^\s+/, '').slice(0, 400))) { skipped++; continue; }
+    picked = { f, text };
+    break;
+  }
+  if (!picked) {
+    S.impResult = null; $('#btnImpApply').classList.add('hidden'); $('#impHint').textContent = '';
+    $('#impFileHint').textContent = `「${rootName}」里找到 ${cands.length} 个候选文件，但都不适合直接识别。`;
+    renderImpResult({ ok: false, error: `「${rootName}」里找到 ${cands.length} 个候选文件，但打不开或属于需要先导出网表的格式。请在 EDA 里导出网表（.net）或 BOM CSV 后再上传。` });
+    return;
+  }
+  const f = picked.f;
+  S.impName = f.name;
+  const rel = impPathOf(f);
+  $('#impFileHint').textContent = `「${rootName}」共 ${total} 个文件，扫描到 ${cands.length} 个候选，选用「${rel}」（${Math.max(1, Math.round(f.size / 1024))} KB）`;
+  if (picked.text.length <= 200000) $('#impText').value = picked.text; else $('#impText').value = '';
+  await runImport(f.name, picked.text);
 }
 function applyImportSuggestions() {
   const res = S.impResult;
@@ -2219,6 +2403,12 @@ function wire() {
   $('#btnGoTempl').onclick = () => switchTab('templ');
   $('#btnGoSch').onclick = () => { if (S.tplId) { S.schTpl = S.tplId; S.schAddons = new Set(S.tplAddons); } S.schResult = null; switchTab('sch'); if (S.schTpl) generateSch(); };
   $('#btnGoCheck').onclick = () => switchTab('check');
+  const btnLP = $('#btnLocalProj');
+  if (btnLP) btnLP.onclick = () => {
+    switchTab('sch'); setSchMode('imp');
+    const d = $('#impDrop');
+    if (d && d.scrollIntoView) { try { d.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {} }
+  };
 
   // 模板库
   $('#tplSearch').addEventListener('input', e => { S.tplQuery = e.target.value; renderTemplates(); });
@@ -2241,7 +2431,15 @@ function wire() {
     applyTemplate(tid, adds);
   };
   $('#btnSchDl').onclick = downloadSchSvg;
-  $('#impFile').addEventListener('change', e => { const f = e.target.files && e.target.files[0]; handleImpFile(f); });
+  $('#impFile').addEventListener('change', e => {
+    const fs = Array.from((e.target && e.target.files) || []);
+    if (fs.length > 1) handleImpDir(fs); else if (fs.length === 1) handleImpFile(fs[0]);
+  });
+  const impDirEl = $('#impDir');
+  if (impDirEl) impDirEl.addEventListener('change', e => {
+    const fs = Array.from((e.target && e.target.files) || []);
+    if (fs.length) handleImpDir(fs);
+  });
   $('#impText').addEventListener('input', () => { S.impName = S.impName || '粘贴内容.txt'; });
   $('#btnImpGo').onclick = () => {
     const t = $('#impText').value;
@@ -2252,7 +2450,21 @@ function wire() {
   const drop = $('#impDrop');
   ['dragenter', 'dragover'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.style.borderColor = 'var(--brand)'; drop.style.background = 'var(--brand-soft)'; }));
   ['dragleave', 'drop'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.style.borderColor = ''; drop.style.background = ''; }));
-  drop.addEventListener('drop', e => { const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]; handleImpFile(f); });
+  drop.addEventListener('drop', async e => {
+    const dt = e.dataTransfer; if (!dt) return;
+    let files = [];
+    try {
+      const items = dt.items ? Array.from(dt.items) : [];
+      const entries = items.map(it => (it && it.webkitGetAsEntry) ? it.webkitGetAsEntry() : null).filter(Boolean);
+      if (entries.length && entries.some(en => en.isDirectory)) {
+        for (const en of entries) files = files.concat(await readEntryFiles(en));
+      }
+    } catch (err) {}
+    if (!files.length) files = Array.from(dt.files || []);
+    if (!files.length) return;
+    if (files.length === 1 && !impPathOf(files[0]).includes('/')) handleImpFile(files[0]);
+    else handleImpDir(files);
+  });
   $('#themeBtn').addEventListener('click', () => {
     const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
     applyTheme(next);
