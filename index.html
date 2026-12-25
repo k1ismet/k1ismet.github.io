@@ -619,6 +619,148 @@
     .tabs .tabbtn span{font-size:9.5px;letter-spacing:-.2px}
     .modal.xwide{padding:20px 16px 18px}
   }
+
+  /* ============ 界面精修：选板中心 / 板卡图 / 仿真 / 元件卡 ============ */
+  body{background:linear-gradient(180deg,#f6f8fe 0,#f1f5fc 260px,#f4f6fc 100%)}
+  :root[data-theme="dark"] body{background:var(--bg)}
+  .card{padding:22px 24px}
+  .journey.cols-5{grid-template-columns:repeat(5,1fr)}
+  .hub-head{display:flex;gap:20px;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;background:linear-gradient(135deg,var(--surface) 0%,var(--surface) 52%,var(--brand-soft) 145%)}
+  .hub-title{flex:1;min-width:260px}
+  .hub-title h2{font-size:23px;margin:8px 0 6px;letter-spacing:.2px}
+  .hub-kicker{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:800;color:var(--brand);letter-spacing:.5px}
+  .hub-kicker .ic{width:15px;height:15px}
+  .hub-tabs{display:flex;gap:8px;flex-wrap:wrap;flex:1 1 520px;justify-content:flex-end}
+  .hub-tab{border:1.5px solid var(--line);background:var(--surface);border-radius:16px;padding:10px 14px;text-align:left;min-width:126px;display:flex;flex-direction:column;gap:2px;transition:.18s;color:var(--ink-2);flex:1 1 126px;max-width:190px}
+  .hub-tab b{font-size:13.5px;color:var(--ink)}
+  .hub-tab span{font-size:10.5px;color:var(--muted);font-weight:600;line-height:1.4}
+  .hub-tab:hover{border-color:var(--brand);transform:translateY(-1px)}
+  .hub-tab.on{background:var(--grad);border-color:transparent;box-shadow:0 12px 24px -14px rgba(79,70,229,.9)}
+  .hub-tab.on b,.hub-tab.on span{color:#fff}
+  .tplpanel{animation:fade .22s ease}
+  .panel-bar{display:flex;gap:16px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
+  .panel-title{min-width:240px;flex:1}
+  .panel-title h2{margin:0 0 4px;font-size:17.5px;font-weight:800}
+  .panel-title .lead{max-width:720px}
+  #rbGrid{grid-template-columns:repeat(auto-fill,minmax(272px,1fr))!important;gap:16px!important}
+  .rbcard.tplcard{padding:0;overflow:hidden;border-radius:20px;gap:0;background:var(--surface);border:1.5px solid var(--line);box-shadow:var(--shadow-sm)}
+  .rbcard.tplcard:hover{box-shadow:var(--shadow);transform:translateY(-3px)}
+  .rb-thumb{position:relative;aspect-ratio:4/3;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:center;overflow:hidden}
+  .rb-thumb img{width:100%;height:100%;object-fit:contain;padding:6px;transition:.35s}
+  .rbcard:hover .rb-thumb img{transform:scale(1.035)}
+  .rb-badge{position:absolute;left:10px;top:10px;background:rgba(255,255,255,.94);color:#0f766e;border:1px solid #a7f3d0;font-size:10.5px;font-weight:800;padding:4px 9px;border-radius:999px;box-shadow:0 4px 12px -6px rgba(0,0,0,.2)}
+  .rb-badge.soft{color:var(--brand-ink);border-color:#c7d2fe}
+  .rb-layers{position:absolute;right:10px;top:10px;background:rgba(15,23,42,.74);color:#fff;font-size:10.5px;font-weight:800;padding:4px 9px;border-radius:999px}
+  .rb-body{padding:13px 14px 14px;display:flex;flex-direction:column;gap:8px;flex:1;min-width:0}
+  .rb-title{font-size:14.5px;font-weight:800;line-height:1.4;color:var(--ink)}
+  .rb-sub{font-size:11.5px;color:var(--muted);font-weight:700;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+  .rb-sum{margin:0;font-size:12.5px;line-height:1.6;color:var(--ink-2);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .rb-points{display:flex;flex-direction:column;gap:4px;font-size:11.5px;line-height:1.55;color:var(--ink-2)}
+  .rb-points span{display:block;overflow-wrap:anywhere}
+  .rb-points .ok{color:#0f766e}.rb-points .warn{color:#b45309}
+  .rb-more{border:1px dashed var(--line-2);border-radius:10px;padding:6px 9px;font-size:11.5px;color:var(--ink-2);line-height:1.55}
+  .rb-more summary{cursor:pointer;font-weight:800;color:var(--warn)}
+  .rb-more ul{margin:5px 0 0;padding-left:16px}
+  .rb-tags{display:flex;gap:5px;flex-wrap:wrap}
+  .rb-tags .tag{font-size:10.5px;padding:3px 7px;border-radius:7px;background:var(--surface-3);color:var(--ink-3);font-weight:700}
+  .rb-tags .tag.brand{background:var(--brand-soft);color:var(--brand-ink)}
+  .rb-foot{margin-top:auto;padding-top:8px;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+  .rb-foot .btn{flex:1 1 auto;justify-content:center;margin:0!important}
+  .rb-credit{font-size:10.5px;color:var(--faint);line-height:1.45}
+  /* 基础模板卡片带图 */
+  .tplcard.has-thumb{padding:0;overflow:hidden;background:var(--surface);border-radius:18px;gap:0;border:1.5px solid var(--line);box-shadow:var(--shadow-sm)}
+  .tpl-thumb{aspect-ratio:16/9;background:linear-gradient(135deg,var(--brand-soft),var(--surface-3));display:grid;place-items:center;border-bottom:1px solid var(--line);overflow:hidden;position:relative}
+  .tpl-thumb img{width:100%;height:100%;object-fit:contain;padding:4px;background:#fff}
+  .tpl-thumb.gen .ic{width:44px;height:44px;color:var(--brand);opacity:.72}
+  .tpl-thumb .cat-badge{position:absolute;left:10px;bottom:9px;font-size:10.5px;font-weight:800;background:rgba(255,255,255,.94);color:var(--ink-2);padding:3px 8px;border-radius:999px;border:1px solid var(--line)}
+  .tplcard-in{padding:13px 14px 14px;display:flex;flex-direction:column;flex:1;gap:6px;min-width:0}
+  .tplcard.has-thumb p{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .tplcard.has-thumb .tplcard-foot{padding-top:8px}
+  /* 开源方案卡更紧凑 */
+  .odcard{gap:2px;background:var(--surface)}
+  .odcard p{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  /* 元件卡 */
+  .part-grid{grid-template-columns:repeat(auto-fill,minmax(238px,1fr));gap:13px}
+  .part-card{border-radius:16px;background:var(--surface);border-color:var(--line);padding:13px 14px;gap:4px;box-shadow:var(--shadow-sm)}
+  .pc-top{gap:5px;flex-wrap:wrap;justify-content:flex-start}
+  .pc-type{font-size:10.5px;font-weight:800;color:var(--ink-2);background:var(--surface-3);border-radius:999px;padding:2px 8px}
+  .pc-base,.pc-ext{margin-left:auto}
+  .pc-foot{padding-top:7px}
+  /* 仿真页 */
+  .sim-hero{background:linear-gradient(135deg,var(--surface) 0%,var(--surface) 58%,#eef2ff 145%)}
+  :root[data-theme="dark"] .sim-hero{background:linear-gradient(135deg,var(--surface) 0%,var(--surface) 58%,#1a2350 145%)}
+  .sim-top{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;margin-top:14px}
+  .sim-top .pfield{flex:1 1 320px;min-width:240px}
+  .sim-top select{width:100%}
+  .sim-advanced{margin-top:12px;border:1px dashed var(--line-2);border-radius:14px;padding:12px;background:var(--surface-2)}
+  .sim-advanced textarea{width:100%;min-height:160px;font-family:var(--mono);font-size:12px;line-height:1.55;color:var(--ink);background:var(--surface);border:1.5px solid var(--line);border-radius:11px;padding:10px 12px;resize:vertical}
+  .sim-advanced textarea:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 4px rgba(99,102,241,.14)}
+  .sim-status{display:flex;align-items:flex-start;gap:8px;margin-top:12px;font-size:12.5px;color:var(--ink-3);line-height:1.55;background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:9px 12px}
+  .sim-dot{width:8px;height:8px;border-radius:50%;background:var(--faint);margin-top:6px;flex:none}
+  .sim-status.busy .sim-dot{background:var(--warn);box-shadow:0 0 0 4px rgba(217,119,6,.15)}
+  .sim-status.ok .sim-dot{background:var(--ok);box-shadow:0 0 0 4px rgba(5,150,105,.15)}
+  .sim-status.bad .sim-dot{background:var(--bad);box-shadow:0 0 0 4px rgba(220,38,38,.15)}
+  .sim-status.bad{color:var(--bad);border-color:var(--bad-line);background:var(--bad-soft)}
+  .sim-status.ok{color:var(--ink-2)}
+  .sim-grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(260px,1fr);gap:14px}
+  .sim-chart-card{border:1px solid var(--line);border-radius:16px;background:var(--surface);padding:12px 13px;min-width:0}
+  .sim-chart-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+  .sim-chart-head b{font-size:14px;line-height:1.4}
+  .sim-chart-head span{font-size:11.5px;color:var(--muted)}
+  .sim-chart-wrap{position:relative;border:1px solid var(--line);border-radius:12px;background:var(--surface-2);padding:4px;overflow:auto}
+  .sim-chart-wrap svg{display:block;width:100%;height:auto;min-width:520px}
+  .sim-legend{display:flex;gap:12px;flex-wrap:wrap;font-size:11.5px;font-weight:700;color:var(--ink-2);margin:8px 2px 0}
+  .sim-legend i{width:10px;height:10px;border-radius:3px;display:inline-block;margin-right:5px}
+  .sim-side{display:flex;flex-direction:column;gap:10px;min-width:0}
+  .sim-verdict{border:1px solid var(--ok-line);background:var(--ok-soft);border-radius:14px;padding:11px 12px;font-size:12.5px;line-height:1.65;color:var(--ink-2)}
+  .sim-verdict b{display:flex;align-items:center;gap:6px;color:var(--ok);font-size:12.5px;margin-bottom:3px}
+  .sim-verdict.custom{border-color:var(--warn-line);background:var(--warn-soft)}
+  .sim-verdict.custom b{color:var(--warn)}
+  .sim-tip{border:1px solid var(--line);background:var(--surface-2);border-radius:14px;padding:11px 12px;font-size:12px;line-height:1.65;color:var(--ink-2)}
+  .sim-tip b{display:flex;align-items:center;gap:6px;color:var(--brand);font-size:12.5px;margin-bottom:3px}
+  .sim-hoverbox{display:none;position:absolute;z-index:5;min-width:168px;max-width:230px;background:var(--surface);border:1px solid var(--line);border-radius:11px;box-shadow:var(--shadow);padding:8px 10px;font-size:11.5px;line-height:1.6;color:var(--ink-2);pointer-events:none}
+  .sim-hoverbox .sh-x{font-weight:800;color:var(--ink);margin-bottom:2px}
+  .sim-hoverbox span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .sim-hoverbox i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:5px}
+  .sim-hoverbox b{color:var(--ink)}
+  .rb-thumb.noimg{background:linear-gradient(135deg,var(--brand-soft),var(--surface-3))}
+  .rb-thumb.noimg::before{content:'板卡参考图暂缺';font-size:12px;font-weight:700;color:var(--muted)}
+  .sim-metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:8px}
+  .sim-metric{background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:8px 10px;min-width:0}
+  .sim-metric span{display:block;font-size:10.5px;color:var(--muted);font-weight:800;line-height:1.4}
+  .sim-metric b{display:block;font-size:14px;color:var(--ink);line-height:1.35;overflow-wrap:anywhere}
+  .sim-tbl{width:100%;border-collapse:collapse;font-size:12px}
+  .sim-tbl th,.sim-tbl td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left}
+  .sim-tbl th{color:var(--muted);font-weight:800;width:42%}
+  .sim-scheme-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:10px;margin-top:12px}
+  .sim-scheme{border:1px solid var(--line);border-radius:14px;padding:12px 13px;background:var(--surface-2);font-size:12.5px;line-height:1.65;color:var(--ink-2);min-width:0}
+  .sim-scheme b{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:13.5px;color:var(--ink);margin-bottom:4px}
+  .sim-scheme b .ic{width:16px;height:16px;color:var(--brand)}
+  .sim-scheme .tag{font-size:10.5px;font-weight:800;padding:2px 7px;border-radius:999px;background:var(--surface-3);color:var(--ink-3)}
+  .sim-scheme .tag.brand{background:var(--brand-soft);color:var(--brand-ink)}
+  .hub-head{flex-direction:column;align-items:stretch;gap:15px}
+  .hub-title{min-width:0}
+  .hub-title .lead{max-width:880px}
+  .hub-tabs{flex:none;width:100%;justify-content:flex-start;gap:10px}
+  .hub-tab{flex:1 1 0;max-width:none;min-width:150px}
+  @media(max-width:860px){
+    .sim-grid{grid-template-columns:1fr}
+    .journey.cols-5{grid-template-columns:repeat(2,1fr)}
+  }
+  @media(max-width:720px){
+    main{padding:10px 12px 96px}
+    .card{padding:16px 14px;border-radius:18px}
+    .hub-title h2{font-size:20px}
+    .hub-tabs{gap:6px}
+    .hub-tab{flex:1 1 46%;min-width:0;max-width:none;padding:9px 11px}
+    .tabs{padding:5px 4px calc(5px + env(safe-area-inset-bottom));gap:1px;justify-content:space-between}
+    .tabs .tabbtn{flex:1 1 0;min-width:0;font-size:8.5px;padding:5px 0;gap:2px}
+    .tabs .tabbtn .ic{width:17px;height:17px}
+    .tabs .tabbtn span{font-size:8.5px;letter-spacing:-.3px}
+    .rb-thumb{aspect-ratio:16/10}
+    .sim-top .btn{flex:1 1 auto}
+    .sim-top .btn.ghost{flex:1 1 100%}
+  }
 </style>
 </head>
 <body>
@@ -661,6 +803,7 @@
   <symbol id="i-sch" viewBox="0 0 24 24"><rect x="3" y="4" width="7" height="6" rx="1.5"/><rect x="14" y="14" width="7" height="6" rx="1.5"/><path d="M10 7h4a2 2 0 0 1 2 2v5M6.5 10v4a2 2 0 0 0 2 2H14"/></symbol>
   <symbol id="i-ext" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6M10 14 21 3"/></symbol>
   <symbol id="i-upload" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M17 8l-5-5-5 5M12 3v12"/></symbol>
+  <symbol id="i-pulse" viewBox="0 0 24 24"><path d="M3 12h4l2.2-7 4.2 14L15.8 12H21"/></symbol>
 </svg>
 
 <!-- ================= 顶栏 ================= -->
@@ -668,7 +811,7 @@
   <div class="top-in">
     <div class="brand">
       <span class="logo"><svg viewBox="0 0 24 24"><use href="#i-sparkles"/></svg></span>
-      <span class="brand-txt"><b>PCB 设计小助手</b><i>选模板 · 元件库 · 原理图 · 画板 · 核对</i></span>
+      <span class="brand-txt"><b>PCB 设计小助手</b><i>选板 · 元件库 · 原理图 · 画板 · 仿真 · 核对</i></span>
     </div>
     <div class="top-tools">
       <button class="iconbtn" id="themeBtn" type="button" title="切换深浅色" aria-label="切换深浅色"><svg class="ic"><use href="#i-moon"/></svg></button>
@@ -676,11 +819,12 @@
   </div>
   <nav class="tabs" id="tabs" aria-label="主导航">
     <button class="tabbtn active" type="button" data-tab="home"><svg class="ic"><use href="#i-home"/></svg><span>首页</span></button>
-    <button class="tabbtn" type="button" data-tab="templ"><svg class="ic"><use href="#i-grid"/></svg><span>模板</span></button>
+    <button class="tabbtn" type="button" data-tab="templ"><svg class="ic"><use href="#i-grid"/></svg><span>选板</span></button>
     <button class="tabbtn" type="button" data-tab="parts"><svg class="ic"><use href="#i-search"/></svg><span>元件库</span></button>
     <button class="tabbtn" type="button" data-tab="design"><svg class="ic"><use href="#i-compass"/></svg><span>设计</span></button>
     <button class="tabbtn" type="button" data-tab="board"><svg class="ic"><use href="#i-layers"/></svg><span>画板</span></button>
     <button class="tabbtn" type="button" data-tab="sch"><svg class="ic"><use href="#i-sch"/></svg><span>原理图</span></button>
+    <button class="tabbtn" type="button" data-tab="sim"><svg class="ic"><use href="#i-pulse"/></svg><span>仿真</span></button>
     <button class="tabbtn" type="button" data-tab="check"><svg class="ic"><use href="#i-check"/></svg><span>核对</span></button>
     <button class="tabbtn" type="button" data-tab="learn"><svg class="ic"><use href="#i-book"/></svg><span>学习</span></button>
   </nav>
@@ -824,49 +968,82 @@
 
   <!-- ================= 模板库 ================= -->
   <section class="tab" id="tab-templ">
-    <div class="card" id="readyBoardCard">
-      <div class="card-h">
-        <h2>拿来就能打板：带现成 Gerber 的成熟板</h2>
-        <p class="lead">这些是大家常用的经典板子：STM32F103C8T6（Blue Pill）、ESP32 / ESP32-S3 / ESP32-C3、NodeMCU、Arduino UNO / Nano、RP2040 Pico、ST-Link 下载器等。整板生产文件（Gerber）已经整理好，标着「直接下载」的压缩包不用改，上传到嘉立创 / JLCPCB 就能下单；其余条目点开工程页导出或下载，协议和注意事项都写在卡片里。</p>
+    <div class="hub-head card">
+      <div class="hub-title">
+        <span class="hub-kicker"><svg class="ic"><use href="#i-grid"/></svg>选板中心</span>
+        <h2>先挑一块现成的板子</h2>
+        <p class="lead">常用的板子、模板和开源工程都放在这里。点下面的分类切换：要直接打板就选「成熟板」，要改功能就选「基础模板」，还可以继续加模块，或去「开源方案」搬完整工程。</p>
       </div>
-      <div class="tpl-tools">
-        <input class="tpl-search" id="rbSearch" placeholder="搜板子 / 芯片 / 型号，例如 C8T6、Blue Pill、ESP32-C3、Pico、ST-Link" autocomplete="off">
-        <span class="hintline" id="rbCount"></span>
+      <div class="hub-tabs" id="tplModeTabs" role="tablist" aria-label="选板分类">
+        <button type="button" class="hub-tab on" data-tplmode="ready"><b>成熟板</b><span>23 块 · 带 Gerber 和实物图</span></button>
+        <button type="button" class="hub-tab" data-tplmode="tpl"><b>基础模板</b><span>20 套 · 自动带好元件和规则</span></button>
+        <button type="button" class="hub-tab" data-tplmode="addon"><b>加装模块</b><span>9 个 · 在模板上继续拼</span></button>
+        <button type="button" class="hub-tab" data-tplmode="od"><b>开源方案</b><span>64 个 · 可搬用的完整工程</span></button>
       </div>
-      <div class="tpl-cats" id="rbCats"></div>
-      <div id="rbGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px"><div class="muted small">正在读取成熟板库…</div></div>
-      <div class="notice idle" style="margin-top:12px"><svg class="ic"><use href="#i-info"/></svg><div><b>怎么下单：</b>① 下载 Gerber 压缩包（不用解压）；② 打开 <a href="https://www.jlc.com/" target="_blank" rel="noopener noreferrer">嘉立创下单页</a>，选「PCB 打样」上传压缩包；③ 核对层数（4 层板要选 4 层）、板厚 1.6 mm、数量 5 片，下单即可。想改板或加功能，点卡片里的「工程源码 / 说明」拿原理图和源文件。</div></div>
     </div>
-    <div class="card">
-      <div class="card-h">
-        <h2>模板库：挑一套现成的板子</h2>
-        <p class="lead">20 套学生阶段最常接触的板子，每套都配好了元件、线路、设计参数和默认规矩；下面还有 64 个从 GitHub 开源硬件仓库里筛出的成熟完整设计，可以直接搬用参考。点开能看说明、元件清单和自动生成的原理图，觉得合适就点“用这套模板开始设计”。</p>
+
+    <div class="tplpanel" data-tplpanel="ready">
+      <div class="card" id="readyBoardCard">
+        <div class="panel-bar">
+          <div class="panel-title">
+            <h2>带现成 Gerber 的成熟板</h2>
+            <p class="lead">标「直接下载」的压缩包不用改，上传到嘉立创 / JLCPCB 就能下单；其他条目点开工程页下载。立创开源条目用同型号参考图，卡片下方有注明。</p>
+          </div>
+          <div class="tpl-tools" style="margin-top:0;flex:1;min-width:230px">
+            <input class="tpl-search" id="rbSearch" placeholder="搜板子 / 芯片 / 型号：C8T6、ESP32-C3、Pico、ST-Link" autocomplete="off">
+            <span class="hintline" id="rbCount"></span>
+          </div>
+        </div>
+        <div class="tpl-cats" id="rbCats"></div>
+        <div id="rbGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(272px,1fr));gap:16px;margin-top:14px"><div class="muted small">正在读取成熟板库…</div></div>
+        <div class="notice idle" style="margin-top:14px"><svg class="ic"><use href="#i-info"/></svg><div><b>怎么下单：</b>① 下载 Gerber 压缩包（不用解压）；② 打开 <a href="https://www.jlc.com/" target="_blank" rel="noopener noreferrer">嘉立创下单页</a>，选「PCB 打样」上传压缩包；③ 核对层数（4 层板要选 4 层）、板厚 1.6 mm、数量 5 片，下单即可。想改板或加功能，点卡片里的「工程源码 / 说明」拿原理图和源文件。</div></div>
       </div>
-      <div class="tpl-tools">
-        <input class="tpl-search" id="tplSearch" placeholder="搜板子名称 / 芯片 / 用途，例如 STM32、ESP32、电机、OLED" autocomplete="off">
-        <span class="hintline" id="tplCount"></span>
-      </div>
-      <div class="tpl-cats" id="tplCats"></div>
-      <div class="tpl-grid" id="tplGrid"><div class="muted small">正在读取模板库…</div></div>
     </div>
-    <div class="card" id="addonCard">
-      <div class="card-h">
-        <h2>加装模块（可选）</h2>
-        <p class="lead">挑好模板后，还想要什么就再拼什么。加装模块在「模板详情」和「原理图」页里勾选，原理图会自动拼进去。</p>
+
+    <div class="tplpanel hidden" data-tplpanel="tpl">
+      <div class="card">
+        <div class="panel-bar">
+          <div class="panel-title">
+            <h2>基础模板：挑一套改一改就能用</h2>
+            <p class="lead">20 套学生阶段最常接触的板子，元件、线路、设计参数和默认规则都配好了。点开能看说明、元件清单和自动生成的原理图，觉得合适就点“用这套模板开始设计”。</p>
+          </div>
+          <div class="tpl-tools" style="margin-top:0;flex:1;min-width:230px">
+            <input class="tpl-search" id="tplSearch" placeholder="搜板子名称 / 芯片 / 用途：STM32、ESP32、电机、OLED" autocomplete="off">
+            <span class="hintline" id="tplCount"></span>
+          </div>
+        </div>
+        <div class="tpl-cats" id="tplCats"></div>
+        <div class="tpl-grid" id="tplGrid"><div class="muted small">正在读取模板库…</div></div>
       </div>
-      <div class="addon-grid" id="addonList"></div>
     </div>
-    <div class="card" id="openDesignCard">
-      <div class="card-h">
-        <h2>成熟开源方案：能直接搬用的完整设计</h2>
-        <p class="lead">从 GitHub 开源硬件仓库里筛出的完整 PCB 工程（多数是 KiCad 工程），带原理图、板文件和元件清单的占多数，含 STM32、ESP32、传感器、电源、键盘外设等方向。点卡片直接去原仓库下载，改成自己的板子。</p>
+
+    <div class="tplpanel hidden" data-tplpanel="addon">
+      <div class="card" id="addonCard">
+        <div class="panel-bar">
+          <div class="panel-title">
+            <h2>加装模块（可选）</h2>
+            <p class="lead">挑好模板后，还想要什么就再拼什么。加装模块在「模板详情」和「原理图」页里勾选，原理图会自动拼进去。</p>
+          </div>
+        </div>
+        <div class="addon-grid" id="addonList"></div>
       </div>
-      <div class="tpl-tools">
-        <input class="tpl-search" id="odSearch" placeholder="搜方案名 / 仓库 / 芯片，例如 ESP32、STM32、LoRa、keyboard" autocomplete="off">
-        <span class="hintline" id="odCount"></span>
+    </div>
+
+    <div class="tplpanel hidden" data-tplpanel="od">
+      <div class="card" id="openDesignCard">
+        <div class="panel-bar">
+          <div class="panel-title">
+            <h2>成熟开源方案：能直接搬用的完整设计</h2>
+            <p class="lead">从 GitHub 开源硬件仓库筛出的完整工程，多数是 KiCad 工程，带原理图、板文件和元件清单。点卡片去原仓库下载，改成自己的板子。</p>
+          </div>
+          <div class="tpl-tools" style="margin-top:0;flex:1;min-width:230px">
+            <input class="tpl-search" id="odSearch" placeholder="搜方案名 / 仓库 / 芯片：ESP32、STM32、LoRa、keyboard" autocomplete="off">
+            <span class="hintline" id="odCount"></span>
+          </div>
+        </div>
+        <div class="tpl-cats" id="odCats"></div>
+        <div id="odGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px;margin-top:14px"><div class="muted small">正在读取开源方案库…</div></div>
       </div>
-      <div class="tpl-cats" id="odCats"></div>
-      <div id="odGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px"><div class="muted small">正在读取开源方案库…</div></div>
     </div>
   </section>
 
@@ -1022,6 +1199,49 @@
     </div>
   </section>
 
+  <!-- ================= 仿真 ================= -->
+  <section class="tab" id="tab-sim">
+    <div class="card sim-hero">
+      <div class="card-h">
+        <span class="hub-kicker"><svg class="ic"><use href="#i-pulse"/></svg>电路仿真</span>
+        <h2 style="font-size:21px;margin-top:6px">投板前先跑一遍，看看电压和电流对不对</h2>
+        <p class="lead">不用装软件，选一个常用电路例子，或者按当前选的模板推荐一个，点「开始仿真」就能看到波形和人话结论。仿真在页面里自己运行，电路数据不会上传。第一次打开会下载约 6 MB 的仿真内核，之后走浏览器缓存。</p>
+      </div>
+      <div class="sim-top">
+        <div class="pfield">
+          <label for="simCase">选择要试的电路</label>
+          <select id="simCase"><option value="">正在读取仿真案例…</option></select>
+        </div>
+        <button class="btn" type="button" id="btnSimRun"><svg class="ic"><use href="#i-pulse"/></svg>开始仿真</button>
+        <button class="btn soft" type="button" id="btnSimTpl"><svg class="ic"><use href="#i-grid"/></svg>用当前模板推荐</button>
+        <button class="btn ghost small" type="button" id="btnSimEdit">查看 / 修改网表</button>
+      </div>
+      <div class="sim-advanced hidden" id="simAdvanced">
+        <textarea id="simNetlist" spellcheck="false" aria-label="SPICE 网表"></textarea>
+        <div class="btnrow">
+          <button class="btn small" type="button" id="btnSimRunCustom"><svg class="ic"><use href="#i-wand"/></svg>按这份网表仿真</button>
+          <span class="hintline">支持常见 SPICE 写法（.tran 瞬态 / .op 直流工作点 / .ac 频响）。网表注释请用英文，避免仿真内核报错。</span>
+        </div>
+      </div>
+      <div class="sim-status" id="simStatus"><span class="sim-dot"></span><span id="simStatusText">选一个电路，点「开始仿真」。如果还没选模板，可以先从上面 8 个例子里挑一个。</span></div>
+    </div>
+    <div id="simResult"></div>
+    <div class="card">
+      <div class="card-h">
+        <h2>除了页内仿真，还能用这些成熟方案</h2>
+        <p class="lead">页内仿真适合电源、分压、RC 滤波、LED 限流、I2C 上拉这类小电路快速验算；整板的信号完整性、电源完整性、热分析等复杂仿真，建议把工程放进下面这些专业工具里做。</p>
+      </div>
+      <div class="sim-scheme-grid">
+        <div class="sim-scheme"><b><svg class="ic"><use href="#i-pulse"/></svg>页内仿真 <span class="tag brand">已接入</span></b>浏览器里直接运行开源 ngspice 内核（EEcircuit-engine，MIT 协议），不用装软件，适合投板前快速验算小电路。<div class="muted small" style="margin-top:5px">案例：分压、RC 滤波、消抖延时、LED 限流、去耦、I2C 上拉。</div></div>
+        <div class="sim-scheme"><b>嘉立创 EDA 专业版 <span class="tag">免费</span></b>原理图编辑器里自带 SPICE 仿真，可以和打板流程放在同一个工程里；适合已经用嘉立创画板的同学。<div class="muted small" style="margin-top:5px"><a href="https://pro.lceda.cn/" target="_blank" rel="noopener noreferrer">打开嘉立创 EDA 专业版</a></div></div>
+        <div class="sim-scheme"><b>KiCad + ngspice <span class="tag">开源免费</span></b>原理图里放仿真模型和仿真指令，直接调用内置 ngspice；适合已经用 KiCad 画原理图、想顺带做瞬态 / 交流 / 直流分析。<div class="muted small" style="margin-top:5px"><a href="https://www.kicad.org/" target="_blank" rel="noopener noreferrer">kicad.org</a></div></div>
+        <div class="sim-scheme"><b>LTspice <span class="tag">免费</span></b>电源和模拟电路常用的 SPICE 工具，开关电源、运放、滤波器模型多、仿真快；本机装了 LTspice 时，也可以把这里的网表复制过去跑。<div class="muted small" style="margin-top:5px"><a href="https://www.analog.com/en/resources/design-tools-and-calculators/ltspice-simulator.html" target="_blank" rel="noopener noreferrer">Analog Devices 官网下载</a></div></div>
+        <div class="sim-scheme"><b>Qucs-S <span class="tag">开源</span></b>图形化电路仿真器，底层可接 ngspice / XYCE，适合模拟电路、射频和教学实验，支持交流、噪声、谐波平衡等分析。<div class="muted small" style="margin-top:5px"><a href="https://qucs-s-help.readthedocs.io/" target="_blank" rel="noopener noreferrer">Qucs-S 文档</a></div></div>
+        <div class="sim-scheme"><b>Wokwi / CircuitJS <span class="tag">在线 / 开源</span></b>Wokwi 偏 Arduino / ESP32 代码与外设联调；CircuitJS 偏原理演示和波形观察。两者适合入门理解电路，不替代打板前的 SPICE 验算。<div class="muted small" style="margin-top:5px"><a href="https://wokwi.com/" target="_blank" rel="noopener noreferrer">Wokwi</a> · <a href="https://www.falstad.com/circuit/" target="_blank" rel="noopener noreferrer">CircuitJS</a></div></div>
+      </div>
+    </div>
+  </section>
+
   <!-- ================= 核对 ================= -->
   <section class="tab" id="tab-check">
     <div id="checkVerdict"><div class="hero"><div class="hero-msg"><svg class="ic"><use href="#i-info"/></svg><span>正在整理核对清单…</span></div></div></div>
@@ -1053,7 +1273,7 @@
 </main>
 
 <footer>
-  <span>PCB 设计小助手：选模板 · 查元件 · 看原理图 · 画板 · 逐条核对。</span>
+  <span>PCB 设计小助手：选板 · 查元件 · 看原理图 · 画板 · 仿真 · 逐条核对。</span>
   <span id="footLinks"></span>
 </footer>
 
@@ -1113,6 +1333,8 @@ const S = {
   tplCat: '全部',
   openDesigns: [],
   readyBoards: [], readyBoardCats: [], rbCat: '全部', rbQuery: '',
+  tplMode: 'ready',
+  simCases: [], simEngineInfo: null, simCaseId: '', simResult: null, simBusy: false, simEngine: null, simEnginePromise: null,
   odCat: '全部',
   odQuery: '',
   tplDetailCache: {},
@@ -1191,11 +1413,12 @@ function renderTab(name) {
   else if (name === 'design') renderDesign();
   else if (name === 'board') renderBoardTab();
   else if (name === 'sch') renderSch();
+  else if (name === 'sim') renderSim();
   else if (name === 'check') renderChecklist();
   else if (name === 'learn') { renderGuideList(); if (!S.currentGuide && S.guides.length) openGuide(S.guides[0].file); }
 }
 function switchTab(name) {
-  if (['home', 'templ', 'parts', 'design', 'board', 'sch', 'check', 'learn'].indexOf(name) < 0) name = 'home';
+  if (['home', 'templ', 'parts', 'design', 'board', 'sch', 'sim', 'check', 'learn'].indexOf(name) < 0) name = 'home';
   S.tab = name;
   setTabDom(name);
   try { window.scrollTo(0, 0); } catch (e) {}
@@ -1297,30 +1520,35 @@ function renderHome() {
   const ruleN = packs.reduce((n, p) => n + (p.rule_count || 0), 0) + reqs.reduce((n, r) => n + (r.rule_count || 0), 0);
   const guides = S.guides.length;
   const tplN = S.templates.length;
+  const readyN = (S.readyBoards || []).length;
+  const simN = (S.simCases || []).length || (S.meta && S.meta.counts && S.meta.counts.sim_cases) || 8;
+  const odN = (S.openDesigns || []).length;
 
   $('#homeHero').innerHTML = `<div class="hero">
     <div class="hero-main">
-      <div class="hero-eyebrow">${icon('grid')}<span>PCB 设计小助手</span></div>
-      <h1>从一套现成模板开始，做一块自己的电路板</h1>
-      <p>挑模板或写方案 → 生成原理图、自动检查，去在线 EDA 画布局布线或下载本地自动设计包 → 查元件、看原理图或导入已有工程 → 按核对清单逐条确认。页面内能完成的部分不需要安装软件，要画布局布线时再用在线 EDA 或本机 EDA。</p>
+      <div class="hero-eyebrow">${icon('sparkles')}<span>PCB 设计小助手</span></div>
+      <h1>从选一块现成板子开始，把想法做成电路板</h1>
+      <p>先挑成熟板或基础模板，补上你的要求；页面会帮你生成原理图、整理核对清单，再带你去在线 EDA 或本机 EDA 画板，投板前还能先跑一遍电路仿真。</p>
       <div class="hero-actions">
-        <button class="btn on-hero" type="button" id="btnTplH">${icon('grid')}去挑模板</button>
-        <button class="btn ghost on-hero" type="button" id="btnBoardH">${icon('layers')}在页面里设计</button>
+        <button class="btn on-hero" type="button" id="btnTplH">${icon('grid')}挑一块板</button>
+        <button class="btn ghost on-hero" type="button" id="btnDesignH">${icon('compass')}直接开始设计</button>
+        <button class="btn ghost on-hero" type="button" id="btnSimH">${icon('pulse')}电路仿真</button>
         <button class="btn ghost on-hero" type="button" id="btnSchH">${icon('sch')}看原理图</button>
       </div>
     </div>
   </div>`;
   $('#btnTplH').onclick = () => switchTab('templ');
-  $('#btnBoardH').onclick = () => switchTab('board');
+  $('#btnDesignH').onclick = () => switchTab('design');
+  $('#btnSimH').onclick = () => { S.tab = 'sim'; switchTab('sim'); if (!S.simResult) setTimeout(() => runSimSelected(), 120); };
   $('#btnSchH').onclick = () => switchTab('sch');
 
   const compN = (S.components && (S.components.total || (S.components.components || []).length)) || 0;
   const catN = (S.components && (S.components.categories || []).length) || 0;
   $('#homeCards').innerHTML = [
-    { ic: 'grid', tone: '', label: '现成模板', value: tplN + ' 套', hint: 'STM32 / ESP32 / 51 / 电源 / 传感器等基础板，可直接套用' },
-    { ic: 'search', tone: '', label: '元件库', value: compN + ' 个', hint: catN + ' 个分类，含封装、规格、库存和参考价，支持按参数筛选' },
-    { ic: 'shield', tone: '', label: '现成的规矩', value: packs.length + ' 套 · ' + ruleN + ' 条', hint: '模板会自动带好常用规则，也可以按自己的要求补充' },
-    { ic: 'book', tone: '', label: '入门指南', value: guides + ' 篇', hint: '从零开始 / 设计规则 / 常见误区 / 原理图与元件库' },
+    { ic: 'grid', tone: '', label: '现成板子', value: (readyN + tplN) + ' 块', hint: readyN + ' 块成熟板带 Gerber 和实物图，' + tplN + ' 套基础模板可直接改，另有 ' + odN + ' 个开源工程' },
+    { ic: 'search', tone: '', label: '元件库', value: compN + ' 个', hint: catN + ' 个分类，封装、规格、介绍和参考价已中文化，支持按参数筛选' },
+    { ic: 'shield', tone: '', label: '检查规矩', value: packs.length + ' 套 · ' + ruleN + ' 条', hint: '模板自动带好常用规矩，也能按自己的要求补充成核对清单' },
+    { ic: 'pulse', tone: 'ok', label: '电路仿真', value: simN + ' 个案例', hint: '页内直接跑瞬态 / 直流 / 频响，投板前先看波形和人话结论' },
   ].map(c => `<div class="stat ${c.tone ? 'tone-' + c.tone : ''}">
       <span class="stat-ic">${icon(c.ic)}</span>
       <div class="stat-label">${esc(c.label)}</div>
@@ -1329,16 +1557,18 @@ function renderHome() {
     </div>`).join('');
 
   $('#journeyCard').classList.remove('hidden');
-  $('#homeSteps').className = 'journey cols-4';
+  $('#homeSteps').className = 'journey cols-5';
   $('#homeSteps').innerHTML = [
-    { ic: 'grid', st: '第 1 步 · 选型', b: '挑一套模板', e: '常见基础板都准备好了，也可以跳过模板直接写需求。' },
-    { ic: 'compass', st: '第 2 步 · 设计', b: '在页面里生成原理图和布局', e: '按模板或自己的方案描述与约束生成，自动给出元件清单和检查结果。' },
-    { ic: 'sch', st: '第 3 步 · 原理图', b: '看生成的图或导入已有项目', e: '原理图按常见 EDA 画法生成；外部原理图、网表或本地工程也可以上传识别。' },
-    { ic: 'check', st: '第 4 步 · 核对', b: '按清单逐条确认', e: '把选好的规则和补充要求汇总成清单，逐条勾选确认。' },
+    { ic: 'grid', st: '第 1 步 · 选板', b: '挑成熟板或模板', e: '带 Gerber 的成熟板可以直接下单；想改功能就选基础模板。' },
+    { ic: 'compass', st: '第 2 步 · 确认', b: '填参数、勾规矩', e: '不确定的参数可以先跳过，模板会带好常用规矩，也能补充自己的要求。' },
+    { ic: 'sch', st: '第 3 步 · 原理图', b: '看生成的图或导入已有工程', e: '原理图按常见 EDA 画法生成；外部原理图、网表和本地工程也能上传识别。' },
+    { ic: 'layers', st: '第 4 步 · 画板', b: '在线 EDA 或本机 EDA 画板', e: '页面里能生成设计包；本机装了 KiCad / 嘉立创等 EDA 也可以接入自动设计。' },
+    { ic: 'check', st: '第 5 步 · 仿真与核对', b: '先验算，再逐条确认', e: '常用电路在页内跑仿真；最后按核对清单逐条勾选。' },
   ].map(s => `<div class="jstep static">
       <span class="jdot">${icon(s.ic)}</span>
       <span class="jbody"><span class="jstate">${esc(s.st)}</span><b>${esc(s.b)}</b><em>${esc(s.e)}</em></span>
     </div>`).join('');
+  if (guides === 0) { /* 指南未加载完成时保持页面结构 */ }
 }
 
 function fmtTime(s) {
@@ -1638,12 +1868,12 @@ function updateLocks() { /* 无锁定态 */ }
 /* ================================================================ 元件库页 */
 const PART_CAT_CN = { resistor: '电阻', capacitor: '电容', protection: '保护器件', diode: '二极管', led: 'LED / 光电', transistor: '晶体管 / MOS', power: '电源芯片', mcu: '单片机 / 主控', module: '无线 / 功能模块', sensor: '传感器', ic: '其他芯片 / IC', connector: '连接器', switch: '开关 / 按键', crystal: '晶振', inductor: '电感 / 磁珠', buzzer: '蜂鸣器 / 机电' };
 function fmtStock(n) { n = +n || 0; if (n >= 1e6) return (n / 1e6).toFixed(1) + 'M'; if (n >= 1e3) return (n / 1e3).toFixed(1) + 'k'; return String(n); }
-function fmtPrice(c) { const p = c.price; if (p == null) return '—'; if (p < 0.01) return '$' + (p * 1000).toFixed(2) + '/千个'; return '$' + (p < 1 ? p.toFixed(4) : p.toFixed(3)); }
+function fmtPrice(c) { const cny = c.price_cny != null; const p = cny ? c.price_cny : c.price; if (p == null) return '—'; const pre = cny ? '¥' : '$'; if (p < 0.01) return pre + (p * 1000).toFixed(2) + '/千个'; return pre + (p < 1 ? p.toFixed(4) : p.toFixed(3)); }
 function partCardHtml(c) {
   const catName = PART_CAT_CN[c.cat] || c.cat || '';
   const spec = c.spec_text || c.desc || '';
   return `<button type="button" class="part-card" data-pid="${esc(c.id)}">
-    <div class="pc-top"><span class="pc-cat">${esc(catName)}</span>${c.lib === 'base' ? '<span class="pc-base">基础库</span>' : '<span class="pc-ext">扩展库</span>'}</div>
+    <div class="pc-top"><span class="pc-cat">${esc(catName)}</span>${c.type_cn && c.type_cn !== catName ? `<span class="pc-type">${esc(c.type_cn)}</span>` : ''}${c.lib === 'base' ? '<span class="pc-base">基础库</span>' : '<span class="pc-ext">扩展库</span>'}</div>
     <div class="pc-mpn">${esc(c.mpn || c.id)}</div>
     <div class="pc-brand">${esc(c.brand || '')}</div>
     <div class="pc-specs">${esc(spec)}</div>
@@ -1708,7 +1938,9 @@ function openPartDetail(id) {
   const catName = PART_CAT_CN[c.cat] || c.cat || '';
   const specs = c.specs || {};
   const specRows = Object.keys(specs).map(k => `<tr><th>${esc(k)}</th><td>${esc(specs[k])}</td></tr>`).join('');
-  const attrs = c.attrs ? Object.keys(c.attrs).map(k => `<tr><th>${esc(k)}</th><td>${esc(Array.isArray(c.attrs[k]) ? c.attrs[k].join(' / ') : c.attrs[k])}</td></tr>`).join('') : '';
+  let attrs = '';
+  if (Array.isArray(c.attrs)) attrs = c.attrs.map(p => Array.isArray(p) ? `<tr><th>${esc(p[0])}</th><td>${esc(Array.isArray(p[1]) ? p[1].join(' / ') : p[1])}</td></tr>` : '').join('');
+  else if (c.attrs && typeof c.attrs === 'object') attrs = Object.keys(c.attrs).map(k => `<tr><th>${esc(k)}</th><td>${esc(Array.isArray(c.attrs[k]) ? c.attrs[k].join(' / ') : c.attrs[k])}</td></tr>`).join('');
   box.innerHTML = `<div class="part-detail card">
     <div class="pd-head"><div><b>${esc(c.mpn || c.id)}</b><span class="pd-sub">${esc(c.brand || '')} · ${esc(catName)} · 封装 ${esc(c.pkg || '—')} · 立创编号 ${esc(c.id)}</span></div><button class="btn ghost small" type="button" id="pdClose">收起</button></div>
     <div class="pd-grid">
@@ -2399,6 +2631,21 @@ function tplCats() {
   S.templates.forEach(t => { const c = t.category || '其他'; if (set.indexOf(c) < 0) set.push(c); });
   return set;
 }
+const TPL_IMG = {
+  'arduino-uno-lite': 'arduino-uno.jpg',
+  'esp32-s3-dev': 'esp32-s3-devkitc-1.jpg',
+  'esp32-sensor-node': 'esp32c3-dual-front.jpg',
+  'esp8266-nodemcu': 'nodemcu-v1.jpg',
+  'rp2040-min': 'pico-r3.jpg',
+  'stm32f103-learn': 'c8t6-typec-strip.jpg',
+  'stm32f103-min': 'c8t6-bluepill-front.jpg',
+};
+function setTplMode(mode) {
+  if (['ready', 'tpl', 'addon', 'od'].indexOf(mode) < 0) mode = 'ready';
+  S.tplMode = mode;
+  $$('#tplModeTabs .hub-tab').forEach(b => b.classList.toggle('on', b.dataset.tplmode === mode));
+  $$('#tab-templ .tplpanel').forEach(p => p.classList.toggle('hidden', p.dataset.tplpanel !== mode));
+}
 function renderTemplates() {
   const cats = tplCats();
   if (cats.indexOf(S.tplCat) < 0) S.tplCat = '全部';
@@ -2421,18 +2668,28 @@ function renderTemplates() {
   } else if (!list.length) {
     grid.innerHTML = `<div class="notice idle" style="grid-column:1/-1">${icon('info')}<div>没找到匹配的模板，换个词试试，或把分类切回“全部”。</div></div>`;
   } else {
-    grid.innerHTML = list.map(t => `<button type="button" class="tplcard ${S.tplId === t.id ? 'on' : ''}" data-tpl="${esc(t.id)}">
-      <span class="tplcard-h"><span class="tplcard-ic">${icon('cpu')}</span><span style="min-width:0"><b>${esc(t.name)}</b><span class="tplcard-tag">${esc(t.category || '')} · ${esc(t.level || '入门')}</span></span></span>
-      <p>${esc(t.tagline || '')}</p>
-      <span class="tplcard-meta">${(t.chips || []).slice(0, 3).map(c => `<span class="tag brand">${esc(c)}</span>`).join('')}<span class="tag">${esc(t.layers || 2)} 层</span><span class="tag">${t.part_count} 个元件</span></span>
-      <span class="tplcard-foot"><span>${S.tplId === t.id ? '✓ 当前已选 · ' : ''}${esc((t.tags || []).slice(0, 3).join(' · '))}</span><span class="btn small soft" style="margin:0">看详情${icon('arrow')}</span></span>
-    </button>`).join('');
+    grid.innerHTML = list.map(t => {
+      const img = TPL_IMG[t.id] || '';
+      const thumb = img
+        ? `<span class="tpl-thumb"><img loading="lazy" src="data/board_images/${esc(img)}" alt="${esc(t.name)}" onerror="this.style.display='none';this.parentNode.classList.add('gen');this.insertAdjacentHTML('afterbegin','${icon('cpu')}')"><span class="cat-badge">${esc(t.category || '模板')} · ${esc(t.layers || 2)} 层</span></span>`
+        : `<span class="tpl-thumb gen">${icon('cpu')}<span class="cat-badge">${esc(t.category || '模板')} · ${esc(t.layers || 2)} 层</span></span>`;
+      return `<button type="button" class="tplcard has-thumb ${S.tplId === t.id ? 'on' : ''}" data-tpl="${esc(t.id)}">
+        ${thumb}
+        <span class="tplcard-in">
+          <span class="tplcard-h"><span style="min-width:0"><b>${esc(t.name)}</b><span class="tplcard-tag">${esc(t.level || '入门')} · ${t.part_count} 个元件</span></span></span>
+          <p>${esc(t.tagline || '')}</p>
+          <span class="tplcard-meta">${(t.chips || []).slice(0, 3).map(c => `<span class="tag brand">${esc(c)}</span>`).join('')}<span class="tag">${esc(t.layers || 2)} 层</span></span>
+          <span class="tplcard-foot"><span>${S.tplId === t.id ? '✓ 当前已选 · ' : ''}${esc((t.tags || []).slice(0, 2).join(' · '))}</span><span class="btn small soft" style="margin:0">看详情${icon('arrow')}</span></span>
+        </span>
+      </button>`;
+    }).join('');
     $$('.tplcard', grid).forEach(el => el.onclick = () => openTemplate(el.dataset.tpl));
   }
   const ab = $('#addonList');
   if (ab) ab.innerHTML = S.addons.length
     ? S.addons.map(a => `<div class="addon" style="cursor:default"><div><b>${esc(a.name)}</b><span>${esc(a.desc || '')} · ${(a.parts || []).length} 个元件</span></div></div>`).join('')
     : '<span class="muted small">没有加装模块。</span>';
+  setTplMode(S.tplMode || 'ready');
 }
 
 function renderReadyBoards() {
@@ -2467,16 +2724,34 @@ function renderReadyBoards() {
     const extra = [];
     if (b.project_url && b.project_url !== g.url) extra.push(`<a class="btn small soft" style="margin:0" href="${esc(b.project_url)}" target="_blank" rel="noopener noreferrer">工程源码 / 说明${icon('arrow')}</a>`);
     if (b.repo_url && b.repo_url !== b.project_url && b.repo_url !== g.url) extra.push(`<a class="btn small soft" style="margin:0" href="${esc(b.repo_url)}" target="_blank" rel="noopener noreferrer">GitHub 仓库${icon('arrow')}</a>`);
-    return `<div class="tplcard rbcard" data-rb="${esc(b.id)}" data-rbkind="${esc(g.kind || '')}" style="cursor:default;display:flex;flex-direction:column;gap:8px">
-      <span class="tplcard-h"><span class="tplcard-ic">${icon('cpu')}</span><span style="min-width:0"><b>${esc(b.name)}</b><span class="tplcard-tag">${esc(catName[b.category] || '')} · ${esc(b.board && b.board.layers ? b.board.layers + ' 层板' : '')}</span></span></span>
-      <p style="margin:0">${esc(b.summary || '')}</p>
-      <span class="tplcard-meta">${(b.chips || []).slice(0, 3).map(c => `<span class="tag brand">${esc(c)}</span>`).join('')}<span class="tag">${esc(kindTag[g.kind] || '成熟板')}</span><span class="tag">${esc(b.license || '未声明协议')}</span></span>
-      <div class="small" style="line-height:1.6"><b style="color:#0f766e">适合谁：</b>${(b.highlights || []).map(x => esc(x)).join('；')}</div>
-      <div class="small" style="line-height:1.6"><b style="color:#b45309">下单前注意：</b>${(b.watchouts || []).map(x => esc(x)).join('；')}</div>
-      <div class="btnrow" style="margin-top:auto;padding-top:6px;flex-wrap:wrap;gap:6px">${gBtn}${extra.join('')}</div>
+    const hs = b.highlights || [], ws = b.watchouts || [];
+    const more = hs.slice(2).concat(ws.slice(1).map(x => '注意：' + x));
+    const layers = b.board && b.board.layers ? b.board.layers + ' 层板' : '';
+    const img = b.image ? `<img loading="lazy" src="${esc(b.image)}" alt="${esc(b.name)}" onerror="this.style.display='none';this.parentNode.classList.add('noimg')">` : '';
+    return `<div class="tplcard rbcard" data-rb="${esc(b.id)}" data-rbkind="${esc(g.kind || '')}" style="cursor:default">
+      <div class="rb-thumb">
+        ${img}
+        <span class="rb-badge ${bundled ? '' : 'soft'}">${esc(bundled ? 'Gerber 已打包' : (kindTag[g.kind] || '成熟板'))}</span>
+        ${layers ? `<span class="rb-layers">${esc(layers)}</span>` : ''}
+      </div>
+      <div class="rb-body">
+        <div class="rb-title">${esc(b.name)}</div>
+        <div class="rb-sub">${esc(catName[b.category] || '成熟板')}${b.license ? ' · ' + esc(b.license) : ''}</div>
+        <p class="rb-sum">${esc(b.summary || '')}</p>
+        <div class="rb-points">
+          ${hs[0] ? `<span class="ok">适合：${esc(hs[0])}</span>` : ''}
+          ${hs[1] ? `<span class="ok">✓ ${esc(hs[1])}</span>` : ''}
+          ${ws[0] ? `<span class="warn">注意：${esc(ws[0])}</span>` : ''}
+        </div>
+        ${more.length ? `<details class="rb-more"><summary>更多亮点 / 下单前注意</summary><ul>${more.map(x => `<li>${esc(x)}</li>`).join('')}</ul></details>` : ''}
+        <div class="rb-tags">${(b.chips || []).slice(0, 3).map(c => `<span class="tag brand">${esc(c)}</span>`).join('')}${b.aliases && b.aliases[0] ? `<span class="tag">${esc(b.aliases[0])}</span>` : ''}</div>
+        <div class="rb-foot">${gBtn}${extra.join('')}</div>
+        ${b.image_note ? `<div class="rb-credit">${esc(b.image_note)}</div>` : ''}
+      </div>
     </div>`;
   }).join('');
 }
+
 function renderOpenDesigns() {
   const list0 = S.openDesigns || [];
   const cb = $('#odCats'), grid = $('#odGrid'), cnt = $('#odCount');
@@ -3286,6 +3561,385 @@ function applyImportSuggestions() {
   toast('已把 ' + (sg.requirements || []).length + ' 条常见要求和 ' + (sg.packs || []).length + ' 套规则包带回设计页', 'ok');
 }
 
+/* ================================================================ 电路仿真 */
+const SIM_TPL_CASE = {
+  'stm32f103-min': 'rc-delay', 'stm32f103-learn': 'rc-delay', 'stm32f407-dev': 'rc-delay', 'mcu-51-min': 'rc-delay',
+  'esp32-s3-dev': 'rc-delay', 'esp32-sensor-node': 'decoupling', 'esp8266-nodemcu': 'rc-delay', 'rp2040-min': 'rc-delay', 'ws63-core': 'rc-delay',
+  'arduino-uno-lite': 'led-current', 'sensor-i2c-board': 'i2c-pullup', 'usb-c-li-charger': 'decoupling',
+  'power-buck-12v-5v': 'divider-adc', 'power-usbc-5v-3v3': 'decoupling', 'relay-4ch': 'decoupling',
+  'motor-driver-tb6612': 'decoupling', 'rs485-can-node': 'rc-lp', 'keypad-4x4': 'led-current',
+  'led-matrix-8x8': 'led-current', 'stm32-smartcar-main': 'decoupling'
+};
+function simSetStatus(msg, tone) {
+  const el = $('#simStatus'); if (!el) return;
+  el.className = 'sim-status' + (tone ? ' ' + tone : '');
+  const t = $('#simStatusText'); if (t) t.textContent = msg;
+}
+async function loadSimCases() {
+  if (S.simCases && S.simCases.length) return S.simCases;
+  try {
+    const d = await jsonFetch('data/sim/cases.json');
+    S.simCases = d.cases || [];
+    S.simEngineInfo = d.engine || null;
+  } catch (e) { S.simCases = []; }
+  return S.simCases;
+}
+function loadSimEngine() {
+  if (S.simEngine) return Promise.resolve(S.simEngine);
+  if (S.simEnginePromise) return S.simEnginePromise;
+  S.simEnginePromise = new Promise((resolve, reject) => {
+    const lib0 = window['EEcircuit-engine'];
+    if (lib0 && lib0.Simulation) { S.simEngine = lib0; return resolve(lib0); }
+    const sc = document.createElement('script');
+    sc.src = 'data/sim/eecircuit-engine.browser.js';
+    sc.async = true;
+    sc.onload = () => {
+      const lib = window['EEcircuit-engine'];
+      if (lib && lib.Simulation) { S.simEngine = lib; resolve(lib); }
+      else { S.simEnginePromise = null; reject(new Error('仿真引擎加载了，但没有找到入口')); }
+    };
+    sc.onerror = () => { S.simEnginePromise = null; reject(new Error('仿真引擎文件没有加载成功，请检查网络后重试')); };
+    document.head.appendChild(sc);
+  });
+  return S.simEnginePromise;
+}
+function simSelectedCase() {
+  const sel = $('#simCase'); const id = sel ? sel.value : S.simCaseId;
+  return (S.simCases || []).find(c => c.id === id) || null;
+}
+async function renderSim() {
+  const sel = $('#simCase'); if (!sel) return;
+  if (!S.simCases || !S.simCases.length) await loadSimCases();
+  if (!S.simCases.length) {
+    sel.innerHTML = '<option value="">仿真案例没有加载出来</option>';
+    simSetStatus('没有读到仿真案例文件（data/sim/cases.json），请刷新页面重试。', 'bad');
+    return;
+  }
+  if (!S.simCaseId || !S.simCases.some(c => c.id === S.simCaseId)) S.simCaseId = S.simCases[0].id;
+  if (sel.options.length !== S.simCases.length || !sel.options.length || sel.options[0].value !== S.simCases[0].id) {
+    sel.innerHTML = S.simCases.map(c => `<option value="${esc(c.id)}">${esc(c.title)}</option>`).join('');
+  }
+  sel.value = S.simCaseId;
+  const cur = simSelectedCase();
+  const ta = $('#simNetlist');
+  if (ta && cur && !ta.dataset.dirty) ta.value = cur.netlist;
+  if (!S.simResult) {
+    const box = $('#simResult');
+    if (box) box.innerHTML = `<div class="card" style="padding:17px 19px"><div class="muted small">选好上面的电路，点「开始仿真」。结果会显示波形、关键数值和一句人话结论；你也可以点「查看 / 修改网表」换成自己的电路参数再跑。</div></div>`;
+  } else {
+    renderSimResult();
+  }
+}
+function simFmtEng(v, unit) {
+  if (v == null || !isFinite(v)) return '—';
+  const a = Math.abs(v);
+  if (a === 0) return '0 ' + (unit || '');
+  let val = v, pre = '';
+  if (a < 1e-9) return (v * 1e12).toFixed(2) + ' p' + (unit || '');
+  if (a < 1e-6) { val = v * 1e9; pre = 'n'; }
+  else if (a < 1e-3) { val = v * 1e6; pre = 'µ'; }
+  else if (a < 0.9995) { val = v * 1e3; pre = 'm'; }
+  else if (a >= 1e6) { val = v / 1e6; pre = 'M'; }
+  else if (a >= 1e3) { val = v / 1e3; pre = 'k'; }
+  const av = Math.abs(val);
+  return (av >= 100 ? val.toFixed(1) : av >= 10 ? val.toFixed(2) : val.toFixed(3)) + ' ' + pre + (unit || '');
+}
+function simFmtTime(v) {
+  const a = Math.abs(v);
+  if (a === 0) return '0';
+  if (a < 1e-6) return (v * 1e9).toFixed(1) + ' ns';
+  if (a < 1e-3) return (v * 1e6).toFixed(2) + ' µs';
+  if (a < 1) return (v * 1e3).toFixed(2) + ' ms';
+  return v.toFixed(3) + ' s';
+}
+function simFmtFreq(v) {
+  if (v >= 1e6) return (v / 1e6).toFixed(v >= 1e7 ? 0 : 2) + ' MHz';
+  if (v >= 1e3) return (v / 1e3).toFixed(v >= 1e4 ? 0 : 2) + ' kHz';
+  return v.toFixed(v >= 10 ? 0 : 2) + ' Hz';
+}
+function simFmtX(v, res) {
+  if (res.xName === 'time') return simFmtTime(v);
+  if (res.xName === 'frequency') return simFmtFreq(v);
+  return String(v);
+}
+function simFmtY(v, unit) { return simFmtEng(v, unit || ''); }
+function parseSimRaw(raw, c) {
+  const dtype = raw.dataType || 'real';
+  const map = {};
+  (raw.data || []).forEach(d => {
+    let vals = d.values || [];
+    if (dtype === 'complex') vals = vals.map(v => (v && typeof v === 'object') ? Math.hypot(v.real || 0, v.img || 0) : Math.abs(+v || 0));
+    else vals = vals.map(v => (v && typeof v === 'object') ? (v.real != null ? +v.real : 0) : +v);
+    map[d.name] = vals;
+  });
+  const names = raw.variableNames || Object.keys(map);
+  if (map.time) {
+    return { xName: 'time', xVals: map.time, xScale: 'linear', xUnit: 's', series: (c.probes || []).filter(p => map[p.key]).map(p => ({ key: p.key, label: p.label, color: p.color || '#4f46e5', unit: p.unit || 'V', values: map[p.key] })), map, dataType: dtype, opRows: [] };
+  }
+  if (map.frequency) {
+    const series = (c.probes || []).filter(p => map[p.key]).map(p => ({ key: p.key, label: p.label, color: p.color || '#4f46e5', unit: p.unit || 'V', values: map[p.key] }));
+    if (!series.length) {
+      Object.keys(map).forEach(k => { if (k !== 'frequency') series.push({ key: k, label: k, color: '#4f46e5', unit: 'V', values: map[k] }); });
+    }
+    return { xName: 'frequency', xVals: map.frequency, xScale: 'log', xUnit: 'Hz', series, map, dataType: dtype, opRows: [] };
+  }
+  const opRows = names.map(k => ({ name: k, value: map[k] && map[k][0], unit: /^i\(/i.test(k) ? 'A' : 'V' }));
+  return { xName: null, xVals: null, xScale: '', xUnit: '', series: [], map, dataType: dtype, opRows };
+}
+function simProbeStats(values) {
+  const n = values.length; if (!n) return null;
+  let mn = Infinity, mx = -Infinity;
+  values.forEach(v => { if (v < mn) mn = v; if (v > mx) mx = v; });
+  const tailN = Math.max(1, Math.floor(n * 0.05));
+  let tail = 0; for (let i = n - tailN; i < n; i++) tail += values[i];
+  return { min: mn, max: mx, final: values[n - 1], avgTail: tail / tailN, pp: mx - mn };
+}
+function simFindCutoff(res, values) {
+  const xs = res.xVals; if (!xs || xs.length < 3) return null;
+  let mx = 0; values.forEach(v => { if (v > mx) mx = v; });
+  if (mx <= 0) return null;
+  const thr = mx * 0.70710678;
+  const a = values[0], b = values[values.length - 1];
+  if (a >= thr && b < thr) {
+    for (let i = 1; i < values.length; i++) {
+      if (values[i] < thr && values[i - 1] >= thr) {
+        const f = (thr - values[i - 1]) / (values[i] - values[i - 1] || 1);
+        return { f: Math.exp(Math.log(xs[i - 1]) + f * (Math.log(xs[i]) - Math.log(xs[i - 1]))), dir: 'down' };
+      }
+    }
+  } else if (a < thr && b >= thr) {
+    for (let i = 1; i < values.length; i++) {
+      if (values[i] >= thr && values[i - 1] < thr) {
+        const f = (thr - values[i - 1]) / (values[i] - values[i - 1] || 1);
+        return { f: Math.exp(Math.log(xs[i - 1]) + f * (Math.log(xs[i]) - Math.log(xs[i - 1]))), dir: 'up' };
+      }
+    }
+  }
+  return null;
+}
+function simMetricsHtml(res, c) {
+  const cards = [];
+  if (res.opRows && res.opRows.length) {
+    res.opRows.forEach(r => {
+      let label = r.name;
+      if (/^v\(/i.test(r.name)) label = '节点电压 ' + r.name;
+      else if (/^i\(/i.test(r.name)) label = '电源电流 ' + r.name;
+      cards.push({ label, value: simFmtEng(r.value, r.unit) });
+    });
+    return cards;
+  }
+  if (res.xName === 'time') {
+    res.series.forEach((sr, idx) => {
+      const st = simProbeStats(sr.values); if (!st) return;
+      if (idx === 0) {
+        cards.push({ label: '最后稳定在', value: simFmtEng(st.avgTail, sr.unit) });
+        cards.push({ label: '最高', value: simFmtEng(st.max, sr.unit) });
+        cards.push({ label: '最低', value: simFmtEng(st.min, sr.unit) });
+      } else {
+        cards.push({ label: sr.label + ' 最终', value: simFmtEng(st.avgTail, sr.unit) });
+      }
+    });
+    return cards;
+  }
+  if (res.xName === 'frequency') {
+    res.series.forEach((sr, idx) => {
+      const cut = simFindCutoff(res, sr.values);
+      const st = simProbeStats(sr.values);
+      if (idx === 0) {
+        if (cut) cards.push({ label: cut.dir === 'down' ? '截止频率（降到 70.7%）' : '截止频率（升到 70.7%）', value: simFmtFreq(cut.f) });
+        cards.push({ label: '最大输出', value: simFmtEng(st.max, sr.unit) });
+        cards.push({ label: '最低输出', value: simFmtEng(st.min, sr.unit) });
+        if (sr.values.length) cards.push({ label: '最高频时输出', value: simFmtEng(sr.values[sr.values.length - 1], sr.unit) });
+      } else { cards.push({ label: sr.label, value: simFmtEng(st.max, sr.unit) + '（最大）' }); }
+    });
+    return cards;
+  }
+  return cards;
+}
+function simChartSvg(res) {
+  const W = 780, H = 340, padL = 62, padR = 20, padT = 18, padB = 46;
+  const xs = res.xVals, series = res.series;
+  if (!xs || !xs.length || !series.length) return '';
+  const isLog = res.xScale === 'log';
+  const xminRaw = xs[0], xmaxRaw = xs[xs.length - 1];
+  const lxmin = isLog ? Math.log10(Math.max(xminRaw, 1e-12)) : xminRaw;
+  const lxmax = isLog ? Math.log10(Math.max(xmaxRaw, 1e-12)) : xmaxRaw;
+  const xspan = (lxmax - lxmin) || 1;
+  const tx = v => padL + ((isLog ? Math.log10(Math.max(v, 1e-12)) : v) - lxmin) / xspan * (W - padL - padR);
+  let ymin = Infinity, ymax = -Infinity;
+  series.forEach(sr => sr.values.forEach(v => { if (v < ymin) ymin = v; if (v > ymax) ymax = v; }));
+  if (!isFinite(ymin) || !isFinite(ymax)) return '';
+  if (ymax - ymin < 1e-12) { ymax += 1; ymin -= 1; }
+  const padY = (ymax - ymin) * 0.09; ymin -= padY; ymax += padY;
+  const ty = v => padT + (ymax - v) / (ymax - ymin) * (H - padT - padB);
+  const parts = [];
+  // 横向网格 + Y 轴刻度
+  for (let i = 0; i <= 4; i++) {
+    const v = ymax - (ymax - ymin) * i / 4; const y = ty(v);
+    parts.push(`<line x1="${padL}" y1="${y.toFixed(1)}" x2="${W - padR}" y2="${y.toFixed(1)}" stroke="var(--line)" stroke-width="1"/>`);
+    parts.push(`<text x="${padL - 8}" y="${(y + 4).toFixed(1)}" text-anchor="end" font-size="11" fill="var(--muted)">${esc(simFmtY(v, series[0].unit).replace(/ /g, ''))}</text>`);
+  }
+  // 纵向网格 + X 轴刻度
+  const xt = [];
+  if (isLog) {
+    const d0 = Math.ceil(lxmin - 1e-9), d1 = Math.floor(lxmax + 1e-9);
+    for (let d = d0; d <= d1; d++) xt.push(Math.pow(10, d));
+    if (!xt.length) { xt.push(xminRaw, xmaxRaw); }
+    if (xt.length < 2) xt.push(xmaxRaw);
+  } else {
+    for (let i = 0; i <= 4; i++) xt.push(xminRaw + (xmaxRaw - xminRaw) * i / 4);
+  }
+  xt.forEach(v => {
+    const x = tx(v);
+    parts.push(`<line x1="${x.toFixed(1)}" y1="${padT}" x2="${x.toFixed(1)}" y2="${H - padB}" stroke="var(--line)" stroke-width="1" stroke-dasharray="2 5"/>`);
+    parts.push(`<text x="${x.toFixed(1)}" y="${H - padB + 17}" text-anchor="middle" font-size="11" fill="var(--muted)">${esc(isLog ? simFmtFreq(v) : simFmtTime(v))}</text>`);
+  });
+  parts.push(`<line x1="${padL}" y1="${H - padB}" x2="${W - padR}" y2="${H - padB}" stroke="var(--line-2)" stroke-width="1.2"/>`);
+  parts.push(`<line x1="${padL}" y1="${padT}" x2="${padL}" y2="${H - padB}" stroke="var(--line-2)" stroke-width="1.2"/>`);
+  parts.push(`<text x="${(padL + W - padR) / 2}" y="${H - 8}" text-anchor="middle" font-size="11" fill="var(--muted)">${isLog ? '频率（对数刻度）' : '时间'}</text>`);
+  // 曲线
+  const step = Math.max(1, Math.ceil(xs.length / 800));
+  series.forEach(sr => {
+    let d = '';
+    for (let i = 0; i < xs.length; i += step) {
+      const px = tx(xs[i]).toFixed(2), py = ty(sr.values[i]).toFixed(2);
+      d += (d ? ' L' : 'M') + px + ' ' + py;
+    }
+    const li = xs.length - 1;
+    if ((xs.length - 1) % step !== 0) d += ' L' + tx(xs[li]).toFixed(2) + ' ' + ty(sr.values[li]).toFixed(2);
+    parts.push(`<path d="${d}" fill="none" stroke="${esc(sr.color || '#4f46e5')}" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>`);
+  });
+  parts.push(`<line id="simCross" x1="${padL}" y1="${padT}" x2="${padL}" y2="${H - padB}" stroke="var(--brand)" stroke-width="1.3" stroke-dasharray="4 4" style="display:none"/>`);
+  parts.push(`<rect x="${padL}" y="${padT}" width="${W - padL - padR}" height="${H - padT - padB}" fill="transparent" id="simPlotArea"/>`);
+  S._simChartData = { W, H, padL, padR, padT, padB, xs, series, isLog, lxmin, lxmax, xspan, tx, ty, res };
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="仿真波形图" preserveAspectRatio="xMidYMid meet">${parts.join('')}</svg>`;
+}
+function bindSimChart() {
+  const wrap = $('#simChartWrap'); const data = S._simChartData; if (!wrap || !data) return;
+  const svg = wrap.querySelector('svg'); if (!svg) return;
+  let box = wrap.querySelector('.sim-hoverbox');
+  if (!box) { box = document.createElement('div'); box.className = 'sim-hoverbox'; wrap.appendChild(box); }
+  const cross = svg.querySelector('#simCross');
+  const move = ev => {
+    const rect = svg.getBoundingClientRect(); if (!rect.width) return;
+    const sx = (ev.clientX - rect.left) / rect.width * data.W;
+    if (sx < data.padL - 4 || sx > data.W - data.padR + 4) { box.style.display = 'none'; if (cross) cross.style.display = 'none'; return; }
+    let lo = 0, hi = data.xs.length - 1, best = 0;
+    while (hi - lo > 1) {
+      const mid = (lo + hi) >> 1;
+      if (data.tx(data.xs[mid]) < sx) lo = mid; else hi = mid;
+    }
+    best = Math.abs(data.tx(data.xs[lo]) - sx) <= Math.abs(data.tx(data.xs[hi]) - sx) ? lo : hi;
+    const xv = data.xs[best];
+    if (cross) { const px = data.tx(xv); cross.setAttribute('x1', px); cross.setAttribute('x2', px); cross.style.display = ''; }
+    const xLabel = data.res.xName === 'frequency' ? simFmtFreq(xv) : simFmtTime(xv);
+    const rows = data.series.map(sr => `<span><i style="background:${esc(sr.color || '#4f46e5')}"></i>${esc(sr.label)}：<b>${esc(simFmtEng(sr.values[best], sr.unit))}</b></span>`).join('');
+    box.innerHTML = `<div class="sh-x">${esc(xLabel)}</div>${rows}`;
+    box.style.display = 'block';
+    const wr = wrap.getBoundingClientRect();
+    const left = Math.max(6, Math.min(wrap.clientWidth - 214, ev.clientX - wr.left + wrap.scrollLeft + 12));
+    const top = Math.max(6, Math.min(wrap.clientHeight - 96, ev.clientY - wr.top + 12));
+    box.style.left = left + 'px'; box.style.top = top + 'px';
+  };
+  svg.addEventListener('pointermove', move);
+  svg.addEventListener('pointerleave', () => { box.style.display = 'none'; if (cross) cross.style.display = 'none'; });
+}
+function renderSimResult() {
+  const box = $('#simResult'); if (!box) return;
+  const R = S.simResult; if (!R) { box.innerHTML = ''; return; }
+  const c = R.caseObj, res = R.raw, custom = R.isCustom;
+  const metrics = simMetricsHtml(res, c);
+  const metricHtml = metrics.length ? `<div class="sim-metrics">${metrics.map(m => `<div class="sim-metric"><span>${esc(m.label)}</span><b>${esc(m.value)}</b></div>`).join('')}</div>` : '';
+  const verdictHtml = custom
+    ? `<div class="sim-verdict custom"><b>${icon('info')}自定义网表结果</b>这是按你改动后的参数算出来的。下面是自动汇总的关键数值；原来那个例子的文字结论只适用于默认参数，已经不能直接套用。</div>`
+    : `<div class="sim-verdict"><b>${icon('tick')}结论（按默认参数）</b>${esc(c.verdict || '')}</div>`;
+  const tipHtml = c.tip ? `<div class="sim-tip"><b>${icon('sparkles')}怎么调参数</b>${esc(c.tip)}${custom ? '' : ''}</div>` : '';
+  let mainHtml = '';
+  if (res.xName) {
+    const chart = simChartSvg(res);
+    const legend = res.series.map(sr => `<span><i style="background:${esc(sr.color || '#4f46e5')}"></i>${esc(sr.label)}</span>`).join('');
+    mainHtml = `<div class="sim-grid">
+      <div class="sim-chart-card">
+        <div class="sim-chart-head"><b>${res.xName === 'frequency' ? '频率响应曲线' : '电压随时间变化'}</b><span>把鼠标移到曲线上可以看每个点的数值</span></div>
+        <div class="sim-chart-wrap" id="simChartWrap">${chart}</div>
+        <div class="sim-legend">${legend}</div>
+      </div>
+      <div class="sim-side">${metricHtml}${verdictHtml}${tipHtml}</div>
+    </div>`;
+  } else {
+    const rows = (res.opRows || []).map(r => `<tr><th>${esc(r.name)}</th><td>${esc(simFmtEng(r.value, r.unit))}</td></tr>`).join('');
+    mainHtml = `<div class="sim-grid">
+      <div class="sim-chart-card">
+        <div class="sim-chart-head"><b>直流工作点结果</b><span>直流电路不随时间变化，直接列出算出来的电压和电流</span></div>
+        <div class="table-scroll"><table class="sim-tbl"><tbody>${rows}</tbody></table></div>
+        <div class="muted small" style="margin-top:8px">提示：电流出现负号，表示这个电源正在向外供电。</div>
+      </div>
+      <div class="sim-side">${verdictHtml}${tipHtml}</div>
+    </div>`;
+  }
+  box.innerHTML = `<div class="card">
+    <div class="sim-chart-head" style="margin-bottom:10px"><div><b style="font-size:17px">${esc(c.title)}</b> <span class="tag brand" style="margin-left:6px">${esc(c.tag || '')}</span></div><span class="small muted">${res.xName === 'frequency' ? '频域仿真' : res.xName === 'time' ? '瞬态仿真' : '直流仿真'}${res.dataType === 'complex' ? ' · 复数结果已换算成幅度' : ''}</span></div>
+    <p class="lead" style="margin:0 0 12px">${esc(c.plain || '')}${c.use ? ' ' + esc(c.use) : ''}</p>
+    ${mainHtml}
+  </div>`;
+  if (res.xName) bindSimChart();
+}
+async function runSimSelected(customNetlist) {
+  if (S.simBusy) return;
+  const c = simSelectedCase(); if (!c) { simSetStatus('先选一个电路案例。', 'bad'); return; }
+  S.simBusy = true;
+  const btn = $('#btnSimRun'); if (btn) btn.disabled = true;
+  try {
+    simSetStatus('正在加载仿真引擎（第一次打开约 6 MB，之后走浏览器缓存）…', 'busy');
+    const lib = await loadSimEngine();
+    let netlist = (customNetlist != null ? String(customNetlist) : c.netlist).replace(/\r/g, '').trim();
+    if (!netlist) throw new Error('网表是空的');
+    if (!/\.end\b/i.test(netlist)) netlist += '\n.end';
+    netlist += '\n';
+    simSetStatus('正在求解电路…', 'busy');
+    await new Promise(r => setTimeout(r, 30));
+    const sim = new lib.Simulation();
+    await sim.start();
+    sim.setNetList(netlist);
+    const raw = await sim.runSim();
+    if (!raw || !raw.data || !raw.data.length) throw new Error('仿真没有返回数据，请检查网表写法');
+    const parsed = parseSimRaw(raw, c);
+    if (parsed.xName && (!parsed.series || !parsed.series.length)) throw new Error('没有找到画图需要的电压/电流变量');
+    const isCustom = customNetlist != null && String(customNetlist).trim() !== String(c.netlist).trim();
+    S.simResult = { caseId: c.id, caseObj: c, raw: parsed, isCustom };
+    simSetStatus(isCustom ? '自定义网表仿真完成，看下面的数值。' : '仿真完成，看下面的波形和结论。', 'ok');
+    renderSimResult();
+    const rb = $('#simResult'); if (rb && rb.scrollIntoView) { try { rb.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch (e) {} }
+  } catch (err) {
+    console.error('sim failed', err);
+    simSetStatus('仿真失败：' + String((err && err.message) || err).slice(0, 180) + '。也可以把网表复制到本机 LTspice 或 KiCad 里跑。', 'bad');
+  } finally {
+    S.simBusy = false; if (btn) btn.disabled = false;
+  }
+}
+function simPickForTemplate() {
+  const tid = S.tplId || S.schTpl || (S.templates.find(t => t.id === S.tplId) || {}).id || '';
+  let caseId = SIM_TPL_CASE[tid];
+  let tip = '';
+  if (!tid) {
+    caseId = 'decoupling';
+    tip = '还没选板子或模板，先按最常用的「电源去耦」案例来。';
+  } else {
+    const t = S.templates.find(x => x.id === tid);
+    tip = '按当前模板「' + (t ? t.name : tid) + '」推荐：' + ((S.simCases.find(x => x.id === caseId) || {}).title || caseId) + '。';
+  }
+  if (caseId && S.simCases.some(x => x.id === caseId)) {
+    S.simCaseId = caseId;
+    const sel = $('#simCase'); if (sel) sel.value = caseId;
+    const cur = simSelectedCase(); const ta = $('#simNetlist');
+    if (ta && cur) { ta.value = cur.netlist; delete ta.dataset.dirty; }
+    simSetStatus(tip + ' 点「开始仿真」就开跑。', '');
+    runSimSelected();
+  } else {
+    simSetStatus('仿真案例还没加载好，稍等一下再试。', 'bad');
+  }
+}
+
 /* ================================================================ 事件绑定 */
 function wire() {
   $('#tabs').addEventListener('click', e => {
@@ -3345,6 +3999,40 @@ function wire() {
     const d = $('#impDrop');
     if (d && d.scrollIntoView) { try { d.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {} }
   };
+
+  // 选板中心
+  const tplTabsEl = $('#tplModeTabs');
+  if (tplTabsEl) tplTabsEl.addEventListener('click', e => {
+    const b = e.target.closest('.hub-tab'); if (!b) return;
+    setTplMode(b.dataset.tplmode || 'ready');
+  });
+  const btnSimRunEl = $('#btnSimRun');
+  if (btnSimRunEl) {
+    const selSim = $('#simCase');
+    if (selSim) selSim.addEventListener('change', e => {
+      S.simCaseId = e.target.value; S.simResult = null;
+      const ta = $('#simNetlist'); if (ta) { delete ta.dataset.dirty; const cur = simSelectedCase(); if (cur) ta.value = cur.netlist; }
+      renderSim();
+      simSetStatus('已切换到「' + ((simSelectedCase() || {}).title || '') + '」，点「开始仿真」就开跑。', '');
+    });
+    btnSimRunEl.onclick = () => { S.simCaseId = $('#simCase').value; runSimSelected(); };
+    const btnSimTplEl = $('#btnSimTpl'); if (btnSimTplEl) btnSimTplEl.onclick = () => simPickForTemplate();
+    const btnSimEditEl = $('#btnSimEdit'); const simAdvEl = $('#simAdvanced');
+    if (btnSimEditEl && simAdvEl) btnSimEditEl.onclick = () => {
+      simAdvEl.classList.toggle('hidden');
+      if (!simAdvEl.classList.contains('hidden')) {
+        const cur = simSelectedCase(); const ta = $('#simNetlist');
+        if (ta && cur && !ta.dataset.dirty) ta.value = cur.netlist;
+        if (ta && ta.focus) ta.focus();
+      }
+    };
+    const simTa = $('#simNetlist'); if (simTa) simTa.addEventListener('input', () => { simTa.dataset.dirty = '1'; });
+    const btnCustom = $('#btnSimRunCustom'); if (btnCustom) btnCustom.onclick = () => {
+      const ta = $('#simNetlist'); const txt = ta ? ta.value : '';
+      if (!txt.trim()) { toast('先把网表粘贴到框里'); return; }
+      runSimSelected(txt);
+    };
+  }
 
   // 模板库
   $('#tplSearch').addEventListener('input', e => { S.tplQuery = e.target.value; renderTemplates(); });
@@ -3432,7 +4120,7 @@ function wire() {
   wire();
   loadDraft();
   const hTab = (location.hash || '').replace(/^#/, '');
-  if (['home', 'templ', 'parts', 'design', 'board', 'sch', 'check', 'learn'].indexOf(hTab) >= 0) S.tab = hTab;
+  if (['home', 'templ', 'parts', 'design', 'board', 'sch', 'sim', 'check', 'learn'].indexOf(hTab) >= 0) S.tab = hTab;
   setTabDom(S.tab);
   await loadStaticData();
   renderAll();

@@ -1,0 +1,165 @@
+{
+ "schema": "pcb-sim-cases/v1",
+ "engine": {
+  "name": "EEcircuit-engine",
+  "spice": "ngspice-45.2 WASM",
+  "license": "MIT",
+  "version": "1.9.0",
+  "file": "eecircuit-engine.browser.js"
+ },
+ "total": 8,
+ "cases": [
+  {
+   "id": "rc-lp",
+   "title": "RC 低通滤波（1kΩ + 100nF）",
+   "tag": "瞬态 · 电源/信号滤波",
+   "plain": "5V 阶跃进来后，电容电压慢慢上升，高频毛刺被滤掉。",
+   "use": "常用于按键/传感器信号滤波、电源入口消抖、ADC 采样前的 RC 滤波。",
+   "type": "tran",
+   "x": "time",
+   "netlist": "* RC low-pass: 1k + 100nF, 5V step\nV1 in 0 PULSE(0 5 0 1u 1u 5m 10m)\nR1 in out 1k\nC1 out 0 100n\n.tran 10u 3m\n.end\n",
+   "probes": [
+    {
+     "key": "v(in)",
+     "label": "输入（5V 阶跃）",
+     "color": "#94a3b8",
+     "unit": "V"
+    },
+    {
+     "key": "v(out)",
+     "label": "电容两端输出",
+     "color": "#4f46e5",
+     "unit": "V"
+    }
+   ],
+   "verdict": "输出平滑上升：约 0.3 ms 达到 95%，1 ms 后稳定在 5V，没有过冲。",
+   "tip": "想滤得更干净（反应更慢）就把电容加大；想反应更快就把电容减小。截止频率约 1.59 kHz。"
+  },
+  {
+   "id": "rc-delay",
+   "title": "按键消抖 / 复位延时（10kΩ + 1µF）",
+   "tag": "瞬态 · 延时",
+   "plain": "3.3V 阶跃经过 10kΩ 给 1µF 电容慢慢充电，用来拖住几十毫秒。",
+   "use": "常用于复位延时、按键硬件消抖、上电时序。",
+   "type": "tran",
+   "x": "time",
+   "netlist": "* RC delay / debounce: 10k + 1uF, 3.3V step\nV1 in 0 PULSE(0 3.3 0 1u 1u 100m 200m)\nR1 in out 10k\nC1 out 0 1u\n.tran 200u 50m\n.end\n",
+   "probes": [
+    {
+     "key": "v(out)",
+     "label": "电容电压",
+     "color": "#0f766e",
+     "unit": "V"
+    }
+   ],
+   "verdict": "按 1 个时间常数 10 ms 估算：约 10 ms 升到 2.08V（63%），约 30 ms 稳定到 3.14V（95%）。",
+   "tip": "做复位延时 10~30 ms 比较合适；如果要快速信号通过，就不能加这么大的 RC。"
+  },
+  {
+   "id": "led-current",
+   "title": "LED 限流电阻（5V + 220Ω）",
+   "tag": "直流工作点",
+   "plain": "算一下 5V 电源经 220Ω 电阻驱动红色 LED 时，实际电流有多大。",
+   "use": "常用于指示灯、状态灯选限流电阻；避免电流过大烧灯或亮度不够。",
+   "type": "op",
+   "x": "",
+   "netlist": "* 5V through 220 ohm driving red LED\nV1 vcc 0 DC 5\nR1 vcc led 220\nD1 led 0 DLED\n.model DLED D(Is=1e-20 N=1.8 Rs=1)\n.op\n.end\n",
+   "probes": [],
+   "verdict": "LED 电流约 13.8 mA，红色 LED 亮度正常，小于常见 20 mA 连续电流上限；电阻功耗约 42 mW，0805 电阻留有余量。",
+   "tip": "想要更暗/更省电可换 470Ω（约 6.5 mA）；想更亮可换 180Ω（约 17 mA），不要再小。"
+  },
+  {
+   "id": "divider-adc",
+   "title": "12V 分压到单片机 ADC（10kΩ + 3.3kΩ）",
+   "tag": "直流工作点",
+   "plain": "把 12V 电压按比例降到 3.3V 以内，方便 STM32 / ESP32 的 ADC 读取。",
+   "use": "常用于电池电压检测、12V 电源监测、传感器模拟量采集。",
+   "type": "op",
+   "x": "",
+   "netlist": "* 12V divider to ADC: 10k + 3.3k\nV1 in 0 DC 12\nR1 in out 10k\nR2 out 0 3.3k\n.op\n.end\n",
+   "probes": [],
+   "verdict": "输出约 2.98V，低于 3.3V 量程，12V 时读数约占满量程 90%。输入一旦超过约 13.3V，输出就会超过 3.3V。",
+   "tip": "如果输入可能冲到 14~15V，把下分压电阻改成 2.4k（14V 时约 2.74V）更安全；ADC 口最好并一个 100nF 电容。"
+  },
+  {
+   "id": "decoupling",
+   "title": "3.3V 供电去耦（22µF + 100nF，100mA 脉冲）",
+   "tag": "瞬态 · 电源完整性",
+   "plain": "传感器突然抽 100mA 电流时，看看 3.3V 电源被拉低多少、去耦电容顶不顶得住。",
+   "use": "常用于评估单片机/传感器模块的去耦电容够不够、电源走线内阻大不大。",
+   "type": "tran",
+   "x": "time",
+   "netlist": "* 3.3V rail decoupling: 22uF + 100nF, 100mA load pulse\nV1 src 0 DC 3.3\nRs src rail 1\nC1 rail 0 22u\nC2 rail 0 100n\nI1 rail 0 PULSE(0 100m 1m 10u 10u 200u 1m)\n.tran 5u 3m\n.end\n",
+   "probes": [
+    {
+     "key": "v(rail)",
+     "label": "3.3V 电源轨电压",
+     "color": "#4f46e5",
+     "unit": "V"
+    }
+   ],
+   "verdict": "100 mA 脉冲期间电源从 3.3V 跌到约 3.20V（跌落约 0.1V），仍高于常见 3.0V 下限，22µF + 100nF 够用。",
+   "tip": "这里把电源内阻和细长走线合计按 1Ω 估算。如果负载更大或走线更长，建议加粗供电走线，并把 22µF 加到 47µF。"
+  },
+  {
+   "id": "i2c-pullup",
+   "title": "I2C 上拉电阻与上升时间（4.7kΩ + 100pF）",
+   "tag": "瞬态 · 接口",
+   "plain": "I2C 总线靠上拉电阻把电平拉高，阻值太大就会“爬升慢”，高速通信容易出错。",
+   "use": "常用于选择 I2C 上拉电阻：100kHz 标准模式 vs 400kHz 快速模式。",
+   "type": "tran",
+   "x": "time",
+   "netlist": "* I2C pull-up rise time: 4.7k + 100pF bus\nV1 vcc 0 DC 3.3\nR1 vcc sda 4.7k\nC1 sda 0 100p\nI1 sda 0 PULSE(0 0.65m 5u 10n 10n 10u 100u)\n.tran 20n 30u\n.end\n",
+   "probes": [
+    {
+     "key": "v(sda)",
+     "label": "SDA 总线电压",
+     "color": "#b45309",
+     "unit": "V"
+    }
+   ],
+   "verdict": "低电平时 SDA 约 0.25V（低于 0.4V 上限）；释放总线后电压按约 0.47 µs 的时间常数升到 3.3V。100kHz I2C 够用；跑 400kHz 时上升偏慢，建议把上拉减小到 2.2kΩ。",
+   "tip": "总线电容越大（线越长、挂的器件越多），上拉电阻就要越小；但太小会增加低电平时的灌电流。"
+  },
+  {
+   "id": "ac-lowpass",
+   "title": "RC 低通频率响应（1kΩ + 100nF）",
+   "tag": "频域 · 滤波",
+   "plain": "从低频扫到高频，看不同频率的信号经过 RC 后还剩多少。",
+   "use": "常用于音频、传感器信号抗混叠滤波，确认截止频率和衰减速度。",
+   "type": "ac",
+   "x": "frequency",
+   "netlist": "* RC low-pass AC response: 1k + 100nF\nV1 in 0 AC 1\nR1 in out 1k\nC1 out 0 100n\n.ac dec 20 10 100k\n.end\n",
+   "probes": [
+    {
+     "key": "v(out)",
+     "label": "输出幅度（输入 1V）",
+     "color": "#4f46e5",
+     "unit": "V"
+    }
+   ],
+   "verdict": "截止频率（输出降到 70.7%）约 1.59 kHz；10 kHz 时只剩约 15.8%，100 kHz 时只剩约 1.6%。",
+   "tip": "截止频率 f = 1 / (2πRC)。把电阻或电容乘 10，截止频率就降到原来的十分之一。"
+  },
+  {
+   "id": "ac-highpass",
+   "title": "RC 高通/耦合电路（1µF + 10kΩ）",
+   "tag": "频域 · 耦合",
+   "plain": "电容隔直通交：低频被挡住，高频能顺利通过，常用于音频信号耦合。",
+   "use": "常用于音频输入输出耦合、麦克风信号隔直、交流采样。",
+   "type": "ac",
+   "x": "frequency",
+   "netlist": "* RC high-pass AC response: 1uF + 10k\nV1 in 0 AC 1\nC1 in out 1u\nR1 out 0 10k\n.ac dec 20 1 100k\n.end\n",
+   "probes": [
+    {
+     "key": "v(out)",
+     "label": "输出幅度（输入 1V）",
+     "color": "#0f766e",
+     "unit": "V"
+    }
+   ],
+   "verdict": "截止频率约 15.9 Hz；20 Hz 时能通过约 78%，1 kHz 以上几乎全部通过。",
+   "tip": "耦合电容越大，低频越不容易被削弱；但电解电容体积也更大，要注意极性。"
+  }
+ ]
+}
