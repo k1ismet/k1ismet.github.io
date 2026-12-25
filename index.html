@@ -824,6 +824,19 @@
 
   <!-- ================= 模板库 ================= -->
   <section class="tab" id="tab-templ">
+    <div class="card" id="readyBoardCard">
+      <div class="card-h">
+        <h2>拿来就能打板：带现成 Gerber 的成熟板</h2>
+        <p class="lead">这些是大家常用的经典板子：STM32F103C8T6（Blue Pill）、ESP32 / ESP32-S3 / ESP32-C3、NodeMCU、Arduino UNO / Nano、RP2040 Pico、ST-Link 下载器等。整板生产文件（Gerber）已经整理好，标着「直接下载」的压缩包不用改，上传到嘉立创 / JLCPCB 就能下单；其余条目点开工程页导出或下载，协议和注意事项都写在卡片里。</p>
+      </div>
+      <div class="tpl-tools">
+        <input class="tpl-search" id="rbSearch" placeholder="搜板子 / 芯片 / 型号，例如 C8T6、Blue Pill、ESP32-C3、Pico、ST-Link" autocomplete="off">
+        <span class="hintline" id="rbCount"></span>
+      </div>
+      <div class="tpl-cats" id="rbCats"></div>
+      <div id="rbGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px"><div class="muted small">正在读取成熟板库…</div></div>
+      <div class="notice idle" style="margin-top:12px"><svg class="ic"><use href="#i-info"/></svg><div><b>怎么下单：</b>① 下载 Gerber 压缩包（不用解压）；② 打开 <a href="https://www.jlc.com/" target="_blank" rel="noopener noreferrer">嘉立创下单页</a>，选「PCB 打样」上传压缩包；③ 核对层数（4 层板要选 4 层）、板厚 1.6 mm、数量 5 片，下单即可。想改板或加功能，点卡片里的「工程源码 / 说明」拿原理图和源文件。</div></div>
+    </div>
     <div class="card">
       <div class="card-h">
         <h2>模板库：挑一套现成的板子</h2>
@@ -1099,6 +1112,7 @@ const S = {
   tplQuery: '',
   tplCat: '全部',
   openDesigns: [],
+  readyBoards: [], readyBoardCats: [], rbCat: '全部', rbQuery: '',
   odCat: '全部',
   odQuery: '',
   tplDetailCache: {},
@@ -1172,7 +1186,7 @@ function setTabDom(name) {
 }
 function renderTab(name) {
   if (name === 'home') renderHome();
-  else if (name === 'templ') { renderTemplates(); renderOpenDesigns(); }
+  else if (name === 'templ') { renderTemplates(); renderReadyBoards(); renderOpenDesigns(); }
   else if (name === 'parts') renderParts();
   else if (name === 'design') renderDesign();
   else if (name === 'board') renderBoardTab();
@@ -1227,6 +1241,11 @@ async function loadTemplatesStatic() {
     S.addons = t.addons || [];
     S.openDesigns = ((t.open_designs && t.open_designs.designs) || []);
   } catch (e) { S.templates = []; S.addons = []; S.openDesigns = []; }
+  try {
+    const rb = await jsonFetch('data/ready_boards.json');
+    S.readyBoards = rb.boards || [];
+    S.readyBoardCats = rb.categories || [];
+  } catch (e) { S.readyBoards = []; S.readyBoardCats = []; }
 }
 
 /* ---------- 浏览器本地草稿（刷新不丢） ---------- */
@@ -2416,6 +2435,48 @@ function renderTemplates() {
     : '<span class="muted small">没有加装模块。</span>';
 }
 
+function renderReadyBoards() {
+  const list0 = S.readyBoards || [];
+  const cb = $('#rbCats'), grid = $('#rbGrid'), cnt = $('#rbCount');
+  if (!grid) return;
+  const catName = {}; (S.readyBoardCats || []).forEach(c => { catName[c.id] = c.name; });
+  const cats = ['全部'].concat((S.readyBoardCats || []).map(c => c.id));
+  if (cats.indexOf(S.rbCat) < 0) S.rbCat = '全部';
+  if (cb) {
+    cb.innerHTML = cats.map(c => {
+      const n = c === '全部' ? list0.length : list0.filter(b => b.category === c).length;
+      return `<button type="button" class="chip ${S.rbCat === c ? 'on' : ''}" data-rbcat="${esc(c)}">${esc(c === '全部' ? '全部' : (catName[c] || c))} ${n}</button>`;
+    }).join('');
+    $$('.chip', cb).forEach(b => b.onclick = () => { S.rbCat = b.dataset.rbcat; renderReadyBoards(); });
+  }
+  const q = (S.rbQuery || '').trim().toLowerCase();
+  const list = list0.filter(b => {
+    if (S.rbCat !== '全部' && b.category !== S.rbCat) return false;
+    if (!q) return true;
+    const blob = [b.name, b.summary, (b.aliases || []).join(' '), (b.chips || []).join(' '), b.license, (b.highlights || []).join(' '), catName[b.category] || ''].join(' ').toLowerCase();
+    return q.split(/\s+/).every(w => blob.indexOf(w) >= 0);
+  });
+  if (cnt) cnt.textContent = '共 ' + list0.length + ' 块成熟板 · 当前显示 ' + list.length + ' 块';
+  if (!list0.length) { grid.innerHTML = `<div class="notice idle" style="grid-column:1/-1">${icon('info')}<div>还没有读到成熟板库数据。</div></div>`; return; }
+  if (!list.length) { grid.innerHTML = `<div class="notice idle" style="grid-column:1/-1">${icon('info')}<div>没找到匹配的板子，换个关键词试试，例如 C8T6、ESP32、Pico、ST-Link。</div></div>`; return; }
+  const kindTag = { bundled: 'Gerber 已随站打包', official_page: '官方参考设计', source_zip: '官方设计源文件', repo_file: '仓库内 Gerber', project_page: '开源工程页' };
+  grid.innerHTML = list.map(b => {
+    const g = b.gerber || {};
+    const bundled = g.kind === 'bundled';
+    const gBtn = `<a class="btn small ${bundled ? 'primary' : 'soft'}" style="margin:0" href="${esc(g.url || '#')}" ${bundled ? 'download data-rbdl="' + esc(b.id) + '"' : 'target="_blank" rel="noopener noreferrer"'}>${esc(g.label || '查看 Gerber')}${bundled ? '' : icon('arrow')}</a>`;
+    const extra = [];
+    if (b.project_url && b.project_url !== g.url) extra.push(`<a class="btn small soft" style="margin:0" href="${esc(b.project_url)}" target="_blank" rel="noopener noreferrer">工程源码 / 说明${icon('arrow')}</a>`);
+    if (b.repo_url && b.repo_url !== b.project_url && b.repo_url !== g.url) extra.push(`<a class="btn small soft" style="margin:0" href="${esc(b.repo_url)}" target="_blank" rel="noopener noreferrer">GitHub 仓库${icon('arrow')}</a>`);
+    return `<div class="tplcard rbcard" data-rb="${esc(b.id)}" data-rbkind="${esc(g.kind || '')}" style="cursor:default;display:flex;flex-direction:column;gap:8px">
+      <span class="tplcard-h"><span class="tplcard-ic">${icon('cpu')}</span><span style="min-width:0"><b>${esc(b.name)}</b><span class="tplcard-tag">${esc(catName[b.category] || '')} · ${esc(b.board && b.board.layers ? b.board.layers + ' 层板' : '')}</span></span></span>
+      <p style="margin:0">${esc(b.summary || '')}</p>
+      <span class="tplcard-meta">${(b.chips || []).slice(0, 3).map(c => `<span class="tag brand">${esc(c)}</span>`).join('')}<span class="tag">${esc(kindTag[g.kind] || '成熟板')}</span><span class="tag">${esc(b.license || '未声明协议')}</span></span>
+      <div class="small" style="line-height:1.6"><b style="color:#0f766e">适合谁：</b>${(b.highlights || []).map(x => esc(x)).join('；')}</div>
+      <div class="small" style="line-height:1.6"><b style="color:#b45309">下单前注意：</b>${(b.watchouts || []).map(x => esc(x)).join('；')}</div>
+      <div class="btnrow" style="margin-top:auto;padding-top:6px;flex-wrap:wrap;gap:6px">${gBtn}${extra.join('')}</div>
+    </div>`;
+  }).join('');
+}
 function renderOpenDesigns() {
   const list0 = S.openDesigns || [];
   const cb = $('#odCats'), grid = $('#odGrid'), cnt = $('#odCount');
@@ -3287,6 +3348,7 @@ function wire() {
 
   // 模板库
   $('#tplSearch').addEventListener('input', e => { S.tplQuery = e.target.value; renderTemplates(); });
+  const rbs = $('#rbSearch'); if (rbs) rbs.addEventListener('input', e => { S.rbQuery = e.target.value; renderReadyBoards(); });
   const ods = $('#odSearch'); if (ods) ods.addEventListener('input', e => { S.odQuery = e.target.value; renderOpenDesigns(); });
   $('#tplClose').onclick = closeTemplate;
   $('#tplModal').addEventListener('click', e => { if (e.target === $('#tplModal')) closeTemplate(); });

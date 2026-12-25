@@ -1,0 +1,875 @@
+{
+ "schema": "pcb-ready-boards/v1",
+ "source": "公开的成熟 PCB 工程：Easyduino（CERN-OHL-P-2.0，Gerber 已随站打包）+ 乐鑫/树莓派/NodeMCU 官方资料 + 立创开源硬件平台已打板验证工程",
+ "generated_at": "2026-12-26T05:30:13+08:00",
+ "total": 23,
+ "categories": [
+  {
+   "id": "stm32",
+   "name": "STM32 核心板",
+   "count": 5
+  },
+  {
+   "id": "esp32",
+   "name": "ESP32 系列",
+   "count": 8
+  },
+  {
+   "id": "esp8266",
+   "name": "ESP8266 / NodeMCU",
+   "count": 3
+  },
+  {
+   "id": "arduino",
+   "name": "Arduino / AVR",
+   "count": 2
+  },
+  {
+   "id": "rp2040",
+   "name": "RP2040 / Pico",
+   "count": 2
+  },
+  {
+   "id": "debugger",
+   "name": "下载调试器",
+   "count": 3
+  }
+ ],
+ "boards": [
+  {
+   "id": "easyduino-stm32f103-bluepill",
+   "name": "STM32F103C8T6 Blue Pill（Easyduino 复刻版）",
+   "aliases": [
+    "C8T6",
+    "蓝板",
+    "Blue Pill",
+    "STM32F103"
+   ],
+   "category": "stm32",
+   "chips": [
+    "STM32F103C8T6"
+   ],
+   "summary": "最经典的 STM32 入门核心板：排针顺序和外形对齐常见 Blue Pill，已升级为 USB-C 接口 + CP2102 串口，4 层板，附完整 KiCad 工程。下载压缩包即可上传打板。",
+   "highlights": [
+    "Gerber 已打包好，直接上传嘉立创 / JLCPCB 下单",
+    "兼容常见 Blue Pill 排针定义",
+    "USB-C 供电和串口（CP2102），带自动下载电路",
+    "附 KiCad 原理图、PCB、BOM、坐标文件"
+   ],
+   "watchouts": [
+    "和市售老版 micro-USB + CH340 蓝板不同：串口芯片是 CP2102，驱动按 CP2102 装",
+    "外部 5V 输入无防反接，不能同时接 USB 和外部 5V",
+    "5V 输入时 3.3V 最大输出约 200 mA"
+   ],
+   "board": {
+    "layers": 4
+   },
+   "gerber": {
+    "kind": "bundled",
+    "label": "直接下载 Gerber（压缩包）",
+    "url": "data/gerbers/easyduino/easyduino-stm32f103-bluepill-gerbers.zip",
+    "filename": "easyduino-stm32f103-bluepill-gerbers.zip"
+   },
+   "project_url": "https://github.com/Hanqaqa/Easyduino/tree/master/STM32F103%20Bluepill",
+   "repo_url": "https://github.com/Hanqaqa/Easyduino",
+   "license": "CERN-OHL-P-2.0",
+   "verified": "2026-12-26",
+   "verified_note": "站点内已随包提供 Gerber 压缩包（4 层：F.Cu / In1 / In2 / B.Cu + 钻孔 + 板框）"
+  },
+  {
+   "id": "easyduino-esp32",
+   "name": "ESP32 开发板（Easyduino 复刻版）",
+   "aliases": [
+    "ESP32",
+    "WROOM-32",
+    "ESP32 DevKit"
+   ],
+   "category": "esp32",
+   "chips": [
+    "ESP32-WROOM-32E"
+   ],
+   "summary": "常见 ESP32-WROOM 开发板的改进版：USB-C + CP2102 自动下载，4 层板，板载 3.3V 稳压，下载压缩包可直接打板。",
+   "highlights": [
+    "Gerber 已打包好，直接下单",
+    "USB-C 供电与串口，自动进入下载模式",
+    "KiCad 工程、BOM、原理图齐全"
+   ],
+   "watchouts": [
+    "和常见 micro-USB 版 ESP32 DevKit 接口不同（USB-C + CP2102）",
+    "外部 5V–15V 输入无防反接、无过流保护，一次只接一种电源",
+    "5V 输入时 3.3V 约 1A；USB 供电时约 500 mA"
+   ],
+   "board": {
+    "layers": 4
+   },
+   "gerber": {
+    "kind": "bundled",
+    "label": "直接下载 Gerber（压缩包）",
+    "url": "data/gerbers/easyduino/easyduino-esp32-gerbers.zip",
+    "filename": "easyduino-esp32-gerbers.zip"
+   },
+   "project_url": "https://github.com/Hanqaqa/Easyduino/tree/master/ESP32",
+   "repo_url": "https://github.com/Hanqaqa/Easyduino",
+   "license": "CERN-OHL-P-2.0",
+   "verified": "2026-12-26",
+   "verified_note": "站点内已随包提供 Gerber 压缩包（4 层）"
+  },
+  {
+   "id": "easyduino-esp32s3",
+   "name": "ESP32-S3 开发板（Easyduino 复刻版）",
+   "aliases": [
+    "ESP32-S3",
+    "S3 DevKit",
+    "WROOM-1"
+   ],
+   "category": "esp32",
+   "chips": [
+    "ESP32-S3-WROOM-1"
+   ],
+   "summary": "ESP32-S3-WROOM-1 开发板：双 USB-C（一路串口 UART、一路直连芯片 USB），自动下载，4 层板，Gerber 随站打包。",
+   "highlights": [
+    "Gerber 已打包好，直接下单",
+    "双 USB-C：UART 下载 + 原生 USB",
+    "自动下载电路，4 层板"
+   ],
+   "watchouts": [
+    "外部 5V–15V 输入无防反接",
+    "只接一种电源；3.3V 输出能力：外接约 1A、USB 约 500 mA",
+    "USB 差分线按嘉立创 7628 叠层做 90Ω，改板厚/叠层时要重新算线宽"
+   ],
+   "board": {
+    "layers": 4
+   },
+   "gerber": {
+    "kind": "bundled",
+    "label": "直接下载 Gerber（压缩包）",
+    "url": "data/gerbers/easyduino/easyduino-esp32s3-gerbers.zip",
+    "filename": "easyduino-esp32s3-gerbers.zip"
+   },
+   "project_url": "https://github.com/Hanqaqa/Easyduino/tree/master/ESP32S3",
+   "repo_url": "https://github.com/Hanqaqa/Easyduino",
+   "license": "CERN-OHL-P-2.0",
+   "verified": "2026-12-26",
+   "verified_note": "站点内已随包提供 Gerber 压缩包（4 层）"
+  },
+  {
+   "id": "easyduino-rp2040-pico",
+   "name": "RP2040 / 树莓派 Pico 风格板（Easyduino）",
+   "aliases": [
+    "RP2040",
+    "Pico",
+    "树莓派Pico"
+   ],
+   "category": "rp2040",
+   "chips": [
+    "RP2040"
+   ],
+   "summary": "RP2040 最小系统板，外形参考树莓派 Pico，升级 USB-C 并加了复位键，4 层板，Gerber 随站打包。",
+   "highlights": [
+    "Gerber 已打包好，直接下单",
+    "USB-C + 复位键，BOOTSEL 进下载模式",
+    "KiCad 工程与原理图完整"
+   ],
+   "watchouts": [
+    "安装孔位置和官方 Pico 不完全一致（因为 USB-C 更宽）",
+    "ADC 参考电源直接接 3.3V，模拟精度要求高时优先用官方设计",
+    "无过流/防反接保护；5V 输入时 3.3V 约 200 mA"
+   ],
+   "board": {
+    "layers": 4
+   },
+   "gerber": {
+    "kind": "bundled",
+    "label": "直接下载 Gerber（压缩包）",
+    "url": "data/gerbers/easyduino/easyduino-rp2040-pico-gerbers.zip",
+    "filename": "easyduino-rp2040-pico-gerbers.zip"
+   },
+   "project_url": "https://github.com/Hanqaqa/Easyduino/tree/master/Raspberry%20Pi%20Pico%202040",
+   "repo_url": "https://github.com/Hanqaqa/Easyduino",
+   "license": "CERN-OHL-P-2.0",
+   "verified": "2026-12-26",
+   "verified_note": "站点内已随包提供 Gerber 压缩包（4 层）"
+  },
+  {
+   "id": "easyduino-arduino-uno",
+   "name": "Arduino UNO 风格板（Easyduino）",
+   "aliases": [
+    "Arduino",
+    "UNO",
+    "ATmega328P"
+   ],
+   "category": "arduino",
+   "chips": [
+    "ATmega328P"
+   ],
+   "summary": "经典 UNO 外形和排针的改进版：ATmega328P + USB-C + CH340C 串口，4 层板，带外部电源极性和 5V 自动切换，Gerber 随站打包。",
+   "highlights": [
+    "Gerber 已打包好，直接下单",
+    "UNO 标准排针位置，可直接插扩展板",
+    "USB-C + CH340C，带防反接和 5V 自动选择"
+   ],
+   "watchouts": [
+    "不是意法/Arduino 官方原版：串口芯片用 CH340C（不是 ATmega16U2），烧录器驱动装 CH340",
+    "外部供电无过流保护；USB 口有 1A 保险丝",
+    "Gerber 是 4 层板，下单时层数选 4 层"
+   ],
+   "board": {
+    "layers": 4
+   },
+   "gerber": {
+    "kind": "bundled",
+    "label": "直接下载 Gerber（压缩包）",
+    "url": "data/gerbers/easyduino/easyduino-arduino-uno-gerbers.zip",
+    "filename": "easyduino-arduino-uno-gerbers.zip"
+   },
+   "project_url": "https://github.com/Hanqaqa/Easyduino/tree/master/Atmega328p%20Arduino%20Uno",
+   "repo_url": "https://github.com/Hanqaqa/Easyduino",
+   "license": "CERN-OHL-P-2.0",
+   "verified": "2026-12-26",
+   "verified_note": "站点内已随包提供 Gerber 压缩包（4 层）"
+  },
+  {
+   "id": "easyduino-arduino-nano",
+   "name": "Arduino Nano 风格板（Easyduino）",
+   "aliases": [
+    "Nano",
+    "ATmega328P Nano"
+   ],
+   "category": "arduino",
+   "chips": [
+    "ATmega328P"
+   ],
+   "summary": "Nano 小尺寸外形，ATmega328P + USB-C + CP2102 串口，4 层板，Gerber 随站打包，插面包板就能用。",
+   "highlights": [
+    "Gerber 已打包好，直接下单",
+    "Nano 排针兼容面包板",
+    "USB-C + CP2102，自动复位下载"
+   ],
+   "watchouts": [
+    "USB 转串口是 CP2102（不是 FT232 / CH340），按 CP2102 装驱动",
+    "外部电源无防反接、无过流保护",
+    "只有 USB 供电时 3.3V 才能输出（约 100 mA），外部供电时没有 3.3V 输出"
+   ],
+   "board": {
+    "layers": 4
+   },
+   "gerber": {
+    "kind": "bundled",
+    "label": "直接下载 Gerber（压缩包）",
+    "url": "data/gerbers/easyduino/easyduino-arduino-nano-gerbers.zip",
+    "filename": "easyduino-arduino-nano-gerbers.zip"
+   },
+   "project_url": "https://github.com/Hanqaqa/Easyduino/tree/master/Atmega328p%20Arduino%20Nano",
+   "repo_url": "https://github.com/Hanqaqa/Easyduino",
+   "license": "CERN-OHL-P-2.0",
+   "verified": "2026-12-26",
+   "verified_note": "站点内已随包提供 Gerber 压缩包（4 层）"
+  },
+  {
+   "id": "espressif-esp32-devkitc-v4",
+   "name": "ESP32-DevKitC V4（乐鑫官方参考设计）",
+   "aliases": [
+    "ESP32",
+    "DevKitC",
+    "WROOM-32"
+   ],
+   "category": "esp32",
+   "chips": [
+    "ESP32-WROOM-32"
+   ],
+   "summary": "乐鑫官方开发板参考设计，资料包包含原理图、PCB 布局文件、Gerber、PCB 加工说明、BOM 和坐标文件。",
+   "highlights": [
+    "原厂官方资料，最适合拿来做改板基线",
+    "包含 Gerber 与加工说明",
+    "与市售 ESP32-DevKitC V4 一致"
+   ],
+   "watchouts": [
+    "官网资料页已改为文档中心，需要在页面搜索「ESP32-DevKitC V4 Reference Design」进入条目下载",
+    "官方参考设计使用需遵守乐鑫页面说明"
+   ],
+   "board": {
+    "layers": 4
+   },
+   "gerber": {
+    "kind": "official_page",
+    "label": "去乐鑫官方资料页下载",
+    "url": "https://www.espressif.com/en/support/download/documents/development-board?keys=reference%20design"
+   },
+   "project_url": "https://www.espressif.com/en/support/download/documents/development-board?keys=reference%20design",
+   "repo_url": "",
+   "license": "乐鑫官方参考设计（见官网说明）",
+   "verified": "2026-12-26",
+   "verified_note": "官网开发板文档页列出「ESP32-DevKitC V4 Reference Design：原理图、PCB、Gerber、BOM」"
+  },
+  {
+   "id": "espressif-esp32-s3-devkitc-1",
+   "name": "ESP32-S3-DevKitC-1（乐鑫官方参考设计）",
+   "aliases": [
+    "ESP32-S3",
+    "S3-DevKitC"
+   ],
+   "category": "esp32",
+   "chips": [
+    "ESP32-S3-WROOM-1"
+   ],
+   "summary": "乐鑫 ESP32-S3-DevKitC-1 官方参考设计（PCB V1.1），包含原理图、PCB 布局、Gerber、加工说明、BOM 和坐标文件。",
+   "highlights": [
+    "原厂官方资料，带双 USB-C 设计",
+    "资料包完整，可直接照着改"
+   ],
+   "watchouts": [
+    "在乐鑫文档页搜索「ESP32-S3-DevKitC-1 Reference Design」下载"
+   ],
+   "board": {
+    "layers": 4
+   },
+   "gerber": {
+    "kind": "official_page",
+    "label": "去乐鑫官方资料页下载",
+    "url": "https://www.espressif.com/en/support/download/documents/development-board?keys=reference%20design"
+   },
+   "project_url": "https://www.espressif.com/en/support/download/documents/development-board?keys=reference%20design",
+   "repo_url": "",
+   "license": "乐鑫官方参考设计（见官网说明）",
+   "verified": "2026-12-26",
+   "verified_note": "官网开发板文档页列出该参考设计含 Gerber/BOM/加工说明"
+  },
+  {
+   "id": "espressif-esp32-s3-devkitm-1",
+   "name": "ESP32-S3-DevKitM-1（乐鑫官方参考设计）",
+   "aliases": [
+    "ESP32-S3",
+    "S3-MINI"
+   ],
+   "category": "esp32",
+   "chips": [
+    "ESP32-S3-MINI-1"
+   ],
+   "summary": "乐鑫 ESP32-S3-MINI 模组官方开发板参考设计，包含原理图、PCB、Gerber、加工说明、BOM 和坐标文件，体积比 DevKitC 更小。",
+   "highlights": [
+    "原厂官方资料，小板型",
+    "适合做迷你 ESP32-S3 板子"
+   ],
+   "watchouts": [
+    "在乐鑫文档页搜索「ESP32-S3-DevKitM-1 Reference Design」下载"
+   ],
+   "board": {
+    "layers": 4
+   },
+   "gerber": {
+    "kind": "official_page",
+    "label": "去乐鑫官方资料页下载",
+    "url": "https://www.espressif.com/en/support/download/documents/development-board?keys=reference%20design"
+   },
+   "project_url": "https://www.espressif.com/en/support/download/documents/development-board?keys=reference%20design",
+   "repo_url": "",
+   "license": "乐鑫官方参考设计（见官网说明）",
+   "verified": "2026-12-26",
+   "verified_note": "官网开发板文档页列出该参考设计含 Gerber/BOM/加工说明"
+  },
+  {
+   "id": "espressif-esp8266-devkitc",
+   "name": "ESP8266-DevKitC V1.0（乐鑫官方参考设计）",
+   "aliases": [
+    "ESP8266",
+    "NodeMCU"
+   ],
+   "category": "esp8266",
+   "chips": [
+    "ESP8266"
+   ],
+   "summary": "乐鑫 ESP8266 官方开发板参考设计，资料包含原理图、PCB 布局、Gerber 和 BOM，适合做 ESP8266 入门板或无线节点。",
+   "highlights": [
+    "原厂官方资料，含 Gerber/BOM",
+    "ESP8266 经典外围电路齐全"
+   ],
+   "watchouts": [
+    "在乐鑫文档页搜索「ESP8266-DevKitC V1.0 Reference Design」下载",
+    "ESP8266 仅 2.4G Wi-Fi，新项目建议优先 ESP32-C3/ESP32-S3"
+   ],
+   "board": {
+    "layers": 2
+   },
+   "gerber": {
+    "kind": "official_page",
+    "label": "去乐鑫官方资料页下载",
+    "url": "https://www.espressif.com/en/support/download/documents/development-board?keys=reference%20design"
+   },
+   "project_url": "https://www.espressif.com/en/support/download/documents/development-board?keys=reference%20design",
+   "repo_url": "",
+   "license": "乐鑫官方参考设计（见官网说明）",
+   "verified": "2026-12-26",
+   "verified_note": "官网开发板文档页列出 ESP8266-DevKitC V1.0 参考设计含 Gerber/BOM"
+  },
+  {
+   "id": "espressif-esp-prog-v2.1",
+   "name": "ESP-Prog V2.1（乐鑫官方下载调试器参考设计）",
+   "aliases": [
+    "ESP-Prog",
+    "调试器",
+    "下载器"
+   ],
+   "category": "debugger",
+   "chips": [
+    "FT2232HL",
+    "ESP32"
+   ],
+   "summary": "乐鑫官方 USB 转串口 + JTAG 调试器参考设计，包含原理图、PCB、Gerber、BOM，适合给 ESP32 系列做自动下载和在线调试。",
+   "highlights": [
+    "原厂官方资料，含 Gerber/BOM",
+    "USB 转串口 + JTAG 二合一调试器"
+   ],
+   "watchouts": [
+    "在乐鑫文档页搜索「ESP-Prog V2.1 Reference Design」下载"
+   ],
+   "board": {
+    "layers": 2
+   },
+   "gerber": {
+    "kind": "official_page",
+    "label": "去乐鑫官方资料页下载",
+    "url": "https://www.espressif.com/en/support/download/documents/development-board?keys=reference%20design"
+   },
+   "project_url": "https://www.espressif.com/en/support/download/documents/development-board?keys=reference%20design",
+   "repo_url": "",
+   "license": "乐鑫官方参考设计（见官网说明）",
+   "verified": "2026-12-26",
+   "verified_note": "官网开发板文档页列出 ESP-Prog V2.1 参考设计"
+  },
+  {
+   "id": "raspberrypi-pico-r3-official",
+   "name": "Raspberry Pi Pico R3（树莓派官方设计文件）",
+   "aliases": [
+    "Pico",
+    "RP2040",
+    "树莓派Pico"
+   ],
+   "category": "rp2040",
+   "chips": [
+    "RP2040"
+   ],
+   "summary": "树莓派官方 Pico R3 设计源文件包：原理图 PDF、Cadence Allegro 源文件（.brd/.DSN）和 BOM。注意这个压缩包不是现成 Gerber，需要自己用工具导出；想直接打板可以先下 Easyduino RP2040 的 Gerber。",
+   "highlights": [
+    "官方原版设计，资料可自由使用、修改、分发",
+    "含原理图 PDF 与官方 BOM",
+    "适合研究官方 RP2040 布局布线"
+   ],
+   "watchouts": [
+    "压缩包内是 Cadence Allegro 源文件，不含现成 Gerber；导出 Gerber 需要 Allegro 或导入插件",
+    "官方原版用了 0402 等小封装，手焊不友好；手焊选 Easyduino 版或国内 0603 改造版"
+   ],
+   "board": {
+    "layers": 2
+   },
+   "gerber": {
+    "kind": "source_zip",
+    "label": "下载官方设计源文件（.zip）",
+    "url": "https://pip-assets.raspberrypi.com/categories/610-raspberry-pi-pico/documents/RP-008379-DS-1-RPi-Pico-R3-PUBLIC-20200119.zip"
+   },
+   "project_url": "https://pip.raspberrypi.com/categories/610",
+   "repo_url": "",
+   "license": "Raspberry Pi 官方设计许可（可免费使用/修改/分发）",
+   "verified": "2026-12-26",
+   "verified_note": "官方 zip 直链已验证可下载（640 KB，含 .brd/.DSN/BOM/原理图 PDF）"
+  },
+  {
+   "id": "nodemcu-devkit-v1",
+   "name": "NodeMCU DevKit v1.0（ESP8266 官方开源仓库）",
+   "aliases": [
+    "NodeMCU",
+    "ESP8266",
+    "ESP-12"
+   ],
+   "category": "esp8266",
+   "chips": [
+    "ESP8266-12E",
+    "CH340"
+   ],
+   "summary": "经典 NodeMCU 开发板官方开源仓库，MIT 协议，仓库内有 V1–V4 四版 Gerber（.rar 压缩包）和原理图/PCB 源文件，选 V4 下载解压即可打板。",
+   "highlights": [
+    "MIT 协议，官方仓库",
+    "Gerber 分 V1–V4，建议用最新的 V4",
+    "经典 micro-USB + CH340 方案，教程多"
+   ],
+   "watchouts": [
+    "Gerber 是 .rar 压缩包，需要 WinRAR / 7-Zip 解压",
+    "老设计：micro-USB、ESP8266，新项目建议 ESP32-C3/S3"
+   ],
+   "board": {
+    "layers": 2
+   },
+   "gerber": {
+    "kind": "repo_file",
+    "label": "下载 Gerber V4（.rar，GitHub）",
+    "url": "https://github.com/nodemcu/nodemcu-devkit-v1.0/blob/master/NODEMCU_DEVKIT_V1.0_GERBER_V4.rar"
+   },
+   "project_url": "https://github.com/nodemcu/nodemcu-devkit-v1.0",
+   "repo_url": "https://github.com/nodemcu/nodemcu-devkit-v1.0",
+   "license": "MIT",
+   "verified": "2026-12-26",
+   "verified_note": "GitHub API 确认仓库内存在 NODEMCU_DEVKIT_V1.0_GERBER_V1~V4.rar"
+  },
+  {
+   "id": "nodemcu-devkit-esp12",
+   "name": "NodeMCU ESP-12 DevKit（官方开源仓库）",
+   "aliases": [
+    "NodeMCU",
+    "ESP8266",
+    "ESP-12"
+   ],
+   "category": "esp8266",
+   "chips": [
+    "ESP8266-12E"
+   ],
+   "summary": "NodeMCU 另一条官方产品线的开源仓库（MIT），含 V1–V5 五版 Gerber（.rar）和驱动/文档，建议下 V5。",
+   "highlights": [
+    "MIT 协议，官方仓库",
+    "Gerber 有 V1–V5，建议用最新 V5"
+   ],
+   "watchouts": [
+    "Gerber 是 .rar 压缩包，需要解压工具",
+    "老设计，适合做参考或低成本 ESP8266 节点"
+   ],
+   "board": {
+    "layers": 2
+   },
+   "gerber": {
+    "kind": "repo_file",
+    "label": "下载 Gerber V5（.rar，GitHub）",
+    "url": "https://github.com/nodemcu/nodemcu-devkit/blob/master/Gerbers/NODEMCU_ESP12_GERBER_V5.rar"
+   },
+   "project_url": "https://github.com/nodemcu/nodemcu-devkit",
+   "repo_url": "https://github.com/nodemcu/nodemcu-devkit",
+   "license": "MIT",
+   "verified": "2026-12-26",
+   "verified_note": "GitHub API 确认仓库内存在 NODEMCU_ESP12_GERBER_V1~V5.rar"
+  },
+  {
+   "id": "oshwhub-chenzhiqi-c8t6",
+   "name": "STM32F103C8T6 最小系统开发板（已打样验证）",
+   "aliases": [
+    "C8T6",
+    "STM32F103",
+    "地阔星"
+   ],
+   "category": "stm32",
+   "chips": [
+    "STM32F103C8T6"
+   ],
+   "summary": "立创开源平台上的 C8T6 最小系统板，模仿地阔星开发板并简化了 BOOT 选择方式，作者标注「已打样验证」，专业版工程，可在线打开直接导出 Gerber 或下单。",
+   "highlights": [
+    "作者已打样验证",
+    "标准 C8T6 最小系统：LQFP-48 + Type-C + 复位/BOOT + 引出全部引脚",
+    "专业版工程，可在线打开后导出 Gerber 或直接下单"
+   ],
+   "watchouts": [
+    "Gerber 需要在立创开源工程页里打开工程后导出，或按页面指引下单",
+    "开源协议 GPL-3.0，二次分发要遵守协议"
+   ],
+   "board": {
+    "layers": 2
+   },
+   "gerber": {
+    "kind": "project_page",
+    "label": "打开立创开源工程页（导出 Gerber / 下单）",
+    "url": "https://u.lceda.cn/chenzhiqi/dian-zi-chuang-ke-zuo-ye"
+   },
+   "project_url": "https://u.lceda.cn/chenzhiqi/dian-zi-chuang-ke-zuo-ye",
+   "repo_url": "",
+   "license": "GPL-3.0",
+   "verified": "2026-12-26",
+   "verified_note": "工程页可访问；作者描述注明已打样验证"
+  },
+  {
+   "id": "oshwhub-solu-c8t6-typec",
+   "name": "STM32F103C8T6 最小系统板 Type-C（可直接下单打样）",
+   "aliases": [
+    "C8T6",
+    "STM32F103",
+    "TypeC"
+   ],
+   "category": "stm32",
+   "chips": [
+    "STM32F103C8T6"
+   ],
+   "summary": "立创开源平台上的 C8T6 Type-C 最小系统板，作者标注「用立创 EDA 绘制，可直接下单打样」，专业版工程。",
+   "highlights": [
+    "作者明确说明可直接下单打样",
+    "Type-C 供电，最小系统元件齐全"
+   ],
+   "watchouts": [
+    "在工程页打开后可导出 Gerber 或直接下单",
+    "开源协议 GPL-3.0"
+   ],
+   "board": {
+    "layers": 2
+   },
+   "gerber": {
+    "kind": "project_page",
+    "label": "打开立创开源工程页（导出 Gerber / 下单）",
+    "url": "https://u.lceda.cn/solu/stm32f103c8t6_typec"
+   },
+   "project_url": "https://u.lceda.cn/solu/stm32f103c8t6_typec",
+   "repo_url": "",
+   "license": "GPL-3.0",
+   "verified": "2026-12-26",
+   "verified_note": "工程页可访问；作者描述注明可直接下单打样"
+  },
+  {
+   "id": "oshwhub-wy182033-c8t6-simple",
+   "name": "STM32 最小系统板（单面贴片最简电路）",
+   "aliases": [
+    "C8T6",
+    "单面贴片",
+    "手焊"
+   ],
+   "category": "stm32",
+   "chips": [
+    "STM32F103C8T6"
+   ],
+   "summary": "面向新手练贴片焊接的 C8T6 最简系统板：只保留 AMS1117 供电、8MHz 晶振、BOOT/复位按键和一路 LED，全部引脚引出；页面附件里有现成 Gerber。",
+   "highlights": [
+    "附件区有 Gerber_PCB简化STM32核心板.zip，作者页面显示下载 165 次",
+    "元件少、适合练手焊和入门贴片"
+   ],
+   "watchouts": [
+    "从工程页「附件」区下载 Gerber，或打开工程自行导出",
+    "功能被刻意精简，没有 USB 串口芯片"
+   ],
+   "board": {
+    "layers": 2
+   },
+   "gerber": {
+    "kind": "project_page",
+    "label": "打开工程页，在「附件」里下载 Gerber",
+    "url": "https://u.lceda.cn/wy182033/stm32-smallest-system-board-single-sided-patch-simplest-circuit"
+   },
+   "project_url": "https://u.lceda.cn/wy182033/stm32-smallest-system-board-single-sided-patch-simplest-circuit",
+   "repo_url": "",
+   "license": "页面未标注（作者公开分享）",
+   "verified": "2026-12-26",
+   "verified_note": "工程页可访问；附件区列出 Gerber_PCB简化STM32核心板.zip"
+  },
+  {
+   "id": "oshwhub-ivanli-esp32c3-mini",
+   "name": "ESP32-C3 芯片迷你开发板（双 USB-C）",
+   "aliases": [
+    "ESP32-C3",
+    "C3",
+    "迷你"
+   ],
+   "category": "esp32",
+   "chips": [
+    "ESP32-C3"
+   ],
+   "summary": "用 ESP32-C3 裸片做的迷你开发板，带 USB 转串口 + USB CDC 两个 Type-C 接口和贴片陶瓷天线，MIT 协议，作者已修过一版丝印错误。",
+   "highlights": [
+    "双 USB-C：一路串口下载，一路原生 USB",
+    "裸片方案，Wi-Fi 供电做了加强，作者反馈不再因电流不够重启",
+    "MIT 协议，在线工程可导出 Gerber"
+   ],
+   "watchouts": [
+    "板子用裸片 C3 + 陶瓷天线，射频布局敏感，建议按原工程导出不要大改",
+    "Gerber 需在工程页打开后导出或在线下单"
+   ],
+   "board": {
+    "layers": 2
+   },
+   "gerber": {
+    "kind": "project_page",
+    "label": "打开立创开源工程页（导出 Gerber / 下单）",
+    "url": "https://u.lceda.cn/ivanli/esp32-c3-chip-mini-board"
+   },
+   "project_url": "https://u.lceda.cn/ivanli/esp32-c3-chip-mini-board",
+   "repo_url": "",
+   "license": "MIT",
+   "verified": "2026-12-26",
+   "verified_note": "工程页可访问；作者描述更新了修订记录"
+  },
+  {
+   "id": "oshwhub-d0t2088-esp32c3",
+   "name": "ESP32-C3 裸片开发板·验证版（CH340X + USB CDC）",
+   "aliases": [
+    "ESP32-C3",
+    "C3",
+    "验证版"
+   ],
+   "category": "esp32",
+   "chips": [
+    "ESP32-C3",
+    "CH340X"
+   ],
+   "summary": "在 ivanli 版基础上改进：增加板载天线、双 USB-C 改直插式、CH340X + USB CDC，作者标注「已打板验证」，MIT 协议。",
+   "highlights": [
+    "已打板验证的 ESP32-C3 裸片板",
+    "直插 USB-C，手焊更友好",
+    "MIT 协议，在线工程可导出 Gerber"
+   ],
+   "watchouts": [
+    "Gerber 需在工程页打开后导出或在线下单",
+    "射频部分不要随意改布局"
+   ],
+   "board": {
+    "layers": 2
+   },
+   "gerber": {
+    "kind": "project_page",
+    "label": "打开立创开源工程页（导出 Gerber / 下单）",
+    "url": "https://u.lceda.cn/d0t2088/esp32-c3-die-development-board-micro-modification-verification-edition"
+   },
+   "project_url": "https://u.lceda.cn/d0t2088/esp32-c3-die-development-board-micro-modification-verification-edition",
+   "repo_url": "",
+   "license": "MIT",
+   "verified": "2026-12-26",
+   "verified_note": "工程页可访问；简介注明已打板验证"
+  },
+  {
+   "id": "oshwhub-1506513124-esp32s3mini",
+   "name": "ESP32-S3-MINI-1 开发板（兼容 ESP32-S3-DevKitM-1）",
+   "aliases": [
+    "ESP32-S3",
+    "S3-MINI",
+    "DevKitM"
+   ],
+   "category": "esp32",
+   "chips": [
+    "ESP32-S3-MINI-1"
+   ],
+   "summary": "基于 ESP32-S3-MINI-1 模组的开发板，完全兼容乐鑫 ESP32-S3-DevKitM-1，板载 HUB，一个 Type-C 同时搞定串口和 USB；作者已验证 Wi-Fi 和 WS2812。",
+   "highlights": [
+    "已验证 Wi-Fi 与 WS2812 功能",
+    "单 Type-C + 板载 HUB，接线简单",
+    "模组可拆设计，方便加热台拆卸"
+   ],
+   "watchouts": [
+    "Gerber 需在工程页打开后导出或在线下单",
+    "开源协议 GPL-3.0"
+   ],
+   "board": {
+    "layers": 2
+   },
+   "gerber": {
+    "kind": "project_page",
+    "label": "打开立创开源工程页（导出 Gerber / 下单）",
+    "url": "https://u.lceda.cn/1506513124/esp32s3mini-development-board"
+   },
+   "project_url": "https://u.lceda.cn/1506513124/esp32s3mini-development-board",
+   "repo_url": "",
+   "license": "GPL-3.0",
+   "verified": "2026-12-26",
+   "verified_note": "工程页可访问；简介注明已验证 WiFi/ws2812"
+  },
+  {
+   "id": "oshwhub-long3000-stlink",
+   "name": "ST-Link V2 / 离线 DAPLink 下载器",
+   "aliases": [
+    "ST-Link",
+    "下载器",
+    "调试器",
+    "DAPLink"
+   ],
+   "category": "debugger",
+   "chips": [
+    "STM32F103CBT6"
+   ],
+   "summary": "基于 STM32F103CBT6 的 ST-Link V2 下载调试器，支持拖拽烧录，后续可刷 DAPLink 离线下载固件；页面附件里有现成 Gerber 和固件。",
+   "highlights": [
+    "附件区有 Gerber_PCB4_2023-10-11.zip 和 ST-Link 固件",
+    "一个板子可做 ST-Link 或 DAPLink"
+   ],
+   "watchouts": [
+    "开源协议 CC BY-NC-ND 3.0：仅限个人学习使用，不能商用或二次分发修改",
+    "在工程页「附件」区下载 Gerber 和固件"
+   ],
+   "board": {
+    "layers": 2
+   },
+   "gerber": {
+    "kind": "project_page",
+    "label": "打开工程页，在「附件」里下载 Gerber / 固件",
+    "url": "https://u.lceda.cn/long3000/stlinkV2-offline-DAPlink-simulation-U-disk-drag-burning"
+   },
+   "project_url": "https://u.lceda.cn/long3000/stlinkV2-offline-DAPlink-simulation-U-disk-drag-burning",
+   "repo_url": "",
+   "license": "CC BY-NC-ND 3.0",
+   "verified": "2026-12-26",
+   "verified_note": "工程页可访问；附件区列出 Gerber_PCB4_2023-10-11.zip"
+  },
+  {
+   "id": "oshwhub-zzddl-stlink",
+   "name": "ST-Link V2.1 带虚拟串口（USB 公头迷你版）",
+   "aliases": [
+    "ST-Link",
+    "V2.1",
+    "调试器"
+   ],
+   "category": "debugger",
+   "chips": [
+    "STM32F103CBT6"
+   ],
+   "summary": "立创开源平台上的迷你 ST-Link V2.1，USB 公头直插，带虚拟串口 VCP，Public Domain 协议，附件里提供固件。",
+   "highlights": [
+    "Public Domain 协议，随意改",
+    "USB 公头直插，体积小",
+    "带虚拟串口，调试和串口打印一起解决"
+   ],
+   "watchouts": [
+    "Gerber 在工程页打开后导出或在线下单",
+    "附件提供的是固件（.bin），刷写方法见页面描述"
+   ],
+   "board": {
+    "layers": 2
+   },
+   "gerber": {
+    "kind": "project_page",
+    "label": "打开立创开源工程页（导出 Gerber / 下单）",
+    "url": "https://u.lceda.cn/zzddl/stlink"
+   },
+   "project_url": "https://u.lceda.cn/zzddl/stlink",
+   "repo_url": "",
+   "license": "Public Domain",
+   "verified": "2026-12-26",
+   "verified_note": "工程页可访问；协议 Public Domain，附件含 STLink 固件"
+  },
+  {
+   "id": "oshwhub-1233211234567zsq-stm32f411",
+   "name": "STM32F411CEU6 核心板（52×19 mm）",
+   "aliases": [
+    "STM32F411",
+    "F411",
+    "核心板"
+   ],
+   "category": "stm32",
+   "chips": [
+    "STM32F411CEU6"
+   ],
+   "summary": "极简 STM32F411CEU6 核心板，尺寸 52×19 mm，带 ST-Link 接口、UART、USB、8MHz + 32.768kHz 晶振和 3.3V 输出，Public Domain 协议。",
+   "highlights": [
+    "Public Domain 协议，改板自由",
+    "小板型 52×19 mm，面包板友好",
+    "带 USB、ST-Link、UART 接口"
+   ],
+   "watchouts": [
+    "Gerber 在工程页打开后导出或在线下单",
+    "作者页面未标注是否打板验证，下单前建议自己复核一下 DRC"
+   ],
+   "board": {
+    "layers": 2,
+    "size_mm": [
+     52,
+     19
+    ]
+   },
+   "gerber": {
+    "kind": "project_page",
+    "label": "打开立创开源工程页（导出 Gerber / 下单）",
+    "url": "https://u.lceda.cn/1233211234567zsq/stm32f411ceu6-he-xin-ban"
+   },
+   "project_url": "https://u.lceda.cn/1233211234567zsq/stm32f411ceu6-he-xin-ban",
+   "repo_url": "",
+   "license": "Public Domain",
+   "verified": "2026-12-26",
+   "verified_note": "工程页搜索结果可访问；尺寸与接口来自作者页面说明"
+  }
+ ]
+}
