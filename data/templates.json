@@ -1572,5 +1572,1577 @@
    ]
   }
  ],
- "generated_at": "2026-12-26T04:57:32+08:00"
+ "open_designs": {
+  "schema": "pcb-open-designs/v1",
+  "source": "GitHub 开源硬件仓库（按 star 排序筛选，保留 KiCad / 开源硬件 PCB 工程）",
+  "generated_at": "2026-12-26T05:05:02+08:00",
+  "total": 64,
+  "categories": [
+   {
+    "name": "单片机与开发板",
+    "count": 7
+   },
+   {
+    "name": "无线与通信",
+    "count": 6
+   },
+   {
+    "name": "传感器与采集",
+    "count": 8
+   },
+   {
+    "name": "电源电机与驱动",
+    "count": 8
+   },
+   {
+    "name": "外设与工具",
+    "count": 28
+   },
+   {
+    "name": "合集与参考",
+    "count": 7
+   }
+  ],
+  "designs": [
+   {
+    "id": "hanqaqa-easyduino",
+    "name": "Easyduino",
+    "repo": "Hanqaqa/Easyduino",
+    "desc": "Easily dive into different PCB KiCad designs of the most popular microcontroller devboards",
+    "stars": 763,
+    "forks": 42,
+    "lang": "KiCad / 硬件",
+    "license": "CERN-OHL-P-2.0",
+    "url": "https://github.com/Hanqaqa/Easyduino",
+    "homepage": "",
+    "topics": [
+     "arduino",
+     "esp32",
+     "esp32s3",
+     "kicad",
+     "kicad-pcb",
+     "rp2040"
+    ],
+    "updated": "12/16/2026",
+    "category": "合集与参考",
+    "category_short": "合集 / 模板",
+    "chips": []
+   },
+   {
+    "id": "iandchasse-silkscreen-pcb",
+    "name": "silkscreen-pcb",
+    "repo": "iandchasse/silkscreen-pcb",
+    "desc": "Silkscreen: open-hardware ESP32-S3 e-paper reader mainboard (KiCad 9). Formerly the de-link hub.",
+    "stars": 616,
+    "forks": 18,
+    "lang": "Python",
+    "license": "CERN-OHL-S-2.0",
+    "url": "https://github.com/iandchasse/silkscreen-pcb",
+    "homepage": "https://silkscreenreader.com",
+    "topics": [
+     "e-paper",
+     "ereader",
+     "esp32-s3",
+     "kicad",
+     "open-hardware"
+    ],
+    "updated": "12/23/2026",
+    "category": "单片机与开发板",
+    "category_short": "单片机开发板",
+    "chips": [
+     "ESP32-S3",
+     "ESP32"
+    ]
+   },
+   {
+    "id": "pcbreflux-espressif",
+    "name": "espressif",
+    "repo": "pcbreflux/espressif",
+    "desc": "all espressif stuff will committed here",
+    "stars": 606,
+    "forks": 430,
+    "lang": "C",
+    "license": "GPL-3.0",
+    "url": "https://github.com/pcbreflux/espressif",
+    "homepage": "",
+    "topics": [
+     "adapter",
+     "esp32",
+     "espressif",
+     "example",
+     "howto",
+     "kicad"
+    ],
+    "updated": "12/17/2026",
+    "category": "外设与工具",
+    "category_short": "外设 / 工具",
+    "chips": []
+   },
+   {
+    "id": "azoninc-doorman",
+    "name": "Doorman",
+    "repo": "AzonInc/Doorman",
+    "desc": "ESP32-S3 based Intercom Gateway (TCS / Koch / Niko / Scantron / Analogue Systems)",
+    "stars": 262,
+    "forks": 24,
+    "lang": "C++",
+    "license": "GPL-3.0",
+    "url": "https://github.com/AzonInc/Doorman",
+    "homepage": "https://dev.doorman.azon.ai",
+    "topics": [
+     "esp",
+     "esp32",
+     "esp32-s3",
+     "esphome",
+     "gegensprechanlage",
+     "home-assistant"
+    ],
+    "updated": "12/11/2026",
+    "category": "外设与工具",
+    "category_short": "外设 / 工具",
+    "chips": [
+     "ESP32-S3",
+     "ESP32"
+    ]
+   },
+   {
+    "id": "pms67-stm32f4-reference-pcb",
+    "name": "STM32F4-Reference-PCB",
+    "repo": "pms67/STM32F4-Reference-PCB",
+    "desc": "KiCad + STM32F4 + USB + Buck converter video reference/test PCB.",
+    "stars": 196,
+    "forks": 70,
+    "lang": "KiCad / 硬件",
+    "license": "MIT",
+    "url": "https://github.com/pms67/STM32F4-Reference-PCB",
+    "homepage": "",
+    "topics": [],
+    "updated": "11/10/2026",
+    "category": "电源电机与驱动",
+    "category_short": "电源 / 驱动",
+    "chips": [
+     "STM32F4",
+     "STM32"
+    ]
+   },
+   {
+    "id": "hydra-designs-project-hydra-meshtastic-pcb",
+    "name": "project-hydra-meshtastic-pcb",
+    "repo": "Hydra-Designs/project-hydra-meshtastic-pcb",
+    "desc": "A minimalist 1W LoRA PCB design for Meshtastic-device firmware",
+    "stars": 173,
+    "forks": 24,
+    "lang": "KiCad / 硬件",
+    "license": "GPL-3.0",
+    "url": "https://github.com/Hydra-Designs/project-hydra-meshtastic-pcb",
+    "homepage": "",
+    "topics": [
+     "diy",
+     "esp32",
+     "kibot",
+     "kicad",
+     "lora",
+     "meshtastic"
+    ],
+    "updated": "12/25/2026",
+    "category": "无线与通信",
+    "category_short": "无线 / 通信",
+    "chips": []
+   },
+   {
+    "id": "kylemanna-sniffer",
+    "name": "sniffer",
+    "repo": "kylemanna/sniffer",
+    "desc": "ESP32 Air Quality Sensor with PMSA003 + BME680 and 1.14\" LCD",
+    "stars": 165,
+    "forks": 18,
+    "lang": "KiCad / 硬件",
+    "license": "NOASSERTION",
+    "url": "https://github.com/kylemanna/sniffer",
+    "homepage": "",
+    "topics": [
+     "aqi",
+     "bme680",
+     "esp32",
+     "esphome",
+     "kicad",
+     "pcb"
+    ],
+    "updated": "12/21/2026",
+    "category": "传感器与采集",
+    "category_short": "传感器 / 采集",
+    "chips": [
+     "ESP32"
+    ]
+   },
+   {
+    "id": "kiisu-io-kiisu4",
+    "name": "kiisu4",
+    "repo": "kiisu-io/kiisu4",
+    "desc": "Documentation, schematics, and 3D models for KIISU V4 — credit-card sized Flipper Zero compatible dev board",
+    "stars": 163,
+    "forks": 11,
+    "lang": "KiCad / 硬件",
+    "license": "CERN-OHL-S-2.0",
+    "url": "https://github.com/kiisu-io/kiisu4",
+    "homepage": "https://kiisu.io/kiisu-v4br/",
+    "topics": [
+     "devboard",
+     "documentation",
+     "flipper-zero",
+     "hardware",
+     "kicad",
+     "kiisu"
+    ],
+    "updated": "12/23/2026",
+    "category": "外设与工具",
+    "category_short": "外设 / 工具",
+    "chips": []
+   },
+   {
+    "id": "ijnekenamay-hagiwos-module",
+    "name": "HAGIWOs_Module",
+    "repo": "ijnekenamay/HAGIWOs_Module",
+    "desc": "eurorack modular synthesizers projects using Arduino.",
+    "stars": 144,
+    "forks": 21,
+    "lang": "C++",
+    "license": "未声明",
+    "url": "https://github.com/ijnekenamay/HAGIWOs_Module",
+    "homepage": "",
+    "topics": [
+     "circuit",
+     "eurorack",
+     "eurorack-synth",
+     "hagiwo",
+     "kicad",
+     "modular-synthesizers"
+    ],
+    "updated": "11/22/2026",
+    "category": "外设与工具",
+    "category_short": "外设 / 工具",
+    "chips": [
+     "Arduino"
+    ]
+   },
+   {
+    "id": "jana-marie-ef-s-adapter",
+    "name": "EF-S-Adapter",
+    "repo": "Jana-Marie/EF-S-Adapter",
+    "desc": "Hard- and Firmware to control different EF and EF-S lenses",
+    "stars": 139,
+    "forks": 16,
+    "lang": "C",
+    "license": "MIT",
+    "url": "https://github.com/Jana-Marie/EF-S-Adapter",
+    "homepage": "",
+    "topics": [
+     "canon",
+     "ef",
+     "ef-s",
+     "hardware",
+     "kicad",
+     "lens"
+    ],
+    "updated": "10/03/2026",
+    "category": "外设与工具",
+    "category_short": "外设 / 工具",
+    "chips": []
+   },
+   {
+    "id": "maxlab-io-tokay-lite-pcb",
+    "name": "tokay-lite-pcb",
+    "repo": "maxlab-io/tokay-lite-pcb",
+    "desc": "Tokay AI Camera - ESP32 camera development board",
+    "stars": 138,
+    "forks": 29,
+    "lang": "Shell",
+    "license": "CERN-OHL-P-2.0",
+    "url": "https://github.com/maxlab-io/tokay-lite-pcb",
+    "homepage": "https://maxlab.io/store/edge-ai-camera/",
+    "topics": [
+     "electronics",
+     "esp32",
+     "esp32-camera",
+     "kicad",
+     "kicad-pcb",
+     "kicad-schematics"
+    ],
+    "updated": "12/24/2026",
+    "category": "外设与工具",
+    "category_short": "外设 / 工具",
+    "chips": [
+     "ESP32"
+    ]
+   },
+   {
+    "id": "guitarml-guitarpedalstm32",
+    "name": "GuitarPedalSTM32",
+    "repo": "GuitarML/GuitarPedalSTM32",
+    "desc": "Guitar pedal using a stm32h7 microcontroller programmed with CubeIDE (PCB and Firmware)",
+    "stars": 117,
+    "forks": 17,
+    "lang": "C",
+    "license": "MIT",
+    "url": "https://github.com/GuitarML/GuitarPedalSTM32",
+    "homepage": "https://guitarml.com/",
+    "topics": [
+     "audio-processing",
+     "dsp",
+     "kicad",
+     "microcontroller",
+     "stm32",
+     "stm32cubeide"
+    ],
+    "updated": "12/15/2026",
+    "category": "外设与工具",
+    "category_short": "外设 / 工具",
+    "chips": [
+     "STM32H7",
+     "STM32"
+    ]
+   },
+   {
+    "id": "aeonsolutions-pcb-prototyping-catalogue",
+    "name": "PCB-Prototyping-Catalogue",
+    "repo": "aeonSolutions/PCB-Prototyping-Catalogue",
+    "desc": "There are now, a total of 81 hardware electronics on this catalogue for Smart Devices, A.I. enabled. Designed in Kicad, and ready to download, order  fabrication online, or buy on Tindie ready to install & use.",
+    "stars": 104,
+    "forks": 11,
+    "lang": "KiCad / 硬件",
+    "license": "CC0-1.0",
+    "url": "https://github.com/aeonSolutions/PCB-Prototyping-Catalogue",
+    "homepage": "",
+    "topics": [
+     "ble",
+     "esp32",
+     "iot",
+     "wifi"
+    ],
+    "updated": "09/16/2026",
+    "category": "合集与参考",
+    "category_short": "合集 / 模板",
+    "chips": []
+   },
+   {
+    "id": "brainsmoke-hexboard",
+    "name": "hexboard",
+    "repo": "brainsmoke/hexboard",
+    "desc": "quite a big hexdump display",
+    "stars": 89,
+    "forks": 2,
+    "lang": "C",
+    "license": "未声明",
+    "url": "https://github.com/brainsmoke/hexboard",
+    "homepage": "",
+    "topics": [
+     "kicad",
+     "pcb",
+     "segment-display",
+     "stm32",
+     "stm32f030",
+     "teensy32"
+    ],
+    "updated": "11/27/2026",
+    "category": "外设与工具",
+    "category_short": "外设 / 工具",
+    "chips": []
+   },
+   {
+    "id": "kbumsik-wolfiemouse",
+    "name": "WolfieMouse",
+    "repo": "kbumsik/WolfieMouse",
+    "desc": "IEEE Reion 1 Micromouse competition.",
+    "stars": 81,
+    "forks": 29,
+    "lang": "C",
+    "license": "未声明",
+    "url": "https://github.com/kbumsik/WolfieMouse",
+    "homepage": "",
+    "topics": [
+     "ieee",
+     "kicad",
+     "maze",
+     "micromouse",
+     "pcb",
+     "robotics"
+    ],
+    "updated": "11/20/2026",
+    "category": "外设与工具",
+    "category_short": "外设 / 工具",
+    "chips": []
+   },
+   {
+    "id": "nichlock-open-linear-scale",
+    "name": "open-linear-scale",
+    "repo": "nichlock/open-linear-scale",
+    "desc": "Open-source capacitive linear encoder / DIY DRO scale: KiCad PCBs, STM32 firmware, and test data. Same principle as digital calipers.",
+    "stars": 81,
+    "forks": 5,
+    "lang": "Python",
+    "license": "NOASSERTION",
+    "url": "https://github.com/nichlock/open-linear-scale",
+    "homepage": "",
+    "topics": [
+     "caliper",
+     "calipers",
+     "capacitive-sensor",
+     "capacitive-sensors",
+     "digital-caliper",
+     "digital-calipers"
+    ],
+    "updated": "12/10/2026",
+    "category": "传感器与采集",
+    "category_short": "传感器 / 采集",
+    "chips": [
+     "STM32"
+    ]
+   },
+   {
+    "id": "jmdaly-steamvan",
+    "name": "steamvan",
+    "repo": "jmdaly/steamvan",
+    "desc": "KiCAD design files for the SteamVan PCB - a 40% keyboard PCB based on an STM32 MCU",
+    "stars": 76,
+    "forks": 17,
+    "lang": "KiCad / 硬件",
+    "license": "CC-BY-SA-4.0",
+    "url": "https://github.com/jmdaly/steamvan",
+    "homepage": "",
+    "topics": [],
+    "updated": "10/28/2026",
+    "category": "外设与工具",
+    "category_short": "外设 / 工具",
+    "chips": [
+     "STM32"
+    ]
+   },
+   {
+    "id": "tzarc-ghoul",
+    "name": "ghoul",
+    "repo": "tzarc/ghoul",
+    "desc": "Ghoul Planck-like MicroMod keyboard",
+    "stars": 75,
+    "forks": 5,
+    "lang": "HTML",
+    "license": "GPL-3.0",
+    "url": "https://github.com/tzarc/ghoul",
+    "homepage": "",
+    "topics": [
+     "diy",
+     "ergonomic-keyboard",
+     "hardware",
+     "keyboard",
+     "kicad",
+     "mechanical-keyboard"
+    ],
+    "updated": "03/29/2026",
+    "category": "合集与参考",
+    "category_short": "合集 / 模板",
+    "chips": []
+   },
+   {
+    "id": "jana-marie-analog-toolkit",
+    "name": "analog-toolkit",
+    "repo": "Jana-Marie/analog-toolkit",
+    "desc": "A smol and simple STM32G431 based Analog to USB toolkit.",
+    "stars": 74,
+    "forks": 1,
+    "lang": "C",
+    "license": "CERN-OHL-S-2.0",
+    "url": "https://github.com/Jana-Marie/analog-toolkit",
+    "homepage": "",
+    "topics": [
+     "analog",
+     "hardware",
+     "kicad",
+     "oshw",
+     "oss",
+     "pcb"
+    ],
+    "updated": "03/14/2026",
+    "category": "电源电机与驱动",
+    "category_short": "电源 / 驱动",
+    "chips": [
+     "STM32G4",
+     "STM32"
+    ]
+   },
+   {
+    "id": "leomanangka-esp32-4-channel-relays",
+    "name": "esp32-4-channel-relays",
+    "repo": "leomanangka/esp32-4-channel-relays",
+    "desc": "PCB design four channel relays with ESP32-WROOM-32",
+    "stars": 72,
+    "forks": 19,
+    "lang": "KiCad / 硬件",
+    "license": "CERN-OHL-P-2.0",
+    "url": "https://github.com/leomanangka/esp32-4-channel-relays",
+    "homepage": "",
+    "topics": [
+     "electrical-engineering",
+     "kicad",
+     "pcb-design"
+    ],
+    "updated": "12/16/2026",
+    "category": "电源电机与驱动",
+    "category_short": "电源 / 驱动",
+    "chips": [
+     "ESP32"
+    ]
+   },
+   {
+    "id": "pakequis-protoconn",
+    "name": "ProtoConn",
+    "repo": "Pakequis/ProtoConn",
+    "desc": "A prototype board with connectors for electronic testing and development.",
+    "stars": 70,
+    "forks": 3,
+    "lang": "KiCad / 硬件",
+    "license": "CC-BY-SA-4.0",
+    "url": "https://github.com/Pakequis/ProtoConn",
+    "homepage": "",
+    "topics": [
+     "arduino",
+     "breadboard",
+     "electronics",
+     "esp32",
+     "kicad",
+     "microcontroller"
+    ],
+    "updated": "08/15/2026",
+    "category": "单片机与开发板",
+    "category_short": "单片机开发板",
+    "chips": []
+   },
+   {
+    "id": "roepkefeller-air-quality-sensor",
+    "name": "air-quality-sensor",
+    "repo": "roepkefeller/air-quality-sensor",
+    "desc": "DIY air quality monitor: ESP32-C3, 4 Sensirion/Bosch sensors, custom 4-layer PCB, ESPHome firmware with Home Assistant integration.",
+    "stars": 63,
+    "forks": 2,
+    "lang": "HTML",
+    "license": "未声明",
+    "url": "https://github.com/roepkefeller/air-quality-sensor",
+    "homepage": "",
+    "topics": [
+     "air-quality",
+     "air-quality-monitor",
+     "air-quality-sensor",
+     "co2-sensor",
+     "esp32",
+     "esp32-c3"
+    ],
+    "updated": "12/23/2026",
+    "category": "传感器与采集",
+    "category_short": "传感器 / 采集",
+    "chips": [
+     "ESP32-C3",
+     "ESP32"
+    ]
+   },
+   {
+    "id": "vul-os-sirboard",
+    "name": "sirboard",
+    "repo": "vul-os/sirboard",
+    "desc": "Open hardware: 107 KiCad PCB designs — SMD-to-THT breakout adapters, ATTiny/ATMega/ESP development boards, and a 39-part sensor line on a common JST-SH connector.",
+    "stars": 60,
+    "forks": 19,
+    "lang": "HTML",
+    "license": "Apache-2.0",
+    "url": "https://github.com/vul-os/sirboard",
+    "homepage": "https://vulos.org/projects/sirboard",
+    "topics": [
+     "arduino",
+     "atmega",
+     "attiny",
+     "breakout-board",
+     "electronics",
+     "esp32"
+    ],
+    "updated": "12/11/2026",
+    "category": "合集与参考",
+    "category_short": "合集 / 模板",
+    "chips": [
+     "AVR / ATmega"
+    ]
+   },
+   {
+    "id": "0xjmux-esp-prog-adapter",
+    "name": "ESP-PROG-Adapter",
+    "repo": "0xjmux/ESP-PROG-Adapter",
+    "desc": "Adapter PCB and Kicad Library to make adding component-less program and debug footprints to your PCBs as easy as possible",
+    "stars": 55,
+    "forks": 2,
+    "lang": "KiCad / 硬件",
+    "license": "CERN-OHL-P-2.0",
+    "url": "https://github.com/0xjmux/ESP-PROG-Adapter",
+    "homepage": "",
+    "topics": [
+     "esp32",
+     "jtag",
+     "jtag-adapter",
+     "kicad"
+    ],
+    "updated": "07/14/2026",
+    "category": "外设与工具",
+    "category_short": "外设 / 工具",
+    "chips": []
+   },
+   {
+    "id": "sebastienroy-shutter-speed-tester",
+    "name": "shutter_speed_tester",
+    "repo": "sebastienroy/shutter_speed_tester",
+    "desc": "A project which goal is to design and build a tool that allows to test the shutter speed accuracy of a film camera",
+    "stars": 52,
+    "forks": 8,
+    "lang": "C++",
+    "license": "GPL-3.0",
+    "url": "https://github.com/sebastienroy/shutter_speed_tester",
+    "homepage": "",
+    "topics": [
+     "3d-printing",
+     "arduino",
+     "camera",
+     "electronics",
+     "freecad",
+     "kicad"
+    ],
+    "updated": "12/06/2026",
+    "category": "外设与工具",
+    "category_short": "外设 / 工具",
+    "chips": []
+   },
+   {
+    "id": "rauli2780-nest-audio-pcb",
+    "name": "nest-audio-pcb",
+    "repo": "rauli2780/nest-audio-pcb",
+    "desc": "Open-source drop-in PCB replacement for Google Nest Audio with Home Assistant integration",
+    "stars": 50,
+    "forks": 0,
+    "lang": "KiCad / 硬件",
+    "license": "NOASSERTION",
+    "url": "https://github.com/rauli2780/nest-audio-pcb",
+    "homepage": "",
+    "topics": [
+     "diy-electronics",
+     "embedded-systems",
+     "esp32",
+     "esphome",
+     "google-nest",
+     "home-assistant"
+    ],
+    "updated": "12/15/2026",
+    "category": "外设与工具",
+    "category_short": "外设 / 工具",
+    "chips": []
+   },
+   {
+    "id": "martinribelotta-h730duino",
+    "name": "h730duino",
+    "repo": "martinribelotta/h730duino",
+    "desc": "STM32H7 Arduino form factor and software compatible board",
+    "stars": 48,
+    "forks": 19,
+    "lang": "KiCad / 硬件",
+    "license": "MIT",
+    "url": "https://github.com/martinribelotta/h730duino",
+    "homepage": "",
+    "topics": [
+     "arduino",
+     "cortex-m7",
+     "electronics",
+     "iot",
+     "kicad",
+     "maker"
+    ],
+    "updated": "12/16/2026",
+    "category": "无线与通信",
+    "category_short": "无线 / 通信",
+    "chips": [
+     "STM32H7",
+     "STM32",
+     "Arduino"
+    ]
+   },
+   {
+    "id": "galopago-misistemita",
+    "name": "misistemita",
+    "repo": "galopago/misistemita",
+    "desc": "Electronic hardware prototyping system. Solderless, robust and open source. Solves the typical problem of the circuit that works on a breadboard but stops working on a real-world setup. Easy to replicate and compatible with virtually every electronic module.",
+    "stars": 47,
+    "forks": 4,
+    "lang": "HTML",
+    "license": "MIT",
+    "url": "https://github.com/galopago/misistemita",
+    "homepage": "https://galopago.github.io/",
+    "topics": [
+     "diy",
+     "hardware",
+     "kicad",
+     "open-hardware",
+     "open-hardware-electronics",
+     "pcb"
+    ],
+    "updated": "08/17/2026",
+    "category": "外设与工具",
+    "category_short": "外设 / 工具",
+    "chips": []
+   },
+   {
+    "id": "carlraymond-annaxflipdotdriver",
+    "name": "AnnaxFlipdotDriver",
+    "repo": "CarlRaymond/AnnaxFlipdotDriver",
+    "desc": "KiCad project for drivers for Annax flip-dot display panels",
+    "stars": 44,
+    "forks": 3,
+    "lang": "C++",
+    "license": "未声明",
+    "url": "https://github.com/CarlRaymond/AnnaxFlipdotDriver",
+    "homepage": "",
+    "topics": [
+     "arduino",
+     "electronics",
+     "esp8266",
+     "kicad",
+     "pcb"
+    ],
+    "updated": "09/18/2026",
+    "category": "外设与工具",
+    "category_short": "外设 / 工具",
+    "chips": []
+   },
+   {
+    "id": "h0lad-solarmeshtasticnode",
+    "name": "SolarMeshtasticNode",
+    "repo": "h0lad/SolarMeshtasticNode",
+    "desc": "This is a Meshtastic Solar Node PCB based on the Heltec HT-CT62 and the linear  solar charge controller TI BQ25185.",
+    "stars": 43,
+    "forks": 3,
+    "lang": "Python",
+    "license": "CERN-OHL-S-2.0",
+    "url": "https://github.com/h0lad/SolarMeshtasticNode",
+    "homepage": "",
+    "topics": [
+     "battery-management-system",
+     "esp32",
+     "kicad",
+     "lora",
+     "mesh-networks",
+     "meshtastic"
+    ],
+    "updated": "12/25/2026",
+    "category": "无线与通信",
+    "category_short": "无线 / 通信",
+    "chips": []
+   },
+   {
+    "id": "mohamedboubaker-gps-tracker",
+    "name": "GPS-Tracker",
+    "repo": "mohamedboubaker/GPS-Tracker",
+    "desc": "STM32 and SIM808 GPS tracker with a custom PCB design and support for MQTT and AES-128 encryption.",
+    "stars": 41,
+    "forks": 9,
+    "lang": "C",
+    "license": "未声明",
+    "url": "https://github.com/mohamedboubaker/GPS-Tracker",
+    "homepage": "",
+    "topics": [
+     "aes-128",
+     "aws-ec2",
+     "c",
+     "electronics",
+     "gps",
+     "gps-tracker"
+    ],
+    "updated": "11/25/2026",
+    "category": "传感器与采集",
+    "category_short": "传感器 / 采集",
+    "chips": [
+     "STM32"
+    ]
+   },
+   {
+    "id": "leacog-pll-ultrasonic-driver",
+    "name": "PLL-ultrasonic-driver",
+    "repo": "leacog/PLL-ultrasonic-driver",
+    "desc": "KiCad project files and arduino code for an in-expensive and simple phase-locked-loop driver for piezo-electric ultrasonic transducers.",
+    "stars": 35,
+    "forks": 8,
+    "lang": "KiCad / 硬件",
+    "license": "未声明",
+    "url": "https://github.com/leacog/PLL-ultrasonic-driver",
+    "homepage": "",
+    "topics": [],
+    "updated": "12/11/2026",
+    "category": "电源电机与驱动",
+    "category_short": "电源 / 驱动",
+    "chips": [
+     "Arduino"
+    ]
+   },
+   {
+    "id": "ewoudvv-ducktop2",
+    "name": "ducktop2",
+    "repo": "EwoudVV/ducktop2",
+    "desc": "An open-source 16-inch laptop designed from scratch.",
+    "stars": 32,
+    "forks": 1,
+    "lang": "HTML",
+    "license": "MIT",
+    "url": "https://github.com/EwoudVV/ducktop2",
+    "homepage": "",
+    "topics": [
+     "cyberdeck",
+     "hardware",
+     "kicad",
+     "laptop",
+     "lattepanda",
+     "pcb"
+    ],
+    "updated": "12/16/2026",
+    "category": "外设与工具",
+    "category_short": "外设 / 工具",
+    "chips": []
+   },
+   {
+    "id": "jarins-solder-paste-dispenser-with-dcmotor",
+    "name": "Solder-Paste-Dispenser-with-DCMotor",
+    "repo": "Jarins/Solder-Paste-Dispenser-with-DCMotor",
+    "desc": "Motorized solder paste dispenser",
+    "stars": 29,
+    "forks": 7,
+    "lang": "G-code",
+    "license": "GPL-3.0",
+    "url": "https://github.com/Jarins/Solder-Paste-Dispenser-with-DCMotor",
+    "homepage": "",
+    "topics": [
+     "32bit",
+     "3d-printer",
+     "3dprint",
+     "cad",
+     "cpu",
+     "dc-motor"
+    ],
+    "updated": "03/18/2026",
+    "category": "外设与工具",
+    "category_short": "外设 / 工具",
+    "chips": []
+   },
+   {
+    "id": "aeonsolutions-aeonlabs-pcb-template-esp32-s3",
+    "name": "AeonLabs-pcb-template-esp32-s3",
+    "repo": "aeonSolutions/AeonLabs-pcb-template-esp32-s3",
+    "desc": "PCB template ESP32 S3 with circuit schematic and KiCad project files",
+    "stars": 28,
+    "forks": 7,
+    "lang": "KiCad / 硬件",
+    "license": "CC0-1.0",
+    "url": "https://github.com/aeonSolutions/AeonLabs-pcb-template-esp32-s3",
+    "homepage": "",
+    "topics": [
+     "ciruits",
+     "esp32",
+     "kicad",
+     "pcb-design"
+    ],
+    "updated": "12/17/2026",
+    "category": "合集与参考",
+    "category_short": "合集 / 模板",
+    "chips": [
+     "ESP32-S3",
+     "ESP32"
+    ]
+   },
+   {
+    "id": "cajunpanda-gameboy-hifi-audio",
+    "name": "gameboy-hifi-audio",
+    "repo": "cajunpanda/gameboy-hifi-audio",
+    "desc": "A HiFi audio mod for various Game Boy models",
+    "stars": 27,
+    "forks": 4,
+    "lang": "C",
+    "license": "MIT",
+    "url": "https://github.com/cajunpanda/gameboy-hifi-audio",
+    "homepage": "https://cajunpanda.github.io/gameboy-hifi-audio/",
+    "topics": [
+     "audio",
+     "ble",
+     "esp-idf",
+     "esp32",
+     "firmware",
+     "game-boy"
+    ],
+    "updated": "11/26/2026",
+    "category": "外设与工具",
+    "category_short": "外设 / 工具",
+    "chips": []
+   },
+   {
+    "id": "ohdsp-ampone",
+    "name": "AmpOne",
+    "repo": "ohdsp/AmpOne",
+    "desc": "Open Hardware DSP Platform - Class D Amplifier TDA7498, TDA7492 PCB design - Open Source Hardware - Untested",
+    "stars": 27,
+    "forks": 8,
+    "lang": "KiCad",
+    "license": "未声明",
+    "url": "https://github.com/ohdsp/AmpOne",
+    "homepage": "",
+    "topics": [
+     "amplifier",
+     "audio",
+     "dsp",
+     "electronics",
+     "hardware",
+     "kicad"
+    ],
+    "updated": "11/18/2026",
+    "category": "电源电机与驱动",
+    "category_short": "电源 / 驱动",
+    "chips": [
+     "Class-D 功放"
+    ]
+   },
+   {
+    "id": "acolomitchi-cap-soil-moisture-v2",
+    "name": "cap-soil-moisture-v2",
+    "repo": "acolomitchi/cap-soil-moisture-v2",
+    "desc": "Files for the capacitive soil moisture (2 kicad projects and 1 arduino sketch with dependencies)",
+    "stars": 26,
+    "forks": 10,
+    "lang": "KiCad",
+    "license": "NOASSERTION",
+    "url": "https://github.com/acolomitchi/cap-soil-moisture-v2",
+    "homepage": "http://acolomitchi.github.io/cap-soil-moisture-v2/",
+    "topics": [],
+    "updated": "04/26/2024",
+    "category": "传感器与采集",
+    "category_short": "传感器 / 采集",
+    "chips": [
+     "Arduino"
+    ]
+   },
+   {
+    "id": "ziteh-moco",
+    "name": "moco",
+    "repo": "ziteh/moco",
+    "desc": "PMSM/BLDC motor controller/driver PCBs",
+    "stars": 24,
+    "forks": 3,
+    "lang": "C",
+    "license": "CERN-OHL-P-2.0",
+    "url": "https://github.com/ziteh/moco",
+    "homepage": "",
+    "topics": [
+     "arduino-foc",
+     "bldc-driver",
+     "hardware",
+     "kicad",
+     "oshw",
+     "stm32"
+    ],
+    "updated": "10/15/2026",
+    "category": "电源电机与驱动",
+    "category_short": "电源 / 驱动",
+    "chips": []
+   },
+   {
+    "id": "thingler-esp32-pico-module",
+    "name": "esp32-pico-module",
+    "repo": "thingler/esp32-pico-module",
+    "desc": "Thingler ESP32-PICO Module",
+    "stars": 23,
+    "forks": 4,
+    "lang": "KiCad / 硬件",
+    "license": "未声明",
+    "url": "https://github.com/thingler/esp32-pico-module",
+    "homepage": "",
+    "topics": [
+     "development-board",
+     "esp32",
+     "kicad",
+     "pcb"
+    ],
+    "updated": "12/16/2026",
+    "category": "外设与工具",
+    "category_short": "外设 / 工具",
+    "chips": [
+     "ESP32",
+     "RP2040 / Pico"
+    ]
+   },
+   {
+    "id": "hellz0wnzj00-hellzgate",
+    "name": "hellzgate",
+    "repo": "Hellz0wnzJ00/hellzgate",
+    "desc": "HellzGate — a multi-node wireless research platform. FullGate first; MiniGate planned. Built for education, research, and authorized testing.",
+    "stars": 23,
+    "forks": 0,
+    "lang": "HTML",
+    "license": "未声明",
+    "url": "https://github.com/Hellz0wnzJ00/hellzgate",
+    "homepage": "https://hellzgate.com",
+    "topics": [
+     "ble",
+     "cpp",
+     "dart",
+     "embedded-systems",
+     "esp32",
+     "esp32-c5"
+    ],
+    "updated": "12/19/2026",
+    "category": "无线与通信",
+    "category_short": "无线 / 通信",
+    "chips": []
+   },
+   {
+    "id": "iollama-voice-assistant-5",
+    "name": "Voice-Assistant-5",
+    "repo": "iollama/Voice-Assistant-5",
+    "desc": "Free, open-source (GPL-3.0) ESP32-S3 push-to-talk voice assistant on the OpenAI Realtime API. Animated emoji face, personas you edit from your phone, under $20 in parts, printable case and PCB. Built for classrooms.",
+    "stars": 23,
+    "forks": 4,
+    "lang": "C++",
+    "license": "GPL-3.0",
+    "url": "https://github.com/iollama/Voice-Assistant-5",
+    "homepage": "https://iollama.com/",
+    "topics": [
+     "3d-printing",
+     "ai-persona",
+     "arduino",
+     "diy",
+     "education",
+     "esp32"
+    ],
+    "updated": "12/06/2026",
+    "category": "外设与工具",
+    "category_short": "外设 / 工具",
+    "chips": [
+     "ESP32-S3",
+     "ESP32"
+    ]
+   },
+   {
+    "id": "bobc-arduino-kicad",
+    "name": "Arduino_KiCad",
+    "repo": "bobc/Arduino_KiCad",
+    "desc": "KiCad versions of Arduino projects",
+    "stars": 22,
+    "forks": 8,
+    "lang": "Eagle",
+    "license": "未声明",
+    "url": "https://github.com/bobc/Arduino_KiCad",
+    "homepage": "",
+    "topics": [],
+    "updated": "03/27/2026",
+    "category": "单片机与开发板",
+    "category_short": "单片机开发板",
+    "chips": [
+     "Arduino"
+    ]
+   },
+   {
+    "id": "wlhlm-fc980c-controller",
+    "name": "fc980c-controller",
+    "repo": "wlhlm/fc980c-controller",
+    "desc": "Leopold FC980C replacement keyboard controller",
+    "stars": 20,
+    "forks": 4,
+    "lang": "C",
+    "license": "未声明",
+    "url": "https://github.com/wlhlm/fc980c-controller",
+    "homepage": "",
+    "topics": [
+     "cern-ohl",
+     "keyboard",
+     "kicad",
+     "open-hardware",
+     "pcb",
+     "qmk"
+    ],
+    "updated": "08/13/2026",
+    "category": "外设与工具",
+    "category_short": "外设 / 工具",
+    "chips": []
+   },
+   {
+    "id": "ramahabir-6-dof-robotics-arm-dynamixel",
+    "name": "6-DOF-Robotics-Arm-Dynamixel",
+    "repo": "Ramahabir/6-DOF-Robotics-Arm-Dynamixel",
+    "desc": "Open-source 6-DOF robot arm controller using STM32F411, Dynamixel servos, custom KiCad PCB, PWM gripper control, data logging, and planned ESP32-C3 wireless communication.",
+    "stars": 20,
+    "forks": 6,
+    "lang": "C",
+    "license": "MIT",
+    "url": "https://github.com/Ramahabir/6-DOF-Robotics-Arm-Dynamixel",
+    "homepage": "",
+    "topics": [
+     "embedded-systems",
+     "robotics",
+     "stm32"
+    ],
+    "updated": "12/18/2026",
+    "category": "无线与通信",
+    "category_short": "无线 / 通信",
+    "chips": [
+     "STM32F4",
+     "STM32",
+     "ESP32-C3",
+     "ESP32"
+    ]
+   },
+   {
+    "id": "tomtor-stm32-rfm95-pcb",
+    "name": "STM32-RFM95-PCB",
+    "repo": "tomtor/STM32-RFM95-PCB",
+    "desc": "STM32 and AVR128 Printed Circuit Board for creating IOT nodes with the RFM95 LORA chip",
+    "stars": 20,
+    "forks": 14,
+    "lang": "C++",
+    "license": "GPL-3.0",
+    "url": "https://github.com/tomtor/STM32-RFM95-PCB",
+    "homepage": "",
+    "topics": [
+     "arduino",
+     "avr",
+     "avr128",
+     "diy",
+     "kicad",
+     "lorawan"
+    ],
+    "updated": "10/13/2025",
+    "category": "无线与通信",
+    "category_short": "无线 / 通信",
+    "chips": [
+     "STM32",
+     "LoRa"
+    ]
+   },
+   {
+    "id": "attoparsec-node",
+    "name": "Node",
+    "repo": "attoparsec/Node",
+    "desc": "KiCAD project and Arduino code for the Node module",
+    "stars": 19,
+    "forks": 2,
+    "lang": "C++",
+    "license": "未声明",
+    "url": "https://github.com/attoparsec/Node",
+    "homepage": "",
+    "topics": [],
+    "updated": "03/24/2026",
+    "category": "外设与工具",
+    "category_short": "外设 / 工具",
+    "chips": [
+     "Arduino"
+    ]
+   },
+   {
+    "id": "futureshocked-kicadlikeapro-project-3-bacee",
+    "name": "KicadLikeAPro-Project-3-BACEE",
+    "repo": "futureshocked/KicadLikeAPro-Project-3-BACEE",
+    "desc": "This is one of the PCB projects from the Kicad Like a Pro book. It contains a two and four layer board that implements an Arduino clone with external EEPROM and a clock.",
+    "stars": 19,
+    "forks": 8,
+    "lang": "KiCad / 硬件",
+    "license": "MIT",
+    "url": "https://github.com/futureshocked/KicadLikeAPro-Project-3-BACEE",
+    "homepage": "",
+    "topics": [],
+    "updated": "09/18/2026",
+    "category": "单片机与开发板",
+    "category_short": "单片机开发板",
+    "chips": [
+     "Arduino"
+    ]
+   },
+   {
+    "id": "ohdsp-coreone-xcore200-original",
+    "name": "CoreOne-xCORE200-Original",
+    "repo": "ohdsp/CoreOne-xCORE200-Original",
+    "desc": "Open Hardware DSP Platform - XMOS xCORE200 Platform based DSP and microcontroller PCB design - open source hardware - untested",
+    "stars": 19,
+    "forks": 7,
+    "lang": "KiCad",
+    "license": "未声明",
+    "url": "https://github.com/ohdsp/CoreOne-xCORE200-Original",
+    "homepage": "",
+    "topics": [
+     "audio",
+     "dsp",
+     "electronics",
+     "ethernet",
+     "hardware",
+     "kicad"
+    ],
+    "updated": "01/26/2026",
+    "category": "电源电机与驱动",
+    "category_short": "电源 / 驱动",
+    "chips": [
+     "XMOS"
+    ]
+   },
+   {
+    "id": "essenceia-stm32h750-dev-board",
+    "name": "stm32h750-dev-board",
+    "repo": "Essenceia/stm32h750-dev-board",
+    "desc": "Small embedded dev board with an STM32H7 and a full J-link connector",
+    "stars": 17,
+    "forks": 4,
+    "lang": "KiCad / 硬件",
+    "license": "未声明",
+    "url": "https://github.com/Essenceia/stm32h750-dev-board",
+    "homepage": "https://essenceia.github.io/projects/dev_board/",
+    "topics": [
+     "jlink",
+     "kicad",
+     "pcb",
+     "stm32h7"
+    ],
+    "updated": "12/14/2026",
+    "category": "单片机与开发板",
+    "category_short": "单片机开发板",
+    "chips": [
+     "STM32H7",
+     "STM32"
+    ]
+   },
+   {
+    "id": "aravinthpanch-various-hardware-projects",
+    "name": "various-hardware-projects",
+    "repo": "AravinthPanch/various-hardware-projects",
+    "desc": "Collection of various PCB designs and Firmware for prototyping projects",
+    "stars": 16,
+    "forks": 7,
+    "lang": "C",
+    "license": "Apache-2.0",
+    "url": "https://github.com/AravinthPanch/various-hardware-projects",
+    "homepage": "",
+    "topics": [
+     "89c51",
+     "arduino",
+     "assembler",
+     "atmel",
+     "c",
+     "can-bus"
+    ],
+    "updated": "09/14/2026",
+    "category": "合集与参考",
+    "category_short": "合集 / 模板",
+    "chips": []
+   },
+   {
+    "id": "ikajdan-reflow-hot-plate",
+    "name": "reflow-hot-plate",
+    "repo": "ikajdan/reflow-hot-plate",
+    "desc": "A soldering reflow hot plate based on STM32",
+    "stars": 16,
+    "forks": 4,
+    "lang": "C",
+    "license": "MIT",
+    "url": "https://github.com/ikajdan/reflow-hot-plate",
+    "homepage": "",
+    "topics": [
+     "electronics",
+     "embedded",
+     "kicad",
+     "pcb",
+     "stm32"
+    ],
+    "updated": "12/11/2026",
+    "category": "外设与工具",
+    "category_short": "外设 / 工具",
+    "chips": [
+     "STM32"
+    ]
+   },
+   {
+    "id": "joustava-kicad-template-arduino-uno-shield",
+    "name": "kicad-template-arduino-uno-shield",
+    "repo": "joustava/kicad-template-arduino-uno-shield",
+    "desc": "Arduino Uno template project for KiCad EDA",
+    "stars": 16,
+    "forks": 4,
+    "lang": "HTML",
+    "license": "MIT",
+    "url": "https://github.com/joustava/kicad-template-arduino-uno-shield",
+    "homepage": "",
+    "topics": [
+     "arduino",
+     "arduino-uno",
+     "avr",
+     "electronics",
+     "kicad",
+     "kicad-template"
+    ],
+    "updated": "02/11/2026",
+    "category": "合集与参考",
+    "category_short": "合集 / 模板",
+    "chips": [
+     "Arduino"
+    ]
+   },
+   {
+    "id": "kennyszhucheng-envmonitor",
+    "name": "EnvMonitor",
+    "repo": "kennySzhucheng/EnvMonitor",
+    "desc": "🌡️ 智能环境监测站 | STM32F103C8T6 + FreeRTOS + ESP8266 | 温湿度/光照/测距/OLED菜单/ThingSpeak上云 | 从裸机到RTOS到KiCad PCB全流程",
+    "stars": 16,
+    "forks": 1,
+    "lang": "C",
+    "license": "未声明",
+    "url": "https://github.com/kennySzhucheng/EnvMonitor",
+    "homepage": "",
+    "topics": [
+     "bh1750",
+     "cortex-m3",
+     "dht22",
+     "embedded",
+     "environment-monitoring",
+     "esp8266"
+    ],
+    "updated": "12/23/2026",
+    "category": "传感器与采集",
+    "category_short": "传感器 / 采集",
+    "chips": [
+     "STM32F1",
+     "STM32",
+     "ESP8266"
+    ]
+   },
+   {
+    "id": "larus-breeze-hw-sensor",
+    "name": "hw_sensor",
+    "repo": "larus-breeze/hw_sensor",
+    "desc": "PCB design Vario sensor",
+    "stars": 15,
+    "forks": 8,
+    "lang": "KiCad / 硬件",
+    "license": "NOASSERTION",
+    "url": "https://github.com/larus-breeze/hw_sensor",
+    "homepage": "",
+    "topics": [
+     "aviation",
+     "gnss",
+     "hardware",
+     "kicad",
+     "ms5611",
+     "stm32"
+    ],
+    "updated": "12/11/2026",
+    "category": "传感器与采集",
+    "category_short": "传感器 / 采集",
+    "chips": []
+   },
+   {
+    "id": "netrona-stm32f-audio-codec-pcb",
+    "name": "STM32F_Audio_Codec_pcb",
+    "repo": "Netrona/STM32F_Audio_Codec_pcb",
+    "desc": "KiCad STM32F+Audio Codec PCB Design Project",
+    "stars": 15,
+    "forks": 1,
+    "lang": "KiCad / 硬件",
+    "license": "未声明",
+    "url": "https://github.com/Netrona/STM32F_Audio_Codec_pcb",
+    "homepage": "",
+    "topics": [],
+    "updated": "07/04/2026",
+    "category": "电源电机与驱动",
+    "category_short": "电源 / 驱动",
+    "chips": [
+     "STM32"
+    ]
+   },
+   {
+    "id": "digibird1-arduinodueclone",
+    "name": "ArduinoDueClone",
+    "repo": "digibird1/ArduinoDueClone",
+    "desc": "This project is based on the ATMEL SAM3X8E MCU, a PCB was designed with KiCAD, and a kind of Arduino Due clone was build",
+    "stars": 14,
+    "forks": 5,
+    "lang": "KiCad",
+    "license": "未声明",
+    "url": "https://github.com/digibird1/ArduinoDueClone",
+    "homepage": "",
+    "topics": [],
+    "updated": "09/28/2026",
+    "category": "单片机与开发板",
+    "category_short": "单片机开发板",
+    "chips": [
+     "Arduino"
+    ]
+   },
+   {
+    "id": "marcinsaj-nixie-tube-driver-v2",
+    "name": "Nixie-Tube-Driver-V2",
+    "repo": "marcinsaj/Nixie-Tube-Driver-V2",
+    "desc": "Nixie Tube Driver V2 - Easy to use - only 3 control lines. Multiple drivers can be connected in series. 22 high-voltage outputs for nixie cathodes. Compatible with 5V and 3.3V (IO & VCC). Example code available for Arduino. Prepared libraries for use in your own projects - Eagle, Altium, KiCad and EasyEDA. It can successfully replace older drivers. https://www.NixieTester.com",
+    "stars": 13,
+    "forks": 2,
+    "lang": "C++",
+    "license": "GPL-3.0",
+    "url": "https://github.com/marcinsaj/Nixie-Tube-Driver-V2",
+    "homepage": "https://www.NixieTester.com",
+    "topics": [
+     "nixie",
+     "nixie-clock",
+     "nixie-driver",
+     "nixie-tube",
+     "nixie-tube-clock",
+     "nixie-tube-driver"
+    ],
+    "updated": "12/11/2026",
+    "category": "外设与工具",
+    "category_short": "外设 / 工具",
+    "chips": [
+     "Arduino"
+    ]
+   },
+   {
+    "id": "stasiselectronics-8bitwifivisualizer",
+    "name": "8BitWiFiVisualizer",
+    "repo": "stasiselectronics/8BitWiFiVisualizer",
+    "desc": "Open Source Hardware project for a minimalist WiFi enabled 8 Bit visualizer. The included firmware displays the intensity of the packet stream for a particular AP channel, but feel free to remix the hardware or write your own firmware to bring new functionality!",
+    "stars": 12,
+    "forks": 1,
+    "lang": "C++",
+    "license": "NOASSERTION",
+    "url": "https://github.com/stasiselectronics/8BitWiFiVisualizer",
+    "homepage": "https://stasiselectronics.github.io/8BitWiFiVisualizer/",
+    "topics": [
+     "arduino",
+     "esp8266",
+     "esp8266-arduino",
+     "esp8266-projects",
+     "kicad",
+     "led"
+    ],
+    "updated": "10/18/2023",
+    "category": "外设与工具",
+    "category_short": "外设 / 工具",
+    "chips": []
+   },
+   {
+    "id": "robsyrocket-flip-the-dot",
+    "name": "Flip-The-Dot",
+    "repo": "RobsyRocket/Flip-The-Dot",
+    "desc": "Software and hardware electronic project around controlling flip-dot matrix displays.",
+    "stars": 12,
+    "forks": 2,
+    "lang": "C++",
+    "license": "未声明",
+    "url": "https://github.com/RobsyRocket/Flip-The-Dot",
+    "homepage": "",
+    "topics": [
+     "arduino",
+     "electronics",
+     "flipdot",
+     "hardware",
+     "kicad",
+     "microcontroller"
+    ],
+    "updated": "10/07/2026",
+    "category": "外设与工具",
+    "category_short": "外设 / 工具",
+    "chips": []
+   },
+   {
+    "id": "mvento-atmega2560-core",
+    "name": "atmega2560_core",
+    "repo": "mvento/atmega2560_core",
+    "desc": "Kicad schematic for Atmega 2560. This includes the most basic elements to create a project with Atmega 2560 (Arduino Mega).",
+    "stars": 11,
+    "forks": 6,
+    "lang": "KiCad",
+    "license": "未声明",
+    "url": "https://github.com/mvento/atmega2560_core",
+    "homepage": "",
+    "topics": [],
+    "updated": "09/12/2026",
+    "category": "单片机与开发板",
+    "category_short": "单片机开发板",
+    "chips": [
+     "AVR / ATmega",
+     "Arduino"
+    ]
+   },
+   {
+    "id": "teknotrek-lc-meter",
+    "name": "LC-Meter",
+    "repo": "TeknoTrek/LC-Meter",
+    "desc": "This repository is part of the Teknotrek YouTube channel, featuring the DIY LC Meter project. It includes KiCad files, schematics, PCB layouts, and Arduino firmware. Visit the Teknotrek YouTube channel https://www.youtube.com/channel/UCLOmh3PNItDSgDy55UoxpgQ for build videos and tutorials.",
+    "stars": 10,
+    "forks": 5,
+    "lang": "KiCad / 硬件",
+    "license": "未声明",
+    "url": "https://github.com/TeknoTrek/LC-Meter",
+    "homepage": "https://youtu.be/YbbpxDlLRkQ",
+    "topics": [
+     "arduino",
+     "lc-meter"
+    ],
+    "updated": "12/20/2026",
+    "category": "传感器与采集",
+    "category_short": "传感器 / 采集",
+    "chips": [
+     "Arduino"
+    ]
+   },
+   {
+    "id": "marcinsaj-nixie-tube-driver",
+    "name": "Nixie-Tube-Driver",
+    "repo": "marcinsaj/Nixie-Tube-Driver",
+    "desc": "Nixie Tube Driver V1 - Easy to use - only 3 control lines. Multiple drivers can be connected in series. 10 high-voltage outputs for nixie cathodes. Compatible with 5V and 3.3V (IO & VCC). Example code available for Arduino. Prepared libraries for use in your own projects - Eagle, Altium, KiCad and EasyEDA. It can successfully replace older drivers such as 155ID1 or 74141 and even new ones (HV5812, HV5530 etc.).",
+    "stars": 9,
+    "forks": 2,
+    "lang": "C++",
+    "license": "LGPL-3.0",
+    "url": "https://github.com/marcinsaj/Nixie-Tube-Driver",
+    "homepage": "https://www.NixieTester.com",
+    "topics": [
+     "arduino",
+     "nixie",
+     "nixie-clock",
+     "nixie-driver",
+     "nixie-tube",
+     "nixie-tube-drivers"
+    ],
+    "updated": "12/11/2026",
+    "category": "外设与工具",
+    "category_short": "外设 / 工具",
+    "chips": [
+     "Arduino"
+    ]
+   },
+   {
+    "id": "trope-oshw-anthracite",
+    "name": "anthracite",
+    "repo": "trope-oshw/anthracite",
+    "desc": "Open-source analog fuzz pedal with MIDI control, switchable input impedance and selectable volume-knob response. KiCad hardware (CERN-OHL-S-2.0), STM32 firmware (GPL-3.0-or-later).",
+    "stars": 9,
+    "forks": 1,
+    "lang": "C",
+    "license": "CERN-OHL-S-2.0",
+    "url": "https://github.com/trope-oshw/anthracite",
+    "homepage": "https://trope-oshw.org/anthracite/",
+    "topics": [
+     "analog",
+     "analog-circuit",
+     "audio",
+     "cern-ohl-s",
+     "effects-pedal",
+     "fuzz"
+    ],
+    "updated": "12/01/2026",
+    "category": "外设与工具",
+    "category_short": "外设 / 工具",
+    "chips": [
+     "STM32"
+    ]
+   }
+  ]
+ },
+ "generated_at": "2026-12-26T05:09:30+08:00"
 }

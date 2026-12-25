@@ -792,12 +792,12 @@
         <div class="stepno">4</div>
         <div class="step-title">
           <h2>在页面里直接设计，或者带本地项目回来</h2>
-          <p class="lead">不用跳到别的网站。带着前面选好的模板、参数和规矩进「画板」，页面会生成原理图、布局草稿和元件清单并自动检查；也可以在里面写一段方案描述和约束直接生成。习惯用 KiCad、嘉立创 EDA、Altium、Eagle 等软件的，画完从「上传本地项目」把工程文件或网表带进来识别即可。</p>
+          <p class="lead">带着前面选好的模板、参数和规矩进「画板」，页面会生成原理图、自动检查和元件清单，并给出在线 EDA 入口和本地自动设计包：布局布线可以直接在在线 EDA 里画，也可以下载自动设计包，让本机的 KiCad 等 EDA 按硬约束自动摆放、布线和跑 DRC。习惯用 KiCad、嘉立创 EDA、Altium、Eagle 等软件的，画完从「上传本地项目」把工程文件或网表带进来识别即可。</p>
         </div>
         <span class="badge done" id="s3Badge">页内设计</span>
       </div>
       <div class="localproj-entry">
-        <div class="lp-txt"><b>在页面里设计</b>按已选模板，或自己描述的方案和约束（信号类型、层数、板子尺寸、供电），在页面内生成原理图、布局草稿并自动核验。</div>
+        <div class="lp-txt"><b>在页面里设计</b>按已选模板，或自己描述的方案和约束（信号类型、层数、板子尺寸、供电），在页面内生成原理图、自动检查，并给出在线 EDA 入口和本地自动设计包。</div>
         <button class="btn" type="button" id="btnGoBoard"><svg class="ic"><use href="#i-layers"/></svg>进入画板</button>
         <button class="btn soft" type="button" id="btnLocalProj"><svg class="ic"><use href="#i-upload"/></svg>上传本地项目</button>
       </div>
@@ -827,7 +827,7 @@
     <div class="card">
       <div class="card-h">
         <h2>模板库：挑一套现成的板子</h2>
-        <p class="lead">20 套学生阶段最常接触的板子，每套都配好了元件、线路、设计参数和默认规矩。点开能看说明、元件清单和自动生成的原理图，觉得合适就点“用这套模板开始设计”。</p>
+        <p class="lead">20 套学生阶段最常接触的板子，每套都配好了元件、线路、设计参数和默认规矩；下面还有 64 个从 GitHub 开源硬件仓库里筛出的成熟完整设计，可以直接搬用参考。点开能看说明、元件清单和自动生成的原理图，觉得合适就点“用这套模板开始设计”。</p>
       </div>
       <div class="tpl-tools">
         <input class="tpl-search" id="tplSearch" placeholder="搜板子名称 / 芯片 / 用途，例如 STM32、ESP32、电机、OLED" autocomplete="off">
@@ -842,6 +842,18 @@
         <p class="lead">挑好模板后，还想要什么就再拼什么。加装模块在「模板详情」和「原理图」页里勾选，原理图会自动拼进去。</p>
       </div>
       <div class="addon-grid" id="addonList"></div>
+    </div>
+    <div class="card" id="openDesignCard">
+      <div class="card-h">
+        <h2>成熟开源方案：能直接搬用的完整设计</h2>
+        <p class="lead">从 GitHub 开源硬件仓库里筛出的完整 PCB 工程（多数是 KiCad 工程），带原理图、板文件和元件清单的占多数，含 STM32、ESP32、传感器、电源、键盘外设等方向。点卡片直接去原仓库下载，改成自己的板子。</p>
+      </div>
+      <div class="tpl-tools">
+        <input class="tpl-search" id="odSearch" placeholder="搜方案名 / 仓库 / 芯片，例如 ESP32、STM32、LoRa、keyboard" autocomplete="off">
+        <span class="hintline" id="odCount"></span>
+      </div>
+      <div class="tpl-cats" id="odCats"></div>
+      <div id="odGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px"><div class="muted small">正在读取开源方案库…</div></div>
     </div>
   </section>
 
@@ -882,8 +894,8 @@
   <section class="tab" id="tab-board">
     <div class="card">
       <div class="card-h">
-        <h2>画板：在页面里完成设计和检查</h2>
-        <p class="lead">选一套模板，或者把想要的板子用一句话说清楚并填上约束，页面会生成原理图、布局草稿、元件清单，并自动做一遍基础检查。生成后可以把参数带回「设计」页，也可以下载 SVG。</p>
+        <h2>画板：生成原理图和检查，布局布线交给 EDA</h2>
+        <p class="lead">选一套模板，或者把想要的板子用一句话说清楚并填上约束，页面会生成原理图、元件清单并自动做一遍基础检查；布局布线可以直接进在线 EDA 画，也可以下载本地自动设计包，让本机的 KiCad 等 EDA 按板框、层数、线宽间距等硬约束自动设计。生成后还能把参数带回「设计」页。</p>
       </div>
       <div class="board-form">
         <div class="pfield">
@@ -923,7 +935,7 @@
       <div class="btnrow">
         <button class="btn" type="button" id="btnBoardRun"><svg class="ic"><use href="#i-wand"/></svg>生成设计</button>
         <button class="btn ghost soft" type="button" id="btnBoardClear">清空重填</button>
-        <span class="hintline" id="bdHint">生成内容包括：原理图、布局草稿、自动检查、元件清单。</span>
+        <span class="hintline" id="bdHint">生成内容包括：原理图、自动检查、元件清单、在线 EDA 入口和本地自动设计包。</span>
       </div>
     </div>
     <div id="bdResult"></div>
@@ -1086,6 +1098,9 @@ const S = {
   addons: [],
   tplQuery: '',
   tplCat: '全部',
+  openDesigns: [],
+  odCat: '全部',
+  odQuery: '',
   tplDetailCache: {},
   tplDetail: null,
   tplId: '',
@@ -1157,7 +1172,7 @@ function setTabDom(name) {
 }
 function renderTab(name) {
   if (name === 'home') renderHome();
-  else if (name === 'templ') renderTemplates();
+  else if (name === 'templ') { renderTemplates(); renderOpenDesigns(); }
   else if (name === 'parts') renderParts();
   else if (name === 'design') renderDesign();
   else if (name === 'board') renderBoardTab();
@@ -1210,7 +1225,8 @@ async function loadTemplatesStatic() {
     const t = await jsonFetch('data/templates.json');
     S.templates = t.templates || [];
     S.addons = t.addons || [];
-  } catch (e) { S.templates = []; S.addons = []; }
+    S.openDesigns = ((t.open_designs && t.open_designs.designs) || []);
+  } catch (e) { S.templates = []; S.addons = []; S.openDesigns = []; }
 }
 
 /* ---------- 浏览器本地草稿（刷新不丢） ---------- */
@@ -1267,7 +1283,7 @@ function renderHome() {
     <div class="hero-main">
       <div class="hero-eyebrow">${icon('grid')}<span>PCB 设计小助手</span></div>
       <h1>从一套现成模板开始，做一块自己的电路板</h1>
-      <p>挑模板或写方案 → 在页面里生成原理图和布局草稿、自动检查 → 查元件、看原理图或导入已有工程 → 按核对清单逐条确认。全部在页面内完成，不需要安装软件。</p>
+      <p>挑模板或写方案 → 生成原理图、自动检查，去在线 EDA 画布局布线或下载本地自动设计包 → 查元件、看原理图或导入已有工程 → 按核对清单逐条确认。页面内能完成的部分不需要安装软件，要画布局布线时再用在线 EDA 或本机 EDA。</p>
       <div class="hero-actions">
         <button class="btn on-hero" type="button" id="btnTplH">${icon('grid')}去挑模板</button>
         <button class="btn ghost on-hero" type="button" id="btnBoardH">${icon('layers')}在页面里设计</button>
@@ -1795,9 +1811,9 @@ async function runBoardDesign() {
   if (!bd.layers && sig === 'high' && layers < 4) layers = 4;
   const cons = { size, layers, signal: sig, power: (bd.power || '').trim() || b.power || '', desc };
   const merged = res._merged || { parts: tpl.parts || [], nets: tpl.nets || [] };
-  const boardSvg = buildBoardSvg(merged.parts, merged.nets, cons, tpl);
   const review = reviewBoard(merged.parts, merged.nets, cons, tpl, desc);
-  S.bdResult = { tid: meta.id, name: tpl.name || meta.name, addons, res, cons, boardSvg, review, desc, tpl };
+  const autoSpec = buildAutoSpec(tpl, cons, merged);
+  S.bdResult = { tid: meta.id, name: tpl.name || meta.name, addons, res, cons, review, desc, tpl, autoSpec };
   $('#bdHint').textContent = '已生成：' + (tpl.name || meta.name) + ' · ' + cons.size.join('×') + ' mm · ' + cons.layers + ' 层';
   renderBoardResult();
   try { $('#bdResult').scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {}
@@ -1824,7 +1840,7 @@ function renderBoardResult() {
       <div class="btnrow">
         <button class="btn" type="button" id="bdApply">${icon('compass')}把参数带回设计页</button>
         <button class="btn soft" type="button" id="bdDlSch">${icon('save')}下载原理图 SVG</button>
-        <button class="btn soft" type="button" id="bdDlBoard">${icon('save')}下载布局 SVG</button>
+        <button class="btn soft" type="button" id="bdDlAuto">${icon('save')}下载本地自动设计包</button>
         <span class="hintline">${esc(r.cons.power ? '供电：' + r.cons.power : '')}</span>
       </div>
       ${(r.res.warnings || []).map(w => `<div class="notice warn" style="margin-top:10px">${icon('alert')}<div>${esc(w)}</div></div>`).join('')}
@@ -1833,9 +1849,26 @@ function renderBoardResult() {
       <div class="card-h"><h2>原理图</h2><p class="lead">按常见 EDA 原理图的画法生成：有器件符号、引脚编号、导线和网络标签，电源与地用专门符号，右下角是图框标题栏。</p></div>
       <div class="tpl-sch-box bd-sch">${r.res.svg}</div>
     </div>
-    <div class="card">
-      <div class="card-h"><h2>布局草稿</h2><p class="lead">在 ${esc(r.cons.size.join('×'))} mm 的板框里自动摆放封装，红色是顶层走线、蓝色是底层走线（过孔换层），金色是焊盘。这是供确认的草稿，不是最终可打板文件。</p></div>
-      <div class="bd-board-box">${r.boardSvg}</div>
+    <div class="card" id="onlineEdaCard">
+      <div class="card-h"><h2>在线 EDA：接着画布局和布线</h2><p class="lead">布局布线需要真正的 EDA 编辑器。点下面的入口会在新窗口打开在线 EDA（不用装软件），在里面新建工程，对照上面这张原理图连线和摆件。注意：在线 EDA 的画布不会直接读取本页内容，可以把本页原理图 SVG 下载后对照着画，或先复制设计数据留作参数对照。</p></div>
+      <div class="btnrow">
+        ${onlineEdaLinks(r)}
+        <button class="btn ghost soft" type="button" id="bdCopySpec">复制设计数据</button>
+      </div>
+      <div class="hintline" style="margin-top:8px">推荐：嘉立创 EDA 专业版对多层板、阻抗和 DRC 支持更全；标准版上手最快。画完可在「上传本地项目」把工程文件带回来识别核对。</div>
+    </div>
+    <div class="card" id="localAutoCard">
+      <div class="card-h"><h2>本地 EDA 自动设计：按硬约束自动摆件、布线</h2><p class="lead">本机装了 KiCad（或能把 KiCad 工程导入的嘉立创 EDA），可以下载一个自带当前设计数据的小脚本，在本地按硬约束自动求解：板框 ${esc(r.cons.size.join('×'))} mm、${esc(r.cons.layers)} 层、最小线宽 ${esc(r.autoSpec.board.min_trace_mm)} mm、最小间距 ${esc(r.autoSpec.board.min_space_mm)} mm、板边 ${esc(r.autoSpec.board.edge_clearance_mm)} mm、安装孔避让；自动摆放 ${r.autoSpec.parts.length} 个元件、给 ${r.autoSpec.nets.length} 个网络布线，输出 KiCad 板文件，本机有 kicad-cli 时还会自动跑一遍 DRC 并生成报告。</p></div>
+      <div class="btnrow">
+        <button class="btn" type="button" id="bdDlAuto2">${icon('save')}下载本地自动设计包（.py）</button>
+        <span class="hintline">下载后在本机运行：python pcb_auto_design.py</span>
+      </div>
+      <ol class="modal-list" style="font-size:13px;color:var(--ink-2);margin-top:10px">
+        <li>下载 pcb_auto_design_${esc(r.tid)}.py，放到任意空文件夹（里面已内嵌本次的元件、网络和约束）。</li>
+        <li>本机装 Python 3，在命令行运行 python pcb_auto_design.py，会生成 pcb_auto_out 目录。</li>
+        <li>用 KiCad 打开 pcb_auto_out/design.kicad_pcb，或在嘉立创 EDA 里用「导入 KiCad 工程」打开，继续微调后打板。</li>
+      </ol>
+      <div class="notice idle" style="margin-top:10px">${icon('info')}<div>自动布线不保证一次全布通：没布通的网络会在 pcb_auto_out/report.md 里逐条列出，在本地 EDA 里手工补几条线即可；也可以把板子尺寸放宽或层数加到 4 层后重新生成设计包。</div></div>
     </div>
     <div class="card">
       <div class="card-h"><h2>自动检查</h2><p class="lead">生成后按常见设计规则做的一遍基础检查，标出需要注意的地方。</p></div>
@@ -1848,7 +1881,9 @@ function renderBoardResult() {
     </div>`;
   const a = $('#bdApply'); if (a) a.onclick = applyBoardToDesign;
   const ds = $('#bdDlSch'); if (ds) ds.onclick = () => saveSvgText(r.res.svg, r.tid + '_原理图.svg');
-  const db = $('#bdDlBoard'); if (db) db.onclick = () => saveSvgText(r.boardSvg, r.tid + '_布局草图.svg');
+  const da = $('#bdDlAuto'); if (da) da.onclick = () => downloadAutoDesign();
+  const da2 = $('#bdDlAuto2'); if (da2) da2.onclick = () => downloadAutoDesign();
+  const cp = $('#bdCopySpec'); if (cp) cp.onclick = () => copyAutoSpec();
 }
 function saveSvgText(svg, name) {
   if (!svg) { toast('没有可下载的内容'); return; }
@@ -1877,6 +1912,62 @@ function applyBoardToDesign() {
   S.paramsInit = true; S.preview = null;
   saveDraft(); switchTab('design');
   toast('已把模板、参数和默认规矩带回设计页', 'ok');
+}
+
+/* ---------- 在线 EDA 入口与本地自动设计包 ---------- */
+function onlineEdaList() {
+  return [
+    { name: '嘉立创 EDA 专业版', url: 'https://pro.lceda.cn/editor', note: '多层板 / 阻抗 / DRC 更全' },
+    { name: '嘉立创 EDA 标准版', url: 'https://lceda.cn/editor', note: '上手最快，适合入门板' },
+    { name: 'EasyEDA 国际版', url: 'https://easyeda.com/editor', note: '嘉立创海外站，英文界面' }
+  ];
+}
+function onlineEdaLinks(r) {
+  return onlineEdaList().map(x => `<a class="btn" href="${x.url}" target="_blank" rel="noopener noreferrer">${esc(x.name)} ↗</a>`).join('') +
+    `<span class="hintline">${esc(onlineEdaList().map(x => x.name + '：' + x.note).join('；'))}</span>`;
+}
+function buildAutoSpec(tpl, cons, merged) {
+  const b = (tpl && tpl.board) || {};
+  const size = Array.isArray(cons.size) ? cons.size : [60, 40];
+  const parts = (merged.parts || []).map(p => ({ ref: p.ref, name: p.name || '', value: p.value || '', package: p.package || '' }));
+  const nets = (merged.nets || []).map(n => ({ name: n.name, pins: (n.pins || []).filter(x => String(x).indexOf('.') >= 0) })).filter(n => n.pins.length >= 2);
+  return {
+    name: tpl.name || '', template_id: tpl.id || '', generated_at: new Date().toISOString(),
+    board: {
+      width_mm: +size[0] || 60, height_mm: +size[1] || 40, layers: +cons.layers || 2,
+      thickness_mm: +(b.thickness_mm || 1.6), copper_oz: +(b.copper_oz || 1),
+      min_trace_mm: +(b.min_trace_mm || 0.2), min_space_mm: +(b.min_space_mm || 0.2), edge_clearance_mm: 1.0,
+      signal_class: cons.signal || b.signal_class || '', power: cons.power || b.power || ''
+    },
+    parts, nets
+  };
+}
+function copyAutoSpec() {
+  const r = S.bdResult; if (!r) return;
+  const txt = JSON.stringify(r.autoSpec, null, 1);
+  const done = () => toast('设计数据已复制，可粘贴留档或在本地脚本里替换 SPEC', 'ok');
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done).catch(() => fallbackCopy(txt, done));
+  else fallbackCopy(txt, done);
+}
+function fallbackCopy(txt, cb) {
+  try { const ta = document.createElement('textarea'); ta.value = txt; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); cb(); }
+  catch (e) { toast('复制失败，请手动下载设计包', 'bad'); }
+}
+async function downloadAutoDesign() {
+  const r = S.bdResult; if (!r) { toast('请先生成设计'); return; }
+  try {
+    const resp = await fetch('data/local_auto_design.py', { cache: 'no-store' });
+    if (!resp.ok) throw new Error('读取自动设计包失败（HTTP ' + resp.status + '）');
+    const tplText = await resp.text();
+    if (tplText.indexOf('SPEC = None  # AUTO_SPEC') < 0) throw new Error('自动设计包模板不完整');
+    const code = tplText.replace('SPEC = None  # AUTO_SPEC', 'SPEC = ' + JSON.stringify(r.autoSpec));
+    const blob = new Blob([code], { type: 'text/x-python;charset=utf-8' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = 'pcb_auto_design_' + r.tid + '.py';
+    document.body.appendChild(a); a.click();
+    setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 800);
+    toast('已下载，本机运行 python pcb_auto_design_' + r.tid + '.py', 'ok');
+  } catch (e) { toast('下载失败：' + e.message, 'bad'); }
 }
 
 /* ---------- PCB 布局草稿（SVG） ---------- */
@@ -2323,6 +2414,34 @@ function renderTemplates() {
   if (ab) ab.innerHTML = S.addons.length
     ? S.addons.map(a => `<div class="addon" style="cursor:default"><div><b>${esc(a.name)}</b><span>${esc(a.desc || '')} · ${(a.parts || []).length} 个元件</span></div></div>`).join('')
     : '<span class="muted small">没有加装模块。</span>';
+}
+
+function renderOpenDesigns() {
+  const list0 = S.openDesigns || [];
+  const cb = $('#odCats'), grid = $('#odGrid'), cnt = $('#odCount');
+  if (!grid) return;
+  const cats = ['全部'].concat(Array.from(new Set(list0.map(d => d.category || '其他'))));
+  if (cats.indexOf(S.odCat) < 0) S.odCat = '全部';
+  if (cb) {
+    cb.innerHTML = cats.map(c => `<button type="button" class="chip ${S.odCat === c ? 'on' : ''}" data-odcat="${esc(c)}">${esc(c)}</button>`).join('');
+    $$('.chip', cb).forEach(b => b.onclick = () => { S.odCat = b.dataset.odcat; renderOpenDesigns(); });
+  }
+  const q = (S.odQuery || '').trim().toLowerCase();
+  const list = list0.filter(d => {
+    if (S.odCat !== '全部' && (d.category || '其他') !== S.odCat) return false;
+    if (!q) return true;
+    const blob = [d.name, d.repo, d.desc, d.category, d.license, (d.chips || []).join(' '), (d.topics || []).join(' ')].join(' ').toLowerCase();
+    return q.split(/\s+/).every(w => blob.indexOf(w) >= 0);
+  });
+  if (cnt) cnt.textContent = '共 ' + list0.length + ' 个开源方案 · 当前显示 ' + list.length + ' 个';
+  if (!list0.length) { grid.innerHTML = `<div class="notice idle" style="grid-column:1/-1">${icon('info')}<div>还没有读到开源方案库数据。</div></div>`; return; }
+  if (!list.length) { grid.innerHTML = `<div class="notice idle" style="grid-column:1/-1">${icon('info')}<div>没找到匹配的开源方案，换个词试试。</div></div>`; return; }
+  grid.innerHTML = list.map(d => `<a class="tplcard odcard" href="${esc(d.url)}" target="_blank" rel="noopener noreferrer" data-od="${esc(d.id)}">
+    <span class="tplcard-h"><span class="tplcard-ic">${icon('cpu')}</span><span style="min-width:0"><b>${esc(d.name)}</b><span class="tplcard-tag">${esc(d.category || '')} · ★ ${esc(d.stars)}</span></span></span>
+    <p>${esc(d.desc || '开源硬件完整工程')}</p>
+    <span class="tplcard-meta">${(d.chips || []).slice(0, 3).map(c => `<span class="tag brand">${esc(c)}</span>`).join('')}<span class="tag">${esc(d.lang || 'KiCad')}</span><span class="tag">${esc(d.license || '未声明协议')}</span></span>
+    <span class="tplcard-foot"><span>${esc(d.repo)}</span><span class="btn small soft" style="margin:0">去仓库${icon('arrow')}</span></span>
+  </a>`).join('');
 }
 async function getTemplateDetail(tid) {
   if (S.tplDetailCache[tid]) return S.tplDetailCache[tid];
@@ -3156,7 +3275,7 @@ function wire() {
     S.bd = { tpl: 'auto', desc: '', signal: '', layers: '', size: '', power: '' };
     S.bdTouched = true; S.bdResult = null;
     const d = $('#bdResult'); if (d) d.innerHTML = '';
-    const h = $('#bdHint'); if (h) h.textContent = '生成内容包括：原理图、布局草稿、自动检查、元件清单。';
+    const h = $('#bdHint'); if (h) h.textContent = '生成内容包括：原理图、自动检查、元件清单、在线 EDA 入口和本地自动设计包。';
     renderBoardTab();
   };
   const btnLP = $('#btnLocalProj');
@@ -3168,6 +3287,7 @@ function wire() {
 
   // 模板库
   $('#tplSearch').addEventListener('input', e => { S.tplQuery = e.target.value; renderTemplates(); });
+  const ods = $('#odSearch'); if (ods) ods.addEventListener('input', e => { S.odQuery = e.target.value; renderOpenDesigns(); });
   $('#tplClose').onclick = closeTemplate;
   $('#tplModal').addEventListener('click', e => { if (e.target === $('#tplModal')) closeTemplate(); });
 
