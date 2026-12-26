@@ -1,0 +1,82 @@
+{
+ "name": "PCB 设计小助手",
+ "summary": "面向学生和硬件爱好者的 PCB 设计辅助软件：选板、设计参数、原理图、打板前检查、成本估算、页内设计台、仿真、元件库与学习资料。",
+ "environment": "现代浏览器（Chrome / Edge / Firefox / Safari）或 Windows 桌面离线版；无需联网、无需账号，设计数据保存在本机浏览器或项目文件中。",
+ "features": [
+  "选板中心：20 套基础模板、23 块成熟板、9 个加装模块、64 个开源完整方案，统一分级",
+  "画板闭环：20 条打板前检查、成本/交期/手焊难度估算、FAIL 阻断导出",
+  "页内设计台：拖动器件、修改板框与层数、撤销重做、导出打板文件 ZIP",
+  "本地 EDA 接入：7 款常见 EDA、设备记录、自动设计脚本",
+  "原理图：模板生成、ERC 摘要、网表下载、外部文件导入识别与人工修正",
+  "仿真：8 个页内 SPICE 案例 + 按当前设计自动验算",
+  "元件库：3257 件全中文常用器件、多维筛选、替代料、采购清单 CSV",
+  "项目存档：保存/打开项目文件、最近项目、自动恢复、未保存提示",
+  "学习资料：30 篇硬件实战文章，按 8 个主题分类"
+ ],
+ "changelog": [
+  {
+   "version": "V1.0.0",
+   "date": "2026-12-26",
+   "items": [
+    "首个正式版本（软著登记版本）",
+    "新增项目保存/打开、最近项目、自动恢复与设计台撤销重做",
+    "新增关于软件、开源许可清单、模块化源码与桌面离线版",
+    "完整保留选板、画板、检查、成本、设计台、原理图、仿真、元件库与学习能力"
+   ]
+  },
+  {
+   "version": "V0.9.0",
+   "date": "2026-12-26",
+   "items": [
+    "建设规则库、模板库、成熟板库、元件库、仿真与学习资料",
+    "公开站上线 https://k1ismet.github.io/"
+   ]
+  }
+ ],
+ "third_party": [
+  {
+   "name": "EEcircuit-engine 1.9.0（含 ngspice-45.2 WASM）",
+   "license": "MIT License（Copyright (c) 2024 EElab.dev）",
+   "use": "页内电路仿真引擎",
+   "source": "knowledge/sim/eecircuit-engine.browser.js",
+   "note": "内置 ngspice 的版权与许可归其各自作者所有；原许可全文见 knowledge/sim/LICENSE.eecircuit-engine。"
+  },
+  {
+   "name": "Easyduino 成熟板参考设计与整板 Gerber（6 份）",
+   "license": "CERN-OHL-P-2.0",
+   "use": "成熟板参考与可下载 Gerber 压缩包",
+   "source": "knowledge/templates/gerbers/easyduino/LICENSE.txt",
+   "note": "保留原项目名称与许可声明，仅作学习参考。"
+  },
+  {
+   "name": "成熟板板卡参考图（23 块）",
+   "license": "按各卡片标注（Easyduino CERN-OHL-P-2.0、乐鑫/树莓派/NodeMCU 官方参考、MIT、GPL-3.0、公有领域、CC BY-NC-ND 3.0 等）",
+   "use": "选板页外观参考",
+   "source": "knowledge/templates/ready_boards.json",
+   "note": "图片仅作同型号参考并标注来源，不冒充项目实拍；商用或再分发前请核对原项目许可。"
+  },
+  {
+   "name": "开源完整工程索引（64 个）",
+   "license": "各上游仓库许可",
+   "use": "选板页外链与简介",
+   "source": "knowledge/templates/open_designs.json",
+   "note": "仅整理公开仓库链接与摘要，不复制上游源码。"
+  }
+ ],
+ "data_sources": [
+  {
+   "name": "立创商城 / JLCPCB 公开器件信息",
+   "use": "元件库参数、封装、库存与参考价（3257 件，已做中文化整理）",
+   "note": "参数与价格以原厂数据手册及立创商城实时页面为准；批量使用或商用请遵守来源网站条款。"
+  },
+  {
+   "name": "公开硬件文档与开源资料",
+   "use": "学习文章、规则包与设计经验",
+   "note": "内容经二次整理与白话改写，引用来源在各文章与方案中注明。"
+  }
+ ],
+ "disclaimer": "本软件提供设计辅助、规则检查与估算，不替代原厂数据手册、EDA 工程验证与生产前复核；打板前请人工核对封装、引脚、极性与工艺参数。",
+ "version": "V1.0.0",
+ "build_date": "2026-12-26",
+ "schema": "pcb-notices/v1"
+}

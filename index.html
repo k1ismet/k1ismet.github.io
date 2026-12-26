@@ -1,3 +1,4 @@
+<!-- PCB 设计小助手 V1.0.0 · 本文件由源码模块合成，请修改 pcb-console/src/ 后运行 pcb-core/build_console.py -->
 <!DOCTYPE html>
 <html lang="zh-CN" data-theme="light">
 <head>
@@ -5,8 +6,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#4f46e5">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='26' fill='%234f46e5'/%3E%3Cpath d='M50 18l7 21 21 7-21 7-7 21-7-21-21-7 21-7z' fill='%23fff'/%3E%3C/svg%3E">
-<title>PCB 设计小助手</title>
+<title>PCB 设计小助手 V1.0.0</title>
 <style>
+/* PCB 设计小助手 V1.0.0 · 页面样式 */
   /* ============ 设计变量 ============ */
   :root{
     --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei UI", "Segoe UI", system-ui, sans-serif;
@@ -501,6 +503,8 @@
     .hero-ring{align-self:flex-start}
   }
   @media (max-width: 720px){
+    /* 顶栏的 backdrop-filter 会成为 fixed 子元素的包含块，导致底部导航栏跑到顶部盖住按钮；窄屏下关掉毛玻璃 */
+    .top{backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--surface)}
     .top-in{padding:10px 14px 4px;gap:8px}
     .brand-txt i{display:none}
     .logo{width:34px;height:34px;border-radius:11px}
@@ -896,6 +900,49 @@
 .imp-edit{margin-top:10px}.imp-edit textarea{width:100%;min-height:150px;border-radius:10px;border:1px solid var(--line);padding:10px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;line-height:1.5}
 @media(max-width:900px){.entry-grid{grid-template-columns:1fr}.home-status{grid-template-columns:1fr}.sample-strip{grid-template-columns:1fr}.parts-filters-2{grid-template-columns:1fr 1fr}.cost-grid{grid-template-columns:1fr 1fr}.studio-wrap{grid-template-columns:1fr}}
 
+/* ================= V1.0.0：版本身份、关于软件、项目存档、可访问性 ================= */
+.ver-pill{display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.02em;padding:1px 6px;border-radius:999px;background:var(--brand-soft,#eef0ff);color:var(--brand,#4f46e5);vertical-align:2px;margin-left:4px}
+.top-tools .projbtn{height:32px;padding:0 10px;gap:4px;display:inline-flex;align-items:center}
+.dirty-pill{font-size:11.5px;font-weight:800;color:#9a5b00;background:#fff6e5;border:1px solid #f2d59a;padding:2px 8px;border-radius:999px;white-space:nowrap}
+.dirty-pill.hidden{display:none}
+.foot-links{display:inline-flex;gap:12px;flex-wrap:wrap;align-items:center}
+.linkbtn{background:none;border:0;padding:0;color:var(--muted);font:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+.linkbtn:hover{color:var(--brand)}
+.about-modal{width:min(760px,100%);max-height:min(88vh,820px);overflow:auto}
+.about-head{display:flex;gap:12px;align-items:center;padding-right:30px}
+.about-logo{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,#4f46e5,#3b82f6);color:#fff;display:grid;place-items:center;flex:0 0 auto}
+.about-logo svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.about-head h3{margin:0;font-size:19px}
+.about-sub{font-size:12px;color:var(--muted);margin-top:3px;line-height:1.5}
+.about-tabs{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0 10px}
+.about-body{font-size:13.5px;line-height:1.7;color:var(--ink-2)}
+.about-body p{margin:6px 0}
+.about-body h4{margin:14px 0 5px;font-size:14px;color:var(--ink)}
+.about-body ul{margin:4px 0 6px;padding-left:19px}
+.about-body li{margin:3px 0}
+.about-note{font-size:12px;color:var(--muted);line-height:1.55}
+.about-table{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:6px}
+.about-table th,.about-table td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top;line-height:1.5}
+.about-table th{background:var(--bg-soft,#f8fafc);white-space:nowrap}
+.proj-actions{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 4px}
+.proj-h{margin:16px 0 6px;font-size:14px}
+.recent-list{display:flex;flex-direction:column;gap:8px}
+.recent-item{display:flex;gap:10px;justify-content:space-between;align-items:center;border:1px solid var(--line);border-radius:11px;padding:9px 11px;background:var(--card)}
+.recent-item .ri-main{min-width:0}
+.recent-item b{display:block;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.recent-item small{display:block;color:var(--muted);font-size:11.5px;margin-top:2px;line-height:1.45}
+.recent-item .ri-btns{display:flex;gap:5px;flex:0 0 auto}
+.home-recover{margin:0 0 12px}
+.home-recover .notice{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.home-recover .notice>div{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.studio-undo-row{display:flex;gap:6px}
+.studio-undo-row .btn{flex:1}
+.eda-part{touch-action:none}
+.parts-skeleton{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.parts-skel{border:1px solid var(--line);border-radius:12px;height:118px;background:linear-gradient(90deg,var(--bg-soft,#f8fafc) 25%,var(--card) 37%,var(--bg-soft,#f8fafc) 63%);background-size:400% 100%;animation:skel 1.25s ease infinite}
+@keyframes skel{0%{background-position:100% 0}100%{background-position:0 0}}
+.load-retry-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px}
+@media(max-width:620px){.top-in{gap:6px}.brand{flex:1 1 auto;overflow:hidden}.brand-txt .ver-pill{display:none}.top-tools{gap:5px;flex:0 0 auto;flex-wrap:nowrap}.top-tools .projbtn span{display:none}.top-tools .projbtn{padding:0 8px}.dirty-pill{font-size:10.5px;padding:2px 6px}.about-modal{max-height:92vh}.recent-item{flex-direction:column;align-items:stretch}.recent-item .ri-btns{justify-content:flex-end}}
 </style>
 </head>
 <body>
@@ -946,9 +993,12 @@
   <div class="top-in">
     <div class="brand">
       <span class="logo"><svg viewBox="0 0 24 24"><use href="#i-sparkles"/></svg></span>
-      <span class="brand-txt"><b>PCB 设计小助手</b><i>选板 · 元件库 · 原理图 · 画板 · 仿真 · 核对</i></span>
+      <span class="brand-txt"><b>PCB 设计小助手 <span class="ver-pill">V1.0.0</span></b><i>选板 · 元件库 · 原理图 · 画板 · 仿真 · 核对</i></span>
     </div>
     <div class="top-tools">
+      <span class="dirty-pill hidden" id="dirtyPill" title="当前设计有未保存的改动，记得保存项目">● 未保存</span>
+      <button class="btn small soft projbtn" id="topProjectBtn" type="button" title="项目：保存 / 打开 / 最近项目"><svg class="ic"><use href="#i-save"/></svg><span>项目</span></button>
+      <button class="iconbtn" id="aboutBtn" type="button" title="关于软件" aria-label="关于软件"><svg class="ic"><use href="#i-info"/></svg></button>
       <button class="iconbtn" id="themeBtn" type="button" title="切换深浅色" aria-label="切换深浅色"><svg class="ic"><use href="#i-moon"/></svg></button>
     </div>
   </div>
@@ -966,8 +1016,10 @@
 </header>
 
 <main id="main">
+  <div id="globalNotice"></div>
   <!-- ================= 首页 ================= -->
   <section class="tab active" id="tab-home">
+    <div id="homeRecover"></div>
     <div id="homeHero">
       <div class="hero"><div class="hero-msg"><svg class="ic"><use href="#i-info"/></svg><span>正在读取这块板子的状态…</span></div></div>
     </div>
@@ -1466,9 +1518,12 @@
 </main>
 
 <footer>
-  <span>PCB 设计小助手：选板 · 查元件 · 看原理图 · 画板 · 仿真 · 逐条核对。</span>
-  <span id="footLinks"></span>
+  <span>PCB 设计小助手 V1.0.0 · 选板 · 查元件 · 看原理图 · 画板 · 仿真 · 逐条核对。</span>
+  <span id="footLinks" class="foot-links"><button type="button" class="linkbtn" id="footAbout">关于软件</button><button type="button" class="linkbtn" id="footLicense">开源许可</button><button type="button" class="linkbtn" id="footChangelog">更新日志</button></span>
 </footer>
+
+<!-- 隐藏的项目文件选择框（全局共用） -->
+<input type="file" id="projFileInput" accept=".json,.pcbproj,application/json" hidden>
 
 <!-- 确认弹窗 -->
 <div class="overlay hidden" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
@@ -1491,7 +1546,37 @@
   </div>
 </div>
 
+<!-- 关于软件弹窗 -->
+<div class="overlay hidden" id="aboutModal" role="dialog" aria-modal="true" aria-labelledby="aboutTitle">
+  <div class="modal about-modal">
+    <button class="modal-x" id="aboutClose" type="button" aria-label="关闭"><svg class="ic"><use href="#i-x"/></svg></button>
+    <div class="about-head"><span class="about-logo"><svg viewBox="0 0 24 24"><use href="#i-sparkles"/></svg></span><div><h3 id="aboutTitle">关于 PCB 设计小助手</h3><div class="about-sub">版本 <b>V1.0.0</b> · 构建日期 <span id="aboutBuild">2026-12-26</span></div></div></div>
+    <div class="about-tabs" id="aboutTabs" role="tablist">
+      <button type="button" class="chip on" data-about="info">软件信息</button>
+      <button type="button" class="chip" data-about="changelog">更新日志</button>
+      <button type="button" class="chip" data-about="license">开源许可</button>
+    </div>
+    <div id="aboutBody" class="about-body"><div class="muted small">正在读取软件信息…</div></div>
+  </div>
+</div>
+
+<!-- 项目保存 / 打开 / 最近项目弹窗 -->
+<div class="overlay hidden" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="projectTitle">
+  <div class="modal about-modal">
+    <button class="modal-x" id="projectClose" type="button" aria-label="关闭"><svg class="ic"><use href="#i-x"/></svg></button>
+    <div class="about-head"><div><h3 id="projectTitle">项目：保存与打开</h3><div class="about-sub">项目文件（.pcbproj.json）保存在本机；最近项目只存在当前浏览器里，最多保留 5 个。</div></div></div>
+    <div class="proj-actions">
+      <button class="btn small" type="button" id="projSaveBtn">保存当前项目</button>
+      <button class="btn small soft" type="button" id="projOpenBtn">打开项目文件</button>
+    </div>
+    <h4 class="proj-h">最近项目</h4>
+    <div id="recentList" class="recent-list"></div>
+  </div>
+</div>
+
 <script>
+/* PCB 设计小助手 V1.0.0 · 01-core.js
+ * 源码模块：由 pcb-core/build_console.py 按文件名顺序合成页面脚本。 */
 /* ================================================================ 基础工具 */
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
@@ -1601,17 +1686,6 @@ function setTabDom(name) {
   $$('#tabs .tabbtn').forEach(b => b.classList.toggle('active', b.dataset.tab === name));
   $$('main > section.tab').forEach(sec => sec.classList.toggle('active', sec.id === 'tab-' + name));
 }
-function renderTab(name) {
-  if (name === 'home') renderHome();
-  else if (name === 'templ') { renderTemplates(); renderReadyBoards(); renderOpenDesigns(); }
-  else if (name === 'parts') renderParts();
-  else if (name === 'design') renderDesign();
-  else if (name === 'board') renderBoardTab();
-  else if (name === 'sch') renderSch();
-  else if (name === 'sim') renderSim();
-  else if (name === 'check') renderChecklist();
-  else if (name === 'learn') { renderGuideList(); if (!S.currentGuide && S.guides.length) openGuide(S.guides[0].file); }
-}
 function switchTab(name) {
   if (['home', 'templ', 'parts', 'design', 'board', 'sch', 'sim', 'check', 'learn'].indexOf(name) < 0) name = 'home';
   S.tab = name;
@@ -1624,31 +1698,75 @@ function renderAll() {
   renderTab(S.tab);
 }
 
+/* PCB 设计小助手 V1.0.0 · 02-data.js
+ * 源码模块：由 pcb-core/build_console.py 按文件名顺序合成页面脚本。 */
 /* ================================================================ 数据加载 */
 async function jsonFetch(url, opts) {
-  const r = await fetch(url, opts);
-  let data = null;
-  try { data = await r.json(); } catch (e) { data = { error: '返回内容不是 JSON' }; }
-  if (!r.ok) throw new Error(data && data.error ? data.error : ('请求失败 ' + r.status));
-  return data;
+  opts = opts || {};
+  const isGet = !opts.method || String(opts.method).toUpperCase() === 'GET';
+  const tries = isGet ? 3 : 1;
+  let lastErr = null;
+  for (let i = 0; i < tries; i++) {
+    let timer = null;
+    try {
+      const o = Object.assign({}, opts);
+      let ctrl = null;
+      if (typeof AbortController !== 'undefined' && !o.signal) { ctrl = new AbortController(); o.signal = ctrl.signal; timer = setTimeout(() => { try { ctrl.abort(); } catch (e) {} }, 20000); }
+      const r = await fetch(url, o);
+      if (timer) clearTimeout(timer);
+      let data = null;
+      try { data = await r.json(); } catch (e) { data = { error: '返回内容不是 JSON' }; }
+      if (!r.ok) throw new Error(data && data.error ? data.error : ('请求失败 ' + r.status));
+      return data;
+    } catch (e) {
+      if (timer) clearTimeout(timer);
+      lastErr = e;
+      if (i < tries - 1) await new Promise(res => setTimeout(res, 350 * (i + 1)));
+    }
+  }
+  throw lastErr || new Error('网络请求失败');
+}
+S.loadErrors = [];
+function renderGlobalNotice() {
+  const box = $('#globalNotice'); if (!box) return;
+  const errs = S.loadErrors || [];
+  if (!errs.length) { box.innerHTML = ''; return; }
+  box.innerHTML = `<div class="notice warn" style="margin-bottom:12px">${icon('alert')}<div><b>部分数据没有加载成功：</b>${errs.map(e => esc(e.label + '（' + e.msg + '）')).join('；')}。可以重试一次。</div><button class="btn small soft" type="button" id="btnReloadPage">重新加载</button></div>`;
+  const b = $('#btnReloadPage'); if (b) b.onclick = () => { try { location.reload(); } catch (e) {} };
+}
+S.componentsPromise = null; S.componentsLoading = false; S.componentsError = '';
+async function ensureComponentsLoaded() {
+  if (S.components && S.components.components && S.components.components.length) return S.components;
+  if (S.componentsPromise) return S.componentsPromise;
+  S.componentsLoading = true; S.componentsError = '';
+  S.componentsPromise = (async () => {
+    try {
+      const cp = await jsonFetch('data/components.json');
+      S.components = cp; S.componentsError = ''; S._partsReady = false;
+      try { _pcAllLib = null; _pcResLib = null; _pcCapLib = null; } catch (e) {}
+      return cp;
+    } catch (e) {
+      S.componentsError = (e && e.message) || '加载失败';
+      throw e;
+    } finally { S.componentsPromise = null; S.componentsLoading = false; }
+  })();
+  return S.componentsPromise;
 }
 async function loadStaticData() {
+  S.loadErrors = [];
   try {
     const cat = await jsonFetch('data/catalog.json');
     (cat.requirements || []).forEach(r => { if (!r.rule_count) r.rule_count = (r.rules || []).length; });
     S.catalog = cat;
-  } catch (e) { S.catalog = { packs: [], requirements: [] }; }
+  } catch (e) { S.catalog = { packs: [], requirements: [] }; S.loadErrors.push({ label: '规则目录', msg: (e && e.message) || '加载失败' }); }
   try {
     const pk = await jsonFetch('data/packs.json');
     const map = {};
     (pk.packs || []).forEach(p => { if (p && p.spec) map[p.spec] = p; });
     S.packRules = map;
-  } catch (e) { S.packRules = {}; }
+  } catch (e) { S.packRules = {}; S.loadErrors.push({ label: '规则包', msg: (e && e.message) || '加载失败' }); }
   try { S.meta = await jsonFetch('data/meta.json'); } catch (e) { S.meta = null; }
-  try {
-    const cp = await jsonFetch('data/components.json');
-    S.components = cp;
-  } catch (e) { S.components = { total: 0, categories: [], packages: [], components: [] }; }
+  // 元件库较大（约 3 MB），改为进入元件页 / 估算成本前按需加载，首屏只读 meta 计数
   await loadTemplatesStatic();
   await loadGuides();
 }
@@ -1658,7 +1776,7 @@ async function loadTemplatesStatic() {
     S.templates = t.templates || [];
     S.addons = t.addons || [];
     S.openDesigns = ((t.open_designs && t.open_designs.designs) || []);
-  } catch (e) { S.templates = []; S.addons = []; S.openDesigns = []; }
+  } catch (e) { S.templates = []; S.addons = []; S.openDesigns = []; S.loadErrors.push({ label: '模板库', msg: (e && e.message) || '加载失败' }); }
   try {
     const rb = await jsonFetch('data/ready_boards.json');
     S.readyBoards = rb.boards || [];
@@ -1709,62 +1827,6 @@ function ringSvg(pass, total, size) {
   </svg>`;
 }
 
-function renderHome() {
-  const packs = (S.catalog && S.catalog.packs) || [];
-  const reqs = (S.catalog && S.catalog.requirements) || [];
-  const ruleN = packs.reduce((n, p) => n + (p.rule_count || 0), 0) + reqs.reduce((n, r) => n + (r.rule_count || 0), 0);
-  const guides = S.guides.length;
-  const tplN = S.templates.length;
-  const readyN = (S.readyBoards || []).length;
-  const simN = (S.simCases || []).length || (S.meta && S.meta.counts && S.meta.counts.sim_cases) || 8;
-  const odN = (S.openDesigns || []).length;
-
-  $('#homeHero').innerHTML = `<div class="hero">
-    <div class="hero-main">
-      <div class="hero-eyebrow">${icon('sparkles')}<span>PCB 设计小助手</span></div>
-      <h1>从选一块现成板子开始，把想法做成电路板</h1>
-      <p>先挑成熟板或基础模板，补上你的要求；页面会帮你生成原理图、整理核对清单，再带你去在线 EDA 或本机 EDA 画板，投板前还能先跑一遍电路仿真。</p>
-      <div class="hero-actions">
-        <button class="btn on-hero" type="button" id="btnTplH">${icon('grid')}挑一块板</button>
-        <button class="btn ghost on-hero" type="button" id="btnDesignH">${icon('compass')}直接开始设计</button>
-        <button class="btn ghost on-hero" type="button" id="btnSimH">${icon('pulse')}电路仿真</button>
-        <button class="btn ghost on-hero" type="button" id="btnSchH">${icon('sch')}看原理图</button>
-      </div>
-    </div>
-  </div>`;
-  $('#btnTplH').onclick = () => switchTab('templ');
-  $('#btnDesignH').onclick = () => switchTab('design');
-  $('#btnSimH').onclick = () => { S.tab = 'sim'; switchTab('sim'); if (!S.simResult) setTimeout(() => runSimSelected(), 120); };
-  $('#btnSchH').onclick = () => switchTab('sch');
-
-  const compN = (S.components && (S.components.total || (S.components.components || []).length)) || 0;
-  const catN = (S.components && (S.components.categories || []).length) || 0;
-  $('#homeCards').innerHTML = [
-    { ic: 'grid', tone: '', label: '现成板子', value: (readyN + tplN) + ' 块', hint: readyN + ' 块成熟板带 Gerber 和实物图，' + tplN + ' 套基础模板可直接改，另有 ' + odN + ' 个开源工程' },
-    { ic: 'search', tone: '', label: '元件库', value: compN + ' 个', hint: catN + ' 个分类，封装、规格、介绍和参考价已中文化，支持按参数筛选' },
-    { ic: 'shield', tone: '', label: '检查规矩', value: packs.length + ' 套 · ' + ruleN + ' 条', hint: '模板自动带好常用规矩，也能按自己的要求补充成核对清单' },
-    { ic: 'pulse', tone: 'ok', label: '电路仿真', value: simN + ' 个案例', hint: '页内直接跑瞬态 / 直流 / 频响，投板前先看波形和人话结论' },
-  ].map(c => `<div class="stat ${c.tone ? 'tone-' + c.tone : ''}">
-      <span class="stat-ic">${icon(c.ic)}</span>
-      <div class="stat-label">${esc(c.label)}</div>
-      <div class="stat-value">${esc(c.value)}</div>
-      <div class="stat-hint">${esc(c.hint)}</div>
-    </div>`).join('');
-
-  $('#journeyCard').classList.remove('hidden');
-  $('#homeSteps').className = 'journey cols-5';
-  $('#homeSteps').innerHTML = [
-    { ic: 'grid', st: '第 1 步 · 选板', b: '挑成熟板或模板', e: '带 Gerber 的成熟板可以直接下单；想改功能就选基础模板。' },
-    { ic: 'compass', st: '第 2 步 · 确认', b: '填参数、勾规矩', e: '不确定的参数可以先跳过，模板会带好常用规矩，也能补充自己的要求。' },
-    { ic: 'sch', st: '第 3 步 · 原理图', b: '看生成的图或导入已有工程', e: '原理图按常见 EDA 画法生成；外部原理图、网表和本地工程也能上传识别。' },
-    { ic: 'layers', st: '第 4 步 · 画板', b: '在线 EDA 或本机 EDA 画板', e: '页面里能生成设计包；本机装了 KiCad / 嘉立创等 EDA 也可以接入自动设计。' },
-    { ic: 'check', st: '第 5 步 · 仿真与核对', b: '先验算，再逐条确认', e: '常用电路在页内跑仿真；最后按核对清单逐条勾选。' },
-  ].map(s => `<div class="jstep static">
-      <span class="jdot">${icon(s.ic)}</span>
-      <span class="jbody"><span class="jstate">${esc(s.st)}</span><b>${esc(s.b)}</b><em>${esc(s.e)}</em></span>
-    </div>`).join('');
-  if (guides === 0) { /* 指南未加载完成时保持页面结构 */ }
-}
 
 function fmtTime(s) {
   if (!s) return '';
@@ -1775,6 +1837,8 @@ function fmtTime(s) {
   } catch (e) { return s; }
 }
 
+/* PCB 设计小助手 V1.0.0 · 03-design.js
+ * 源码模块：由 pcb-core/build_console.py 按文件名顺序合成页面脚本。 */
 /* ================================================================ 开始设计 */
 function renderDesign() {
   renderTplChosen();
@@ -2060,94 +2124,12 @@ function renderStep4() {
 }
 function updateLocks() { /* 无锁定态 */ }
 
+/* PCB 设计小助手 V1.0.0 · 04-parts-board.js
+ * 源码模块：由 pcb-core/build_console.py 按文件名顺序合成页面脚本。 */
 /* ================================================================ 元件库页 */
 const PART_CAT_CN = { resistor: '电阻', capacitor: '电容', protection: '保护器件', diode: '二极管', led: 'LED / 光电', transistor: '晶体管 / MOS', power: '电源芯片', mcu: '单片机 / 主控', module: '无线 / 功能模块', sensor: '传感器', ic: '其他芯片 / IC', connector: '连接器', switch: '开关 / 按键', crystal: '晶振', inductor: '电感 / 磁珠', buzzer: '蜂鸣器 / 机电' };
 function fmtStock(n) { n = +n || 0; if (n >= 1e6) return (n / 1e6).toFixed(1) + 'M'; if (n >= 1e3) return (n / 1e3).toFixed(1) + 'k'; return String(n); }
 function fmtPrice(c) { const cny = c.price_cny != null; const p = cny ? c.price_cny : c.price; if (p == null) return '—'; const pre = cny ? '¥' : '$'; if (p < 0.01) return pre + (p * 1000).toFixed(2) + '/千个'; return pre + (p < 1 ? p.toFixed(4) : p.toFixed(3)); }
-function partCardHtml(c) {
-  const catName = PART_CAT_CN[c.cat] || c.cat || '';
-  const spec = c.spec_text || c.desc || '';
-  return `<button type="button" class="part-card" data-pid="${esc(c.id)}">
-    <div class="pc-top"><span class="pc-cat">${esc(catName)}</span>${c.type_cn && c.type_cn !== catName ? `<span class="pc-type">${esc(c.type_cn)}</span>` : ''}${c.lib === 'base' ? '<span class="pc-base">基础库</span>' : '<span class="pc-ext">扩展库</span>'}</div>
-    <div class="pc-mpn">${esc(c.mpn || c.id)}</div>
-    <div class="pc-brand">${esc(c.brand || '')}</div>
-    <div class="pc-specs">${esc(spec)}</div>
-    <div class="pc-foot"><span class="pc-pkg">${esc(c.pkg || '—')}</span><span>${esc(c.id)}</span><span>库存 ${esc(fmtStock(c.stock))}</span><span>${esc(fmtPrice(c))}</span></div>
-  </button>`;
-}
-function renderParts() {
-  const comps = (S.components && S.components.components) || [];
-  const box = $('#partGrid'); if (!box) return;
-  const cats = (S.components && S.components.categories) || [];
-  if (!S._partsReady && comps.length) {
-    S._partsReady = true;
-    const cnt = {}; comps.forEach(c => { if (c.pkg) cnt[c.pkg] = (cnt[c.pkg] || 0) + 1; });
-    S._partPkgs = Object.keys(cnt).sort((a, b) => cnt[b] - cnt[a]);
-    const pkgSel = $('#partPkg');
-    if (pkgSel) pkgSel.innerHTML = '<option value="">全部封装</option>' + S._partPkgs.map(p => `<option value="${esc(p)}">${esc(p)}（${cnt[p]}）</option>`).join('');
-    const catBox = $('#partCats');
-    if (catBox) catBox.innerHTML = `<button type="button" class="chip ${!S.partsCat ? 'on' : ''}" data-pcat="">全部<em>${comps.length}</em></button>` + cats.map(c => `<button type="button" class="chip ${S.partsCat === c.id ? 'on' : ''}" data-pcat="${esc(c.id)}">${esc(c.name)}<em>${c.count}</em></button>`).join('');
-  }
-  if (!comps.length) { box.innerHTML = '<div class="muted small" style="grid-column:1/-1">元件库数据还没加载出来，稍后再试。</div>'; return; }
-  const q = (S.partsQuery || '').trim().toLowerCase();
-  const catId = S.partsCat || '';
-  const spec = (S.partsSpec || '').trim().toLowerCase();
-  const pkg = S.partsPkg || '';
-  const lib = S.partsLib || '';
-  const sort = S.partsSort || 'lib';
-  const toks = q.split(/\s+/).filter(Boolean);
-  let list = comps.filter(c => {
-    if (catId && c.cat !== catId) return false;
-    if (pkg && c.pkg !== pkg) return false;
-    if (lib && c.lib !== lib) return false;
-    if (spec) {
-      const sh = (String(c.spec_text || '') + ' ' + String(c.pkg || '') + ' ' + String(c.desc || '')).toLowerCase();
-      if (sh.indexOf(spec) < 0) return false;
-    }
-    if (toks.length) {
-      const hay = [c.id, c.mpn, c.brand, c.type, c.type_cn, c.pkg, c.desc, c.spec_text].join(' ').toLowerCase();
-      if (!toks.every(t => hay.indexOf(t) >= 0)) return false;
-    }
-    return true;
-  });
-  if (sort === 'stock') list.sort((a, b) => (b.stock || 0) - (a.stock || 0));
-  else if (sort === 'price_asc') list.sort((a, b) => (a.price == null ? 1e9 : a.price) - (b.price == null ? 1e9 : b.price));
-  else if (sort === 'price_desc') list.sort((a, b) => (b.price == null ? -1 : b.price) - (a.price == null ? -1 : a.price));
-  else list.sort((a, b) => (b.lib === 'base' ? 1 : 0) - (a.lib === 'base' ? 1 : 0) || (b.stock || 0) - (a.stock || 0));
-  const limit = S.partsLimit || 60;
-  const shown = list.slice(0, limit);
-  const cntEl = $('#partCount');
-  if (cntEl) cntEl.textContent = `共 ${comps.length} 个器件，当前筛选出 ${list.length} 个` + (list.length > shown.length ? `（显示前 ${shown.length} 个）` : '');
-  const baseN = comps.filter(c => c.lib === 'base').length;
-  const libEl = $('#partLibStat'); if (libEl) libEl.textContent = `基础库 ${baseN} 个 · 扩展库 ${comps.length - baseN} 个 · 数据来自立创商城 / JLCPCB 公开信息`;
-  box.innerHTML = shown.length ? shown.map(partCardHtml).join('') : '<div class="muted small" style="grid-column:1/-1">没有匹配的器件，换个关键词或放宽筛选条件试试。</div>';
-  $$('#partGrid .part-card').forEach(el => el.addEventListener('click', () => openPartDetail(el.dataset.pid)));
-  const more = $('#btnPartMore'); if (more) more.classList.toggle('hidden', list.length <= shown.length);
-  const catBox = $('#partCats');
-  if (catBox) $$('#partCats .chip').forEach(b => b.classList.toggle('on', (b.dataset.pcat || '') === catId));
-}
-function openPartDetail(id) {
-  const c = ((S.components && S.components.components) || []).find(x => x.id === id);
-  const box = $('#partDetail'); if (!box) return;
-  if (!c) { box.innerHTML = ''; return; }
-  const catName = PART_CAT_CN[c.cat] || c.cat || '';
-  const specs = c.specs || {};
-  const specRows = Object.keys(specs).map(k => `<tr><th>${esc(k)}</th><td>${esc(specs[k])}</td></tr>`).join('');
-  let attrs = '';
-  if (Array.isArray(c.attrs)) attrs = c.attrs.map(p => Array.isArray(p) ? `<tr><th>${esc(p[0])}</th><td>${esc(Array.isArray(p[1]) ? p[1].join(' / ') : p[1])}</td></tr>` : '').join('');
-  else if (c.attrs && typeof c.attrs === 'object') attrs = Object.keys(c.attrs).map(k => `<tr><th>${esc(k)}</th><td>${esc(Array.isArray(c.attrs[k]) ? c.attrs[k].join(' / ') : c.attrs[k])}</td></tr>`).join('');
-  box.innerHTML = `<div class="part-detail card">
-    <div class="pd-head"><div><b>${esc(c.mpn || c.id)}</b><span class="pd-sub">${esc(c.brand || '')} · ${esc(catName)} · 封装 ${esc(c.pkg || '—')} · 立创编号 ${esc(c.id)}</span></div><button class="btn ghost small" type="button" id="pdClose">收起</button></div>
-    <div class="pd-grid">
-      <div><div class="pd-k">关键规格</div><div class="pd-spec">${esc(c.spec_text || '—')}</div><div class="pd-desc">${esc(c.desc || '')}</div>
-        <div class="pd-stat"><span class="stat-chip">库存 <b>${esc(fmtStock(c.stock))}</b></span><span class="stat-chip">参考价 <b>${esc(fmtPrice(c))}</b></span><span class="stat-chip">${c.lib === 'base' ? '基础库（贴片免费）' : '扩展库'}</span></div>
-        <div class="pd-links">${c.ds ? `<a href="${esc(c.ds)}" target="_blank" rel="noopener">数据手册</a>` : ''}${c.url ? `<a href="${esc(c.url)}" target="_blank" rel="noopener">立创商城商品页</a>` : ''}</div>
-      </div>
-      <div class="table-scroll"><table class="mini-table pd-table"><tbody>${specRows}${attrs}</tbody></table></div>
-    </div></div>`;
-  const cl = $('#pdClose'); if (cl) cl.onclick = () => { box.innerHTML = ''; };
-  try { box.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {}
-}
 
 /* ================================================================ 画板（页内设计台） */
 const BD_KW = [
@@ -2212,125 +2194,6 @@ function parseBoardSize(txt) {
   if (w < h) { const t = w; w = h; h = t; }
   return [Math.min(300, w), Math.min(300, h)];
 }
-function renderBoardTab() {
-  if (!S.templates.length) return;
-  if (!S.bd) S.bd = { tpl: 'auto', desc: '', signal: '', layers: '', size: '', power: '' };
-  if (!S.bdTouched) {
-    const dp = S.designParams || {};
-    S.bd.tpl = S.tplId || 'auto';
-    S.bd.signal = dp.signal_class || '';
-    S.bd.layers = dp.layers || '';
-    S.bd.size = dp.size || '';
-    S.bd.power = dp.power || '';
-  }
-  const sel = $('#bdTpl');
-  if (sel) {
-    sel.innerHTML = '<option value="auto">自动匹配（按下面的方案描述挑最接近的）</option>' + S.templates.map(t => `<option value="${esc(t.id)}">${esc(t.name)}（${esc(t.category || '')}）</option>`).join('');
-    sel.value = (S.bd.tpl && (S.bd.tpl === 'auto' || S.templates.some(t => t.id === S.bd.tpl))) ? S.bd.tpl : 'auto';
-  }
-  const setVal = (id, v) => { const el = $(id); if (el && document.activeElement !== el) el.value = v || ''; };
-  setVal('#bdDesc', S.bd.desc); setVal('#bdSignal', S.bd.signal); setVal('#bdLayers', S.bd.layers); setVal('#bdSize', S.bd.size); setVal('#bdPower', S.bd.power);
-  if (S.bdResult) renderBoardResult();
-}
-function readBoardInputs() {
-  const g = id => { const el = $(id); return el ? el.value : ''; };
-  S.bd = { tpl: g('#bdTpl') || 'auto', desc: g('#bdDesc'), signal: g('#bdSignal'), layers: g('#bdLayers'), size: g('#bdSize'), power: g('#bdPower') };
-  S.bdTouched = true;
-  return S.bd;
-}
-async function runBoardDesign() {
-  if (!S.templates.length) { toast('模板还没加载好，稍等一下'); return; }
-  const bd = readBoardInputs();
-  const desc = (bd.desc || '').trim();
-  const tid = (bd.tpl && bd.tpl !== 'auto') ? bd.tpl : matchBoardTemplate(desc);
-  const meta = S.templates.find(t => t.id === tid) || S.templates[0];
-  if (!meta) { toast('没有可用模板'); return; }
-  let detail; try { detail = await getTemplateDetail(meta.id); } catch (e) { toast('读取模板失败：' + e.message, 'bad'); return; }
-  const tpl = detail.template || meta;
-  const addons = detectBoardAddons(desc);
-  const res = schGenJS(tpl, addons);
-  if (!res || !res.ok) { toast((res && res.error) || '生成失败', 'bad'); return; }
-  const b = tpl.board || {};
-  const size = parseBoardSize(bd.size) || (Array.isArray(b.size_mm) ? b.size_mm.slice(0, 2).map(Number) : [80, 60]);
-  const sig = bd.signal || (b.signal_class === 'high' ? 'high' : (b.signal_class === 'low' ? 'low' : ''));
-  let layers = parseInt(bd.layers || b.layers || (sig === 'high' ? 4 : 2), 10) || 2;
-  if (!bd.layers && sig === 'high' && layers < 4) layers = 4;
-  const cons = { size, layers, signal: sig, power: (bd.power || '').trim() || b.power || '', desc };
-  const merged = res._merged || { parts: tpl.parts || [], nets: tpl.nets || [] };
-  const review = reviewBoard(merged.parts, merged.nets, cons, tpl, desc);
-  const autoSpec = buildAutoSpec(tpl, cons, merged);
-  S.bdResult = { tid: meta.id, name: tpl.name || meta.name, addons, res, cons, review, desc, tpl, autoSpec };
-  $('#bdHint').textContent = '已生成：' + (tpl.name || meta.name) + ' · ' + cons.size.join('×') + ' mm · ' + cons.layers + ' 层';
-  renderBoardResult();
-  try { $('#bdResult').scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {}
-}
-function renderBoardResult() {
-  const r = S.bdResult; const box = $('#bdResult'); if (!box || !r) return;
-  const warnN = r.review.filter(x => x.st === 'warn').length;
-  const okN = r.review.filter(x => x.st === 'pass').length;
-  const bom = r.res.bom || [];
-  box.innerHTML = `
-    <div class="card">
-      <div class="card-h"><h2>设计结果：${esc(r.name)}</h2>
-        <p class="lead">按 ${esc(r.cons.size.join(' × '))} mm、${esc(r.cons.layers)} 层生成。${r.desc ? '方案描述：' + esc(schShort(r.desc, 120)) : '未填写方案描述，按模板默认设计。'}</p></div>
-      <div class="imp-stat">
-        <span class="stat-chip">模板 <b>${esc(r.name)}</b></span>
-        <span class="stat-chip">层数 <b>${esc(r.cons.layers)} 层</b></span>
-        <span class="stat-chip">尺寸 <b>${esc(r.cons.size.join('×'))} mm</b></span>
-        <span class="stat-chip">信号 <b>${r.cons.signal === 'high' ? '高速' : r.cons.signal === 'low' ? '低速' : '按模板'}</b></span>
-        <span class="stat-chip">元件 <b>${r.res.stats.parts}</b></span>
-        <span class="stat-chip">网络 <b>${r.res.stats.nets}</b></span>
-        ${r.addons.length ? `<span class="stat-chip">加装 <b>${esc(r.addons.join('、'))}</b></span>` : ''}
-        <span class="stat-chip">检查 <b>${okN} 项通过 / ${warnN} 项需注意</b></span>
-      </div>
-      <div class="btnrow">
-        <button class="btn" type="button" id="bdApply">${icon('compass')}把参数带回设计页</button>
-        <button class="btn soft" type="button" id="bdDlSch">${icon('save')}下载原理图 SVG</button>
-        <button class="btn soft" type="button" id="bdDlAuto">${icon('save')}下载本地自动设计包</button>
-        <span class="hintline">${esc(r.cons.power ? '供电：' + r.cons.power : '')}</span>
-      </div>
-      ${(r.res.warnings || []).map(w => `<div class="notice warn" style="margin-top:10px">${icon('alert')}<div>${esc(w)}</div></div>`).join('')}
-    </div>
-    <div class="card">
-      <div class="card-h"><h2>原理图</h2><p class="lead">按常见 EDA 原理图的画法生成：有器件符号、引脚编号、导线和网络标签，电源与地用专门符号，右下角是图框标题栏。</p></div>
-      <div class="tpl-sch-box bd-sch">${r.res.svg}</div>
-    </div>
-    <div class="card" id="onlineEdaCard">
-      <div class="card-h"><h2>在线 EDA：接着画布局和布线</h2><p class="lead">布局布线需要真正的 EDA 编辑器。点下面的入口会在新窗口打开在线 EDA（不用装软件），在里面新建工程，对照上面这张原理图连线和摆件。注意：在线 EDA 的画布不会直接读取本页内容，可以把本页原理图 SVG 下载后对照着画，或先复制设计数据留作参数对照。</p></div>
-      <div class="btnrow">
-        ${onlineEdaLinks(r)}
-        <button class="btn ghost soft" type="button" id="bdCopySpec">复制设计数据</button>
-      </div>
-      <div class="hintline" style="margin-top:8px">推荐：嘉立创 EDA 专业版对多层板、阻抗和 DRC 支持更全；标准版上手最快。画完可在「上传本地项目」把工程文件带回来识别核对。</div>
-    </div>
-    <div class="card" id="localAutoCard">
-      <div class="card-h"><h2>本地 EDA 自动设计：按硬约束自动摆件、布线</h2><p class="lead">本机装了 KiCad（或能把 KiCad 工程导入的嘉立创 EDA），可以下载一个自带当前设计数据的小脚本，在本地按硬约束自动求解：板框 ${esc(r.cons.size.join('×'))} mm、${esc(r.cons.layers)} 层、最小线宽 ${esc(r.autoSpec.board.min_trace_mm)} mm、最小间距 ${esc(r.autoSpec.board.min_space_mm)} mm、板边 ${esc(r.autoSpec.board.edge_clearance_mm)} mm、安装孔避让；自动摆放 ${r.autoSpec.parts.length} 个元件、给 ${r.autoSpec.nets.length} 个网络布线，输出 KiCad 板文件，本机有 kicad-cli 时还会自动跑一遍 DRC 并生成报告。</p></div>
-      <div class="btnrow">
-        <button class="btn" type="button" id="bdDlAuto2">${icon('save')}下载本地自动设计包（.py）</button>
-        <span class="hintline">下载后在本机运行：python pcb_auto_design.py</span>
-      </div>
-      <ol class="modal-list" style="font-size:13px;color:var(--ink-2);margin-top:10px">
-        <li>下载 pcb_auto_design_${esc(r.tid)}.py，放到任意空文件夹（里面已内嵌本次的元件、网络和约束）。</li>
-        <li>本机装 Python 3，在命令行运行 python pcb_auto_design.py，会生成 pcb_auto_out 目录。</li>
-        <li>用 KiCad 打开 pcb_auto_out/design.kicad_pcb，或在嘉立创 EDA 里用「导入 KiCad 工程」打开，继续微调后打板。</li>
-      </ol>
-      <div class="notice idle" style="margin-top:10px">${icon('info')}<div>自动布线不保证一次全布通：没布通的网络会在 pcb_auto_out/report.md 里逐条列出，在本地 EDA 里手工补几条线即可；也可以把板子尺寸放宽或层数加到 4 层后重新生成设计包。</div></div>
-    </div>
-    <div class="card">
-      <div class="card-h"><h2>自动检查</h2><p class="lead">生成后按常见设计规则做的一遍基础检查，标出需要注意的地方。</p></div>
-      <div class="chk-list">${r.review.map(x => `<div class="chk-item ${x.st}"><span class="chk-ic">${x.st === 'pass' ? '✓' : '!'}</span><div><b>${esc(x.t)}</b><p>${esc(x.d)}</p></div></div>`).join('')}</div>
-    </div>
-    <div class="card">
-      <div class="card-h"><h2>元件清单（${r.res.stats.parts} 个元件，合并同型号后 ${bom.length} 行）</h2></div>
-      <div class="table-scroll" style="max-height:360px"><table class="mini-table"><thead><tr><th>数量</th><th>型号 / 值</th><th>名称</th><th>封装</th><th>位号</th></tr></thead><tbody>${bom.map(g => `<tr><td>${g.qty}</td><td>${esc(g.value)}</td><td>${esc(g.name || '')}</td><td>${esc(g.package || '')}</td><td>${esc((g.refs || []).join(' '))}</td></tr>`).join('')}</tbody></table></div>
-      ${(r.res.blocks || []).length ? `<div class="tpl-blocks" style="margin-top:14px">${r.res.blocks.map(b => `<div class="tpl-block"><b>${esc(b.title || '')}</b><span>${esc(b.desc || '')}</span></div>`).join('')}</div>` : ''}
-    </div>`;
-  const a = $('#bdApply'); if (a) a.onclick = applyBoardToDesign;
-  const ds = $('#bdDlSch'); if (ds) ds.onclick = () => saveSvgText(r.res.svg, r.tid + '_原理图.svg');
-  const da = $('#bdDlAuto'); if (da) da.onclick = () => downloadAutoDesign();
-  const da2 = $('#bdDlAuto2'); if (da2) da2.onclick = () => downloadAutoDesign();
-  const cp = $('#bdCopySpec'); if (cp) cp.onclick = () => copyAutoSpec();
-}
 function saveSvgText(svg, name) {
   if (!svg) { toast('没有可下载的内容'); return; }
   try {
@@ -2341,37 +2204,7 @@ function saveSvgText(svg, name) {
     setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 800);
   } catch (e) { toast('下载失败：' + e.message, 'bad'); }
 }
-function applyBoardToDesign() {
-  const r = S.bdResult; if (!r) return;
-  S.tplId = r.tid; S.tplAddons = new Set(r.addons || []);
-  const meta = S.templates.find(x => x.id === r.tid);
-  const catPacks = (S.catalog && S.catalog.packs) || [];
-  if (meta) {
-    const pk = new Set();
-    (meta.packs || []).forEach(pid => { const p = catPacks.find(x => x.pack_id === pid || x.spec === pid); pk.add(p ? p.spec : pid); });
-    S.selectedPacks = pk; S.selectedReqs = new Set(meta.requirements || []);
-  }
-  S.designParams = {
-    signal_class: r.cons.signal || '', layers: String(r.cons.layers || ''), power: r.cons.power || '',
-    size: r.cons.size.join('×'), note: r.desc ? ('方案：' + r.desc.slice(0, 120)) : '', skipped: !r.cons.signal, layersTouched: true,
-  };
-  S.paramsInit = true; S.preview = null;
-  saveDraft(); switchTab('design');
-  toast('已把模板、参数和默认规矩带回设计页', 'ok');
-}
 
-/* ---------- 在线 EDA 入口与本地自动设计包 ---------- */
-function onlineEdaList() {
-  return [
-    { name: '嘉立创 EDA 专业版', url: 'https://pro.lceda.cn/editor', note: '多层板 / 阻抗 / DRC 更全' },
-    { name: '嘉立创 EDA 标准版', url: 'https://lceda.cn/editor', note: '上手最快，适合入门板' },
-    { name: 'EasyEDA 国际版', url: 'https://easyeda.com/editor', note: '嘉立创海外站，英文界面' }
-  ];
-}
-function onlineEdaLinks(r) {
-  return onlineEdaList().map(x => `<a class="btn" href="${x.url}" target="_blank" rel="noopener noreferrer">${esc(x.name)} ↗</a>`).join('') +
-    `<span class="hintline">${esc(onlineEdaList().map(x => x.name + '：' + x.note).join('；'))}</span>`;
-}
 function buildAutoSpec(tpl, cons, merged) {
   const b = (tpl && tpl.board) || {};
   const size = Array.isArray(cons.size) ? cons.size : [60, 40];
@@ -2399,243 +2232,9 @@ function fallbackCopy(txt, cb) {
   try { const ta = document.createElement('textarea'); ta.value = txt; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); cb(); }
   catch (e) { toast('复制失败，请手动下载设计包', 'bad'); }
 }
-async function downloadAutoDesign() {
-  const r = S.bdResult; if (!r) { toast('请先生成设计'); return; }
-  try {
-    const resp = await fetch('data/local_auto_design.py', { cache: 'no-store' });
-    if (!resp.ok) throw new Error('读取自动设计包失败（HTTP ' + resp.status + '）');
-    const tplText = await resp.text();
-    if (tplText.indexOf('SPEC = None  # AUTO_SPEC') < 0) throw new Error('自动设计包模板不完整');
-    const code = tplText.replace('SPEC = None  # AUTO_SPEC', 'SPEC = ' + JSON.stringify(r.autoSpec));
-    const blob = new Blob([code], { type: 'text/x-python;charset=utf-8' });
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(blob); a.download = 'pcb_auto_design_' + r.tid + '.py';
-    document.body.appendChild(a); a.click();
-    setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 800);
-    toast('已下载，本机运行 python pcb_auto_design_' + r.tid + '.py', 'ok');
-  } catch (e) { toast('下载失败：' + e.message, 'bad'); }
-}
 
-/* ---------- PCB 布局草稿（SVG） ---------- */
-function buildBoardSvg(parts, nets, cons, tpl) {
-  const bw = Math.max(10, +cons.size[0] || 60), bh = Math.max(10, +cons.size[1] || 40);
-  const SW = 980, MARGIN = 36, TOPY = 78;
-  const s0 = Math.min((SW - 2 * MARGIN - 30) / bw, 430 / bh);
-  const pinCount = {}; nets.forEach(n => (n.pins || []).forEach(pin => { const r = String(pin).split('.')[0]; pinCount[r] = (pinCount[r] || 0) + 1; }));
-  const pre = p => schPrefix(p.ref).toUpperCase();
-  const isBoxy = p => ['U', 'MOD', 'M', 'IC', 'MCU', 'RELAY', 'RY'].includes(pre(p));
-  const isConn = p => ['J', 'P', 'CN', 'H', 'JP'].includes(pre(p));
-  const isPassive = p => ['R', 'C', 'LED', 'D', 'TVS', 'FB', 'L'].includes(pre(p));
-  const foot = p => {
-    const pk = String(p.package || '').toUpperCase(); const u = pre(p);
-    if (isBoxy(p)) {
-      if (/LQFP-?144/.test(pk)) return [20, 20]; if (/LQFP-?100/.test(pk)) return [14, 14];
-      if (/LQFP-?64/.test(pk)) return [10, 10]; if (/LQFP-?48/.test(pk)) return [7, 7];
-      if (/LQFP-?32|QFN/.test(pk)) return [6, 6]; if (/SOT-?223|TO-?252/.test(pk)) return [6.6, 3.6];
-      if (/TO-?220/.test(pk)) return [10, 4.6]; if (/SOT-?89/.test(pk)) return [4.5, 4.0];
-      if (/SOT-?23/.test(pk)) return [4.2, 3.0]; if (/SOP-?16|SOIC-?16/.test(pk)) return [10, 6];
-      if (/SOP-?8|SOIC-?8/.test(pk)) return [5, 4]; if (/DIP-?40/.test(pk)) return [50, 15];
-      if (/DIP-?28/.test(pk)) return [35, 14]; if (/DIP-?16|DIP-?14/.test(pk)) return [19, 8];
-      if (/DIP-?8/.test(pk)) return [10, 8]; if (/ESP32|WROOM/.test(pk)) return [18, 25];
-      return [9, 7];
-    }
-    if (isConn(p)) {
-      if (/TYPE-?C|USB-?C|USBC/.test(pk)) return [9, 7.5]; if (/USB/.test(pk)) return [12, 6];
-      if (/HEADER|HDR|PIN|2\.54/.test(pk)) return [10, 4]; if (/PH2|XH2|ZH2|HY2|MX/.test(pk)) return [8, 5];
-      if (/SCREW|KF301|5\.08/.test(pk)) return [10, 8]; if (/DC-?005|DCJACK/.test(pk)) return [9, 11];
-      return [8, 5];
-    }
-    if (isPassive(p)) {
-      if (/0201/.test(pk)) return [0.6, 0.3]; if (/0402/.test(pk)) return [1.0, 0.5];
-      if (/0603/.test(pk)) return [1.6, 0.8]; if (/0805/.test(pk)) return [2.0, 1.25];
-      if (/1206/.test(pk)) return [3.2, 1.6]; if (/SMA|SMB|SMC|DO-?214/.test(pk)) return [4.5, 2.7];
-      if (/TO-?92/.test(pk)) return [4.5, 4.5]; return [2.0, 1.25];
-    }
-    const u2 = pre(p);
-    if (['Y', 'X', 'XTAL'].includes(u2)) return [5.0, 3.2];
-    if (['SW', 'K', 'KEY'].includes(u2)) return [6, 6];
-    if (['L', 'FB'].includes(u2)) return [4, 4];
-    if (['BZ', 'LS', 'SPK'].includes(u2)) return [12, 12];
-    if (['Q', 'T', 'VT'].includes(u2)) return /TO-?220/.test(pk) ? [10, 4.6] : [4.5, 3.0];
-    if (/TO-?92/.test(pk)) return [4.5, 4.5];
-    return [4.5, 3.5];
-  };
-  function pack(s) {
-    const PAD = Math.max(2.4, Math.min(5, Math.min(bw, bh) * 0.035));
-    const gapPx = Math.max(3, Math.min(10, s * 1.6));
-    const items = parts.slice().sort((a, b) => {
-      const pri = p => isConn(p) ? 0 : isBoxy(p) ? 1 : (['Y', 'X', 'XTAL', 'SW', 'K', 'KEY', 'BZ', 'LS'].includes(pre(p)) ? 2 : 3);
-      return pri(a) - pri(b) || schCmp(a, b);
-    });
-    const out = []; let x = PAD, y = PAD, rowH = 0;
-    for (const p of items) {
-      const f = foot(p);
-      let w = Math.max(isPassive(p) ? 9 : 14, f[0] * s), h = Math.max(isPassive(p) ? 5 : 10, f[1] * s);
-      if (w > bw * s - 2 * PAD) w = bw * s - 2 * PAD;
-      if (x + w > bw * s - PAD) { x = PAD; y += rowH + gapPx; rowH = 0; }
-      if (y + h > bh * s - PAD) return null;
-      out.push({ p, x, y, w, h });
-      x += w + gapPx; rowH = Math.max(rowH, h);
-    }
-    return out;
-  }
-  let s = s0, items = null;
-  for (let k = 0; k < 16; k++) { items = pack(s); if (items) break; s *= 0.85; }
-  if (!items) { s = s0 * 0.35; items = pack(s) || []; }
-  const bwp = bw * s, bhp = bh * s;
-  const bx = Math.round((SW - bwp) / 2), by = TOPY;
-  const SH = Math.round(by + bhp + 74);
-  const o = [];
-  o.push(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${SW} ${SH}" width="${SW}" height="${SH}" font-family="-apple-system,PingFang SC,Microsoft YaHei,Segoe UI,sans-serif" role="img" aria-label="PCB 布局草稿">`);
-  o.push(`<defs><pattern id="pcbgrid" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M16 0H0V16" fill="none" stroke="#e8eef5" stroke-width="1"/></pattern></defs>`);
-  o.push(`<rect x="0" y="0" width="${SW}" height="${SH}" fill="#f8fafc"/><rect x="0" y="0" width="${SW}" height="${SH}" fill="url(#pcbgrid)"/>`);
-  o.push(`<text x="${MARGIN}" y="32" font-size="20" font-weight="800" fill="#0f172a">布局草稿 · ${esc(cons.size[0])} × ${esc(cons.size[1])} mm · ${esc(cons.layers)} 层</text>`);
-  o.push(`<text x="${MARGIN}" y="54" font-size="12" fill="#475569">${esc(tpl && tpl.name || '')} · ${items.length} 个封装 · 红线=顶层走线　蓝线=底层走线（圆点为过孔）　金色=焊盘　灰白字=位号</text>`);
-  // board
-  o.push(`<rect x="${bx}" y="${by}" width="${bwp.toFixed(1)}" height="${bhp.toFixed(1)}" rx="${Math.min(10, s)}" fill="#0e4d3a" stroke="#0a3628" stroke-width="2.5"/>`);
-  o.push(`<rect x="${bx + 3}" y="${by + 3}" width="${Math.max(0, bwp - 6).toFixed(1)}" height="${Math.max(0, bhp - 6).toFixed(1)}" rx="${Math.min(8, s)}" fill="none" stroke="#1f6b54" stroke-width="1"/>`);
-  // mounting holes
-  const hoff = Math.max(6, 3 * s), hr = Math.max(2.6, 1.6 * s);
-  [[bx + hoff, by + hoff], [bx + bwp - hoff, by + hoff], [bx + hoff, by + bhp - hoff], [bx + bwp - hoff, by + bhp - hoff]].forEach(([hx, hy]) => {
-    if (bwp > hoff * 3 && bhp > hoff * 3) {
-      o.push(`<circle cx="${hx.toFixed(1)}" cy="${hy.toFixed(1)}" r="${hr.toFixed(1)}" fill="#e8b45a" stroke="#8a6a2b" stroke-width="1"/>`);
-      o.push(`<circle cx="${hx.toFixed(1)}" cy="${hy.toFixed(1)}" r="${(hr * 0.5).toFixed(1)}" fill="#0a2e23"/>`);
-    }
-  });
-  // pin positions
-  const pinSeq = {}, pinMap = {};
-  function pinXY(it, idx, total) {
-    const ax = bx + it.x, ay = by + it.y, w = it.w, h = it.h;
-    const p = it.p;
-    if (isPassive(p) && total <= 2) return idx === 0 ? [ax + Math.min(4, w * 0.2), ay + h / 2] : [ax + w - Math.min(4, w * 0.2), ay + h / 2];
-    if (total <= 2) return idx === 0 ? [ax + w / 2, ay + 1] : [ax + w / 2, ay + h - 1];
-    const nL = Math.ceil(total / 2);
-    if (idx < nL) return [ax + 1, ay + (idx + 0.5) * h / nL];
-    const j = idx - nL, nR = total - nL;
-    return [ax + w - 1, ay + (j + 0.5) * h / Math.max(1, nR)];
-  }
-  const netPts = [];
-  const itemByRef = {}; items.forEach(it => itemByRef[it.p.ref] = it);
-  nets.forEach(n => {
-    const pts = [];
-    (n.pins || []).forEach(pin => {
-      const i = String(pin).indexOf('.'); if (i < 0) return;
-      const ref = pin.slice(0, i); const it = itemByRef[ref]; if (!it) return;
-      const total = Math.max(2, pinCount[ref] || 2);
-      const idx = pinSeq[ref] || 0; pinSeq[ref] = idx + 1;
-      pts.push(pinXY(it, idx, total));
-    });
-    if (pts.length >= 2) netPts.push({ name: n.name, pts });
-  });
-  // traces
-  let segs = 0;
-  netPts.forEach((net, ni) => {
-    if (segs > 90) return;
-    const isBottom = ni % 2 === 1;
-    const col = isBottom ? '#4e7fff' : '#ef5350';
-    const off = ((ni % 9) - 4) * 2.2;
-    for (let k = 0; k + 1 < net.pts.length && segs < 90; k++) {
-      const [x1, y1] = net.pts[k], [x2, y2] = net.pts[k + 1];
-      const midX = Math.round(((x1 + x2) / 2 + off) * 10) / 10;
-      o.push(`<polyline points="${x1.toFixed(1)},${y1.toFixed(1)} ${midX},${y1.toFixed(1)} ${midX},${y2.toFixed(1)} ${x2.toFixed(1)},${y2.toFixed(1)}" fill="none" stroke="${col}" stroke-width="1.5" stroke-linejoin="round" opacity="0.88"/>`);
-      if (isBottom) o.push(`<circle cx="${midX}" cy="${y2.toFixed(1)}" r="2.2" fill="none" stroke="#fbbf24" stroke-width="1.4"/>`);
-      segs++;
-    }
-  });
-  // footprints
-  items.forEach(it => {
-    const p = it.p, ax = bx + it.x, ay = by + it.y, w = it.w, h = it.h, u = pre(p);
-    const padC = '#e8b45a', padS = '#8a6a2b', bodyC = '#111827';
-    const pk = String(p.package || '').toUpperCase();
-    const padW = Math.max(2, Math.min(w * 0.22, Math.max(2, 0.85 * s)));
-    const padH = Math.max(2, Math.min(h * 0.22, Math.max(2, 0.45 * s)));
-    if (isBoxy(p)) {
-      const n = Math.min(14, Math.max(3, Math.round((pinCount[p.ref] || 8) / 2)));
-      o.push(`<rect x="${(ax + padW + 0.6).toFixed(1)}" y="${(ay + padH + 0.6).toFixed(1)}" width="${Math.max(2, w - 2 * padW - 1.2).toFixed(1)}" height="${Math.max(2, h - 2 * padH - 1.2).toFixed(1)}" rx="1.5" fill="${bodyC}" stroke="#334155" stroke-width="0.8"/>`);
-      for (let i = 0; i < n; i++) {
-        const py = ay + (i + 0.5) * h / n - padH / 2;
-        o.push(`<rect x="${(ax + 0.4).toFixed(1)}" y="${py.toFixed(1)}" width="${padW.toFixed(1)}" height="${padH.toFixed(1)}" rx="0.8" fill="${padC}" stroke="${padS}" stroke-width="0.5"/>`);
-        o.push(`<rect x="${(ax + w - padW - 0.4).toFixed(1)}" y="${py.toFixed(1)}" width="${padW.toFixed(1)}" height="${padH.toFixed(1)}" rx="0.8" fill="${padC}" stroke="${padS}" stroke-width="0.5"/>`);
-      }
-    } else if (isConn(p)) {
-      o.push(`<rect x="${ax.toFixed(1)}" y="${ay.toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" rx="1.2" fill="#1f2937" stroke="#6b7280" stroke-width="0.9"/>`);
-      const n = Math.min(8, Math.max(2, Math.round(w / Math.max(3, 1.6 * s))));
-      const pw = Math.max(1.6, Math.min(w / n * 0.62, 0.7 * s));
-      for (let i = 0; i < n; i++) {
-        const px = ax + (i + 0.5) * w / n - pw / 2;
-        o.push(`<rect x="${px.toFixed(1)}" y="${(ay + h - Math.max(2.2, padH * 1.5) - 0.6).toFixed(1)}" width="${pw.toFixed(1)}" height="${Math.max(2.2, padH * 1.5).toFixed(1)}" rx="0.7" fill="${padC}" stroke="${padS}" stroke-width="0.5"/>`);
-      }
-      o.push(`<rect x="${(ax + w * 0.15).toFixed(1)}" y="${(ay + h * 0.18).toFixed(1)}" width="${(w * 0.7).toFixed(1)}" height="${(h * 0.34).toFixed(1)}" rx="0.8" fill="#0b1220" opacity="0.75"/>`);
-    } else {
-      // 2-pin passive / discrete
-      const pw = Math.max(2, Math.min(w * 0.32, Math.max(2, 1.0 * s)));
-      const bodyTop = ay + h * 0.12, bodyH = Math.max(2, h * 0.76);
-      o.push(`<rect x="${ax.toFixed(1)}" y="${(ay + Math.max(0, (h - bodyH * 0.62) / 2)).toFixed(1)}" width="${pw.toFixed(1)}" height="${(bodyH * 0.62).toFixed(1)}" rx="0.8" fill="${padC}" stroke="${padS}" stroke-width="0.5"/>`);
-      o.push(`<rect x="${(ax + w - pw).toFixed(1)}" y="${(ay + Math.max(0, (h - bodyH * 0.62) / 2)).toFixed(1)}" width="${pw.toFixed(1)}" height="${(bodyH * 0.62).toFixed(1)}" rx="0.8" fill="${padC}" stroke="${padS}" stroke-width="0.5"/>`);
-      const bodyX = ax + pw * 0.8, bodyW = Math.max(1.5, w - pw * 1.6);
-      const bc = u === 'LED' ? '#e5e7eb' : (u === 'C' ? '#d6c39a' : (u === 'R' ? '#1f2937' : bodyC));
-      o.push(`<rect x="${bodyX.toFixed(1)}" y="${bodyTop.toFixed(1)}" width="${bodyW.toFixed(1)}" height="${bodyH.toFixed(1)}" rx="0.8" fill="${bc}" stroke="#4b5563" stroke-width="0.6"/>`);
-    }
-    // reference label
-    const showLab = !isPassive(p) || Math.max(w, h) >= 10;
-    if (showLab) {
-      const fs = Math.max(6.5, Math.min(10, Math.min(w, h) * 0.55));
-      o.push(`<text x="${ax.toFixed(1)}" y="${(ay - 1.5).toFixed(1)}" font-size="${fs.toFixed(1)}" font-weight="700" fill="#f1f5f9" paint-order="stroke" stroke="#0b2e23" stroke-width="1.4">${esc(p.ref)}</text>`);
-    }
-  });
-  // dimensions
-  const dimY = by + bhp + 28;
-  o.push(`<line x1="${bx}" y1="${dimY}" x2="${bx + bwp}" y2="${dimY}" stroke="#334155" stroke-width="1.2" marker-start="url(#arrL)" marker-end="url(#arrR)"/>`);
-  o.push(`<defs><marker id="arrR" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#334155"/></marker><marker id="arrL" markerWidth="8" markerHeight="8" refX="1" refY="4" orient="auto"><path d="M8,0 L0,4 L8,8 z" fill="#334155"/></marker></defs>`);
-  o.push(`<text x="${(bx + bwp / 2).toFixed(1)}" y="${(dimY + 16).toFixed(1)}" text-anchor="middle" font-size="12" fill="#334155">${esc(cons.size[0])} mm</text>`);
-  o.push(`<text x="${(bx - 10).toFixed(1)}" y="${(by + bhp / 2).toFixed(1)}" text-anchor="end" font-size="12" fill="#334155" transform="rotate(-90 ${(bx - 10).toFixed(1)} ${(by + bhp / 2).toFixed(1)})">${esc(cons.size[1])} mm</text>`);
-  o.push('</svg>');
-  return o.join('\n');
-}
-function reviewBoard(parts, nets, cons, tpl, desc) {
-  const items = [];
-  const push = (st, t, d) => items.push({ st, t, d });
-  const up = (desc || '').toLowerCase();
-  const ics = parts.filter(p => ['U', 'MOD', 'M', 'MCU', 'IC'].includes(schPrefix(p.ref).toUpperCase()));
-  const caps = parts.filter(p => schPrefix(p.ref).toUpperCase() === 'C');
-  if (ics.length) {
-    const ok = caps.length >= ics.length;
-    push(ok ? 'pass' : 'warn', '电源去耦电容', ok ? `板上有 ${ics.length} 个主要芯片、${caps.length} 个电容，数量上够给每个芯片配 100nF 去耦电容；布局时把电容贴近芯片电源脚。` : `目前只有 ${caps.length} 个电容供 ${ics.length} 个主要芯片使用，建议每个芯片的电源脚补一个 100nF 去耦电容。`);
-  }
-  const loose = nets.filter(n => (n.pins || []).length === 1);
-  push(loose.length ? 'warn' : 'pass', '悬空引脚网络', loose.length ? `有 ${loose.length} 个网络只连了一个引脚：${loose.slice(0, 6).map(n => n.name).join('、')}${loose.length > 6 ? ' 等' : ''}。投板前要确认它们接到主控或外设的对应引脚，否则会悬空。` : '所有网络都至少连了两个引脚，没有单脚悬空网络。');
-  const high = cons.signal === 'high' || /ddr|hdmi|千兆|以太网|usb.?3|mipi|lvds|高速/.test(up);
-  if (high) {
-    const ok = +cons.layers >= 4;
-    push(ok ? 'pass' : 'warn', '高速信号与层数', ok ? `当前 ${cons.layers} 层，适合高速信号；注意做 50Ω 阻抗控制、差分对等长，并给高速线完整参考地平面。` : `当前只有 ${cons.layers} 层，高速信号（DDR / HDMI / 千兆网等）建议至少 4 层，并留出完整参考地平面。`);
-  } else {
-    const wireless = /wifi|wi-?fi|蓝牙|ble|无线|rf|天线|4g|5g/.test(up) || parts.some(p => /esp|ws63/i.test(String(p.value || '') + ' ' + String(p.name || '')));
-    push('pass', '层数与信号类型', wireless ? `按 ${cons.layers} 层设计是合适的；带无线/射频时，天线附近不要铺铜和走电源线，板边留出净空。` : `低速信号用 ${cons.layers} 层就够，线宽、间距按模板默认值走即可。`);
-  }
-  const b = (tpl && tpl.board) || {}; const defSz = Array.isArray(b.size_mm) ? b.size_mm.map(Number) : [80, 60];
-  const area = cons.size[0] * cons.size[1], defArea = defSz[0] * defSz[1];
-  if (area < defArea * 0.55) push('warn', '板子尺寸是否够用', `当前 ${cons.size[0]}×${cons.size[1]} mm，比模板默认的 ${defSz[0]}×${defSz[1]} mm 小不少；布局会比较挤，建议放大一些或再确认外壳里能不能装下。`);
-  else push('pass', '板子尺寸', `按 ${cons.size[0]}×${cons.size[1]} mm 生成，布局草图已经按这个尺寸摆放，四周留了安装边距。`);
-  push('pass', '板框与安装孔', (cons.size[0] >= 40 || cons.size[1] >= 40) ? '布局草图四角预留了安装孔位置；打样前确认外壳铜柱的孔距和孔径（一般 M3 用 3.2mm 孔）。' : '板子较小，没有单独放安装孔；需要固定到外壳时请补 2 个 M2 / M3 孔。');
-  const hasPwrIn = nets.some(n => /^(VBUS|\+?5V|VIN\d*|DC_?IN|PWR)/i.test(n.name || ''));
-  if (hasPwrIn) push('warn', '电源入口保护', '电源入口建议加自恢复保险丝或 TVS 管；USB-C 供电时 CC1 / CC2 要各接 5.1kΩ 下拉电阻到地，否则 PD 充电器不会输出 5V。');
-  if (/手焊|自己焊|焊接/.test(desc || '')) {
-    const small = parts.filter(p => /0201|0402/.test(String(p.package || '')));
-    push(small.length ? 'warn' : 'pass', '手焊友好性', small.length ? `描述里提到要手焊，但元件里有 ${small.length} 个 0201 / 0402 封装，手焊难度大，建议换成 0603 / 0805 封装。` : '描述里提到要手焊，现有元件封装都在 0603 及以上，手焊难度不大。');
-  }
-  if (/usb-?c|type-?c/.test(up) || parts.some(p => /TYPE-?C|USB-?C/i.test(String(p.package || '')))) {
-    push('pass', 'USB-C 接口', 'USB-C 受电端检查 CC1 / CC2 是否各接 5.1kΩ 到地；用 C 口下载时确认 D+ / D- 成对走线、长度接近。');
-  }
-  const xtals = parts.filter(p => ['Y', 'X', 'XTAL'].includes(schPrefix(p.ref).toUpperCase()));
-  if (xtals.length) push(caps.length >= xtals.length * 2 ? 'pass' : 'warn', '晶振负载电容', caps.length >= xtals.length * 2 ? '板上有晶振，配套电容数量足够；负载电容值按晶振手册和芯片要求选取。' : '板上有晶振，但电容数量偏少，确认每个晶振都配了两个负载电容。');
-  const leds = parts.filter(p => schPrefix(p.ref).toUpperCase() === 'LED');
-  const rs = parts.filter(p => schPrefix(p.ref).toUpperCase() === 'R');
-  if (leds.length) push(rs.length >= leds.length ? 'pass' : 'warn', 'LED 限流电阻', rs.length >= leds.length ? 'LED 与限流电阻数量基本匹配，确认每颗 LED 都串了电阻（一般 1kΩ～4.7kΩ）。' : 'LED 数量比电阻多，确认每颗 LED 都串了限流电阻，避免直接接到 3.3V / 5V 上。');
-  if (nets.some(n => /SDA|SCL/i.test(n.name || ''))) push('warn', 'I2C 上拉', 'I2C 的 SDA / SCL 需要上拉电阻到 3.3V（常用 4.7kΩ）；如果外接模块自带上拉，可以不加。');
-  push('warn', '投板前最后一步', '这份结果是按模板和规则自动生成的初稿，原理图引脚和网络还需要对照芯片手册逐脚确认，并在真实 EDA 里跑一遍 ERC / DRC 再打样。');
-  return items;
-}
-
+/* PCB 设计小助手 V1.0.0 · 05-checklist-learn-templates.js
+ * 源码模块：由 pcb-core/build_console.py 按文件名顺序合成页面脚本。 */
 /* ================================================================ 核对清单页 */
 function renderChecklist() {
   const items = checklistItems();
@@ -2940,51 +2539,6 @@ function setTplMode(mode) {
   $$('#tplModeTabs .hub-tab').forEach(b => b.classList.toggle('on', b.dataset.tplmode === mode));
   $$('#tab-templ .tplpanel').forEach(p => p.classList.toggle('hidden', p.dataset.tplpanel !== mode));
 }
-function renderTemplates() {
-  const cats = tplCats();
-  if (cats.indexOf(S.tplCat) < 0) S.tplCat = '全部';
-  const cb = $('#tplCats');
-  if (cb) {
-    cb.innerHTML = cats.map(c => `<button type="button" class="chip ${S.tplCat === c ? 'on' : ''}" data-cat="${esc(c)}">${esc(c)}</button>`).join('');
-    $$('.chip', cb).forEach(b => b.onclick = () => { S.tplCat = b.dataset.cat; renderTemplates(); });
-  }
-  const q = (S.tplQuery || '').trim().toLowerCase();
-  const list = S.templates.filter(t => {
-    if (S.tplCat !== '全部' && (t.category || '其他') !== S.tplCat) return false;
-    if (!q) return true;
-    const blob = [t.name, t.tagline, t.why, (t.chips || []).join(' '), (t.tags || []).join(' '), t.id, t.category, t.level].join(' ').toLowerCase();
-    return q.split(/\s+/).every(w => blob.indexOf(w) >= 0);
-  });
-  const cnt = $('#tplCount'); if (cnt) cnt.textContent = '共 ' + S.templates.length + ' 套 · 当前显示 ' + list.length + ' 套';
-  const grid = $('#tplGrid'); if (!grid) return;
-  if (!S.templates.length) {
-    grid.innerHTML = `<div class="notice idle" style="grid-column:1/-1">${icon('info')}<div>还没有读到模板库数据（需要 data/templates.json）。</div></div>`;
-  } else if (!list.length) {
-    grid.innerHTML = `<div class="notice idle" style="grid-column:1/-1">${icon('info')}<div>没找到匹配的模板，换个词试试，或把分类切回“全部”。</div></div>`;
-  } else {
-    grid.innerHTML = list.map(t => {
-      const img = TPL_IMG[t.id] || '';
-      const thumb = img
-        ? `<span class="tpl-thumb"><img loading="lazy" src="data/board_images/${esc(img)}" alt="${esc(t.name)}" onerror="this.style.display='none';this.parentNode.classList.add('gen');this.insertAdjacentHTML('afterbegin','${icon('cpu')}')"><span class="cat-badge">${esc(t.category || '模板')} · ${esc(t.layers || 2)} 层</span></span>`
-        : `<span class="tpl-thumb gen">${icon('cpu')}<span class="cat-badge">${esc(t.category || '模板')} · ${esc(t.layers || 2)} 层</span></span>`;
-      return `<button type="button" class="tplcard has-thumb ${S.tplId === t.id ? 'on' : ''}" data-tpl="${esc(t.id)}">
-        ${thumb}
-        <span class="tplcard-in">
-          <span class="tplcard-h"><span style="min-width:0"><b>${esc(t.name)}</b><span class="tplcard-tag">${esc(t.level || '入门')} · ${t.part_count} 个元件</span></span></span>
-          <p>${esc(t.tagline || '')}</p>
-          <span class="tplcard-meta">${(t.chips || []).slice(0, 3).map(c => `<span class="tag brand">${esc(c)}</span>`).join('')}<span class="tag">${esc(t.layers || 2)} 层</span></span>
-          <span class="tplcard-foot"><span>${S.tplId === t.id ? '✓ 当前已选 · ' : ''}${esc((t.tags || []).slice(0, 2).join(' · '))}</span><span class="btn small soft" style="margin:0">看详情${icon('arrow')}</span></span>
-        </span>
-      </button>`;
-    }).join('');
-    $$('.tplcard', grid).forEach(el => el.onclick = () => openTemplate(el.dataset.tpl));
-  }
-  const ab = $('#addonList');
-  if (ab) ab.innerHTML = S.addons.length
-    ? S.addons.map(a => `<div class="addon" style="cursor:default"><div><b>${esc(a.name)}</b><span>${esc(a.desc || '')} · ${(a.parts || []).length} 个元件</span></div></div>`).join('')
-    : '<span class="muted small">没有加装模块。</span>';
-  setTplMode(S.tplMode || 'ready');
-}
 
 function renderReadyBoards() {
   const list0 = S.readyBoards || [];
@@ -3112,58 +2666,6 @@ async function renderTplDetailSch() {
     box.innerHTML = `<h4 style="margin:14px 0 4px;font-size:14px">原理图预览</h4><div class="notice warn">${icon('alert')}<div>生成失败：${esc(e.message)}</div></div>`;
   }
 }
-function renderTemplateDetail() {
-  const d = S.tplDetail; if (!d) return;
-  const t = d.template || d; const b = t.board || {};
-  const tmpAddons = S._tplAddonTmp || new Set();
-  const addonsHtml = S.addons.map(a => `<label class="addon ${tmpAddons.has(a.id) ? 'on' : ''}"><input type="checkbox" data-addon="${esc(a.id)}" ${tmpAddons.has(a.id) ? 'checked' : ''}><span style="min-width:0"><b>${esc(a.name)}</b><span>${esc(a.desc || '')}</span></span></label>`).join('');
-  const parts = t.parts || [];
-  const sz = Array.isArray(b.size_mm) ? b.size_mm.join('×') : '';
-  const html = `
-    <h3 id="tplTitle" style="padding-right:36px;margin-bottom:2px">${esc(t.name)}</h3>
-    <div class="small muted">${esc(t.category || '')} · ${esc(t.level || '')} · ${esc(t.tagline || '')}</div>
-    <p class="modal-text" style="margin-top:10px">${esc(t.why || '')}</p>
-    <div class="tpl-detail-grid">
-      <div>
-        <h4 style="margin:14px 0 4px;font-size:14px">板子参数</h4>
-        <dl class="dl">
-          <dt>层数</dt><dd>${esc(b.layers || 2)} 层 · 板厚 ${esc(b.thickness_mm || 1.6)} mm · 铜厚 ${esc(b.copper_oz || 1)} oz</dd>
-          <dt>尺寸</dt><dd>${esc(sz)} mm ${b.size_note ? '· ' + esc(b.size_note) : ''}</dd>
-          <dt>线宽 / 间距</dt><dd>${esc(b.min_trace_mm || '—')} mm / ${esc(b.min_space_mm || '—')} mm · 最小孔 ${esc(b.min_hole_mm || '—')} mm</dd>
-          <dt>供电</dt><dd>${esc(b.power || '—')}</dd>
-          <dt>信号类型</dt><dd>${b.signal_class === 'high' ? '高速信号板' : '低速信号板'}${b.signal_note ? ' · ' + esc(b.signal_note) : ''}</dd>
-          <dt>主控 / 芯片</dt><dd>${esc((t.chips || []).join('、') || '—')}</dd>
-          <dt>默认规矩</dt><dd>${(t.packs || []).length} 套规则包 · ${(t.requirements || []).length} 条常见要求（套用后自动勾好）</dd>
-        </dl>
-        <h4 style="margin:16px 0 4px;font-size:14px">板子分成哪几块</h4>
-        <div class="tpl-blocks">${(t.blocks || []).map(bk => `<div class="tpl-block"><b>${esc(bk.title || '')}</b><span>${esc(bk.desc || '')}</span></div>`).join('') || '<span class="muted small">—</span>'}</div>
-        <h4 style="margin:16px 0 4px;font-size:14px">拼装步骤</h4>
-        <ol class="modal-list" style="font-size:13px;color:var(--ink-2)">${(t.steps || []).map(s => `<li>${esc(s)}</li>`).join('') || '<li>—</li>'}</ol>
-        ${(t.pitfalls || []).length ? `<h4 style="margin:14px 0 4px;font-size:14px">容易踩的坑</h4><ul class="modal-list" style="font-size:13px;color:var(--ink-2)">${t.pitfalls.map(s => `<li>${esc(s)}</li>`).join('')}</ul>` : ''}
-      </div>
-      <div>
-        <h4 style="margin:14px 0 4px;font-size:14px">加装模块（勾上会自动拼进原理图）</h4>
-        <div class="addon-grid" id="tplAddonsBox">${addonsHtml || '<span class="muted small">没有加装模块</span>'}</div>
-        <div id="tplDetailSch"></div>
-        <h4 style="margin:14px 0 4px;font-size:14px">元件清单（${parts.length} 个）</h4>
-        <div class="table-scroll"><table class="mini-table"><thead><tr><th>位号</th><th>名称</th><th>型号 / 值</th><th>封装</th></tr></thead><tbody>${parts.map(p => `<tr><td>${esc(p.ref)}</td><td>${esc(p.name || '')}</td><td>${esc(p.value || '')}</td><td>${esc(p.package || '')}</td></tr>`).join('')}</tbody></table></div>
-      </div>
-    </div>
-    <div class="modal-actions" style="justify-content:flex-start;margin-top:18px">
-      <button class="btn" type="button" id="btnUseTpl">${icon('tick')}用这套模板开始设计</button>
-      <button class="btn soft" type="button" id="btnTplSch">${icon('sch')}在原理图页打开</button>
-    </div>`;
-  $('#tplBody').innerHTML = html;
-  $$('#tplAddonsBox input[data-addon]').forEach(cb => cb.addEventListener('change', () => {
-    const id = cb.dataset.addon;
-    if (cb.checked) tmpAddons.add(id); else tmpAddons.delete(id);
-    cb.closest('.addon').classList.toggle('on', cb.checked);
-    renderTplDetailSch();
-  }));
-  renderTplDetailSch();
-  $('#btnUseTpl').onclick = () => { applyTemplate(t.id, Array.from(tmpAddons)); closeTemplate(); };
-  $('#btnTplSch').onclick = () => { closeTemplate(); S.schTpl = t.id; S.schAddons = new Set(tmpAddons); S.schResult = null; S.schBooted = true; switchTab('sch'); generateSch(); };
-}
 function applyTemplate(tid, addonIds) {
   const t = S.templates.find(x => x.id === tid);
   if (!t) { toast('没找到这个模板'); return; }
@@ -3186,6 +2688,8 @@ function applyTemplate(tid, addonIds) {
   toast('已套用模板：' + t.name + '，默认规矩和参数都带好了', 'ok');
 }
 
+/* PCB 设计小助手 V1.0.0 · 06-schematic-sim.js
+ * 源码模块：由 pcb-core/build_console.py 按文件名顺序合成页面脚本。 */
 /* ================================================================ 原理图页 */
 function setSchMode(m) {
   S.schMode = m;
@@ -3237,18 +2741,6 @@ async function generateSch() {
   if (!res || !res.ok) { $('#schMeta').innerHTML = `<div class="notice warn" style="margin-top:12px">${icon('alert')}<div>生成失败：${esc((res && res.error) || '未知错误')}</div></div>`; return; }
   S.schResult = res;
   renderSchResult(res);
-}
-function renderSchResult(res) {
-  $('#schMeta').innerHTML = `<div class="imp-stat"><span class="stat-chip">元件 <b>${res.stats.parts}</b></span><span class="stat-chip">网络 <b>${res.stats.nets}</b></span><span class="stat-chip">引脚连接 <b>${res.stats.pins}</b></span>${res.addons && res.addons.length ? `<span class="stat-chip">加装 <b>${esc(res.addons.join('、'))}</b></span>` : ''}</div>
-    ${(res.warnings || []).map(w => `<div class="notice warn" style="margin-top:10px">${icon('alert')}<div>${esc(w)}</div></div>`).join('')}
-    ${(res.blocks || []).length ? `<div class="tpl-blocks">${res.blocks.map(b => `<div class="tpl-block"><b>${esc(b.title || '')}</b><span>${esc(b.desc || '')}</span></div>`).join('')}</div>` : ''}`;
-  const box = $('#schSvg'); box.classList.remove('hidden'); box.innerHTML = res.svg;
-  $('#schActions').classList.remove('hidden');
-  $('#schExtra').innerHTML = `${(res.steps || []).length ? `<div class="card" style="margin:0;box-shadow:none;padding:16px"><div class="card-h"><h2 style="font-size:15px">操作步骤</h2></div><ol class="modal-list" style="font-size:13px;color:var(--ink-2);margin-top:8px">${res.steps.map(s => `<li>${esc(s)}</li>`).join('')}</ol></div>` : ''}
-    ${(res.pitfalls || []).length ? `<div class="card" style="margin:0;box-shadow:none;padding:16px"><div class="card-h"><h2 style="font-size:15px">容易踩的坑</h2></div><ul class="modal-list" style="font-size:13px;color:var(--ink-2);margin-top:8px">${res.pitfalls.map(s => `<li>${esc(s)}</li>`).join('')}</ul></div>` : ''}`;
-  const bom = res.bom || [];
-  $('#schBom').innerHTML = `<h4 style="margin:16px 0 2px;font-size:14px">元件清单（共 ${res.stats.parts} 个，合并同型号后 ${bom.length} 行）</h4>
-    <div class="table-scroll" style="max-height:320px"><table class="mini-table"><thead><tr><th>数量</th><th>型号 / 值</th><th>名称</th><th>封装</th><th>位号</th></tr></thead><tbody>${bom.map(g => `<tr><td>${g.qty}</td><td>${esc(g.value)}</td><td>${esc(g.name || '')}</td><td>${esc(g.package || '')}</td><td>${esc((g.refs || []).join(' '))}</td></tr>`).join('')}</tbody></table></div>`;
 }
 function downloadSchSvg() {
   if (!S.schResult || !S.schResult.svg) { toast('先生成一张原理图'); return; }
@@ -3762,25 +3254,6 @@ function impJS(filename, text) {
   if (!comps.length && !nets.length && !labels.length) return { ok: false, error: '没识别出元件或网络。支持：KiCad .kicad_sch / .net、Eagle .sch、JSON、CSV、纯文本网络表；Altium 请先导出网表。', format: fmt, warnings: warns };
   const conf = impConfidence(fmt, comps, nets, warns); return { ok: true, format: fmt, filename, tool: impToolName(filename, fmt), stats: { components: comps.length, nets: nets.length, labels: labels.length, wires }, components: comps, nets, labels, warnings: warns, suggestions: impSuggest(comps, nets), confidence: conf };
 }
-function renderImpResult(res) {
-  const box = $('#impResult'); if (!box) return;
-  if (!res) { box.innerHTML = ''; return; }
-  if (!res.ok) { box.innerHTML = `<div class="notice warn" style="margin-top:12px">${icon('alert')}<div>识别失败：${esc(res.error || '未知错误')}</div></div>`; return; }
-  const sg = res.suggestions || {}, cList = res.components || [], nList = res.nets || [];
-  const packNames = (sg.packs || []).map(pid => { const p = ((S.catalog && S.catalog.packs) || []).find(x => x.pack_id === pid); return p ? p.title : pid; });
-  box.innerHTML = `
-    <div class="imp-stat">${res.tool ? `<span class="stat-chip">来源 <b>${esc(res.tool)}</b></span>` : ''}<span class="stat-chip">格式 <b>${esc(res.format)}</b></span><span class="stat-chip">元件 <b>${res.stats.components}</b></span><span class="stat-chip">网络 <b>${res.stats.nets}</b></span>${res.stats.labels ? `<span class="stat-chip">网络标签 <b>${res.stats.labels}</b></span>` : ''}${res.stats.wires ? `<span class="stat-chip">连线 <b>${res.stats.wires}</b></span>` : ''}</div>
-    ${(res.warnings || []).map(w => `<div class="notice warn" style="margin-top:10px">${icon('alert')}<div>${esc(w)}</div></div>`).join('')}
-    <div class="two-col">
-      <div><h4 style="margin:6px 0 6px;font-size:14px">识别出的元件（${cList.length}）</h4><div class="table-scroll"><table class="mini-table"><thead><tr><th>位号</th><th>型号 / 值</th><th>封装</th></tr></thead><tbody>${cList.slice(0, 200).map(c => `<tr><td>${esc(c.ref)}</td><td>${esc(c.value || '')}</td><td>${esc(c.package || '')}</td></tr>`).join('')}</tbody></table></div></div>
-      <div><h4 style="margin:6px 0 6px;font-size:14px">识别出的网络（${nList.length}）</h4><div class="table-scroll"><table class="mini-table"><thead><tr><th>网络名</th><th>连到的引脚</th></tr></thead><tbody>${nList.length ? nList.slice(0, 200).map(n => `<tr><td>${esc(n.name)}</td><td>${esc((n.pins || []).slice(0, 12).join(' ') || '—')}${(n.pins || []).length > 12 ? ' …' : ''}</td></tr>`).join('') : '<tr><td colspan="2" class="muted">这个文件里没有引脚级的网络信息（比如 CSV 元件清单）</td></tr>'}</tbody></table></div></div>
-    </div>
-    <h4 style="margin:16px 0 6px;font-size:14px">建议带上的规矩</h4>
-    ${(sg.notes || []).map(n => `<div class="notice idle" style="margin-top:6px">${icon('info')}<div>${esc(n)}</div></div>`).join('')}
-    <div class="chips" style="margin-top:10px">${(sg.requirements || []).map(r => `<span class="chip on" title="${esc((r.matched || []).join('、'))}">${icon('tick')}<span>${esc(r.title || r.id)}</span></span>`).join('') || '<span class="muted small">没有自动匹配到常见要求，可以到「设计」页手动勾。</span>'}</div>
-    <div class="small muted">建议规则包：${esc(packNames.join('、'))} · 层数建议：${esc(sg.layers_hint || 2)} 层 · 信号类型：${sg.signal_class === 'high' ? '高速' : '低速'}</div>`;
-  $('#btnImpApply').classList.remove('hidden');
-}
 async function runImport(name, text) {
   $('#impHint').textContent = '正在识别…';
   $('#btnImpApply').classList.add('hidden');
@@ -4236,6 +3709,8 @@ function simPickForTemplate() {
   }
 }
 
+/* PCB 设计小助手 V1.0.0 · 07-usability.js
+ * 源码模块：由 pcb-core/build_console.py 按文件名顺序合成页面脚本。 */
 /* ================================================================ 实用性升级：门禁检查 / 成本估算 / 采购与筛选 / 首页收口 */
 const CART_KEY = 'pcb_cart_v1';
 const LOCAL_EDA_KEY = 'pcb_local_eda_v1';
@@ -4675,7 +4150,7 @@ function sampleCardHtml(s, compact) {
 function renderHome() {
   const packs = (S.catalog && S.catalog.packs) || [], reqs = (S.catalog && S.catalog.requirements) || [];
   const tplN = S.templates.length, readyN = (S.readyBoards || []).length, simN = (S.simCases || []).length || 8, odN = (S.openDesigns || []).length;
-  const compN = (S.components && (S.components.total || (S.components.components || []).length)) || 0;
+  const compN = (S.meta && S.meta.counts && S.meta.counts.components) || (S.components && (S.components.total || (S.components.components || []).length)) || 0;
   const sampleN = S.samples.length, sampleOk = S.samples.filter(s => s.check && s.check.overall !== 'FAIL').length;
   $('#homeHero').innerHTML = `<div class="hero">
     <div class="hero-main">
@@ -4697,7 +4172,7 @@ function renderHome() {
       <span class="ec-ic">${icon('upload')}</span>
       <b>打开已有项目</b>
       <p>手里已经有 KiCad、嘉立创 EDA、Eagle、Altium 的工程？把原理图、网表或 BOM 传进来，识别元件和网络，接着检查或重新设计。</p>
-      <div class="ec-btns"><button class="btn small" type="button" id="btnEntryImport">上传本地项目</button><button class="btn small soft" type="button" id="btnEntryBoard">打开画板页</button></div>
+      <div class="ec-btns"><button class="btn small" type="button" id="btnEntryImport">上传本地项目</button><button class="btn small soft" type="button" id="btnEntryOpenProj">打开项目文件</button><button class="btn small soft" type="button" id="btnEntryRecent">最近项目</button><button class="btn small ghost" type="button" id="btnEntryBoard">打开画板页</button></div>
     </div>
     <div class="entry-card">
       <span class="ec-ic">${icon('book')}</span>
@@ -4709,6 +4184,8 @@ function renderHome() {
   $('#btnEntryTpl').onclick = () => { switchTab('templ'); setTplMode('tpl'); };
   $('#btnEntryImport').onclick = () => { switchTab('sch'); setSchMode('imp'); const d = $('#impDrop'); if (d && d.scrollIntoView) try { d.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {} };
   $('#btnEntryBoard').onclick = () => switchTab('board');
+  const eop = $('#btnEntryOpenProj'); if (eop) eop.onclick = triggerOpenProjectFile;
+  const erc = $('#btnEntryRecent'); if (erc) erc.onclick = openProjectModal;
   $('#btnEntryLearn').onclick = () => switchTab('learn');
   $('#btnEntryParts').onclick = () => switchTab('parts');
 
@@ -4734,6 +4211,7 @@ function renderHome() {
   if (sampleN) {
     $$('#homeSteps a[download]').forEach(a => {});
   }
+  if (typeof renderRecoverBanner === 'function') renderRecoverBanner();
 }
 
 /* ---------- 元件库：新筛选、手焊/学生标记、采购清单、替代料 ---------- */
@@ -4792,6 +4270,17 @@ function partsFilteredList() {
 function renderParts() {
   const comps = (S.components && S.components.components) || [];
   const box = $('#partGrid'); if (!box) return;
+  if (!comps.length) {
+    if (S.componentsError) {
+      box.innerHTML = `<div class="notice warn" style="grid-column:1/-1">${icon('alert')}<div><b>元件库加载失败：</b>${esc(S.componentsError)}。检查网络后再试一次。</div><div class="load-retry-row"><button class="btn small" type="button" id="btnPartsRetry">重新加载元件库</button></div></div>`;
+      const rb = $('#btnPartsRetry'); if (rb) rb.onclick = () => { S.componentsError = ''; S.componentsLoading = false; renderParts(); };
+    } else {
+      const cntEl = $('#partCount'); if (cntEl) cntEl.textContent = '元件库较大（约 3 MB），正在按需加载…';
+      box.innerHTML = `<div class="parts-skeleton" aria-label="元件库加载中">${Array.from({ length: 9 }).map(() => '<div class="parts-skel"></div>').join('')}</div>`;
+      if (!S.componentsPromise) { ensureComponentsLoaded().then(() => renderParts()).catch(() => renderParts()); }
+    }
+    return;
+  }
   const cats = (S.components && S.components.categories) || [];
   if (!S._partsReady && comps.length) {
     S._partsReady = true;
@@ -4803,7 +4292,6 @@ function renderParts() {
     if (catBox) catBox.innerHTML = `<button type="button" class="chip ${!S.partsCat ? 'on' : ''}" data-pcat="">全部<em>${comps.length}</em></button>` + cats.map(c => `<button type="button" class="chip ${S.partsCat === c.id ? 'on' : ''}" data-pcat="${esc(c.id)}">${esc(c.name)}<em>${c.count}</em></button>`).join('');
   }
   pcRefreshCartBar();
-  if (!comps.length) { box.innerHTML = '<div class="muted small" style="grid-column:1/-1">元件库数据还没加载出来，稍后再试。</div>'; return; }
   const sort = S.partsSort || 'lib';
   let list = partsFilteredList();
   if (sort === 'stock') list.sort((a, b) => (b.stock || 0) - (a.stock || 0));
@@ -4868,6 +4356,9 @@ function openPartDetail(id) {
   const cpBtn = $('#pdCopyId'); if (cpBtn) cpBtn.onclick = () => fallbackCopy(String(c.id), () => toast('立创编号已复制：' + c.id, 'ok'));
   try { box.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {}
 }
+
+/* PCB 设计小助手 V1.0.0 · 08-board.js
+ * 源码模块：由 pcb-core/build_console.py 按文件名顺序合成页面脚本。 */
 /* ================================================================ 画板升级：门禁、成本、页内设计台、导出、本地 EDA */
 function boardGrade(t) {
   if (S.samples.some(s => s.id === t.id)) return { cls: 'g-direct', label: '可直接打板', note: '这套有完整样板包（原理图 / BOM / 布局 / Gerber / 检查报告 / 成本），已跑通全流程。' };
@@ -4926,11 +4417,15 @@ async function runBoardDesign() {
   if (!bd.layers && sig === 'high' && layers < 4) layers = 4;
   const cons = { size, layers, signal: sig, power: (bd.power || '').trim() || b.power || '', desc };
   const merged = res._merged || { parts: tpl.parts || [], nets: tpl.nets || [] };
+  try { await ensureComponentsLoaded(); } catch (e) { toast('元件库加载失败，成本估算会先按估算价显示：' + ((e && e.message) || ''), 'bad'); }
   const autoSpec = buildAutoSpec(tpl, cons, merged);
   const gate = gateRun(autoSpec, { gerber_generated: false });
   const cost = costEstimateJS(autoSpec);
+  const prevTid = S.bdResult && S.bdResult.tid;
+  if (!S.projectId || prevTid !== meta.id) { S.projectId = ''; S.projectName = ''; S.projectCreatedAt = ''; }
   S.edaPlace = null;
   S.bdResult = { tid: meta.id, name: tpl.name || meta.name, addons, res, cons, gate, cost, desc, tpl, autoSpec, grade: boardGrade(tpl) };
+  S.dirty = true; if (typeof resetEdaHistory === 'function') resetEdaHistory(); if (typeof updateDirtyUI === 'function') updateDirtyUI(); if (typeof scheduleAutosave === 'function') scheduleAutosave();
   $('#bdHint').textContent = '已生成：' + (tpl.name || meta.name) + ' · ' + cons.size.join('×') + ' mm · ' + cons.layers + ' 层';
   renderBoardResult();
   try { $('#bdResult').scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {}
@@ -5026,8 +4521,10 @@ function renderBoardResult() {
         <button class="btn soft" type="button" id="bdDlSch">${icon('save')}下载原理图 SVG</button>
         <button class="btn soft" type="button" id="bdDlNet">${icon('save')}下载网表 .net</button>
         <button class="btn soft" type="button" id="bdDlZip">${icon('save')}导出打板文件包 ZIP</button>
+        <button class="btn soft" type="button" id="bdSaveProj">${icon('save')}保存项目</button>
         <button class="btn ghost small" type="button" id="bdDlAuto">${icon('save')}下载本地自动设计脚本</button>
         <button class="btn ghost small" type="button" id="bdCopySpec">复制设计数据</button>
+        <span class="hintline" id="studioDirty"></span>
         <span class="hintline">${esc(r.cons.power ? '供电：' + r.cons.power : '')}</span>
       </div>
       ${(r.res.warnings || []).map(w => `<div class="notice warn" style="margin-top:10px">${icon('alert')}<div>${esc(w)}</div></div>`).join('')}
@@ -5069,6 +4566,7 @@ function renderBoardResult() {
   const ds = $('#bdDlSch'); if (ds) ds.onclick = () => saveSvgText(r.res.svg, r.tid + '_原理图.svg');
   const dn = $('#bdDlNet'); if (dn) dn.onclick = () => downloadText(specNetlistText(r.autoSpec), r.tid + '.net', 'text/plain;charset=utf-8');
   const dz = $('#bdDlZip'); if (dz) dz.onclick = exportStudioZip;
+  const sp = $('#bdSaveProj'); if (sp) sp.onclick = () => saveCurrentProject();
   const da = $('#bdDlAuto'); if (da) da.onclick = downloadAutoDesign;
   const da2 = $('#bdDlAuto2'); if (da2) da2.onclick = downloadAutoDesign;
   const cp = $('#bdCopySpec'); if (cp) cp.onclick = copyAutoSpec;
@@ -5123,6 +4621,8 @@ function exportCsvRows(rows, name) {
   downloadText(csv, name, 'text/csv;charset=utf-8'); toast('已导出：' + name, 'ok');
 }
 
+/* PCB 设计小助手 V1.0.0 · 09-studio.js
+ * 源码模块：由 pcb-core/build_console.py 按文件名顺序合成页面脚本。 */
 /* ---------- 页内设计台 ---------- */
 function edaSize(p) {
   const pk = String(p.package || '').toUpperCase(), pre = pcPrefix(p.ref);
@@ -5238,21 +4738,25 @@ function renderStudioBox() {
       <div class="ec-btns" style="display:flex;flex-direction:column;gap:6px">
         <button class="btn small" type="button" id="edaApplyBoard">应用板框和层数</button>
         <button class="btn small soft" type="button" id="edaRegenAddons">按所选模块重新生成</button>
+        <div class="studio-undo-row"><button class="btn small ghost" type="button" id="edaUndo" title="撤销上一步摆放">↶ 撤销</button><button class="btn small ghost" type="button" id="edaRedo" title="重做下一步">↷ 重做</button></div>
         <button class="btn small ghost" type="button" id="edaResetPlace">恢复自动摆件</button>
+        <button class="btn small soft" type="button" id="edaSaveProject">保存项目</button>
         <button class="btn small" type="button" id="edaExportBtn">${icon('save')}导出打板文件包 ZIP</button>
       </div>
       <div class="small muted">检查状态：<b style="color:${r.gate.overall === 'PASS' ? 'var(--ok,#15935f)' : r.gate.overall === 'WARN' ? '#9a5b00' : '#a32222'}">${esc(r.gate.overall)} · ${esc(r.gate.plain)}</b></div>
     </div>
   </div>`;
   bindStudio();
+  updateStudioHistoryButtons();
   const applyBtn = $('#edaApplyBoard'); if (applyBtn) applyBtn.onclick = () => {
     let w = Math.max(15, Math.min(300, Math.round(+(($('#edaW') || {}).value || b.width_mm)))), h = Math.max(15, Math.min(300, Math.round(+(($('#edaH') || {}).value || b.height_mm))));
     const layers = parseInt((($('#edaLayers') || {}).value || b.layers), 10) || 2;
+    if (S.edaPlace) pushEdaHistory();
     r.autoSpec.board.width_mm = w; r.autoSpec.board.height_mm = h; r.autoSpec.board.layers = layers;
     r.cons.size = [w, h]; r.cons.layers = layers;
     S.edaPlace = null; r._placeKey = ''; S.edaPlace = edaLayout(r.autoSpec); r._placeKey = studioKey(r.autoSpec); r._moved = 0;
     r.gate = gateRun(r.autoSpec, { gerber_generated: true }); r.cost = costEstimateJS(r.autoSpec);
-    renderBoardResult(); toast('已更新板框：' + w + '×' + h + ' mm · ' + layers + ' 层', 'ok');
+    markDirty(); renderBoardResult(); toast('已更新板框：' + w + '×' + h + ' mm · ' + layers + ' 层（可撤销）', 'ok');
   };
   const regenBtn = $('#edaRegenAddons'); if (regenBtn) regenBtn.onclick = () => {
     const sel = $('#edaAddons'); const ids = sel ? Array.from(sel.selectedOptions).map(o => o.value) : [];
@@ -5262,7 +4766,10 @@ function renderStudioBox() {
     if ($('#bdTpl') && r.tid) $('#bdTpl').value = r.tid;
     runBoardDesign();
   };
-  const resetBtn = $('#edaResetPlace'); if (resetBtn) resetBtn.onclick = () => { S.edaPlace = edaLayout(r.autoSpec); r._moved = 0; renderStudioBox(); };
+  const resetBtn = $('#edaResetPlace'); if (resetBtn) resetBtn.onclick = () => { pushEdaHistory(); S.edaPlace = edaLayout(r.autoSpec); r._moved = 0; markDirty(); renderStudioBox(); toast('已恢复自动摆件（可撤销）'); };
+  const undoBtn = $('#edaUndo'); if (undoBtn) undoBtn.onclick = undoEda;
+  const redoBtn = $('#edaRedo'); if (redoBtn) redoBtn.onclick = redoEda;
+  const saveBtn = $('#edaSaveProject'); if (saveBtn) saveBtn.onclick = () => saveCurrentProject();
   const expBtn = $('#edaExportBtn'); if (expBtn) expBtn.onclick = exportStudioZip;
 }
 function bindStudio() {
@@ -5272,7 +4779,7 @@ function bindStudio() {
     const g = ev.target.closest('.eda-part'); if (!g) return;
     const r = S.bdResult; if (!r) return;
     const ref = g.dataset.ref; const line = g.getAttribute('transform') || ''; const m = line.match(/translate\(([-0-9.]+),([-0-9.]+)\)/); if (!m) return;
-    drag = { ref, g, ox: +m[1], oy: +m[2], sx: ev.clientX, sy: ev.clientY, geo: edaGeometry(), q: S.edaPlace[ref] };
+    drag = { ref, g, ox: +m[1], oy: +m[2], sx: ev.clientX, sy: ev.clientY, geo: edaGeometry(), q: S.edaPlace[ref], moved: false, snap: edaSnapshot() };
     drag.startX = drag.q.x; drag.startY = drag.q.y;
     try { svg.setPointerCapture(ev.pointerId); } catch (e) {}
     ev.preventDefault();
@@ -5281,12 +4788,14 @@ function bindStudio() {
     if (!drag) return; const rect = svg.getBoundingClientRect(); if (!rect.width) return;
     const scalePx = rect.width / drag.geo.W; const dxMm = (ev.clientX - drag.sx) / scalePx / drag.geo.s, dyMm = (ev.clientY - drag.sy) / scalePx / drag.geo.s;
     const b = S.bdResult.autoSpec.board; let nx = Math.max(0.5, Math.min(b.width_mm - drag.q.w - 0.5, drag.startX + dxMm)), ny = Math.max(0.5, Math.min(b.height_mm - drag.q.h - 0.5, drag.startY + dyMm));
-    drag.q.x = Math.round(nx * 100) / 100; drag.q.y = Math.round(ny * 100) / 100;
+    const nqx = Math.round(nx * 100) / 100, nqy = Math.round(ny * 100) / 100;
+    if (nqx !== drag.q.x || nqy !== drag.q.y) drag.moved = true;
+    drag.q.x = nqx; drag.q.y = nqy;
     const px = drag.geo.bx + drag.q.x * drag.geo.s, py = drag.geo.by + drag.q.y * drag.geo.s;
     drag.g.setAttribute('transform', 'translate(' + px.toFixed(1) + ',' + py.toFixed(1) + ')');
     const nets = $('#edaNets'); if (nets) nets.innerHTML = edaNetsSvg();
   });
-  const end = () => { if (!drag) return; const r = S.bdResult; r._moved = (r._moved || 0) + 1; const st = $('#edaMoveStat'); if (st) st.textContent = '已移动 ' + r._moved + ' 个器件，导出会按当前位置生成'; drag = null; };
+  const end = () => { if (!drag) return; const d = drag; drag = null; if (!d.moved) return; const r = S.bdResult; if (!r) return; r._moved = (typeof edaMovedCount === 'function') ? edaMovedCount() : ((r._moved || 0) + 1); if (d.snap) pushEdaHistory(d.snap); markDirty(); updateStudioHistoryButtons(); const st = $('#edaMoveStat'); if (st) st.textContent = '已移动 ' + r._moved + ' 个器件，导出会按当前位置生成'; };
   svg.addEventListener('pointerup', end); svg.addEventListener('pointercancel', end);
 }
 
@@ -5442,6 +4951,9 @@ function exportStudioZip() {
   const zip = makeZipStore(files);
   if (downloadBytes(zip, 'pcb_' + tid + '_打板文件包.zip')) toast('已导出 ZIP：' + files.length + ' 个文件（' + Math.round(zip.length / 1024) + ' KB）', 'ok');
 }
+
+/* PCB 设计小助手 V1.0.0 · 10-simlink.js
+ * 源码模块：由 pcb-core/build_console.py 按文件名顺序合成页面脚本。 */
 /* ================================================================ 仿真联动：从当前设计提取电路并验算 */
 function simRailOf(net) { return gcRailV(net) || (/5V|VBUS|VIN/i.test(net) ? 5 : /3V3|3\.3/i.test(net) ? 3.3 : 0); }
 function simPartNetsMap(spec) {
@@ -5629,6 +5141,8 @@ async function selectSimCaseAndRun(cid) {
   S.simCaseId = cid; S.simResult = null; renderSim(); runSimSelected();
 }
 
+/* PCB 设计小助手 V1.0.0 · 11-templates-import-gate.js
+ * 源码模块：由 pcb-core/build_console.py 按文件名顺序合成页面脚本。 */
 /* ================================================================ 模板分级 / 原理图与导入升级 / 核对门禁面板 */
 function renderTemplates() {
   const cats = tplCats(); if (cats.indexOf(S.tplCat) < 0) S.tplCat = '全部';
@@ -5815,7 +5329,7 @@ function renderImpEditor() {
   };
   const cancel = $('#btnImpCancelEdit'); if (cancel) cancel.onclick = () => { S.impEditOpen = false; const b = $('#impEditBox'); if (b) b.innerHTML = ''; };
 }
-function applyImportedToBoard() {
+async function applyImportedToBoard() {
   const res = S.impResult; if (!res || !res.ok) { toast('先识别一个文件'); return; }
   const sg = res.suggestions || {};
   const parts = (res.components || []).map(c => ({ ref: c.ref, name: c.note || '', value: c.value || '', package: c.package || '' }));
@@ -5824,10 +5338,13 @@ function applyImportedToBoard() {
   const size = [60, 40], layers = +(sg.layers_hint || 2) || 2, sig = sg.signal_class || 'low';
   const pseudo = { id: 'imported', name: '导入项目 · ' + (res.filename || '外部文件'), board: { size_mm: size, layers, thickness_mm: 1.6, copper_oz: 1, min_trace_mm: 0.2, min_space_mm: 0.2, signal_class: sig, power: '' } };
   const cons = { size, layers, signal: sig, power: '', desc: '由「' + (res.tool || res.format || '外部文件') + '」导入识别' };
+  try { await ensureComponentsLoaded(); } catch (e) { toast('元件库加载失败，成本估算会先按估算价显示', 'bad'); }
   const autoSpec = buildAutoSpec(pseudo, cons, { parts, nets });
   const gate = gateRun(autoSpec, { gerber_generated: false }), cost = costEstimateJS(autoSpec);
+  S.projectId = ''; S.projectName = ''; S.projectCreatedAt = '';
   S.edaPlace = null;
   S.bdResult = { tid: 'imported', name: pseudo.name, addons: [], res: { svg: '', bom: [], stats: { parts: parts.length, nets: nets.length }, blocks: [], warnings: [] }, cons, gate, cost, desc: cons.desc, tpl: pseudo, autoSpec, grade: { cls: 'g-check', label: '需核对', note: '来自外部导入，已按识别结果生成检查、成本和设计台；原理图未重画，请以原工程为准。' } };
+  S.dirty = true; if (typeof resetEdaHistory === 'function') resetEdaHistory(); if (typeof updateDirtyUI === 'function') updateDirtyUI(); if (typeof scheduleAutosave === 'function') scheduleAutosave();
   switchTab('board'); renderBoardResult();
   toast('已按识别结果生成设计：' + parts.length + ' 个元件 / ' + nets.length + ' 个网络', 'ok');
 }
@@ -5884,6 +5401,372 @@ function wireExtra() {
   });
 }
 
+/* PCB 设计小助手 V1.0.0 · 11b-project-about.js
+ * 源码模块：由 pcb-core/build_console.py 按文件名顺序合成页面脚本。
+ * 负责：版本身份、关于软件（信息 / 更新日志 / 开源许可）、项目保存与打开、最近项目、自动恢复、未保存提示。 */
+const APP_VERSION = 'V1.0.0';
+const APP_BUILD_DATE = '2026-12-26';
+const PROJECT_SCHEMA = 'pcb-assistant-project/v1';
+const RECENT_KEY = 'pcb_recent_projects_v1';
+const AUTOSAVE_KEY = 'pcb_autosave_v1';
+const MAX_RECENT = 5;
+
+S.appInfo = null;
+S.aboutTab = 'info';
+S.projectId = '';
+S.projectName = '';
+S.projectCreatedAt = '';
+S.projectUpdatedAt = '';
+S.dirty = false;
+S.recentProjects = [];
+S.autosave = null;
+S.edaHistory = [];
+S.edaFuture = [];
+
+/* ---------------- 关于软件 ---------------- */
+async function loadAppInfo() {
+  if (S.appInfo) return S.appInfo;
+  try {
+    const d = await jsonFetch('data/notices.json');
+    S.appInfo = d;
+  } catch (e) {
+    S.appInfo = { name: 'PCB 设计小助手', version: APP_VERSION, build_date: APP_BUILD_DATE, summary: '选板、画板、检查、成本估算、页内设计台、原理图、仿真与元件库。', environment: '现代浏览器或 Windows 桌面离线版。', features: [], changelog: [], third_party: [], data_sources: [], disclaimer: '本软件提供设计辅助，不替代原厂数据手册与生产前复核。' };
+  }
+  return S.appInfo;
+}
+function aboutTabsHtml() {
+  const tabs = [['info', '软件信息'], ['changelog', '更新日志'], ['license', '开源许可']];
+  return tabs.map(([id, label]) => `<button type="button" class="chip ${S.aboutTab === id ? 'on' : ''}" data-about="${id}" role="tab" aria-selected="${S.aboutTab === id}">${label}</button>`).join('');
+}
+function renderAbout() {
+  const box = $('#aboutBody'); if (!box) return;
+  const tabs = $('#aboutTabs'); if (tabs) tabs.innerHTML = aboutTabsHtml();
+  const info = S.appInfo || {};
+  if (S.aboutTab === 'changelog') {
+    const cl = info.changelog || [];
+    box.innerHTML = cl.length ? cl.map(c => `<h4>${esc(c.version || '')} <span class="about-note">${esc(c.date || '')}</span></h4><ul>${(c.items || []).map(x => `<li>${esc(x)}</li>`).join('')}</ul>`).join('') : '<p>暂无更新日志。</p>';
+    return;
+  }
+  if (S.aboutTab === 'license') {
+    const tp = info.third_party || [], ds = info.data_sources || [];
+    box.innerHTML = `<h4>第三方组件与参考设计</h4>${tp.length ? `<table class="about-table"><thead><tr><th>名称</th><th>许可</th><th>用途与说明</th></tr></thead><tbody>${tp.map(x => `<tr><td><b>${esc(x.name || '')}</b><br><span class="about-note">${esc(x.source || '')}</span></td><td>${esc(x.license || '')}</td><td>${esc(x.use || '')}<br><span class="about-note">${esc(x.note || '')}</span></td></tr>`).join('')}</tbody></table>` : '<p class="about-note">暂无第三方组件记录。</p>'}
+      <h4>数据来源</h4>${ds.length ? `<table class="about-table"><thead><tr><th>来源</th><th>用途</th><th>说明</th></tr></thead><tbody>${ds.map(x => `<tr><td>${esc(x.name || '')}</td><td>${esc(x.use || '')}</td><td>${esc(x.note || '')}</td></tr>`).join('')}</tbody></table>` : '<p class="about-note">暂无记录。</p>'}
+      <p class="about-note" style="margin-top:10px"><b>自研部分：</b>页面交互与业务逻辑（选板、画板、打板前检查、成本估算、页内设计台、原理图生成/导入、仿真联动、项目存档）以及 pcb-core 下的规则、成本、自动设计、样板打包脚本和对应规则与模板内容。第三方组件与数据的版权归原作者所有，完整说明见仓库 THIRD_PARTY_NOTICES.md。</p>
+      <p class="about-note"><b>免责声明：</b>${esc(info.disclaimer || '')}</p>`;
+    return;
+  }
+  box.innerHTML = `<p>${esc(info.summary || '')}</p>
+    <h4>版本信息</h4>
+    <table class="about-table"><tbody>
+      <tr><th>软件名称</th><td>${esc(info.name || 'PCB 设计小助手')}</td><th>版本号</th><td>${esc(info.version || APP_VERSION)}</td></tr>
+      <tr><th>构建日期</th><td>${esc(info.build_date || APP_BUILD_DATE)}</td><th>登记版本</th><td>${esc(info.version || APP_VERSION)}</td></tr>
+      <tr><th>运行环境</th><td colspan="3">${esc(info.environment || '')}</td></tr>
+    </tbody></table>
+    <h4>主要功能</h4><ul>${(info.features || []).map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+    <p class="about-note">数据与项目文件保存在本机，不需要账号，也不会上传到服务器。详细第三方组件与数据说明请切到「开源许可」。</p>`;
+}
+async function openAbout(tab) {
+  S.aboutTab = tab || 'info';
+  const m = $('#aboutModal'); if (!m) return;
+  m.classList.remove('hidden');
+  renderAbout();
+  await loadAppInfo();
+  renderAbout();
+  const closeBtn = $('#aboutClose'); if (closeBtn) try { closeBtn.focus(); } catch (e) {}
+}
+function closeAbout() { const m = $('#aboutModal'); if (m) m.classList.add('hidden'); }
+
+/* ---------------- 项目存档 ---------------- */
+function projectNow() { return new Date().toISOString(); }
+function projectIdNew() { return 'p_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
+function safeFileBase(name) { return String(name || 'pcb-project').replace(/[\\/:*?"<>|\s]+/g, '_').slice(0, 60) || 'pcb-project'; }
+
+function buildProjectFile(opts) {
+  opts = opts || {};
+  const r = S.bdResult; if (!r || !r.autoSpec) return null;
+  const now = projectNow();
+  if (!S.projectId) S.projectId = projectIdNew();
+  if (!S.projectCreatedAt) S.projectCreatedAt = now;
+  S.projectUpdatedAt = now;
+  const name = (S.projectName || r.name || '未命名设计').trim();
+  S.projectName = name;
+  const res = r.res || {};
+  const tpl = r.tpl || {};
+  const project = {
+    schema: PROJECT_SCHEMA,
+    app: 'PCB 设计小助手',
+    app_version: APP_VERSION,
+    id: S.projectId,
+    name,
+    created_at: S.projectCreatedAt,
+    updated_at: now,
+    design: {
+      tid: r.tid || 'imported',
+      name: r.name || name,
+      desc: r.desc || '',
+      addons: Array.isArray(r.addons) ? r.addons.slice() : [],
+      cons: JSON.parse(JSON.stringify(r.cons || {})),
+      tpl: { id: tpl.id || r.tid || 'imported', name: tpl.name || r.name || name, board: tpl.board || {}, category: tpl.category || '' },
+      autoSpec: JSON.parse(JSON.stringify(r.autoSpec)),
+      res: {
+        svg: res.svg || '',
+        bom: Array.isArray(res.bom) ? res.bom : [],
+        stats: res.stats || { parts: (r.autoSpec.parts || []).length, nets: (r.autoSpec.nets || []).length },
+        blocks: Array.isArray(res.blocks) ? res.blocks : [],
+        warnings: Array.isArray(res.warnings) ? res.warnings : []
+      },
+      grade: r.grade || null
+    },
+    view: { place: S.edaPlace ? JSON.parse(JSON.stringify(S.edaPlace)) : null, moved: r._moved || 0, place_key: r._placeKey || '' },
+    purchase_cart: Array.isArray(S.partsCart) ? S.partsCart.slice() : []
+  };
+  return project;
+}
+
+function normalizeProject(raw) {
+  if (!raw || typeof raw !== 'object') throw new Error('文件内容不是有效的项目对象');
+  if (raw.schema !== PROJECT_SCHEMA) throw new Error('这不是 PCB 设计小助手的项目文件（缺少 ' + PROJECT_SCHEMA + ' 标记）');
+  const d = raw.design;
+  if (!d || !d.autoSpec || !d.autoSpec.board || !Array.isArray(d.autoSpec.parts) || !Array.isArray(d.autoSpec.nets)) throw new Error('项目文件里缺少设计数据（元件 / 网络 / 板框）');
+  const spec = JSON.parse(JSON.stringify(d.autoSpec));
+  const b = spec.board;
+  b.width_mm = Math.max(15, Math.min(300, +b.width_mm || 60));
+  b.height_mm = Math.max(15, Math.min(300, +b.height_mm || 40));
+  b.layers = [2, 4, 6].indexOf(+b.layers) >= 0 ? +b.layers : 2;
+  b.thickness_mm = +b.thickness_mm || 1.6; b.copper_oz = +b.copper_oz || 1;
+  b.min_trace_mm = +b.min_trace_mm || 0.2; b.min_space_mm = +b.min_space_mm || 0.2;
+  spec.parts = spec.parts.filter(p => p && p.ref && typeof p.ref === 'string').map(p => ({ ref: p.ref, name: p.name || '', value: p.value || '', package: p.package || '' }));
+  if (!spec.parts.length) throw new Error('项目文件里没有有效元件');
+  spec.nets = spec.nets.filter(n => n && n.name && Array.isArray(n.pins)).map(n => ({ name: String(n.name), pins: n.pins.map(String).filter(x => x.indexOf('.') > 0) })).filter(n => n.pins.length >= 2);
+  const cons = Object.assign({ size: [b.width_mm, b.height_mm], layers: b.layers, signal: b.signal_class || '', power: b.power || '', desc: d.desc || '' }, d.cons || {});
+  cons.size = [b.width_mm, b.height_mm]; cons.layers = b.layers;
+  const resIn = d.res || {};
+  const res = { svg: typeof resIn.svg === 'string' ? resIn.svg : '', bom: Array.isArray(resIn.bom) ? resIn.bom : [], stats: { parts: spec.parts.length, nets: spec.nets.length }, blocks: Array.isArray(resIn.blocks) ? resIn.blocks : [], warnings: Array.isArray(resIn.warnings) ? resIn.warnings : [] };
+  const tpl = Object.assign({ id: d.tid || 'imported', name: d.name || raw.name || '未命名设计', board: { size_mm: [b.width_mm, b.height_mm], layers: b.layers, signal_class: b.signal_class, power: b.power } }, d.tpl || {});
+  tpl.board = Object.assign({ size_mm: [b.width_mm, b.height_mm], layers: b.layers, signal_class: b.signal_class, power: b.power }, tpl.board || {});
+  const place = raw.view && raw.view.place && typeof raw.view.place === 'object' ? raw.view.place : null;
+  return {
+    id: typeof raw.id === 'string' && raw.id ? raw.id : projectIdNew(),
+    name: String(raw.name || d.name || '未命名设计').slice(0, 80),
+    created_at: raw.created_at || projectNow(), updated_at: raw.updated_at || projectNow(),
+    tid: d.tid || 'imported', name_design: d.name || raw.name || '未命名设计', desc: d.desc || '',
+    addons: Array.isArray(d.addons) ? d.addons.filter(x => typeof x === 'string') : [],
+    cons, tpl, autoSpec: spec, res, grade: d.grade || null,
+    place, moved: Math.max(0, +(raw.view && raw.view.moved) || 0), place_key: (raw.view && raw.view.place_key) || '',
+    cart: Array.isArray(raw.purchase_cart) ? raw.purchase_cart.filter(x => x && x.id) : []
+  };
+}
+
+async function applyProject(raw, opts) {
+  opts = opts || {};
+  const p = normalizeProject(raw);
+  try { await ensureComponentsLoaded(); } catch (e) { toast('元件库暂未加载，成本估算可能按估算价显示', 'bad'); }
+  const gate = gateRun(p.autoSpec, { gerber_generated: false });
+  const cost = costEstimateJS(p.autoSpec);
+  const res = p.res || {};
+  const grade = p.grade || (p.tid === 'imported' ? { cls: 'g-check', label: '需核对', note: '来自外部导入，已按识别结果生成检查、成本和设计台；原理图未重画，请以原工程为准。' } : boardGrade(p.tpl));
+  S.bdResult = {
+    tid: p.tid, name: p.name_design, addons: p.addons, res,
+    cons: p.cons, gate, cost, desc: p.desc, tpl: p.tpl, autoSpec: p.autoSpec, grade
+  };
+  S.tplId = p.tpl.id || S.tplId || '';
+  S.tplAddons = new Set(p.addons || []);
+  S.edaPlace = p.place ? JSON.parse(JSON.stringify(p.place)) : null;
+  S.bdResult._placeKey = p.place_key || '';
+  S.bdResult._moved = p.moved || 0;
+  if (!S.edaPlace) { S.edaPlace = edaLayout(p.autoSpec); S.bdResult._placeKey = studioKey(p.autoSpec); S.bdResult._moved = 0; }
+  ensureStudioPlace(false);
+  S.projectId = p.id; S.projectName = p.name; S.projectCreatedAt = p.created_at; S.projectUpdatedAt = p.updated_at;
+  S.dirty = false; S.edaHistory = []; S.edaFuture = [];
+  try { clearTimeout(scheduleAutosave._t); localStorage.removeItem(AUTOSAVE_KEY); } catch (e) {}
+  S.autosave = null; if (typeof renderRecoverBanner === 'function') renderRecoverBanner();
+  if (p.cart && p.cart.length) { S.partsCart = p.cart; pcSaveCart(); pcRefreshCartBar(); }
+  const modal = $('#projectModal'); if (modal) modal.classList.add('hidden');
+  S.tab = 'board'; setTabDom('board');
+  renderBoardResult();
+  updateDirtyUI();
+  try { $('#bdResult').scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {}
+  if (!opts.silent) toast('已打开项目：' + p.name + '（' + p.autoSpec.parts.length + ' 个元件 / ' + p.autoSpec.nets.length + ' 个网络）', 'ok');
+}
+
+function getRecentProjects() {
+  try { const a = JSON.parse(localStorage.getItem(RECENT_KEY) || '[]'); S.recentProjects = Array.isArray(a) ? a.filter(x => x && x.schema === PROJECT_SCHEMA && x.design) : []; }
+  catch (e) { S.recentProjects = []; }
+  return S.recentProjects;
+}
+function saveProjectToRecent(proj) {
+  let list = getRecentProjects().filter(x => x.id !== proj.id);
+  list.unshift(proj);
+  if (list.length > MAX_RECENT) list = list.slice(0, MAX_RECENT);
+  S.recentProjects = list;
+  try { localStorage.setItem(RECENT_KEY, JSON.stringify(list)); return true; }
+  catch (e) { toast('浏览器本地空间不足，最近项目列表未能保存；项目文件仍会正常下载', 'bad'); return false; }
+}
+function saveCurrentProject(opts) {
+  opts = opts || {};
+  const proj = buildProjectFile();
+  if (!proj) { toast('还没有设计可以保存，先到「画板」生成一套设计'); return null; }
+  saveProjectToRecent(proj);
+  S.dirty = false; updateDirtyUI();
+  try { clearTimeout(scheduleAutosave._t); localStorage.removeItem(AUTOSAVE_KEY); S.autosave = null; renderRecoverBanner(); } catch (e) {}
+  if (opts.download !== false) {
+    const ext = '.pcbproj.json';
+    downloadText(JSON.stringify(proj, null, 2), safeFileBase(proj.name) + ext, 'application/json;charset=utf-8');
+    if (!opts.silent) toast('项目已保存：' + proj.name + '（已下载项目文件，并记入最近项目）', 'ok');
+  }
+  return proj;
+}
+function scheduleAutosave() {
+  clearTimeout(scheduleAutosave._t);
+  scheduleAutosave._t = setTimeout(() => {
+    const proj = buildProjectFile({ autosave: true });
+    if (!proj) return;
+    S.autosave = proj;
+    try { localStorage.setItem(AUTOSAVE_KEY, JSON.stringify(proj)); } catch (e) {}
+  }, 500);
+}
+function markDirty() {
+  if (!S.bdResult) return;
+  S.dirty = true; updateDirtyUI();
+  scheduleAutosave();
+}
+function updateDirtyUI() {
+  const pill = $('#dirtyPill');
+  if (pill) pill.classList.toggle('hidden', !S.dirty || !S.bdResult);
+  const st = $('#studioDirty'); if (st) st.textContent = S.dirty ? '● 有未保存改动' : '已保存';
+}
+function loadRecoverable() {
+  S.autosave = null;
+  try { const d = JSON.parse(localStorage.getItem(AUTOSAVE_KEY) || 'null'); if (d && d.schema === PROJECT_SCHEMA && d.design) S.autosave = d; } catch (e) { S.autosave = null; }
+  return S.autosave;
+}
+function renderRecoverBanner() {
+  const box = $('#homeRecover'); if (!box) return;
+  const a = S.autosave || loadRecoverable();
+  if (!a) { box.innerHTML = ''; return; }
+  box.innerHTML = `<div class="home-recover"><div class="notice warn">${icon('refresh')}<div><span><b>上次有一份未保存的设计：</b>${esc(a.name || '未命名设计')}（${esc(fmtTime(a.updated_at))} 自动保存）</span><button class="btn small" type="button" id="btnRecoverProj">恢复上次设计</button><button class="btn small ghost" type="button" id="btnDismissRecover">忽略并清除</button></div></div></div>`;
+  const b = $('#btnRecoverProj'); if (b) b.onclick = async () => { try { await applyProject(a); try { localStorage.removeItem(AUTOSAVE_KEY); } catch (e) {} S.autosave = null; renderRecoverBanner(); } catch (e) { toast('恢复失败：' + e.message, 'bad'); } };
+  const d = $('#btnDismissRecover'); if (d) d.onclick = () => { try { localStorage.removeItem(AUTOSAVE_KEY); } catch (e) {} S.autosave = null; renderRecoverBanner(); };
+}
+function renderRecentList() {
+  const box = $('#recentList'); if (!box) return;
+  const list = getRecentProjects();
+  const saveBtn = $('#projSaveBtn'); if (saveBtn) { saveBtn.disabled = !S.bdResult; saveBtn.title = S.bdResult ? '' : '还没有设计可以保存'; }
+  if (!list.length) { box.innerHTML = `<div class="notice idle">${icon('info')}<div>还没有最近项目。先做一块新板，再点「保存当前项目」，这里就会出现它。</div></div>`; return; }
+  box.innerHTML = list.map((p, i) => {
+    const d = p.design || {}, b = (d.autoSpec && d.autoSpec.board) || {}, np = (d.autoSpec && d.autoSpec.parts || []).length, nn = (d.autoSpec && d.autoSpec.nets || []).length;
+    return `<div class="recent-item"><div class="ri-main"><b>${esc(p.name || d.name || '未命名设计')}</b><small>${esc(fmtTime(p.updated_at))} · ${esc(b.width_mm || '?')}×${esc(b.height_mm || '?')} mm · ${esc(b.layers || 2)} 层 · ${np} 个元件 · ${nn} 个网络</small></div><div class="ri-btns"><button class="btn small" type="button" data-open-recent="${i}">打开</button><button class="btn small ghost" type="button" data-del-recent="${i}" title="从最近列表删除">删除</button></div></div>`;
+  }).join('');
+  $$('#recentList [data-open-recent]').forEach(btn => btn.onclick = async () => { const p = getRecentProjects()[+btn.dataset.openRecent]; if (!p) return; try { await applyProject(p); } catch (e) { toast('打开失败：' + e.message, 'bad'); } });
+  $$('#recentList [data-del-recent]').forEach(btn => btn.onclick = () => { const list2 = getRecentProjects(); const idx = +btn.dataset.delRecent; if (idx >= 0 && idx < list2.length) { list2.splice(idx, 1); try { localStorage.setItem(RECENT_KEY, JSON.stringify(list2)); } catch (e) {} } renderRecentList(); });
+}
+function openProjectModal() {
+  const m = $('#projectModal'); if (!m) return;
+  m.classList.remove('hidden'); renderRecentList();
+  const c = $('#projectClose'); if (c) try { c.focus(); } catch (e) {}
+}
+function closeProjectModal() { const m = $('#projectModal'); if (m) m.classList.add('hidden'); }
+function triggerOpenProjectFile() { const inp = $('#projFileInput'); if (inp) { inp.value = ''; inp.click(); } }
+async function handleProjectFileInput(file) {
+  if (!file) return;
+  if (file.size > 8 * 1024 * 1024) { toast('项目文件太大（超过 8 MB），请确认选的是 .pcbproj.json 项目文件', 'bad'); return; }
+  try {
+    const txt = await file.text();
+    let raw; try { raw = JSON.parse(txt); } catch (e) { throw new Error('不是有效的 JSON 文件，请确认选的是 .pcbproj.json 项目文件'); }
+    const p = normalizeProject(raw);
+    if (!p.name || p.name === '未命名设计') p.name = file.name.replace(/\.pcbproj\.json$|\.json$/i, '') || p.name;
+    await applyProject(raw);
+  } catch (e) { toast('打开项目失败：' + (e && e.message ? e.message : '文件格式不正确'), 'bad'); }
+}
+
+/* ---------------- 设计台撤销 / 重做（快照含摆放位置 + 板框尺寸 / 层数） ---------------- */
+function edaSnapshot() {
+  if (!S.edaPlace || !S.bdResult) return null;
+  const b = S.bdResult.autoSpec.board;
+  return { place: JSON.parse(JSON.stringify(S.edaPlace)), board: { width_mm: b.width_mm, height_mm: b.height_mm, layers: b.layers } };
+}
+function edaMovedCount() {
+  if (!S.edaPlace || !S.bdResult) return 0;
+  try {
+    const auto = edaLayout(S.bdResult.autoSpec); let n = 0;
+    Object.keys(auto).forEach(k => { const q = S.edaPlace[k]; if (q && (Math.abs(q.x - auto[k].x) > 0.02 || Math.abs(q.y - auto[k].y) > 0.02)) n++; });
+    return n;
+  } catch (e) { return 0; }
+}
+function applyEdaState(s) {
+  const r = S.bdResult; if (!r || !s) return;
+  S.edaPlace = JSON.parse(JSON.stringify(s.place || s));
+  const b = r.autoSpec.board, sb = s.board || {};
+  if (sb.width_mm) b.width_mm = Math.max(15, Math.min(300, +sb.width_mm));
+  if (sb.height_mm) b.height_mm = Math.max(15, Math.min(300, +sb.height_mm));
+  if (sb.layers) b.layers = [2, 4, 6].indexOf(+sb.layers) >= 0 ? +sb.layers : b.layers;
+  r.cons.size = [b.width_mm, b.height_mm]; r.cons.layers = b.layers;
+  r._placeKey = studioKey(r.autoSpec);
+  r._moved = edaMovedCount();
+  r.gate = gateRun(r.autoSpec, { gerber_generated: true });
+  r.cost = costEstimateJS(r.autoSpec);
+}
+function pushEdaHistory(snap) {
+  if (!S.bdResult) return;
+  const s = snap || edaSnapshot(); if (!s) return;
+  S.edaHistory.push(s); if (S.edaHistory.length > 30) S.edaHistory.shift();
+  S.edaFuture = [];
+  updateStudioHistoryButtons();
+}
+function resetEdaHistory() { S.edaHistory = []; S.edaFuture = []; updateStudioHistoryButtons(); }
+function updateStudioHistoryButtons() {
+  const u = $('#edaUndo'), r = $('#edaRedo');
+  if (u) { u.disabled = !S.edaHistory.length; u.title = S.edaHistory.length ? '撤销上一步（' + S.edaHistory.length + ' 步可撤销）' : '没有可撤销的操作'; }
+  if (r) { r.disabled = !S.edaFuture.length; r.title = S.edaFuture.length ? '重做下一步（' + S.edaFuture.length + ' 步可重做）' : '没有可重做的操作'; }
+  updateDirtyUI();
+}
+function undoEda() {
+  if (!S.bdResult || !S.edaHistory.length) { toast('没有可撤销的操作'); return; }
+  const cur = edaSnapshot(); const prev = S.edaHistory.pop(); if (!prev) return;
+  S.edaFuture.push(cur); applyEdaState(prev);
+  markDirty(); renderBoardResult(); toast('已撤销上一步');
+}
+function redoEda() {
+  if (!S.bdResult || !S.edaFuture.length) { toast('没有可重做的操作'); return; }
+  const cur = edaSnapshot(); const next = S.edaFuture.pop(); if (!next) return;
+  S.edaHistory.push(cur); applyEdaState(next);
+  markDirty(); renderBoardResult(); toast('已重做');
+}
+
+/* ---------------- 绑定：关于、项目、全局键盘 ---------------- */
+function wireProjectAbout() {
+  const bind = (id, ev, fn) => { const el = $(id); if (el) el.addEventListener(ev, fn); };
+  bind('#aboutBtn', 'click', () => openAbout('info'));
+  bind('#footAbout', 'click', () => openAbout('info'));
+  bind('#footLicense', 'click', () => openAbout('license'));
+  bind('#footChangelog', 'click', () => openAbout('changelog'));
+  bind('#aboutClose', 'click', closeAbout);
+  bind('#aboutModal', 'click', e => { if (e.target === $('#aboutModal')) closeAbout(); });
+  bind('#aboutTabs', 'click', e => { const b = e.target.closest('[data-about]'); if (!b) return; S.aboutTab = b.dataset.about; renderAbout(); });
+  bind('#topProjectBtn', 'click', openProjectModal);
+  bind('#projectClose', 'click', closeProjectModal);
+  bind('#projectModal', 'click', e => { if (e.target === $('#projectModal')) closeProjectModal(); });
+  bind('#projSaveBtn', 'click', () => { const p = saveCurrentProject(); if (p) renderRecentList(); });
+  bind('#projOpenBtn', 'click', triggerOpenProjectFile);
+  bind('#projFileInput', 'change', e => { const f = e.target && e.target.files && e.target.files[0]; if (f) handleProjectFileInput(f); });
+  window.addEventListener('beforeunload', e => { if (S.dirty && S.bdResult) { e.preventDefault(); e.returnValue = ''; } });
+  window.addEventListener('keydown', e => {
+    if ((e.ctrlKey || e.metaKey) && !e.shiftKey && String(e.key).toLowerCase() === 'z') {
+      const tag = (e.target && e.target.tagName || '').toLowerCase();
+      if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
+      if (S.tab === 'board' && S.bdResult && (S.edaHistory.length || S.edaFuture.length)) { e.preventDefault(); undoEda(); }
+    }
+    if ((e.ctrlKey || e.metaKey) && (String(e.key).toLowerCase() === 'y' || (e.shiftKey && String(e.key).toLowerCase() === 'z'))) {
+      const tag = (e.target && e.target.tagName || '').toLowerCase();
+      if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
+      if (S.tab === 'board' && S.bdResult && S.edaFuture.length) { e.preventDefault(); redoEda(); }
+    }
+  });
+  loadRecoverable();
+}
+
+/* PCB 设计小助手 V1.0.0 · 12-wire-boot.js
+ * 源码模块：由 pcb-core/build_console.py 按文件名顺序合成页面脚本。 */
 /* ================================================================ 事件绑定 */
 function wire() {
   $('#tabs').addEventListener('click', e => {
@@ -6049,15 +5932,29 @@ function wire() {
   $('#btnCheckDesign').onclick = () => switchTab('design');
   $('#btnCheckDl').onclick = downloadChecklist;
   wireExtra();
+  if (typeof wireProjectAbout === 'function') wireProjectAbout();
 
   // 弹窗
   $('#modalOk').onclick = () => closeModal(true);
   $('#modalCancel').onclick = () => closeModal(false);
   $('#modal').addEventListener('click', e => { if (e.target === $('#modal')) closeModal(false); });
   document.addEventListener('keydown', e => {
-    if (e.key !== 'Escape') return;
-    if (!$('#modal').classList.contains('hidden')) closeModal(false);
-    else if (!$('#tplModal').classList.contains('hidden')) closeTemplate();
+    if (e.key === 'Escape') {
+      if (!$('#modal').classList.contains('hidden')) closeModal(false);
+      else if (!$('#tplModal').classList.contains('hidden')) closeTemplate();
+      else if ($('#aboutModal') && !$('#aboutModal').classList.contains('hidden')) closeAbout();
+      else if ($('#projectModal') && !$('#projectModal').classList.contains('hidden')) closeProjectModal();
+      return;
+    }
+    if (e.key === 'Tab') {
+      const open = Array.from(document.querySelectorAll('.overlay:not(.hidden) .modal')).pop();
+      if (!open) return;
+      const f = Array.from(open.querySelectorAll('button, [href], input:not([type="hidden"]), select, textarea, summary, [tabindex]:not([tabindex="-1"])')).filter(el => !el.disabled && el.offsetParent !== null);
+      if (!f.length) return;
+      const first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && (document.activeElement === first || !open.contains(document.activeElement))) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && (document.activeElement === last || !open.contains(document.activeElement))) { e.preventDefault(); first.focus(); }
+    }
   });
 }
 
@@ -6072,7 +5969,8 @@ function wire() {
   await loadStaticData();
   await loadExtraStatic();
   renderAll();
+  if (typeof renderGlobalNotice === 'function') renderGlobalNotice();
+  if (typeof loadAppInfo === 'function') loadAppInfo().then(() => { if (typeof S !== 'undefined' && S.appInfo) { const b = $('#aboutBuild'); if (b) b.textContent = S.appInfo.build_date || APP_BUILD_DATE; } }).catch(() => {});
 })();
 </script>
-</body>
 </html>

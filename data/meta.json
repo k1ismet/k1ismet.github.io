@@ -1,7 +1,9 @@
 {
  "title": "PCB 设计小助手",
  "site": "https://k1ismet.github.io/",
- "generated_at": "2026-12-26T19:01:28+08:00",
+ "version": "V1.0.0",
+ "build_date": "2026-12-26",
+ "generated_at": "2026-12-26T19:44:02+08:00",
  "counts": {
   "packs": 5,
   "pack_rules": 98,
