@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-26T18:48:45+08:00",
+ "generated_at": "2026-12-26T20:08:58+08:00",
  "note": "3 套样板均由同一套自动布局布线和检查规则生成；Gerber 为初稿，投板前需在本地 EDA 复核。",
  "samples": [
   {
@@ -25,10 +25,10 @@
     "overall": "WARN",
     "plain": "基本可打，先看提醒",
     "counts": {
-     "pass": 15,
+     "pass": 20,
      "warn": 4,
      "fail": 0,
-     "total": 19
+     "total": 24
     },
     "top_issues": [
      {
@@ -524,7 +524,7 @@
    ],
    "zip": "samples/esp32-s3-dev_打板包.zip",
    "zip_name": "esp32-s3-dev_打板包.zip",
-   "zip_size": 41199,
+   "zip_size": 41893,
    "schematic": "samples/schematic_esp32-s3-dev.svg",
    "schematic_stats": {
     "parts": 22,
@@ -566,7 +566,7 @@
      "key": "package",
      "label": "打板交付包",
      "state": "done",
-     "detail": "esp32-s3-dev_打板包.zip（40 KB）"
+     "detail": "esp32-s3-dev_打板包.zip（41 KB）"
     }
    ]
   },
@@ -592,10 +592,10 @@
     "overall": "WARN",
     "plain": "基本可打，先看提醒",
     "counts": {
-     "pass": 14,
-     "warn": 5,
+     "pass": 18,
+     "warn": 6,
      "fail": 0,
-     "total": 19
+     "total": 24
     },
     "top_issues": [
      {
@@ -611,6 +611,13 @@
       "title": "复位 / EN 电路需要核对",
       "where": "U1",
       "fix": "给复位脚加 10k 上拉到 3V3、100nF（ESP32 可 1uF）到地，并确认按键按下时能把脚拉到地。"
+     },
+     {
+      "level": "WARN",
+      "id": "MCU-04",
+      "title": "没有看到下载 / 调试接口",
+      "where": "U1",
+      "fix": "至少引出一个 4P 排针：3V3 / GND / SWDIO / SWCLK（STM32、RP2040）或 TXD / RXD / GND / 3V3（51、STM32 串口下载）；ESP32 系列留 USB D+/D- 或 UART 下载口。"
      },
      {
       "level": "WARN",
@@ -1182,7 +1189,7 @@
    ],
    "zip": "samples/esp32-sensor-node_打板包.zip",
    "zip_name": "esp32-sensor-node_打板包.zip",
-   "zip_size": 47413,
+   "zip_size": 48269,
    "schematic": "samples/schematic_esp32-sensor-node.svg",
    "schematic_stats": {
     "parts": 28,
@@ -1218,13 +1225,13 @@
      "key": "check",
      "label": "打板前检查",
      "state": "passed",
-     "detail": "基本可打，先看提醒 · 提醒 5 项"
+     "detail": "基本可打，先看提醒 · 提醒 6 项"
     },
     {
      "key": "package",
      "label": "打板交付包",
      "state": "done",
-     "detail": "esp32-sensor-node_打板包.zip（46 KB）"
+     "detail": "esp32-sensor-node_打板包.zip（47 KB）"
     }
    ]
   },
@@ -1250,10 +1257,10 @@
     "overall": "WARN",
     "plain": "基本可打，先看提醒",
     "counts": {
-     "pass": 14,
+     "pass": 19,
      "warn": 4,
      "fail": 0,
-     "total": 18
+     "total": 23
     },
     "top_issues": [
      {
@@ -1637,7 +1644,7 @@
    ],
    "zip": "samples/usb-c-li-charger_打板包.zip",
    "zip_name": "usb-c-li-charger_打板包.zip",
-   "zip_size": 34917,
+   "zip_size": 35562,
    "schematic": "samples/schematic_usb-c-li-charger.svg",
    "schematic_stats": {
     "parts": 17,
@@ -1679,7 +1686,7 @@
      "key": "package",
      "label": "打板交付包",
      "state": "done",
-     "detail": "usb-c-li-charger_打板包.zip（34 KB）"
+     "detail": "usb-c-li-charger_打板包.zip（35 KB）"
     }
    ]
   }

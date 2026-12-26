@@ -1,6 +1,45 @@
 {
  "templates": [
   {
+   "id": "a4988-stepper",
+   "name": "A4988 步进电机驱动扩展板",
+   "category": "驱动",
+   "level": "进阶",
+   "tagline": "12V 步进电机驱动载板：保险丝、TVS、5V 稳压和细分控制排针一次配齐",
+   "why": "3D 打印机、小型机械臂和竞赛小车常用 A4988 模块，自己做一块载板比面包板插线可靠得多，也方便散热和换模块。",
+   "chips": [
+    "A4988",
+    "AMS1117-5.0"
+   ],
+   "tags": [
+    "A4988",
+    "步进电机",
+    "12V",
+    "驱动",
+    "3D打印"
+   ],
+   "layers": 2,
+   "size_mm": [
+    55,
+    40
+   ],
+   "signal_class": "low",
+   "power": "12V 接线端子输入 → 5V / 1A 逻辑电源",
+   "part_count": 18,
+   "net_count": 16,
+   "packs": [
+    "hc-sch-baseline",
+    "hc-power-entry"
+   ],
+   "requirements": [
+    "REQ-HANDSOLDER",
+    "REQ-MOTOR",
+    "REQ-CURRENT-2A",
+    "REQ-DEBUG",
+    "REQ-LED-IND"
+   ]
+  },
+  {
    "id": "arduino-uno-lite",
    "name": "Arduino UNO 风格学习板",
    "category": "单片机",
@@ -23,8 +62,8 @@
    ],
    "signal_class": "low",
    "power": "DC 7-12V → 5V / 800mA",
-   "part_count": 24,
-   "net_count": 17,
+   "part_count": 26,
+   "net_count": 19,
    "packs": [
     "hc-sch-baseline",
     "hc-low-speed-mcu",
@@ -115,6 +154,45 @@
     "REQ-TEMP-HUMID",
     "REQ-OLED-SCREEN",
     "REQ-LOWCOST"
+   ]
+  },
+  {
+   "id": "esp32c3-dev",
+   "name": "ESP32-C3 开发板",
+   "category": "无线",
+   "level": "入门",
+   "tagline": "RISC-V Wi-Fi / 蓝牙开发板，原生 USB-C 直接下载，带复位和 BOOT 按键",
+   "why": "ESP32-C3 引脚少、外围简单，又保留 Wi-Fi 和蓝牙，适合做物联网入门板和后续小项目的主控。",
+   "chips": [
+    "ESP32-C3-MINI-1"
+   ],
+   "tags": [
+    "ESP32-C3",
+    "RISC-V",
+    "Wi-Fi",
+    "USB-C",
+    "入门"
+   ],
+   "layers": 2,
+   "size_mm": [
+    55,
+    32
+   ],
+   "signal_class": "low",
+   "power": "USB-C 5V → 3.3V / 500mA",
+   "part_count": 20,
+   "net_count": 18,
+   "packs": [
+    "hc-sch-baseline",
+    "hc-low-speed-mcu"
+   ],
+   "requirements": [
+    "REQ-HANDSOLDER",
+    "REQ-FIRST-BOARD",
+    "REQ-USB",
+    "REQ-WIRELESS",
+    "REQ-DEBUG",
+    "REQ-LED-IND"
    ]
   },
   {
@@ -246,7 +324,7 @@
    ],
    "signal_class": "low",
    "power": "DC 5V 输入",
-   "part_count": 12,
+   "part_count": 13,
    "net_count": 9,
    "packs": [
     "hc-sch-baseline",
@@ -292,6 +370,42 @@
     "REQ-CURRENT-2A",
     "REQ-DEBUG",
     "REQ-HANDSOLDER"
+   ]
+  },
+  {
+   "id": "ne555-led",
+   "name": "NE555 闪烁灯学习板",
+   "category": "模拟/教学",
+   "level": "入门",
+   "tagline": "最经典的 555 定时器电路：一块板看懂 RC 充放电、比较器和方波输出",
+   "why": "焊接件少、现象直观，焊好就能看到 LED 均匀闪烁；把 R、C 换掉还能直接观察频率变化。",
+   "chips": [
+    "NE555P"
+   ],
+   "tags": [
+    "555",
+    "模拟电路",
+    "闪烁灯",
+    "焊接入门",
+    "DIP"
+   ],
+   "layers": 2,
+   "size_mm": [
+    45,
+    32
+   ],
+   "signal_class": "low",
+   "power": "5V 接线端子输入",
+   "part_count": 13,
+   "net_count": 8,
+   "packs": [
+    "hc-sch-baseline"
+   ],
+   "requirements": [
+    "REQ-HANDSOLDER",
+    "REQ-FIRST-BOARD",
+    "REQ-ANALOG",
+    "REQ-LED-IND"
    ]
   },
   {
@@ -388,7 +502,7 @@
    ],
    "signal_class": "low",
    "power": "线圈 5V / 控制 5V",
-   "part_count": 29,
+   "part_count": 31,
    "net_count": 30,
    "packs": [
     "hc-sch-baseline",
@@ -666,6 +780,42 @@
     "REQ-SD-CARD",
     "REQ-LED-IND",
     "REQ-ENCLOSURE"
+   ]
+  },
+  {
+   "id": "usb-c-5v-breakout",
+   "name": "USB-C 5V 输出转接板",
+   "category": "电源",
+   "level": "入门",
+   "tagline": "把 USB-C 充电头变成接线端子和排针输出的 5V 电源，带保险丝、TVS 和电源灯",
+   "why": "做单片机实验、接传感器或小电机时，不用再剪充电线；一块稳定的小板子就能取 5V，焊接件少，适合当第一块练手板。",
+   "chips": [],
+   "tags": [
+    "USB-C",
+    "5V",
+    "电源转接",
+    "入门",
+    "小尺寸"
+   ],
+   "layers": 2,
+   "size_mm": [
+    32,
+    22
+   ],
+   "signal_class": "low",
+   "power": "USB-C 5V 输入，最大 500mA",
+   "part_count": 11,
+   "net_count": 6,
+   "packs": [
+    "hc-sch-baseline",
+    "hc-power-entry"
+   ],
+   "requirements": [
+    "REQ-HANDSOLDER",
+    "REQ-FIRST-BOARD",
+    "REQ-USB",
+    "REQ-LOWCOST",
+    "REQ-LED-IND"
    ]
   },
   {
@@ -3144,5 +3294,5 @@
    }
   ]
  },
- "generated_at": "2026-12-26T19:44:00+08:00"
+ "generated_at": "2026-12-26T20:16:23+08:00"
 }

@@ -1,0 +1,872 @@
+{
+ "ok": true,
+ "template": {
+  "schema": "pcb-board-template/v1",
+  "id": "ne555-led",
+  "name": "NE555 闪烁灯学习板",
+  "category": "模拟/教学",
+  "level": "入门",
+  "tagline": "最经典的 555 定时器电路：一块板看懂 RC 充放电、比较器和方波输出",
+  "why": "焊接件少、现象直观，焊好就能看到 LED 均匀闪烁；把 R、C 换掉还能直接观察频率变化。",
+  "chips": [
+   "NE555P"
+  ],
+  "board": {
+   "size_mm": [
+    45,
+    32
+   ],
+   "layers": 2,
+   "thickness_mm": 1.6,
+   "copper_oz": 1,
+   "min_trace_mm": 0.254,
+   "min_space_mm": 0.254,
+   "min_hole_mm": 0.3,
+   "power": "5V 接线端子输入",
+   "signal_class": "low",
+   "signal_note": "纯低频模拟计时电路，没有高速信号",
+   "size_note": "45×32mm，单面手焊也很轻松"
+  },
+  "packs": [
+   "hc-sch-baseline"
+  ],
+  "requirements": [
+   "REQ-HANDSOLDER",
+   "REQ-FIRST-BOARD",
+   "REQ-ANALOG",
+   "REQ-LED-IND"
+  ],
+  "parts": [
+   {
+    "ref": "U1",
+    "name": "定时器芯片",
+    "value": "NE555P",
+    "package": "DIP-8",
+    "lcsc": "",
+    "note": ""
+   },
+   {
+    "ref": "J1",
+    "name": "电源接线端子",
+    "value": "2P 5.08 (5V/GND)",
+    "package": "KF301-2P",
+    "lcsc": "",
+    "note": ""
+   },
+   {
+    "ref": "J2",
+    "name": "输出排针",
+    "value": "2P 2.54 (OUT/GND)",
+    "package": "H2-2.54",
+    "lcsc": "",
+    "note": ""
+   },
+   {
+    "ref": "F1",
+    "name": "自恢复保险丝",
+    "value": "500mA 0805",
+    "package": "0805",
+    "lcsc": "",
+    "note": ""
+   },
+   {
+    "ref": "D1",
+    "name": "TVS 二极管",
+    "value": "SMF5.0A",
+    "package": "SOD-123",
+    "lcsc": "",
+    "note": ""
+   },
+   {
+    "ref": "C1",
+    "name": "输入储能电容",
+    "value": "100uF/16V",
+    "package": "SMD-6.3x7.7",
+    "lcsc": "",
+    "note": ""
+   },
+   {
+    "ref": "C2",
+    "name": "去耦电容",
+    "value": "0.1uF/16V",
+    "package": "0805",
+    "lcsc": "",
+    "note": ""
+   },
+   {
+    "ref": "C3",
+    "name": "定时电容",
+    "value": "10uF/16V",
+    "package": "0805",
+    "lcsc": "",
+    "note": ""
+   },
+   {
+    "ref": "C4",
+    "name": "控制脚滤波电容",
+    "value": "10nF/50V",
+    "package": "0805",
+    "lcsc": "",
+    "note": ""
+   },
+   {
+    "ref": "R1",
+    "name": "定时电阻 Ra",
+    "value": "10kΩ",
+    "package": "0805",
+    "lcsc": "",
+    "note": ""
+   },
+   {
+    "ref": "R2",
+    "name": "定时电阻 Rb",
+    "value": "100kΩ",
+    "package": "0805",
+    "lcsc": "",
+    "note": ""
+   },
+   {
+    "ref": "R3",
+    "name": "LED 限流电阻",
+    "value": "470Ω",
+    "package": "0805",
+    "lcsc": "",
+    "note": ""
+   },
+   {
+    "ref": "LED1",
+    "name": "闪烁指示灯",
+    "value": "0805 红光",
+    "package": "0805",
+    "lcsc": "",
+    "note": ""
+   }
+  ],
+  "nets": [
+   {
+    "name": "VBUS",
+    "pins": [
+     "J1.1",
+     "F1.1"
+    ]
+   },
+   {
+    "name": "5V",
+    "pins": [
+     "F1.2",
+     "D1.K",
+     "C1.1",
+     "C2.1",
+     "U1.VCC",
+     "U1.RST",
+     "R1.1"
+    ]
+   },
+   {
+    "name": "GND",
+    "pins": [
+     "J1.2",
+     "D1.A",
+     "C1.2",
+     "C2.2",
+     "U1.GND",
+     "C4.2",
+     "C3.2",
+     "LED1.2",
+     "J2.2"
+    ]
+   },
+   {
+    "name": "DIS_CHG",
+    "pins": [
+     "U1.DIS",
+     "R1.2",
+     "R2.1"
+    ]
+   },
+   {
+    "name": "THRES",
+    "pins": [
+     "U1.THR",
+     "U1.TRIG",
+     "R2.2",
+     "C3.1"
+    ]
+   },
+   {
+    "name": "CTRL",
+    "pins": [
+     "U1.CV",
+     "C4.1"
+    ]
+   },
+   {
+    "name": "OUT",
+    "pins": [
+     "U1.OUT",
+     "R3.1",
+     "J2.1"
+    ]
+   },
+   {
+    "name": "LED_A",
+    "pins": [
+     "R3.2",
+     "LED1.1"
+    ]
+   }
+  ],
+  "blocks": [
+   {
+    "title": "电源输入",
+    "desc": "5V 接线端子进来先过保险丝 F1，再并 TVS D1；100uF 储能 + 0.1uF 去耦",
+    "refs": [
+     "J1",
+     "F1",
+     "D1",
+     "C1",
+     "C2"
+    ]
+   },
+   {
+    "title": "555 多谐振荡",
+    "desc": "R1、R2、C3 决定闪烁频率；THR 和 TRIG 并在一起接定时电容，DIS 接在两个电阻之间",
+    "refs": [
+     "U1",
+     "R1",
+     "R2",
+     "C3"
+    ]
+   },
+   {
+    "title": "输出与指示",
+    "desc": "OUT 经过 470Ω 限流电阻点亮 LED，同时引出 2P 排针可接示波器或蜂鸣器",
+    "refs": [
+     "R3",
+     "LED1",
+     "J2",
+     "C4"
+    ]
+   }
+  ],
+  "steps": [
+   "接线端子和保险丝放左板边，LED 放右侧醒目位置",
+   "NE555 放中间，定时电阻和电容紧贴 2、6、7 脚",
+   "C4 紧靠 5 脚（CV）到地，避免输出抖动",
+   "输出排针放板边，丝印标清 OUT / GND"
+  ],
+  "pitfalls": [
+   "定时电容用 10uF 时周期约 1 秒；想更快可以把 C3 换成 1uF 或 100nF",
+   "NE555 的 4 脚 RST 不能悬空，要接 5V",
+   "LED 直接接输出脚没有限流电阻会烧 LED 或芯片",
+   "电解电容注意长短脚，C1 正极接 5V、负极接 GND"
+  ],
+  "tags": [
+   "555",
+   "模拟电路",
+   "闪烁灯",
+   "焊接入门",
+   "DIP"
+  ]
+ },
+ "card": {
+  "id": "ne555-led",
+  "name": "NE555 闪烁灯学习板",
+  "category": "模拟/教学",
+  "level": "入门",
+  "tagline": "最经典的 555 定时器电路：一块板看懂 RC 充放电、比较器和方波输出",
+  "why": "焊接件少、现象直观，焊好就能看到 LED 均匀闪烁；把 R、C 换掉还能直接观察频率变化。",
+  "chips": [
+   "NE555P"
+  ],
+  "tags": [
+   "555",
+   "模拟电路",
+   "闪烁灯",
+   "焊接入门",
+   "DIP"
+  ],
+  "layers": 2,
+  "size_mm": [
+   45,
+   32
+  ],
+  "signal_class": "low",
+  "power": "5V 接线端子输入",
+  "part_count": 13,
+  "net_count": 8,
+  "packs": [
+   "hc-sch-baseline"
+  ],
+  "requirements": [
+   "REQ-HANDSOLDER",
+   "REQ-FIRST-BOARD",
+   "REQ-ANALOG",
+   "REQ-LED-IND"
+  ]
+ },
+ "schematic": {
+  "ok": true,
+  "template_id": "ne555-led",
+  "title": "NE555 闪烁灯学习板",
+  "addons": [],
+  "board": {
+   "size_mm": [
+    45,
+    32
+   ],
+   "layers": 2,
+   "thickness_mm": 1.6,
+   "copper_oz": 1,
+   "min_trace_mm": 0.254,
+   "min_space_mm": 0.254,
+   "min_hole_mm": 0.3,
+   "power": "5V 接线端子输入",
+   "signal_class": "low",
+   "signal_note": "纯低频模拟计时电路，没有高速信号",
+   "size_note": "45×32mm，单面手焊也很轻松"
+  },
+  "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1680 714\" width=\"1680\" height=\"714\" font-family=\"-apple-system,PingFang SC,Microsoft YaHei,Segoe UI,sans-serif\" role=\"img\" aria-label=\"NE555 闪烁灯学习板 原理图\">\n<defs><pattern id=\"schgrid\" width=\"20\" height=\"20\" patternUnits=\"userSpaceOnUse\"><circle cx=\"1\" cy=\"1\" r=\"0.7\" fill=\"#e2e8f0\"/></pattern></defs>\n<rect x=\"0\" y=\"0\" width=\"1680\" height=\"714\" fill=\"#ffffff\"/>\n<rect x=\"14\" y=\"14\" width=\"1652\" height=\"686\" fill=\"none\" stroke=\"#334155\" stroke-width=\"1.6\"/>\n<rect x=\"22\" y=\"22\" width=\"1636\" height=\"670\" fill=\"url(#schgrid)\" stroke=\"#64748b\" stroke-width=\"0.8\"/>\n<text x=\"48\" y=\"58\" font-size=\"19\" font-weight=\"800\" fill=\"#111827\">NE555 闪烁灯学习板 · 原理图</text>\n<text x=\"48\" y=\"79\" font-size=\"11.5\" fill=\"#64748b\">2 层板 · 45×32 mm · 5V 接线端子输入 · 共 13 个元件 / 8 个网络</text>\n<text x=\"1632\" y=\"58\" text-anchor=\"end\" font-size=\"11.5\" fill=\"#64748b\">第 1 页 / 共 1 页</text>\n<line x1=\"48\" y1=\"90\" x2=\"1632\" y2=\"90\" stroke=\"#94a3b8\" stroke-width=\"1\"/>\n<g>\n<line x1=\"119.0\" y1=\"144.5\" x2=\"151.0\" y2=\"144.5\" stroke=\"#0a7a34\" stroke-width=\"1.25\" stroke-linecap=\"round\"/>\n<line x1=\"119.0\" y1=\"144.5\" x2=\"112.0\" y2=\"144.5\" stroke=\"#b91c1c\" stroke-width=\"1.5\"/>\n<path d=\"M108.0,141.0 L112.0,144.5 L108.0,148.0\" fill=\"none\" stroke=\"#b91c1c\" stroke-width=\"1.4\"/>\n<text x=\"106.0\" y=\"147.9\" text-anchor=\"end\" font-size=\"10\" font-weight=\"700\" fill=\"#b91c1c\">5V</text>\n<line x1=\"119.0\" y1=\"165.5\" x2=\"151.0\" y2=\"165.5\" stroke=\"#0a7a34\" stroke-width=\"1.25\" stroke-linecap=\"round\"/>\n<line x1=\"119.0\" y1=\"165.5\" x2=\"119.0\" y2=\"172.5\" stroke=\"#8b1a1a\" stroke-width=\"1.3\"/>\n<line x1=\"111.0\" y1=\"172.5\" x2=\"127.0\" y2=\"172.5\" stroke=\"#8b1a1a\" stroke-width=\"1.5\"/>\n<line x1=\"114.0\" y1=\"176.5\" x2=\"124.0\" y2=\"176.5\" stroke=\"#8b1a1a\" stroke-width=\"1.3\"/>\n<line x1=\"117.0\" y1=\"180.5\" x2=\"121.0\" y2=\"180.5\" stroke=\"#8b1a1a\" stroke-width=\"1.3\"/>\n<text x=\"130.0\" y=\"177.5\" font-size=\"8.5\" fill=\"#64748b\">GND</text>\n<line x1=\"119.0\" y1=\"186.5\" x2=\"151.0\" y2=\"186.5\" stroke=\"#0a7a34\" stroke-width=\"1.25\" stroke-linecap=\"round\"/>\n<text x=\"114.0\" y=\"189.9\" text-anchor=\"end\" font-size=\"9.6\" font-weight=\"600\" fill=\"#1e3a8a\">THRES</text>\n<line x1=\"119.0\" y1=\"207.5\" x2=\"151.0\" y2=\"207.5\" stroke=\"#0a7a34\" stroke-width=\"1.25\" stroke-linecap=\"round\"/>\n<text x=\"114.0\" y=\"210.9\" text-anchor=\"end\" font-size=\"9.6\" font-weight=\"600\" fill=\"#1e3a8a\">CTRL</text>\n<line x1=\"255.0\" y1=\"144.5\" x2=\"287.0\" y2=\"144.5\" stroke=\"#0a7a34\" stroke-width=\"1.25\" stroke-linecap=\"round\"/>\n<line x1=\"287.0\" y1=\"144.5\" x2=\"294.0\" y2=\"144.5\" stroke=\"#b91c1c\" stroke-width=\"1.5\"/>\n<path d=\"M298.0,141.0 L294.0,144.5 L298.0,148.0\" fill=\"none\" stroke=\"#b91c1c\" stroke-width=\"1.4\"/>\n<text x=\"300.0\" y=\"147.9\" text-anchor=\"start\" font-size=\"10\" font-weight=\"700\" fill=\"#b91c1c\">5V</text>\n<line x1=\"255.0\" y1=\"165.5\" x2=\"287.0\" y2=\"165.5\" stroke=\"#0a7a34\" stroke-width=\"1.25\" stroke-linecap=\"round\"/>\n<text x=\"292.0\" y=\"168.9\" text-anchor=\"start\" font-size=\"9.6\" font-weight=\"600\" fill=\"#1e3a8a\">DIS_CHG</text>\n<line x1=\"255.0\" y1=\"186.5\" x2=\"287.0\" y2=\"186.5\" stroke=\"#0a7a34\" stroke-width=\"1.25\" stroke-linecap=\"round\"/>\n<text x=\"292.0\" y=\"189.9\" text-anchor=\"start\" font-size=\"9.6\" font-weight=\"600\" fill=\"#1e3a8a\">THRES</text>\n<line x1=\"255.0\" y1=\"207.5\" x2=\"287.0\" y2=\"207.5\" stroke=\"#0a7a34\" stroke-width=\"1.25\" stroke-linecap=\"round\"/>\n<text x=\"292.0\" y=\"210.9\" text-anchor=\"start\" font-size=\"9.6\" font-weight=\"600\" fill=\"#1e3a8a\">OUT</text>\n<rect x=\"151.0\" y=\"127.0\" width=\"104\" height=\"98\" fill=\"#ffffff\" stroke=\"#8b1a1a\" stroke-width=\"1.6\"/>\n<text x=\"156.0\" y=\"147.7\" font-size=\"9\" fill=\"#8b1a1a\">VCC</text>\n<text x=\"156.0\" y=\"168.7\" font-size=\"9\" fill=\"#8b1a1a\">GND</text>\n<text x=\"156.0\" y=\"189.7\" font-size=\"9\" fill=\"#8b1a1a\">THR</text>\n<text x=\"156.0\" y=\"210.7\" font-size=\"9\" fill=\"#8b1a1a\">CV</text>\n<text x=\"250.0\" y=\"147.7\" text-anchor=\"end\" font-size=\"9\" fill=\"#8b1a1a\">RST</text>\n<text x=\"250.0\" y=\"168.7\" text-anchor=\"end\" font-size=\"9\" fill=\"#8b1a1a\">DIS</text>\n<text x=\"250.0\" y=\"189.7\" text-anchor=\"end\" font-size=\"9\" fill=\"#8b1a1a\">TRIG</text>\n<text x=\"250.0\" y=\"210.7\" text-anchor=\"end\" font-size=\"9\" fill=\"#8b1a1a\">OUT</text>\n<text x=\"151.0\" y=\"119.0\" font-size=\"11.5\" font-weight=\"800\" fill=\"#111827\">U1</text>\n<text x=\"255.0\" y=\"119.0\" text-anchor=\"end\" font-size=\"10.5\" font-weight=\"700\" fill=\"#111827\">NE555P</text>\n<text x=\"203.0\" y=\"258\" text-anchor=\"middle\" font-size=\"9\" fill=\"#64748b\">定时器芯片 · DIP-8</text>\n</g>\n<g>\n<line x1=\"389.0\" y1=\"160\" x2=\"382.0\" y2=\"160\" stroke=\"#b91c1c\" stroke-width=\"1.5\"/>\n<path d=\"M378.0,156.5 L382.0,160 L378.0,163.5\" fill=\"none\" stroke=\"#b91c1c\" stroke-width=\"1.4\"/>\n<text x=\"376.0\" y=\"163.4\" text-anchor=\"end\" font-size=\"10\" font-weight=\"700\" fill=\"#b91c1c\">5V</text>\n<line x1=\"649.0\" y1=\"160\" x2=\"649.0\" y2=\"167\" stroke=\"#8b1a1a\" stroke-width=\"1.3\"/>\n<line x1=\"641.0\" y1=\"167\" x2=\"657.0\" y2=\"167\" stroke=\"#8b1a1a\" stroke-width=\"1.5\"/>\n<line x1=\"644.0\" y1=\"171\" x2=\"654.0\" y2=\"171\" stroke=\"#8b1a1a\" stroke-width=\"1.3\"/>\n<line x1=\"647.0\" y1=\"175\" x2=\"651.0\" y2=\"175\" stroke=\"#8b1a1a\" stroke-width=\"1.3\"/>\n<text x=\"660.0\" y=\"172\" font-size=\"8.5\" fill=\"#64748b\">GND</text>\n<polygon points=\"510.0,150 510.0,170 528.0,160\" fill=\"#ffffff\" stroke=\"#8b1a1a\" stroke-width=\"1.5\"/>\n<line x1=\"528.0\" y1=\"149\" x2=\"528.0\" y2=\"171\" stroke=\"#8b1a1a\" stroke-width=\"2\"/>\n<line x1=\"389.0\" y1=\"160\" x2=\"510.0\" y2=\"160\" stroke=\"#0a7a34\" stroke-width=\"1.25\" stroke-linecap=\"round\"/>\n<text x=\"504.0\" y=\"155\" text-anchor=\"end\" font-size=\"8.5\" fill=\"#8b1a1a\">K</text>\n<line x1=\"528.0\" y1=\"160\" x2=\"649.0\" y2=\"160\" stroke=\"#0a7a34\" stroke-width=\"1.25\" stroke-linecap=\"round\"/>\n<text x=\"534.0\" y=\"155\" font-size=\"8.5\" fill=\"#8b1a1a\">A</text>\n<text x=\"519.0\" y=\"137\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"800\" fill=\"#111827\">D1</text>\n<text x=\"519.0\" y=\"187\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"700\" fill=\"#111827\">SMF5.0A</text>\n<text x=\"519.0\" y=\"214\" text-anchor=\"middle\" font-size=\"9\" fill=\"#64748b\">TVS 二极管 · SOD-123</text>\n</g>\n<g>\n<line x1=\"766.0\" y1=\"144.5\" x2=\"798.0\" y2=\"144.5\" stroke=\"#0a7a34\" stroke-width=\"1.25\" stroke-linecap=\"round\"/>\n<line x1=\"766.0\" y1=\"144.5\" x2=\"759.0\" y2=\"144.5\" stroke=\"#b91c1c\" stroke-width=\"1.5\"/>\n<path d=\"M755.0,141.0 L759.0,144.5 L755.0,148.0\" fill=\"none\" stroke=\"#b91c1c\" stroke-width=\"1.4\"/>\n<text x=\"753.0\" y=\"147.9\" text-anchor=\"end\" font-size=\"10\" font-weight=\"700\" fill=\"#b91c1c\">VBUS</text>\n<line x1=\"872.0\" y1=\"144.5\" x2=\"904.0\" y2=\"144.5\" stroke=\"#0a7a34\" stroke-width=\"1.25\" stroke-linecap=\"round\"/>\n<line x1=\"904.0\" y1=\"144.5\" x2=\"904.0\" y2=\"151.5\" stroke=\"#8b1a1a\" stroke-width=\"1.3\"/>\n<line x1=\"896.0\" y1=\"151.5\" x2=\"912.0\" y2=\"151.5\" stroke=\"#8b1a1a\" stroke-width=\"1.5\"/>\n<line x1=\"899.0\" y1=\"155.5\" x2=\"909.0\" y2=\"155.5\" stroke=\"#8b1a1a\" stroke-width=\"1.3\"/>\n<line x1=\"902.0\" y1=\"159.5\" x2=\"906.0\" y2=\"159.5\" stroke=\"#8b1a1a\" stroke-width=\"1.3\"/>\n<text x=\"915.0\" y=\"156.5\" font-size=\"8.5\" fill=\"#64748b\">GND</text>\n<rect x=\"798.0\" y=\"127.0\" width=\"74\" height=\"35\" fill=\"#fffbe6\" stroke=\"#8b1a1a\" stroke-width=\"1.6\"/>\n<text x=\"803.0\" y=\"147.7\" font-size=\"9\" fill=\"#8b1a1a\">1</text>\n<text x=\"867.0\" y=\"147.7\" text-anchor=\"end\" font-size=\"9\" fill=\"#8b1a1a\">2</text>\n<text x=\"798.0\" y=\"119.0\" font-size=\"11.5\" font-weight=\"800\" fill=\"#111827\">J1</text>\n<text x=\"872.0\" y=\"119.0\" text-anchor=\"end\" font-size=\"10.5\" font-weight=\"700\" fill=\"#111827\">2P 5.08 (5V/GND)</text>\n<text x=\"835.0\" y=\"214\" text-anchor=\"middle\" font-size=\"9\" fill=\"#64748b\">电源接线端子 · KF301-2P</text>\n</g>\n<g>\n<line x1=\"1082.0\" y1=\"144.5\" x2=\"1114.0\" y2=\"144.5\" stroke=\"#0a7a34\" stroke-width=\"1.25\" stroke-linecap=\"round\"/>\n<line x1=\"1082.0\" y1=\"144.5\" x2=\"1082.0\" y2=\"151.5\" stroke=\"#8b1a1a\" stroke-width=\"1.3\"/>\n<line x1=\"1074.0\" y1=\"151.5\" x2=\"1090.0\" y2=\"151.5\" stroke=\"#8b1a1a\" stroke-width=\"1.5\"/>\n<line x1=\"1077.0\" y1=\"155.5\" x2=\"1087.0\" y2=\"155.5\" stroke=\"#8b1a1a\" stroke-width=\"1.3\"/>\n<line x1=\"1080.0\" y1=\"159.5\" x2=\"1084.0\" y2=\"159.5\" stroke=\"#8b1a1a\" stroke-width=\"1.3\"/>\n<text x=\"1093.0\" y=\"156.5\" font-size=\"8.5\" fill=\"#64748b\">GND</text>\n<line x1=\"1188.0\" y1=\"144.5\" x2=\"1220.0\" y2=\"144.5\" stroke=\"#0a7a34\" stroke-width=\"1.25\" stroke-linecap=\"round\"/>\n<text x=\"1225.0\" y=\"147.9\" text-anchor=\"start\" font-size=\"9.6\" font-weight=\"600\" fill=\"#1e3a8a\">OUT</text>\n<rect x=\"1114.0\" y=\"127.0\" width=\"74\" height=\"35\" fill=\"#fffbe6\" stroke=\"#8b1a1a\" stroke-width=\"1.6\"/>\n<text x=\"1119.0\" y=\"147.7\" font-size=\"9\" fill=\"#8b1a1a\">2</text>\n<text x=\"1183.0\" y=\"147.7\" text-anchor=\"end\" font-size=\"9\" fill=\"#8b1a1a\">1</text>\n<text x=\"1114.0\" y=\"119.0\" font-size=\"11.5\" font-weight=\"800\" fill=\"#111827\">J2</text>\n<text x=\"1188.0\" y=\"119.0\" text-anchor=\"end\" font-size=\"10.5\" font-weight=\"700\" fill=\"#111827\">2P 2.54 (OUT/GN…</text>\n<text x=\"1151.0\" y=\"214\" text-anchor=\"middle\" font-size=\"9\" fill=\"#64748b\">输出排针 · H2-2.54</text>\n</g>\n<g>\n<line x1=\"1337.0\" y1=\"160\" x2=\"1337.0\" y2=\"167\" stroke=\"#8b1a1a\" stroke-width=\"1.3\"/>\n<line x1=\"1329.0\" y1=\"167\" x2=\"1345.0\" y2=\"167\" stroke=\"#8b1a1a\" stroke-width=\"1.5\"/>\n<line x1=\"1332.0\" y1=\"171\" x2=\"1342.0\" y2=\"171\" stroke=\"#8b1a1a\" stroke-width=\"1.3\"/>\n<line x1=\"1335.0\" y1=\"175\" x2=\"1339.0\" y2=\"175\" stroke=\"#8b1a1a\" stroke-width=\"1.3\"/>\n<text x=\"1348.0\" y=\"172\" font-size=\"8.5\" fill=\"#64748b\">GND</text>\n<text x=\"1602.0\" y=\"163.4\" text-anchor=\"start\" font-size=\"9.6\" font-weight=\"600\" fill=\"#1e3a8a\">LED_A</text>\n<polygon points=\"1458.0,150 1458.0,170 1476.0,160\" fill=\"#ffffff\" stroke=\"#8b1a1a\" stroke-width=\"1.5\"/>\n<line x1=\"1476.0\" y1=\"149\" x2=\"1476.0\" y2=\"171\" stroke=\"#8b1a1a\" stroke-width=\"2\"/>\n<line x1=\"1465.0\" y1=\"148\" x2=\"1472.0\" y2=\"139\" stroke=\"#8b1a1a\" stroke-width=\"1.3\"/>\n<path d=\"M1472.0,139 l-4,0.8 l1.8,3.4\" fill=\"none\" stroke=\"#8b1a1a\" stroke-width=\"1.2\"/>\n<line x1=\"1472.0\" y1=\"148\" x2=\"1479.0\" y2=\"139\" stroke=\"#8b1a1a\" stroke-width=\"1.3\"/>\n<path d=\"M1479.0,139 l-4,0.8 l1.8,3.4\" fill=\"none\" stroke=\"#8b1a1a\" stroke-width=\"1.2\"/>\n<line x1=\"1337.0\" y1=\"160\" x2=\"1458.0\" y2=\"160\" stroke=\"#0a7a34\" stroke-width=\"1.25\" stroke-linecap=\"round\"/>\n<text x=\"1452.0\" y=\"155\" text-anchor=\"end\" font-size=\"8.5\" fill=\"#8b1a1a\">2</text>\n<line x1=\"1476.0\" y1=\"160\" x2=\"1597.0\" y2=\"160\" stroke=\"#0a7a34\" stroke-width=\"1.25\" stroke-linecap=\"round\"/>\n<text x=\"1482.0\" y=\"155\" font-size=\"8.5\" fill=\"#8b1a1a\">1</text>\n<text x=\"1467.0\" y=\"137\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"800\" fill=\"#111827\">LED1</text>\n<text x=\"1467.0\" y=\"187\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"700\" fill=\"#111827\">0805 红光</text>\n<text x=\"1467.0\" y=\"214\" text-anchor=\"middle\" font-size=\"9\" fill=\"#64748b\">闪烁指示灯 · 0805</text>\n</g>\n<g>\n<line x1=\"73.0\" y1=\"348\" x2=\"66.0\" y2=\"348\" stroke=\"#b91c1c\" stroke-width=\"1.5\"/>\n<path d=\"M62.0,344.5 L66.0,348 L62.0,351.5\" fill=\"none\" stroke=\"#b91c1c\" stroke-width=\"1.4\"/>\n<text x=\"60.0\" y=\"351.4\" text-anchor=\"end\" font-size=\"10\" font-weight=\"700\" fill=\"#b91c1c\">VBUS</text>\n<line x1=\"333.0\" y1=\"348\" x2=\"340.0\" y2=\"348\" stroke=\"#b91c1c\" stroke-width=\"1.5\"/>\n<path d=\"M344.0,344.5 L340.0,348 L344.0,351.5\" fill=\"none\" stroke=\"#b91c1c\" stroke-width=\"1.4\"/>\n<text x=\"346.0\" y=\"351.4\" text-anchor=\"start\" font-size=\"10\" font-weight=\"700\" fill=\"#b91c1c\">5V</text>\n<rect x=\"181.0\" y=\"340\" width=\"44\" height=\"16\" fill=\"#ffffff\" stroke=\"#8b1a1a\" stroke-width=\"1.5\"/>\n<line x1=\"181.0\" y1=\"348\" x2=\"225.0\" y2=\"348\" stroke=\"#8b1a1a\" stroke-width=\"1.3\"/>\n<line x1=\"73.0\" y1=\"348\" x2=\"181.0\" y2=\"348\" stroke=\"#0a7a34\" stroke-width=\"1.25\" stroke-linecap=\"round\"/>\n<text x=\"175.0\" y=\"343\" text-anchor=\"end\" font-size=\"8.5\" fill=\"#8b1a1a\">1</text>\n<line x1=\"225.0\" y1=\"348\" x2=\"333.0\" y2=\"348\" stroke=\"#0a7a34\" stroke-width=\"1.25\" stroke-linecap=\"round\"/>\n<text x=\"231.0\" y=\"343\" font-size=\"8.5\" fill=\"#8b1a1a\">2</text>\n<text x=\"203.0\" y=\"325\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"800\" fill=\"#111827\">F1</text>\n<text x=\"203.0\" y=\"375\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"700\" fill=\"#111827\">500mA 0805</text>\n<text x=\"203.0\" y=\"402\" text-anchor=\"middle\" font-size=\"9\" fill=\"#64748b\">自恢复保险丝 · 0805</text>\n</g>\n<g>\n<line x1=\"389.0\" y1=\"348\" x2=\"382.0\" y2=\"348\" stroke=\"#b91c1c\" stroke-width=\"1.5\"/>\n<path d=\"M378.0,344.5 L382.0,348 L378.0,351.5\" fill=\"none\" stroke=\"#b91c1c\" stroke-width=\"1.4\"/>\n<text x=\"376.0\" y=\"351.4\" text-anchor=\"end\" font-size=\"10\" font-weight=\"700\" fill=\"#b91c1c\">5V</text>\n<text x=\"654.0\" y=\"351.4\" text-anchor=\"start\" font-size=\"9.6\" font-weight=\"600\" fill=\"#1e3a8a\">DIS_CHG</text>\n<rect x=\"493.0\" y=\"339\" width=\"52\" height=\"18\" fill=\"#ffffff\" stroke=\"#8b1a1a\" stroke-width=\"1.5\"/>\n<line x1=\"389.0\" y1=\"348\" x2=\"493.0\" y2=\"348\" stroke=\"#0a7a34\" stroke-width=\"1.25\" stroke-linecap=\"round\"/>\n<text x=\"487.0\" y=\"343\" text-anchor=\"end\" font-size=\"8.5\" fill=\"#8b1a1a\">1</text>\n<line x1=\"545.0\" y1=\"348\" x2=\"649.0\" y2=\"348\" stroke=\"#0a7a34\" stroke-width=\"1.25\" stroke-linecap=\"round\"/>\n<text x=\"551.0\" y=\"343\" font-size=\"8.5\" fill=\"#8b1a1a\">2</text>\n<text x=\"519.0\" y=\"325\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"800\" fill=\"#111827\">R1</text>\n<text x=\"519.0\" y=\"375\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"700\" fill=\"#111827\">10kΩ</text>\n<text x=\"519.0\" y=\"402\" text-anchor=\"middle\" font-size=\"9\" fill=\"#64748b\">定时电阻 Ra · 0805</text>\n</g>\n<g>\n<text x=\"700.0\" y=\"351.4\" text-anchor=\"end\" font-size=\"9.6\" font-weight=\"600\" fill=\"#1e3a8a\">DIS_CHG</text>\n<text x=\"970.0\" y=\"351.4\" text-anchor=\"start\" font-size=\"9.6\" font-weight=\"600\" fill=\"#1e3a8a\">THRES</text>\n<rect x=\"809.0\" y=\"339\" width=\"52\" height=\"18\" fill=\"#ffffff\" stroke=\"#8b1a1a\" stroke-width=\"1.5\"/>\n<line x1=\"705.0\" y1=\"348\" x2=\"809.0\" y2=\"348\" stroke=\"#0a7a34\" stroke-width=\"1.25\" stroke-linecap=\"round\"/>\n<text x=\"803.0\" y=\"343\" text-anchor=\"end\" font-size=\"8.5\" fill=\"#8b1a1a\">1</text>\n<line x1=\"861.0\" y1=\"348\" x2=\"965.0\" y2=\"348\" stroke=\"#0a7a34\" stroke-width=\"1.25\" stroke-linecap=\"round\"/>\n<text x=\"867.0\" y=\"343\" font-size=\"8.5\" fill=\"#8b1a1a\">2</text>\n<text x=\"835.0\" y=\"325\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"800\" fill=\"#111827\">R2</text>\n<text x=\"835.0\" y=\"375\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"700\" fill=\"#111827\">100kΩ</text>\n<text x=\"835.0\" y=\"402\" text-anchor=\"middle\" font-size=\"9\" fill=\"#64748b\">定时电阻 Rb · 0805</text>\n</g>\n<g>\n<text x=\"1016.0\" y=\"351.4\" text-anchor=\"end\" font-size=\"9.6\" font-weight=\"600\" fill=\"#1e3a8a\">OUT</text>\n<text x=\"1286.0\" y=\"351.4\" text-anchor=\"start\" font-size=\"9.6\" font-weight=\"600\" fill=\"#1e3a8a\">LED_A</text>\n<rect x=\"1125.0\" y=\"339\" width=\"52\" height=\"18\" fill=\"#ffffff\" stroke=\"#8b1a1a\" stroke-width=\"1.5\"/>\n<line x1=\"1021.0\" y1=\"348\" x2=\"1125.0\" y2=\"348\" stroke=\"#0a7a34\" stroke-width=\"1.25\" stroke-linecap=\"round\"/>\n<text x=\"1119.0\" y=\"343\" text-anchor=\"end\" font-size=\"8.5\" fill=\"#8b1a1a\">1</text>\n<line x1=\"1177.0\" y1=\"348\" x2=\"1281.0\" y2=\"348\" stroke=\"#0a7a34\" stroke-width=\"1.25\" stroke-linecap=\"round\"/>\n<text x=\"1183.0\" y=\"343\" font-size=\"8.5\" fill=\"#8b1a1a\">2</text>\n<text x=\"1151.0\" y=\"325\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"800\" fill=\"#111827\">R3</text>\n<text x=\"1151.0\" y=\"375\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"700\" fill=\"#111827\">470Ω</text>\n<text x=\"1151.0\" y=\"402\" text-anchor=\"middle\" font-size=\"9\" fill=\"#64748b\">LED 限流电阻 · 0805</text>\n</g>\n<g>\n<line x1=\"1337.0\" y1=\"348\" x2=\"1330.0\" y2=\"348\" stroke=\"#b91c1c\" stroke-width=\"1.5\"/>\n<path d=\"M1326.0,344.5 L1330.0,348 L1326.0,351.5\" fill=\"none\" stroke=\"#b91c1c\" stroke-width=\"1.4\"/>\n<text x=\"1324.0\" y=\"351.4\" text-anchor=\"end\" font-size=\"10\" font-weight=\"700\" fill=\"#b91c1c\">5V</text>\n<line x1=\"1597.0\" y1=\"348\" x2=\"1597.0\" y2=\"355\" stroke=\"#8b1a1a\" stroke-width=\"1.3\"/>\n<line x1=\"1589.0\" y1=\"355\" x2=\"1605.0\" y2=\"355\" stroke=\"#8b1a1a\" stroke-width=\"1.5\"/>\n<line x1=\"1592.0\" y1=\"359\" x2=\"1602.0\" y2=\"359\" stroke=\"#8b1a1a\" stroke-width=\"1.3\"/>\n<line x1=\"1595.0\" y1=\"363\" x2=\"1599.0\" y2=\"363\" stroke=\"#8b1a1a\" stroke-width=\"1.3\"/>\n<text x=\"1608.0\" y=\"360\" font-size=\"8.5\" fill=\"#64748b\">GND</text>\n<line x1=\"1462.0\" y1=\"334\" x2=\"1462.0\" y2=\"362\" stroke=\"#8b1a1a\" stroke-width=\"2.2\"/>\n<path d=\"M1474.0,334 Q1468.0,348 1474.0,362\" fill=\"none\" stroke=\"#8b1a1a\" stroke-width=\"2.2\"/>\n<text x=\"1447.0\" y=\"332\" font-size=\"11\" font-weight=\"700\" fill=\"#8b1a1a\">+</text>\n<line x1=\"1337.0\" y1=\"348\" x2=\"1462.0\" y2=\"348\" stroke=\"#0a7a34\" stroke-width=\"1.25\" stroke-linecap=\"round\"/>\n<text x=\"1456.0\" y=\"343\" text-anchor=\"end\" font-size=\"8.5\" fill=\"#8b1a1a\">1</text>\n<line x1=\"1472.0\" y1=\"348\" x2=\"1597.0\" y2=\"348\" stroke=\"#0a7a34\" stroke-width=\"1.25\" stroke-linecap=\"round\"/>\n<text x=\"1478.0\" y=\"343\" font-size=\"8.5\" fill=\"#8b1a1a\">2</text>\n<text x=\"1467.0\" y=\"325\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"800\" fill=\"#111827\">C1</text>\n<text x=\"1467.0\" y=\"375\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"700\" fill=\"#111827\">100uF/16V</text>\n<text x=\"1467.0\" y=\"402\" text-anchor=\"middle\" font-size=\"9\" fill=\"#64748b\">输入储能电容 · SMD-6.3x7.7</text>\n</g>\n<g>\n<line x1=\"73.0\" y1=\"492\" x2=\"66.0\" y2=\"492\" stroke=\"#b91c1c\" stroke-width=\"1.5\"/>\n<path d=\"M62.0,488.5 L66.0,492 L62.0,495.5\" fill=\"none\" stroke=\"#b91c1c\" stroke-width=\"1.4\"/>\n<text x=\"60.0\" y=\"495.4\" text-anchor=\"end\" font-size=\"10\" font-weight=\"700\" fill=\"#b91c1c\">5V</text>\n<line x1=\"333.0\" y1=\"492\" x2=\"333.0\" y2=\"499\" stroke=\"#8b1a1a\" stroke-width=\"1.3\"/>\n<line x1=\"325.0\" y1=\"499\" x2=\"341.0\" y2=\"499\" stroke=\"#8b1a1a\" stroke-width=\"1.5\"/>\n<line x1=\"328.0\" y1=\"503\" x2=\"338.0\" y2=\"503\" stroke=\"#8b1a1a\" stroke-width=\"1.3\"/>\n<line x1=\"331.0\" y1=\"507\" x2=\"335.0\" y2=\"507\" stroke=\"#8b1a1a\" stroke-width=\"1.3\"/>\n<text x=\"344.0\" y=\"504\" font-size=\"8.5\" fill=\"#64748b\">GND</text>\n<line x1=\"198.0\" y1=\"478\" x2=\"198.0\" y2=\"506\" stroke=\"#8b1a1a\" stroke-width=\"2.2\"/>\n<path d=\"M210.0,478 Q204.0,492 210.0,506\" fill=\"none\" stroke=\"#8b1a1a\" stroke-width=\"2.2\"/>\n<text x=\"183.0\" y=\"476\" font-size=\"11\" font-weight=\"700\" fill=\"#8b1a1a\">+</text>\n<line x1=\"73.0\" y1=\"492\" x2=\"198.0\" y2=\"492\" stroke=\"#0a7a34\" stroke-width=\"1.25\" stroke-linecap=\"round\"/>\n<text x=\"192.0\" y=\"487\" text-anchor=\"end\" font-size=\"8.5\" fill=\"#8b1a1a\">1</text>\n<line x1=\"208.0\" y1=\"492\" x2=\"333.0\" y2=\"492\" stroke=\"#0a7a34\" stroke-width=\"1.25\" stroke-linecap=\"round\"/>\n<text x=\"214.0\" y=\"487\" font-size=\"8.5\" fill=\"#8b1a1a\">2</text>\n<text x=\"203.0\" y=\"469\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"800\" fill=\"#111827\">C2</text>\n<text x=\"203.0\" y=\"519\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"700\" fill=\"#111827\">0.1uF/16V</text>\n<text x=\"203.0\" y=\"546\" text-anchor=\"middle\" font-size=\"9\" fill=\"#64748b\">去耦电容 · 0805</text>\n</g>\n<g>\n<line x1=\"389.0\" y1=\"492\" x2=\"389.0\" y2=\"499\" stroke=\"#8b1a1a\" stroke-width=\"1.3\"/>\n<line x1=\"381.0\" y1=\"499\" x2=\"397.0\" y2=\"499\" stroke=\"#8b1a1a\" stroke-width=\"1.5\"/>\n<line x1=\"384.0\" y1=\"503\" x2=\"394.0\" y2=\"503\" stroke=\"#8b1a1a\" stroke-width=\"1.3\"/>\n<line x1=\"387.0\" y1=\"507\" x2=\"391.0\" y2=\"507\" stroke=\"#8b1a1a\" stroke-width=\"1.3\"/>\n<text x=\"400.0\" y=\"504\" font-size=\"8.5\" fill=\"#64748b\">GND</text>\n<text x=\"654.0\" y=\"495.4\" text-anchor=\"start\" font-size=\"9.6\" font-weight=\"600\" fill=\"#1e3a8a\">THRES</text>\n<line x1=\"514.0\" y1=\"478\" x2=\"514.0\" y2=\"506\" stroke=\"#8b1a1a\" stroke-width=\"2.2\"/>\n<path d=\"M526.0,478 Q520.0,492 526.0,506\" fill=\"none\" stroke=\"#8b1a1a\" stroke-width=\"2.2\"/>\n<text x=\"499.0\" y=\"476\" font-size=\"11\" font-weight=\"700\" fill=\"#8b1a1a\">+</text>\n<line x1=\"389.0\" y1=\"492\" x2=\"514.0\" y2=\"492\" stroke=\"#0a7a34\" stroke-width=\"1.25\" stroke-linecap=\"round\"/>\n<text x=\"508.0\" y=\"487\" text-anchor=\"end\" font-size=\"8.5\" fill=\"#8b1a1a\">2</text>\n<line x1=\"524.0\" y1=\"492\" x2=\"649.0\" y2=\"492\" stroke=\"#0a7a34\" stroke-width=\"1.25\" stroke-linecap=\"round\"/>\n<text x=\"530.0\" y=\"487\" font-size=\"8.5\" fill=\"#8b1a1a\">1</text>\n<text x=\"519.0\" y=\"469\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"800\" fill=\"#111827\">C3</text>\n<text x=\"519.0\" y=\"519\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"700\" fill=\"#111827\">10uF/16V</text>\n<text x=\"519.0\" y=\"546\" text-anchor=\"middle\" font-size=\"9\" fill=\"#64748b\">定时电容 · 0805</text>\n</g>\n<g>\n<line x1=\"705.0\" y1=\"492\" x2=\"705.0\" y2=\"499\" stroke=\"#8b1a1a\" stroke-width=\"1.3\"/>\n<line x1=\"697.0\" y1=\"499\" x2=\"713.0\" y2=\"499\" stroke=\"#8b1a1a\" stroke-width=\"1.5\"/>\n<line x1=\"700.0\" y1=\"503\" x2=\"710.0\" y2=\"503\" stroke=\"#8b1a1a\" stroke-width=\"1.3\"/>\n<line x1=\"703.0\" y1=\"507\" x2=\"707.0\" y2=\"507\" stroke=\"#8b1a1a\" stroke-width=\"1.3\"/>\n<text x=\"716.0\" y=\"504\" font-size=\"8.5\" fill=\"#64748b\">GND</text>\n<text x=\"970.0\" y=\"495.4\" text-anchor=\"start\" font-size=\"9.6\" font-weight=\"600\" fill=\"#1e3a8a\">CTRL</text>\n<line x1=\"831.0\" y1=\"478\" x2=\"831.0\" y2=\"506\" stroke=\"#8b1a1a\" stroke-width=\"2.2\"/>\n<line x1=\"839.0\" y1=\"478\" x2=\"839.0\" y2=\"506\" stroke=\"#8b1a1a\" stroke-width=\"2.2\"/>\n<line x1=\"705.0\" y1=\"492\" x2=\"831.0\" y2=\"492\" stroke=\"#0a7a34\" stroke-width=\"1.25\" stroke-linecap=\"round\"/>\n<text x=\"825.0\" y=\"487\" text-anchor=\"end\" font-size=\"8.5\" fill=\"#8b1a1a\">2</text>\n<line x1=\"839.0\" y1=\"492\" x2=\"965.0\" y2=\"492\" stroke=\"#0a7a34\" stroke-width=\"1.25\" stroke-linecap=\"round\"/>\n<text x=\"845.0\" y=\"487\" font-size=\"8.5\" fill=\"#8b1a1a\">1</text>\n<text x=\"835.0\" y=\"469\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"800\" fill=\"#111827\">C4</text>\n<text x=\"835.0\" y=\"519\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"700\" fill=\"#111827\">10nF/50V</text>\n<text x=\"835.0\" y=\"546\" text-anchor=\"middle\" font-size=\"9\" fill=\"#64748b\">控制脚滤波电容 · 0805</text>\n</g>\n<rect x=\"1178\" y=\"586\" width=\"470\" height=\"96\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.2\"/>\n<line x1=\"1178\" y1=\"616\" x2=\"1648\" y2=\"616\" stroke=\"#334155\" stroke-width=\"1\"/>\n<line x1=\"1178\" y1=\"649\" x2=\"1648\" y2=\"649\" stroke=\"#334155\" stroke-width=\"1\"/>\n<line x1=\"1413\" y1=\"616\" x2=\"1413\" y2=\"682\" stroke=\"#334155\" stroke-width=\"1\"/>\n<text x=\"1188\" y=\"607\" font-size=\"12\" font-weight=\"800\" fill=\"#111827\">图名：NE555 闪烁灯学习板 原理图</text>\n<text x=\"1188\" y=\"636\" font-size=\"10.5\" fill=\"#334155\">图号：ne555-led</text>\n<text x=\"1423\" y=\"636\" font-size=\"10.5\" fill=\"#334155\">元件 13 · 网络 8</text>\n<text x=\"1188\" y=\"668\" font-size=\"10.5\" fill=\"#334155\">页数：1 / 1</text>\n<text x=\"1423\" y=\"668\" font-size=\"10.5\" fill=\"#334155\">层数 2 · 板厚 1.6 mm</text>\n<text x=\"48\" y=\"680\" font-size=\"10.5\" fill=\"#64748b\">注：本图按模板自动生成，投板前请对照器件手册核对引脚编号与封装，并在 EDA 里跑一遍 ERC / DRC。</text>\n</svg>",
+  "width": 1680,
+  "height": 714,
+  "parts": [
+   {
+    "ref": "U1",
+    "name": "定时器芯片",
+    "value": "NE555P",
+    "package": "DIP-8",
+    "lcsc": "",
+    "note": "",
+    "pins": [
+     {
+      "pin": "VCC",
+      "net": "5V"
+     },
+     {
+      "pin": "RST",
+      "net": "5V"
+     },
+     {
+      "pin": "GND",
+      "net": "GND"
+     },
+     {
+      "pin": "DIS",
+      "net": "DIS_CHG"
+     },
+     {
+      "pin": "THR",
+      "net": "THRES"
+     },
+     {
+      "pin": "TRIG",
+      "net": "THRES"
+     },
+     {
+      "pin": "CV",
+      "net": "CTRL"
+     },
+     {
+      "pin": "OUT",
+      "net": "OUT"
+     }
+    ]
+   },
+   {
+    "ref": "D1",
+    "name": "TVS 二极管",
+    "value": "SMF5.0A",
+    "package": "SOD-123",
+    "lcsc": "",
+    "note": "",
+    "pins": [
+     {
+      "pin": "K",
+      "net": "5V"
+     },
+     {
+      "pin": "A",
+      "net": "GND"
+     }
+    ]
+   },
+   {
+    "ref": "J1",
+    "name": "电源接线端子",
+    "value": "2P 5.08 (5V/GND)",
+    "package": "KF301-2P",
+    "lcsc": "",
+    "note": "",
+    "pins": [
+     {
+      "pin": "1",
+      "net": "VBUS"
+     },
+     {
+      "pin": "2",
+      "net": "GND"
+     }
+    ]
+   },
+   {
+    "ref": "J2",
+    "name": "输出排针",
+    "value": "2P 2.54 (OUT/GND)",
+    "package": "H2-2.54",
+    "lcsc": "",
+    "note": "",
+    "pins": [
+     {
+      "pin": "2",
+      "net": "GND"
+     },
+     {
+      "pin": "1",
+      "net": "OUT"
+     }
+    ]
+   },
+   {
+    "ref": "LED1",
+    "name": "闪烁指示灯",
+    "value": "0805 红光",
+    "package": "0805",
+    "lcsc": "",
+    "note": "",
+    "pins": [
+     {
+      "pin": "2",
+      "net": "GND"
+     },
+     {
+      "pin": "1",
+      "net": "LED_A"
+     }
+    ]
+   },
+   {
+    "ref": "F1",
+    "name": "自恢复保险丝",
+    "value": "500mA 0805",
+    "package": "0805",
+    "lcsc": "",
+    "note": "",
+    "pins": [
+     {
+      "pin": "1",
+      "net": "VBUS"
+     },
+     {
+      "pin": "2",
+      "net": "5V"
+     }
+    ]
+   },
+   {
+    "ref": "R1",
+    "name": "定时电阻 Ra",
+    "value": "10kΩ",
+    "package": "0805",
+    "lcsc": "",
+    "note": "",
+    "pins": [
+     {
+      "pin": "1",
+      "net": "5V"
+     },
+     {
+      "pin": "2",
+      "net": "DIS_CHG"
+     }
+    ]
+   },
+   {
+    "ref": "R2",
+    "name": "定时电阻 Rb",
+    "value": "100kΩ",
+    "package": "0805",
+    "lcsc": "",
+    "note": "",
+    "pins": [
+     {
+      "pin": "1",
+      "net": "DIS_CHG"
+     },
+     {
+      "pin": "2",
+      "net": "THRES"
+     }
+    ]
+   },
+   {
+    "ref": "R3",
+    "name": "LED 限流电阻",
+    "value": "470Ω",
+    "package": "0805",
+    "lcsc": "",
+    "note": "",
+    "pins": [
+     {
+      "pin": "1",
+      "net": "OUT"
+     },
+     {
+      "pin": "2",
+      "net": "LED_A"
+     }
+    ]
+   },
+   {
+    "ref": "C1",
+    "name": "输入储能电容",
+    "value": "100uF/16V",
+    "package": "SMD-6.3x7.7",
+    "lcsc": "",
+    "note": "",
+    "pins": [
+     {
+      "pin": "1",
+      "net": "5V"
+     },
+     {
+      "pin": "2",
+      "net": "GND"
+     }
+    ]
+   },
+   {
+    "ref": "C2",
+    "name": "去耦电容",
+    "value": "0.1uF/16V",
+    "package": "0805",
+    "lcsc": "",
+    "note": "",
+    "pins": [
+     {
+      "pin": "1",
+      "net": "5V"
+     },
+     {
+      "pin": "2",
+      "net": "GND"
+     }
+    ]
+   },
+   {
+    "ref": "C3",
+    "name": "定时电容",
+    "value": "10uF/16V",
+    "package": "0805",
+    "lcsc": "",
+    "note": "",
+    "pins": [
+     {
+      "pin": "2",
+      "net": "GND"
+     },
+     {
+      "pin": "1",
+      "net": "THRES"
+     }
+    ]
+   },
+   {
+    "ref": "C4",
+    "name": "控制脚滤波电容",
+    "value": "10nF/50V",
+    "package": "0805",
+    "lcsc": "",
+    "note": "",
+    "pins": [
+     {
+      "pin": "2",
+      "net": "GND"
+     },
+     {
+      "pin": "1",
+      "net": "CTRL"
+     }
+    ]
+   }
+  ],
+  "nets": [
+   {
+    "name": "VBUS",
+    "pins": [
+     "J1.1",
+     "F1.1"
+    ],
+    "count": 2
+   },
+   {
+    "name": "5V",
+    "pins": [
+     "F1.2",
+     "D1.K",
+     "C1.1",
+     "C2.1",
+     "U1.VCC",
+     "U1.RST",
+     "R1.1"
+    ],
+    "count": 7
+   },
+   {
+    "name": "GND",
+    "pins": [
+     "J1.2",
+     "D1.A",
+     "C1.2",
+     "C2.2",
+     "U1.GND",
+     "C4.2",
+     "C3.2",
+     "LED1.2",
+     "J2.2"
+    ],
+    "count": 9
+   },
+   {
+    "name": "DIS_CHG",
+    "pins": [
+     "U1.DIS",
+     "R1.2",
+     "R2.1"
+    ],
+    "count": 3
+   },
+   {
+    "name": "THRES",
+    "pins": [
+     "U1.THR",
+     "U1.TRIG",
+     "R2.2",
+     "C3.1"
+    ],
+    "count": 4
+   },
+   {
+    "name": "CTRL",
+    "pins": [
+     "U1.CV",
+     "C4.1"
+    ],
+    "count": 2
+   },
+   {
+    "name": "OUT",
+    "pins": [
+     "U1.OUT",
+     "R3.1",
+     "J2.1"
+    ],
+    "count": 3
+   },
+   {
+    "name": "LED_A",
+    "pins": [
+     "R3.2",
+     "LED1.1"
+    ],
+    "count": 2
+   }
+  ],
+  "bom": [
+   {
+    "value": "0.1uF/16V",
+    "name": "去耦电容",
+    "package": "0805",
+    "qty": 1,
+    "refs": [
+     "C2"
+    ],
+    "lcsc": "",
+    "note": ""
+   },
+   {
+    "value": "0805 红光",
+    "name": "闪烁指示灯",
+    "package": "0805",
+    "qty": 1,
+    "refs": [
+     "LED1"
+    ],
+    "lcsc": "",
+    "note": ""
+   },
+   {
+    "value": "100kΩ",
+    "name": "定时电阻 Rb",
+    "package": "0805",
+    "qty": 1,
+    "refs": [
+     "R2"
+    ],
+    "lcsc": "",
+    "note": ""
+   },
+   {
+    "value": "100uF/16V",
+    "name": "输入储能电容",
+    "package": "SMD-6.3x7.7",
+    "qty": 1,
+    "refs": [
+     "C1"
+    ],
+    "lcsc": "",
+    "note": ""
+   },
+   {
+    "value": "10kΩ",
+    "name": "定时电阻 Ra",
+    "package": "0805",
+    "qty": 1,
+    "refs": [
+     "R1"
+    ],
+    "lcsc": "",
+    "note": ""
+   },
+   {
+    "value": "10nF/50V",
+    "name": "控制脚滤波电容",
+    "package": "0805",
+    "qty": 1,
+    "refs": [
+     "C4"
+    ],
+    "lcsc": "",
+    "note": ""
+   },
+   {
+    "value": "10uF/16V",
+    "name": "定时电容",
+    "package": "0805",
+    "qty": 1,
+    "refs": [
+     "C3"
+    ],
+    "lcsc": "",
+    "note": ""
+   },
+   {
+    "value": "2P 2.54 (OUT/GND)",
+    "name": "输出排针",
+    "package": "H2-2.54",
+    "qty": 1,
+    "refs": [
+     "J2"
+    ],
+    "lcsc": "",
+    "note": ""
+   },
+   {
+    "value": "2P 5.08 (5V/GND)",
+    "name": "电源接线端子",
+    "package": "KF301-2P",
+    "qty": 1,
+    "refs": [
+     "J1"
+    ],
+    "lcsc": "",
+    "note": ""
+   },
+   {
+    "value": "470Ω",
+    "name": "LED 限流电阻",
+    "package": "0805",
+    "qty": 1,
+    "refs": [
+     "R3"
+    ],
+    "lcsc": "",
+    "note": ""
+   },
+   {
+    "value": "500mA 0805",
+    "name": "自恢复保险丝",
+    "package": "0805",
+    "qty": 1,
+    "refs": [
+     "F1"
+    ],
+    "lcsc": "",
+    "note": ""
+   },
+   {
+    "value": "NE555P",
+    "name": "定时器芯片",
+    "package": "DIP-8",
+    "qty": 1,
+    "refs": [
+     "U1"
+    ],
+    "lcsc": "",
+    "note": ""
+   },
+   {
+    "value": "SMF5.0A",
+    "name": "TVS 二极管",
+    "package": "SOD-123",
+    "qty": 1,
+    "refs": [
+     "D1"
+    ],
+    "lcsc": "",
+    "note": ""
+   }
+  ],
+  "blocks": [
+   {
+    "title": "电源输入",
+    "desc": "5V 接线端子进来先过保险丝 F1，再并 TVS D1；100uF 储能 + 0.1uF 去耦",
+    "refs": [
+     "J1",
+     "F1",
+     "D1",
+     "C1",
+     "C2"
+    ]
+   },
+   {
+    "title": "555 多谐振荡",
+    "desc": "R1、R2、C3 决定闪烁频率；THR 和 TRIG 并在一起接定时电容，DIS 接在两个电阻之间",
+    "refs": [
+     "U1",
+     "R1",
+     "R2",
+     "C3"
+    ]
+   },
+   {
+    "title": "输出与指示",
+    "desc": "OUT 经过 470Ω 限流电阻点亮 LED，同时引出 2P 排针可接示波器或蜂鸣器",
+    "refs": [
+     "R3",
+     "LED1",
+     "J2",
+     "C4"
+    ]
+   }
+  ],
+  "steps": [
+   "接线端子和保险丝放左板边，LED 放右侧醒目位置",
+   "NE555 放中间，定时电阻和电容紧贴 2、6、7 脚",
+   "C4 紧靠 5 脚（CV）到地，避免输出抖动",
+   "输出排针放板边，丝印标清 OUT / GND"
+  ],
+  "pitfalls": [
+   "定时电容用 10uF 时周期约 1 秒；想更快可以把 C3 换成 1uF 或 100nF",
+   "NE555 的 4 脚 RST 不能悬空，要接 5V",
+   "LED 直接接输出脚没有限流电阻会烧 LED 或芯片",
+   "电解电容注意长短脚，C1 正极接 5V、负极接 GND"
+  ],
+  "notes": "焊接件少、现象直观，焊好就能看到 LED 均匀闪烁；把 R、C 换掉还能直接观察频率变化。",
+  "warnings": [],
+  "stats": {
+   "parts": 13,
+   "nets": 8,
+   "pins": 32
+  }
+ }
+}

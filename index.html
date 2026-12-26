@@ -1,4 +1,4 @@
-<!-- PCB 设计小助手 V1.0.0 · 本文件由源码模块合成，请修改 pcb-console/src/ 后运行 pcb-core/build_console.py -->
+<!-- PCB 设计小助手 V1.1.0 · 本文件由源码模块合成，请修改 pcb-console/src/ 后运行 pcb-core/build_console.py -->
 <!DOCTYPE html>
 <html lang="zh-CN" data-theme="light">
 <head>
@@ -6,9 +6,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#4f46e5">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='26' fill='%234f46e5'/%3E%3Cpath d='M50 18l7 21 21 7-21 7-7 21-7-21-21-7 21-7z' fill='%23fff'/%3E%3C/svg%3E">
-<title>PCB 设计小助手 V1.0.0</title>
+<title>PCB 设计小助手 V1.1.0</title>
 <style>
-/* PCB 设计小助手 V1.0.0 · 页面样式 */
+/* PCB 设计小助手 V1.1.0 · 页面样式 */
   /* ============ 设计变量 ============ */
   :root{
     --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei UI", "Segoe UI", system-ui, sans-serif;
@@ -428,7 +428,8 @@
   .partsrow select:focus,.partsrow input:focus{outline:none;border-color:var(--brand);background:var(--surface);box-shadow:0 0 0 4px rgba(99,102,241,.14)}
 
   /* ============ 弹窗 / 轻提示 ============ */
-  .overlay{position:fixed;inset:0;z-index:100;background:rgba(8,12,26,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:grid;place-items:center;padding:18px;animation:fade .18s ease;overflow:auto}
+  #modal.overlay{z-index:140}
+.overlay{position:fixed;inset:0;z-index:100;background:rgba(8,12,26,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:grid;place-items:center;padding:18px;animation:fade .18s ease;overflow:auto}
   .modal{width:min(440px, 100%);background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:26px 24px 22px;box-shadow:var(--shadow-lg);animation:pop .24s cubic-bezier(.2,.9,.3,1.25);position:relative}
   .modal.wide{width:min(520px, 100%)}
   @keyframes pop{from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1;transform:none}}
@@ -883,8 +884,18 @@
 .sim-state{font-size:11px;font-weight:800;padding:2px 7px;border-radius:999px}
 .sim-state.pass{background:#e8f7ef;color:#0b6b45}.sim-state.warn{background:#fff6e5;color:#9a5b00}.sim-state.risk{background:#fde8e8;color:#a32222}
 .studio-wrap{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(230px,.55fr);gap:14px;margin-top:10px}
-.studio-canvas{border:1px solid var(--line);border-radius:12px;background:#f8fafc;padding:8px;overflow:auto}
+.studio-canvas{border:1px solid var(--line);border-radius:12px;background:#f8fafc;padding:8px;overflow:auto;max-height:640px}
 .studio-canvas svg{display:block;width:100%;height:auto;touch-action:none;user-select:none}
+.studio-toolbar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:7px}
+.studio-zoom{display:flex;align-items:center;gap:5px;font-size:12px;font-weight:700;color:var(--ink-2)}
+.studio-zoom span{min-width:42px;text-align:center}
+.studio-snap{font-size:12px;color:var(--ink-2);display:flex;align-items:center;gap:5px;white-space:nowrap}
+.studio-snap select{height:30px;border-radius:8px;border:1px solid var(--line);background:var(--card);padding:0 7px;font-size:12.5px}
+.studio-layout-stat{font-size:12px;margin-top:7px;display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.studio-layout-stat .layout-ok{color:#116c47;font-weight:700;display:inline-flex;align-items:center;gap:4px}
+.studio-layout-stat .layout-bad{color:#a32222;font-weight:700;display:inline-flex;align-items:center;gap:4px}
+#edaSvg .eda-part.issue rect{filter:drop-shadow(0 0 2px rgba(239,68,68,.45))}
+#edaSvg .eda-part.sel rect{filter:drop-shadow(0 0 3px rgba(37,99,235,.45))}
 .studio-panel{display:flex;flex-direction:column;gap:9px}
 .studio-panel .sp-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .studio-panel label{font-size:12px;font-weight:700;color:var(--ink-2);display:block;margin-bottom:2px}
@@ -993,7 +1004,7 @@
   <div class="top-in">
     <div class="brand">
       <span class="logo"><svg viewBox="0 0 24 24"><use href="#i-sparkles"/></svg></span>
-      <span class="brand-txt"><b>PCB 设计小助手 <span class="ver-pill">V1.0.0</span></b><i>选板 · 元件库 · 原理图 · 画板 · 仿真 · 核对</i></span>
+      <span class="brand-txt"><b>PCB 设计小助手 <span class="ver-pill">V1.1.0</span></b><i>选板 · 元件库 · 原理图 · 画板 · 仿真 · 核对</i></span>
     </div>
     <div class="top-tools">
       <span class="dirty-pill hidden" id="dirtyPill" title="当前设计有未保存的改动，记得保存项目">● 未保存</span>
@@ -1163,7 +1174,7 @@
       </div>
       <div class="hub-tabs" id="tplModeTabs" role="tablist" aria-label="选板分类">
         <button type="button" class="hub-tab on" data-tplmode="ready"><b>成熟板</b><span>23 块 · 带 Gerber 和实物图</span></button>
-        <button type="button" class="hub-tab" data-tplmode="tpl"><b>基础模板</b><span>20 套 · 自动带好元件和规则</span></button>
+        <button type="button" class="hub-tab" data-tplmode="tpl"><b>基础模板</b><span>24 套 · 自动带好元件和规则</span></button>
         <button type="button" class="hub-tab" data-tplmode="addon"><b>加装模块</b><span>9 个 · 在模板上继续拼</span></button>
         <button type="button" class="hub-tab" data-tplmode="od"><b>开源方案</b><span>64 个 · 可搬用的完整工程</span></button>
       </div>
@@ -1192,7 +1203,7 @@
         <div class="panel-bar">
           <div class="panel-title">
             <h2>基础模板：挑一套改一改就能用</h2>
-            <p class="lead">20 套学生阶段最常接触的板子，元件、线路、设计参数和默认规则都配好了。点开能看说明、元件清单和自动生成的原理图，觉得合适就点“用这套模板开始设计”。</p>
+            <p class="lead">24 套学生阶段最常接触的板子，元件、线路、设计参数和默认规则都配好了。点开能看说明、元件清单和自动生成的原理图，觉得合适就点“用这套模板开始设计”。</p>
           </div>
           <div class="tpl-tools" style="margin-top:0;flex:1;min-width:230px">
             <input class="tpl-search" id="tplSearch" placeholder="搜板子名称 / 芯片 / 用途：STM32、ESP32、电机、OLED" autocomplete="off">
@@ -1518,12 +1529,13 @@
 </main>
 
 <footer>
-  <span>PCB 设计小助手 V1.0.0 · 选板 · 查元件 · 看原理图 · 画板 · 仿真 · 逐条核对。</span>
+  <span>PCB 设计小助手 V1.1.0 · 选板 · 查元件 · 看原理图 · 画板 · 仿真 · 逐条核对。</span>
   <span id="footLinks" class="foot-links"><button type="button" class="linkbtn" id="footAbout">关于软件</button><button type="button" class="linkbtn" id="footLicense">开源许可</button><button type="button" class="linkbtn" id="footChangelog">更新日志</button></span>
 </footer>
 
 <!-- 隐藏的项目文件选择框（全局共用） -->
 <input type="file" id="projFileInput" accept=".json,.pcbproj,application/json" hidden>
+<input type="file" id="backupFileInput" accept=".json,application/json" hidden>
 
 <!-- 确认弹窗 -->
 <div class="overlay hidden" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
@@ -1550,7 +1562,7 @@
 <div class="overlay hidden" id="aboutModal" role="dialog" aria-modal="true" aria-labelledby="aboutTitle">
   <div class="modal about-modal">
     <button class="modal-x" id="aboutClose" type="button" aria-label="关闭"><svg class="ic"><use href="#i-x"/></svg></button>
-    <div class="about-head"><span class="about-logo"><svg viewBox="0 0 24 24"><use href="#i-sparkles"/></svg></span><div><h3 id="aboutTitle">关于 PCB 设计小助手</h3><div class="about-sub">版本 <b>V1.0.0</b> · 构建日期 <span id="aboutBuild">2026-12-26</span></div></div></div>
+    <div class="about-head"><span class="about-logo"><svg viewBox="0 0 24 24"><use href="#i-sparkles"/></svg></span><div><h3 id="aboutTitle">关于 PCB 设计小助手</h3><div class="about-sub">版本 <b>V1.1.0</b> · 构建日期 <span id="aboutBuild">2026-12-26</span></div></div></div>
     <div class="about-tabs" id="aboutTabs" role="tablist">
       <button type="button" class="chip on" data-about="info">软件信息</button>
       <button type="button" class="chip" data-about="changelog">更新日志</button>
@@ -1571,11 +1583,17 @@
     </div>
     <h4 class="proj-h">最近项目</h4>
     <div id="recentList" class="recent-list"></div>
+    <h4 class="proj-h">本机数据备份</h4>
+    <div class="proj-actions">
+      <button class="btn small soft" type="button" id="projBackupBtn">备份本机数据</button>
+      <button class="btn small soft" type="button" id="projRestoreBtn">恢复备份文件</button>
+    </div>
+    <div class="hintline" id="projBackupHint" style="margin-top:6px">备份包含最近项目、自动恢复、核对勾选、选购清单、本地 EDA 记录和主题偏好，会下载成一个 JSON 文件；换电脑或清浏览器缓存后可以从这里恢复。</div>
   </div>
 </div>
 
 <script>
-/* PCB 设计小助手 V1.0.0 · 01-core.js
+/* PCB 设计小助手 V1.1.0 · 01-core.js
  * 源码模块：由 pcb-core/build_console.py 按文件名顺序合成页面脚本。 */
 /* ================================================================ 基础工具 */
 const $ = (s, r = document) => r.querySelector(s);
@@ -1698,7 +1716,7 @@ function renderAll() {
   renderTab(S.tab);
 }
 
-/* PCB 设计小助手 V1.0.0 · 02-data.js
+/* PCB 设计小助手 V1.1.0 · 02-data.js
  * 源码模块：由 pcb-core/build_console.py 按文件名顺序合成页面脚本。 */
 /* ================================================================ 数据加载 */
 async function jsonFetch(url, opts) {
@@ -1837,7 +1855,7 @@ function fmtTime(s) {
   } catch (e) { return s; }
 }
 
-/* PCB 设计小助手 V1.0.0 · 03-design.js
+/* PCB 设计小助手 V1.1.0 · 03-design.js
  * 源码模块：由 pcb-core/build_console.py 按文件名顺序合成页面脚本。 */
 /* ================================================================ 开始设计 */
 function renderDesign() {
@@ -2124,7 +2142,7 @@ function renderStep4() {
 }
 function updateLocks() { /* 无锁定态 */ }
 
-/* PCB 设计小助手 V1.0.0 · 04-parts-board.js
+/* PCB 设计小助手 V1.1.0 · 04-parts-board.js
  * 源码模块：由 pcb-core/build_console.py 按文件名顺序合成页面脚本。 */
 /* ================================================================ 元件库页 */
 const PART_CAT_CN = { resistor: '电阻', capacitor: '电容', protection: '保护器件', diode: '二极管', led: 'LED / 光电', transistor: '晶体管 / MOS', power: '电源芯片', mcu: '单片机 / 主控', module: '无线 / 功能模块', sensor: '传感器', ic: '其他芯片 / IC', connector: '连接器', switch: '开关 / 按键', crystal: '晶振', inductor: '电感 / 磁珠', buzzer: '蜂鸣器 / 机电' };
@@ -2215,7 +2233,7 @@ function buildAutoSpec(tpl, cons, merged) {
     board: {
       width_mm: +size[0] || 60, height_mm: +size[1] || 40, layers: +cons.layers || 2,
       thickness_mm: +(b.thickness_mm || 1.6), copper_oz: +(b.copper_oz || 1),
-      min_trace_mm: +(b.min_trace_mm || 0.2), min_space_mm: +(b.min_space_mm || 0.2), edge_clearance_mm: 1.0,
+      min_trace_mm: +(b.min_trace_mm || 0.2), min_space_mm: +(b.min_space_mm || 0.2), min_hole_mm: +(b.min_hole_mm || 0.3), edge_clearance_mm: 1.0,
       signal_class: cons.signal || b.signal_class || '', power: cons.power || b.power || ''
     },
     parts, nets
@@ -2233,7 +2251,7 @@ function fallbackCopy(txt, cb) {
   catch (e) { toast('复制失败，请手动下载设计包', 'bad'); }
 }
 
-/* PCB 设计小助手 V1.0.0 · 05-checklist-learn-templates.js
+/* PCB 设计小助手 V1.1.0 · 05-checklist-learn-templates.js
  * 源码模块：由 pcb-core/build_console.py 按文件名顺序合成页面脚本。 */
 /* ================================================================ 核对清单页 */
 function renderChecklist() {
@@ -2688,7 +2706,7 @@ function applyTemplate(tid, addonIds) {
   toast('已套用模板：' + t.name + '，默认规矩和参数都带好了', 'ok');
 }
 
-/* PCB 设计小助手 V1.0.0 · 06-schematic-sim.js
+/* PCB 设计小助手 V1.1.0 · 06-schematic-sim.js
  * 源码模块：由 pcb-core/build_console.py 按文件名顺序合成页面脚本。 */
 /* ================================================================ 原理图页 */
 function setSchMode(m) {
@@ -3709,7 +3727,7 @@ function simPickForTemplate() {
   }
 }
 
-/* PCB 设计小助手 V1.0.0 · 07-usability.js
+/* PCB 设计小助手 V1.1.0 · 07-usability.js
  * 源码模块：由 pcb-core/build_console.py 按文件名顺序合成页面脚本。 */
 /* ================================================================ 实用性升级：门禁检查 / 成本估算 / 采购与筛选 / 首页收口 */
 const CART_KEY = 'pcb_cart_v1';
@@ -3781,7 +3799,7 @@ function pcPrice(c) { return c && (c.price_cny != null ? +c.price_cny : c.price 
 function pcLcscUrl(c) { return 'https://item.szlcsc.com/' + String(c.id || '').replace(/^[Cc]/, '') + '.html'; }
 
 /* ---------- 打板前检查门禁（与 pcb-core/gate_check.py 同编号） ---------- */
-const GC_RAIL = /(^|[_\-/])(5V|3V3|3\.3V|1V8|1\.8V|12V|24V|VBAT|VSYS|VIN|VCC|VDD|VPP|BAT)([_\-/]|$)/i;
+const GC_RAIL = /(^|[_\-/+])(5V|3V3|3\.3V|1V8|1\.8V|12V|24V|VBAT|VSYS|VIN|VCC|VDD|VPP|BAT)([_\-/]|$)/i;
 const GC_GND = /(^|[_\-/])(GND|AGND|PGND|DGND|GNDA|GNDD|VSS|0V)([_\-/]|$)/i;
 const GC_RAILS = [[/24V/i, 24], [/12V/i, 12], [/(^|[^0-9])5V/i, 5], [/(3V3|3\.3V)/i, 3.3], [/(1V8|1\.8V)/i, 1.8], [/VBAT|BAT|锂电/i, 4.2]];
 function gcIsGnd(n) { return GC_GND.test(String(n || '')); }
@@ -3801,6 +3819,10 @@ function gateRun(spec, ctx) {
     (n.pins || []).forEach(pin => { const k = String(pin); (pinNets[k] = pinNets[k] || []).push(nm); });
   });
   const refNets = r => { const s = new Set(); Object.keys(pinNets).forEach(pin => { if (pin.split('.')[0] === r) pinNets[pin].forEach(n => s.add(n)); }); return s; };
+  const passiveOnly = !parts.some(p => {
+    const pre = pcPrefix(p.ref), nm = partName(String(p.ref || ''));
+    return ['U', 'IC', 'MCU', 'MOD', 'FPGA'].indexOf(pre) >= 0 || /电源|电池|USB|TYPE-?C|DC|接线端子|稳压/.test(nm);
+  });
 
   // ERC
   const seen = new Set(), dups = [];
@@ -3821,7 +3843,8 @@ function gateRun(spec, ctx) {
   else add('ERC-03', 'ERC 电气规则', 'PASS', '没有只连一端的悬空网络', '所有用到的网络至少连接了两个引脚。', '整板');
 
   const gnds = Array.from(new Set(nets.map(n => String(n.name || '')).filter(gcIsGnd))).sort();
-  if (!gnds.length) add('ERC-04', 'ERC 电气规则', 'FAIL', '没有地网络', '没有找到 GND / VSS 网络，电源没有回路。', '电源网络', '在原理图里给电源和芯片的地脚统一加上 GND 网络标签。');
+  if (passiveOnly) add('ERC-04', 'ERC 电气规则', 'PASS', '无源模块没有地网络也能工作', '本设计只有按键、排针、阻容等无源器件，不形成电源回路，跳过地网络检查。', '整板');
+  else if (!gnds.length) add('ERC-04', 'ERC 电气规则', 'FAIL', '没有地网络', '没有找到 GND / VSS 网络，电源没有回路。', '电源网络', '在原理图里给电源和芯片的地脚统一加上 GND 网络标签。');
   else if (gnds.length > 1) add('ERC-04', 'ERC 电气规则', 'WARN', '出现了多个地网络', '检测到 ' + gnds.join('、') + '。如果它们本来就是同一个地，应在原理图里合并成一个网络，或在 PCB 上用网络连结点（Net-Tie）单点相连。', gnds.join('、'), '确认是否故意分地；不是就统一改名为 GND。');
   else add('ERC-04', 'ERC 电气规则', 'PASS', '地网络统一', '全板统一使用 ' + gnds[0] + '。', '整板');
 
@@ -3843,7 +3866,8 @@ function gateRun(spec, ctx) {
   else add('PWR-01', '电源与去耦', 'PASS', '每个芯片都有去耦电容', '检查了 ' + active.length + ' 个芯片，电源与地之间都能找到电容。', '整板');
 
   const railNets = nets.filter(n => GC_RAIL.test(String(n.name || '')) && !gcIsGnd(n.name));
-  if (!railNets.length) add('PWR-02', '电源与去耦', 'FAIL', '没有识别到电源网络', '网表里没有找到 5V / 3V3 / VCC / VDD / VBAT 这类电源网络。', '电源网络', '给电源输出脚加上明确的电源网络标签，例如 3V3、5V。');
+  if (passiveOnly) add('PWR-02', '电源与去耦', 'PASS', '无源模块不需要电源网络', '本设计不含芯片、模组或电源入口，跳过电源网络检查。', '整板');
+  else if (!railNets.length) add('PWR-02', '电源与去耦', 'FAIL', '没有识别到电源网络', '网表里没有找到 5V / 3V3 / VCC / VDD / VBAT 这类电源网络。', '电源网络', '给电源输出脚加上明确的电源网络标签，例如 3V3、5V。');
   else {
     const mixed = railNets.filter(n => GC_RAILS.filter(([rx]) => rx.test(String(n.name || ''))).length > 1).map(n => String(n.name));
     if (mixed.length) add('PWR-02', '电源与去耦', 'WARN', '电源网络名里混了多个电压', '网络 ' + mixed.join('、') + ' 的名字同时出现两种电压，容易接错电源。', mixed[0], '拆成两个独立网络，只保留实际使用的电压值。');
@@ -3858,6 +3882,23 @@ function gateRun(spec, ctx) {
   if (lowRating.length) add('PWR-03', '电源与去耦', 'FAIL', '有电容耐压余量不够', '这些电容的额定电压不到工作电压的 1.5 倍：' + lowRating.slice(0, 5).join('、') + '。上电后可能击穿。', lowRating[0], '换成功耗余量更大、耐压至少为工作电压 2 倍的电容（例如 5V 电路用 16V 或 25V）。');
   else if (capNoRating) add('PWR-03', '电源与去耦', 'WARN', '部分电容没写耐压', '有 ' + capNoRating + ' 颗电容的参数里没有标额定耐压。实际选型建议 3.3V/5V 电路至少用 16V 耐压。', '电容选型', '采购时优先选 0805/0603 X7R 或 X5R、耐压 16V 以上的电容。');
   else add('PWR-03', '电源与去耦', 'PASS', '电容耐压有余量', '已标注耐压的电容都达到工作电压的 1.5 倍以上。', '电容选型');
+
+  const powerEntry = parts.some(p => /USB|TYPE-?C|TYPE_C|DC|电池座|电源座|接线端子|稳压|LDO|AMS1117|LM2596|TP4056|降压|升压|DC-?DC|Buck/i.test(partName(String(p.ref))));
+  let hasBulkCap = false, hasDec100 = false;
+  parts.filter(p => pcPrefix(p.ref) === 'C').forEach(p => {
+    const cn = Array.from(refNets(String(p.ref)));
+    const onRail = cn.some(x => GC_RAIL.test(x) && !gcIsGnd(x)), onGnd = cn.some(gcIsGnd);
+    if (!onRail || !onGnd) return;
+    const uf = pcParseCapUf(p.value || '');
+    if (uf >= 4.7) hasBulkCap = true;
+    if (Math.abs(uf - 0.1) < 0.002) hasDec100 = true;
+  });
+  if (!powerEntry) add('PWR-04', '电源与去耦', 'PASS', '没有板载电源入口，跳过储能电容检查', '本设计没有 USB、电池座、接线端子或稳压电路，不需要额外放主电源储能电容。', '整板');
+  else if (!hasBulkCap) add('PWR-04', '电源与去耦', 'WARN', '主电源入口缺少大容量储能电容', '板上有 USB / 电池座 / 稳压电路，但没有找到 4.7uF 以上的电源—地电容。负载瞬间抽电流时电压容易被拉低，导致芯片复位或无线重启。', '电源入口', '在主电源入口或稳压器输入、输出各放一颗 10uF/16V 以上电容（0805 或钽电容 / 电解），尽量靠近芯片引脚。');
+  else add('PWR-04', '电源与去耦', 'PASS', '主电源有储能电容', '电源入口或稳压器旁检测到 4.7uF 以上的大容量电容，可以缓冲负载瞬态电流。', '电源入口');
+  if (!active.length) add('PWR-05', '电源与去耦', 'PASS', '没有需要去耦的芯片', '本设计不含芯片或模组，跳过 100nF 去耦容值检查。', '整板');
+  else if (!hasDec100) add('PWR-05', '电源与去耦', 'WARN', '芯片去耦缺少 0.1uF 电容', '板上有 ' + active.length + ' 个芯片 / 模组，但电源与地之间没有看到 0.1uF（100nF）去耦电容。只靠大电容滤不掉芯片开关时的高频噪声。', '芯片电源脚', '在每个芯片的每个电源脚旁放一颗 0.1uF（100nF）0805 电容到 GND；主电源入口再配一颗 10uF。');
+  else add('PWR-05', '电源与去耦', 'PASS', '芯片去耦有 0.1uF 电容', '芯片电源与地之间检测到 0.1uF（100nF）去耦电容，负责滤除高频噪声。', '芯片电源脚');
 
   // 芯片外围
   const mcus = parts.filter(p => ['U', 'IC', 'MCU', 'MOD'].indexOf(pcPrefix(p.ref)) >= 0 && /STM32|GD32|CH32|ESP32|ESP8266|RP2040|ATmega|STC8|89C51|51单片机|MS51|NRF52|WS63/i.test(partName(String(p.ref)))).map(p => String(p.ref));
@@ -3893,6 +3934,15 @@ function gateRun(spec, ctx) {
   if (xtalBad.length) add('MCU-03', '芯片外围', 'FAIL', '晶振负载电容不完整', xtalBad.slice(0, 4).join('；') + '。无源晶振缺负载电容通常不起振。', xtals[0] || '晶振', '在晶振两个信号脚各放一颗 12–22pF 电容到 GND（按晶振规格书选值，STM32 常见 20pF）。');
   else if (xtals.length) add('MCU-03', '芯片外围', 'PASS', '晶振负载电容齐全', '检测到晶振 ' + xtals.join('、') + '，两个脚都有对地负载电容。', xtals.join('、'));
   else add('MCU-03', '芯片外围', 'PASS', '未使用无源晶振', '本设计没有检测到无源晶振，或使用模组内部晶振。', '整板');
+  const dlNets = [];
+  mcus.forEach(r => {
+    Array.from(refNets(r)).forEach(nm => {
+      if (/SWDIO|SWCLK|SWIM|TMS|TCK|TXD|RXD|UART|USB|下载|烧录/i.test(nm) && dlNets.indexOf(nm) < 0) dlNets.push(nm);
+    });
+  });
+  if (!mcus.length) add('MCU-04', '芯片外围', 'PASS', '未使用单片机，跳过下载接口检查', '本设计没有需要烧录程序的单片机。', '整板');
+  else if (!dlNets.length) add('MCU-04', '芯片外围', 'WARN', '没有看到下载 / 调试接口', '主控 ' + mcus.join('、') + ' 没有连到 SWD、串口或 USB 下载信号。板子焊好后可能没法烧程序或调试。', mcus.join('、'), '至少引出一个 4P 排针：3V3 / GND / SWDIO / SWCLK（STM32、RP2040）或 TXD / RXD / GND / 3V3（51、STM32 串口下载）；ESP32 系列留 USB D+/D- 或 UART 下载口。');
+  else add('MCU-04', '芯片外围', 'PASS', '下载 / 调试接口齐全', '主控 ' + mcus.join('、') + ' 找到下载或调试相关网络：' + dlNets.slice(0, 6).join('、') + '。', mcus.join('、'));
 
   // 接口与保护
   const usbConns = parts.filter(p => ['J', 'P', 'CN', 'USB'].indexOf(pcPrefix(p.ref)) >= 0 && /USB|TYPE-?C|TYPE_C/i.test(partName(String(p.ref)))).map(p => String(p.ref));
@@ -3935,6 +3985,19 @@ function gateRun(spec, ctx) {
   const polar = parts.filter(p => /(?:^|[^A-Za-z])LED|二极管|锂电|电池座|电解|钽|极性|TYPE-?C|USB-?C/i.test(partName(String(p.ref)))).map(p => String(p.ref));
   if (polar.length) add('IO-04', '接口与保护', 'WARN', '极性器件投板前人工核对', '以下器件有方向：' + polar.slice(0, 8).join('、') + (polar.length > 8 ? '…' : '') + '。自动检查只能确认网络正确，无法替代你核对封装 1 脚和丝印方向。', polar.slice(0, 8).join('、'), '在 EDA 里逐个看：LED 阴极横杠、二极管色环、电池座红正黑负、USB-C 缺口朝向板边，并给丝印加上 + / − 或 1 脚标记。');
   else add('IO-04', '接口与保护', 'PASS', '没有极性器件', '本设计不含需要人工核对方向的极性器件。', '整板');
+  const i2cNets = nets.map(n => String(n.name || '')).filter(nm => /(^|[_\-/])(I2C[_\-]?)?(SCL|SDA)([_\-]?\d+)?$/i.test(nm));
+  const i2cNoPull = [], i2cPulled = [];
+  i2cNets.forEach(nm => {
+    const pins = ((netByName[nm] || {}).pins || []).map(String); let ok = false;
+    pins.forEach(pin => {
+      const rr = pin.split('.')[0];
+      if (pcPrefix(rr) === 'R' && Array.from(refNets(rr)).some(x => GC_RAIL.test(x) && !gcIsGnd(x))) ok = true;
+    });
+    if (ok) i2cPulled.push(nm); else i2cNoPull.push(nm);
+  });
+  if (!i2cNets.length) add('IO-05', '接口与保护', 'PASS', '未使用 I2C 总线', '本设计没有 SCL / SDA 网络，跳过上拉电阻检查。', '接口');
+  else if (i2cNoPull.length) add('IO-05', '接口与保护', 'WARN', 'I2C 总线缺少上拉电阻', '网络 ' + i2cNoPull.join('、') + ' 没有看到接到电源的电阻。I2C 是开漏总线，没有上拉电阻可能无法通信（外接模块自带上拉时可暂不补）。', i2cNoPull.join('、'), '在 SDA、SCL 各接一颗 4.7kΩ 电阻到 3.3V；多个模块挂在同一条总线时只保留一组上拉。');
+  else add('IO-05', '接口与保护', 'PASS', 'I2C 总线上拉齐全', '检测到 I2C 网络 ' + i2cNets.join('、') + '，每个信号都有上拉到电源的电阻。', i2cNets.join('、'));
 
   // 板框与工艺
   const bw = +b.width_mm || 0, bh = +b.height_mm || 0, layers = parseInt(b.layers || 2, 10) || 2;
@@ -3956,6 +4019,12 @@ function gateRun(spec, ctx) {
   else add('DFM-05', '板框与工艺', 'PASS', '所有网络都已自动布通', '按当前板框和层数，自动布线没有留下未连接的网络。', '整板');
   if (ctx.gerber_generated) add('DFM-06', '板框与工艺', 'WARN', '自动生成的丝印位号需在 EDA 中补齐', '自动导出的丝印目前只有器件外框，没有位号文字，贴片和手焊时不好找位置。', '丝印层', '在 KiCad 或嘉立创 EDA 中打开板文件，一键重排位号丝印，确认不压焊盘、不超出板边后再导出最终 Gerber。');
   else add('DFM-06', '板框与工艺', 'PASS', '丝印位号将在投板前检查', '尚未生成最终 Gerber；导出前会在 EDA 里补齐位号和 DRC。', '丝印层');
+  const thick = +(b.thickness_mm || 1.6), copper = +(b.copper_oz || 1), hole = +(b.min_hole_mm || 0.3);
+  const stdT = [0.8, 1.0, 1.2, 1.6, 2.0].some(x => Math.abs(thick - x) < 0.01), stdC = Math.abs(copper - 1) < 0.01 || Math.abs(copper - 2) < 0.01;
+  if (hole < 0.2) add('DFM-07', '板框与工艺', 'FAIL', '最小孔径超出常规打样能力', '最小孔径 ' + hole + ' mm，低于普通打样 0.2 mm 的极限，板厂可能做不了或大幅加价。', '钻孔参数', '把过孔和插件孔改到 0.3 mm 以上；普通学习板用 0.3 / 0.4 mm 过孔即可。');
+  else if (hole < 0.3) add('DFM-07', '板框与工艺', 'WARN', '过孔孔径偏小，可能加价', '最小孔径 ' + hole + ' mm，普通打样通常从 0.3 mm 起，0.2 mm 级过孔属于高密工艺，价格更高。', '钻孔参数', '非必要不用 0.2 mm 过孔，改成 0.3 mm；只有细间距芯片扇出才局部使用。');
+  else if (!stdT || !stdC) add('DFM-07', '板框与工艺', 'WARN', '板厚 / 铜厚不是常见打样档位', '当前板厚 ' + thick + ' mm、铜厚 ' + copper + ' oz。普通打样常见 1.6 mm / 1 oz（可选 1.2 mm、2 oz）。', '工艺参数', '普通学习板选 1.6 mm 板厚、1 oz 铜厚；大电流或电源板再选 2 oz。');
+  else add('DFM-07', '板框与工艺', 'PASS', '板厚 / 铜厚 / 孔径是常见档位', '板厚 ' + thick + ' mm、铜厚 ' + copper + ' oz、最小孔径 ' + hole + ' mm，属于常规打样档位。', '工艺参数');
 
   const counts = { pass: items.filter(x => x.level === 'PASS').length, warn: items.filter(x => x.level === 'WARN').length, fail: items.filter(x => x.level === 'FAIL').length, total: items.length };
   const overall = counts.fail ? 'FAIL' : (counts.warn ? 'WARN' : 'PASS');
@@ -4357,7 +4426,7 @@ function openPartDetail(id) {
   try { box.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {}
 }
 
-/* PCB 设计小助手 V1.0.0 · 08-board.js
+/* PCB 设计小助手 V1.1.0 · 08-board.js
  * 源码模块：由 pcb-core/build_console.py 按文件名顺序合成页面脚本。 */
 /* ================================================================ 画板升级：门禁、成本、页内设计台、导出、本地 EDA */
 function boardGrade(t) {
@@ -4492,6 +4561,68 @@ function renderBomProcure(r) {
     ${(r.res.blocks || []).length ? `<div class="tpl-blocks" style="margin-top:14px">${r.res.blocks.map(b => `<div class="tpl-block"><b>${esc(b.title || '')}</b><span>${esc(b.desc || '')}</span></div>`).join('')}</div>` : ''}
   </div>`;
 }
+function buildDesignReportHtml(r, opts) {
+  opts = opts || {};
+  if (!r || !r.autoSpec) return '';
+  const b = r.autoSpec.board || {}, co = r.cost || costEstimateJS(r.autoSpec), g = r.gate || gateRun(r.autoSpec, { gerber_generated: false });
+  const place = (typeof ensureStudioPlace === 'function') ? ensureStudioPlace(false) : (S.edaPlace || {});
+  const issues = (typeof studioLayoutIssues === 'function') ? studioLayoutIssues(place, b) : [];
+  let svg = '', layoutSvg = '';
+  try { svg = r.res && r.res.svg ? r.res.svg : ''; } catch (e) {}
+  try { layoutSvg = typeof edaRenderSvg === 'function' ? edaRenderSvg() : ''; } catch (e) {}
+  let finds = [];
+  try { finds = typeof simAnalyzeDesign === 'function' ? simAnalyzeDesign(r.autoSpec) : []; } catch (e) {}
+  let ck = [];
+  try { ck = typeof checklistItems === 'function' ? checklistItems() : []; } catch (e) {}
+  const ver = (S.appInfo && S.appInfo.version) || (typeof APP_VERSION !== 'undefined' ? APP_VERSION : '');
+  const now = new Date();
+  const stamp = now.toLocaleString('zh-CN', { hour12: false });
+  const projName = S.projectName || r.name || '未命名设计';
+  const stOf = lvl => lvl === 'PASS' ? ['通过', '#116c47', '#e9f8f1'] : lvl === 'WARN' ? ['提醒', '#9a5b00', '#fff5e6'] : ['不通过', '#a32222', '#fdecec'];
+  const gateColor = g.overall === 'PASS' ? '#116c47' : g.overall === 'WARN' ? '#9a5b00' : '#a32222';
+  const gateBg = g.overall === 'PASS' ? '#e9f8f1' : g.overall === 'WARN' ? '#fff5e6' : '#fdecec';
+  const addonsTxt = (r.addons || []).map(id => { const a = (S.addons || []).find(x => x.id === id); return a ? a.name : id; }).join('、');
+  const gateRows = g.items.map(x => {
+    const st = stOf(x.level);
+    return '<tr>' + '<td><span class="tag" style="color:' + st[1] + ';background:' + st[2] + '">' + st[0] + '</span></td>' + '<td class="mono">' + esc(x.id) + '</td>' + '<td><b>' + esc(x.title) + '</b><div class="muted">' + esc(x.detail) + '</div>' + (x.fix && x.level !== 'PASS' ? '<div class="fix"><b>怎么改：</b>' + esc(x.fix) + '</div>' : '') + '</td>' + '<td class="muted">' + esc(x.where || '') + '</td>' + '</tr>';
+  }).join('');
+  const simHtml = finds.length ? finds.map(f => {
+    const lbl = f.status === 'pass' ? '通过' : f.status === 'warn' ? '注意' : '风险';
+    const color = f.status === 'pass' ? '#116c47' : f.status === 'warn' ? '#9a5b00' : '#a32222';
+    const bg = f.status === 'pass' ? '#e9f8f1' : f.status === 'warn' ? '#fff5e6' : '#fdecec';
+    return '<div class="sim"><div class="sim-h"><b>' + esc(f.title) + '</b><span class="tag" style="color:' + color + ';background:' + bg + '">' + lbl + '</span></div><div class="sim-v">' + esc(f.value) + '</div><p>' + esc(f.detail) + '</p>' + (f.advice ? '<div class="fix">' + esc(f.advice) + '</div>' : '') + '</div>';
+  }).join('') : '<p class="muted">这套设计里没有提取到可估算的小电路，可到软件「仿真」页手动选择案例。</p>';
+  const ckHtml = ck.length ? (() => {
+    let last = '', out = '';
+    ck.forEach(it => {
+      if (it.group !== last) { out += '<div class="ck-group">' + esc(it.group) + '</div>'; last = it.group; }
+      const on = S.checkDone && S.checkDone.has(it.id);
+      out += '<div class="ck-item"><span>' + (on ? '☑' : '☐') + '</span><div><b>' + esc(it.title || it.id) + '</b>' + (it.statement ? '<div class="muted">' + esc(it.statement) + '</div>' : '') + (it.how ? '<div class="muted">怎么核对：' + esc(it.how) + '</div>' : '') + '</div></div>';
+    });
+    return out;
+  })() : '<p class="muted">当前没有勾选规则包或补充要求。投板前仍建议人工核对：极性器件方向（LED / 二极管 / 电池座 / USB-C）、芯片 1 脚方向、丝印位号、接口位置、板框工艺。</p>';
+  const layoutHtml = issues.length ? '<ul class="issues">' + issues.map(x => '<li>' + esc(x.text) + '</li>').join('') + '</ul>' : '<p class="okline">版图检查通过：没有器件重叠或超出板框。</p>';
+  const bomRows = (co.part_rows || []).map(x => '<tr><td>' + esc(x.ref) + '</td><td>' + esc(x.value || '') + '</td><td>' + esc(x.name || '') + '</td><td>' + esc(x.package || '') + '</td><td>' + (x.matched ? esc(x.part_id) : '未匹配库（估算）') + '</td><td>' + '¥' + (+x.unit_price).toFixed(x.unit_price < 0.01 ? 4 : 2) + '</td><td>' + (x.matched ? esc(fmtStock(x.stock)) : '—') + '</td><td>' + (x.substitute ? esc((x.substitute.mpn || x.substitute.id) + ' / ' + (x.substitute.pkg || '')) : '—') + '</td></tr>').join('');
+  const css = '*{box-sizing:border-box}body{margin:0;background:#eef2f6;color:#0f172a;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;font-size:13.5px;line-height:1.65}.wrap{max-width:940px;margin:0 auto;padding:22px}header{background:#0f172a;color:#f8fafc;border-radius:16px;padding:24px 26px;margin-bottom:14px}.head-top{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:flex-start}header h1{margin:0 0 5px;font-size:24px;line-height:1.3}header .sub{color:#cbd5e1;font-size:13px}header .ver{display:inline-block;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700;white-space:nowrap}.badge{display:inline-block;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:800;margin-top:10px}.card{background:#fff;border:1px solid #dbe3ec;border-radius:14px;padding:18px 20px;margin:0 0 14px;break-inside:avoid}.card h2{font-size:16px;margin:0 0 10px}.lead{color:#475569;margin:0 0 10px}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}.box{border:1px solid #e2e8f0;border-radius:10px;padding:10px 12px;background:#f8fafc}.box span{display:block;color:#64748b;font-size:11.5px}.box b{display:block;font-size:15px;margin-top:2px}.meta{width:100%;border-collapse:collapse;margin-top:6px}.meta th,.meta td{border:1px solid #e2e8f0;padding:7px 9px;text-align:left;vertical-align:top}.meta th{background:#f8fafc;color:#475569;width:130px;font-weight:700;white-space:nowrap}table.list{width:100%;border-collapse:collapse;font-size:12.5px}table.list th,table.list td{border:1px solid #e2e8f0;padding:7px 8px;text-align:left;vertical-align:top}table.list th{background:#f8fafc;color:#475569}table.list tr{break-inside:avoid}.tag{display:inline-block;border-radius:999px;padding:2px 8px;font-size:11.5px;font-weight:800;white-space:nowrap}.mono{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:12px;white-space:nowrap}.muted{color:#64748b;font-size:12px}.fix{margin-top:5px;background:#f8fafc;border-left:3px solid #94a3b8;padding:5px 8px;border-radius:0 6px 6px 0;font-size:12px}.sim-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.sim{border:1px solid #e2e8f0;border-radius:10px;padding:10px 12px;background:#f8fafc;break-inside:avoid}.sim-h{display:flex;justify-content:space-between;gap:8px;align-items:center}.sim-v{font-size:19px;font-weight:800;margin:4px 0}.sim p{margin:0 0 5px;color:#475569;font-size:12.5px}.svgbox{border:1px solid #e2e8f0;border-radius:10px;padding:8px;overflow:auto;background:#f8fafc}.svgbox svg{display:block;width:100%;height:auto;max-width:100%}.ck-group{font-weight:800;color:#334155;margin:10px 0 4px}.ck-item{display:flex;gap:8px;padding:4px 0;border-bottom:1px dashed #e2e8f0}.ck-item>span{font-size:16px;line-height:1.4}.issues{margin:6px 0;padding-left:20px;color:#a32222}.okline{color:#116c47;font-weight:700}.foot{color:#64748b;font-size:11.5px;line-height:1.7;padding:4px 4px 24px}.print-btn{position:fixed;right:18px;bottom:18px;z-index:9;background:#2563eb;color:#fff;border:0;border-radius:999px;padding:11px 18px;font-size:13.5px;font-weight:800;cursor:pointer;box-shadow:0 6px 18px rgba(37,99,235,.35)} @media(max-width:700px){.grid{grid-template-columns:1fr 1fr}.sim-grid{grid-template-columns:1fr}} @media print{body{background:#fff}.wrap{max-width:none;padding:0}.print-btn{display:none}header{border-radius:0}.card{break-inside:avoid;border-color:#cbd5e1} @page{margin:12mm}}';
+  return '<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' + esc(projName) + ' · 设计总结报告</title><style>' + css + '</style></head><body><button class="print-btn" type="button" onclick="window.print()">打印 / 另存为 PDF</button><div class="wrap">' +
+    '<header><div class="head-top"><div><h1>' + esc(projName) + '</h1><div class="sub">设计总结报告 · ' + esc(r.name || '') + ' · 生成时间 ' + esc(stamp) + '</div><span class="badge" style="background:' + gateBg + ';color:' + gateColor + '">' + esc(g.overall) + ' · ' + esc(g.plain) + '（' + g.counts.pass + ' 通过 / ' + g.counts.warn + ' 提醒 / ' + g.counts.fail + ' 不通过）</span></div><span class="ver">PCB 设计小助手 ' + esc(ver) + '</span></div>' + (r.desc ? '<div class="sub" style="margin-top:12px">方案描述：' + esc(r.desc) + '</div>' : '') + '</header>' +
+    '<div class="card"><h2>一、设计概览</h2><div class="grid"><div class="box"><span>板框尺寸</span><b>' + esc(b.width_mm) + ' × ' + esc(b.height_mm) + ' mm</b></div><div class="box"><span>层数 / 信号</span><b>' + esc(b.layers) + ' 层 · ' + (r.cons && r.cons.signal === 'high' ? '高速' : r.cons && r.cons.signal === 'low' ? '低速' : '按模板') + '</b></div><div class="box"><span>元件 / 网络</span><b>' + (r.autoSpec.parts || []).length + ' 个 / ' + (r.autoSpec.nets || []).length + ' 个</b></div><div class="box"><span>5 片预估花费</span><b>¥' + co.total_5_range[0] + '–¥' + co.total_5_range[1] + '</b></div></div>' +
+    '<table class="meta"><tbody><tr><th>模板 / 方案</th><td>' + esc(r.name || '') + (r.tid ? '（' + esc(r.tid) + '）' : '') + '</td><th>加装模块</th><td>' + esc(addonsTxt || '无') + '</td></tr><tr><th>供电方式</th><td>' + esc((r.cons && r.cons.power) || b.power || '按模板') + '</td><th>板厚 / 铜厚 / 孔径</th><td>' + esc(b.thickness_mm || 1.6) + ' mm / ' + esc(b.copper_oz || 1) + ' oz / ' + esc(b.min_hole_mm || 0.3) + ' mm</td></tr><tr><th>线宽 / 间距</th><td>' + esc(b.min_trace_mm) + ' mm / ' + esc(b.min_space_mm) + ' mm</td><th>板边间距</th><td>' + esc(b.edge_clearance_mm || 1.0) + ' mm</td></tr></tbody></table></div>' +
+    '<div class="card"><h2>二、打板前最后检查（' + g.counts.total + ' 项）</h2><p class="lead">规则用于投板前初筛：FAIL 项必须先改，WARN 项建议逐条确认，PASS 项也建议在本地 EDA 跑一遍 ERC / DRC。</p><table class="list"><thead><tr><th style="width:70px">结论</th><th style="width:76px">编号</th><th>检查项与说明</th><th style="width:110px">位置</th></tr></thead><tbody>' + gateRows + '</tbody></table></div>' +
+    '<div class="card"><h2>三、成本、交期与手焊难度估算</h2><p class="lead">' + esc(co.plain || '') + '</p><div class="grid"><div class="box"><span>5 片打样总花费（估）</span><b>¥' + co.total_5_range[0] + '–¥' + co.total_5_range[1] + '</b></div><div class="box"><span>PCB 打样费（5 片）</span><b>¥' + co.pcb_cost_5 + '</b><span>板期约 ' + esc(co.pcb_days) + ' 天</span></div><div class="box"><span>器件 BOM（单板 / 5 片）</span><b>¥' + co.bom_total.toFixed(2) + ' / ¥' + co.bom_5.toFixed(1) + '</b><span>库匹配 ' + co.library_match_pct + '%</span></div><div class="box"><span>预计交期</span><b>' + esc(String(co.lead_time || '').replace(/^约 /, '')) + '</b><span>' + esc(co.assembly_note || '') + '</span></div></div><div class="fix" style="margin-top:10px"><b>手焊难度：' + (co.hand_solder.level === 'easy' ? '容易' : co.hand_solder.level === 'medium' ? '要点技巧' : '偏难') + '。</b>' + esc(co.hand_solder.plain || '') + '。' + esc(co.min_validation || '') + '</div><p class="muted" style="margin-top:8px">' + esc(co.note || '') + '</p></div>' +
+    '<div class="card"><h2>四、电路验算（' + finds.length + ' 项）</h2>' + (finds.length ? '<div class="sim-grid">' + simHtml + '</div>' : simHtml) + '</div>' +
+    '<div class="card"><h2>五、版图布局与布局检查</h2>' + layoutHtml + '<p class="muted">共摆放 ' + Object.keys(place || {}).length + ' 个器件，移动过 ' + ((S.bdResult && S.bdResult._moved) || 0) + ' 个。</p><div class="svgbox">' + layoutSvg + '</div><p class="muted" style="margin-top:7px">版图为页内摆放示意和焊盘 / 飞线关系；完整走线、铺铜与 DRC 请在本地 EDA 或自动设计脚本里完成。</p></div>' +
+    '<div class="card"><h2>六、原理图</h2>' + (svg ? '<div class="svgbox">' + svg + '</div>' : '<p class="muted">这份设计来自外部导入，没有在页内重画原理图，请以原工程为准。</p>') + '</div>' +
+    '<div class="card"><h2>七、核对清单</h2>' + ckHtml + '</div>' +
+    '<div class="card"><h2>八、元件清单（BOM，共 ' + (co.part_rows || []).length + ' 项）</h2><table class="list"><thead><tr><th>位号</th><th>型号 / 值</th><th>名称</th><th>封装</th><th>立创编号</th><th>参考价</th><th>库存</th><th>替代料</th></tr></thead><tbody>' + bomRows + '</tbody></table></div>' +
+    '<div class="foot">本报告由「PCB 设计小助手」' + esc(ver) + ' 在浏览器本地生成，数据来自所选模板、当前摆放和内置规则 / 成本模型。检查、成本与验算结果用于投板前初筛，不替代原厂数据手册、EDA 软件的 ERC / DRC 以及板厂对工艺的最终确认。' + (opts.forZip ? '本报告也包含在打板文件包 design_report.html 中。' : '') + '</div></div></body></html>';
+}
+function downloadDesignReport() {
+  const r = S.bdResult; if (!r) { toast('还没有设计，先在「画板」生成一套'); return; }
+  r.gate = gateRun(r.autoSpec, { gerber_generated: false }); r.cost = costEstimateJS(r.autoSpec);
+  const html = buildDesignReportHtml(r, {});
+  if (downloadText(html, safeFileBase(S.projectName || r.name || r.tid || 'design') + '_设计总结报告.html', 'text/html;charset=utf-8')) toast('已导出设计总结报告：浏览器打开后可打印或另存为 PDF', 'ok');
+}
 function renderBoardResult() {
   const r = S.bdResult; const box = $('#bdResult'); if (!box || !r) return;
   const g = r.gate || gateRun(r.autoSpec, { gerber_generated: false }); r.gate = g;
@@ -4521,6 +4652,7 @@ function renderBoardResult() {
         <button class="btn soft" type="button" id="bdDlSch">${icon('save')}下载原理图 SVG</button>
         <button class="btn soft" type="button" id="bdDlNet">${icon('save')}下载网表 .net</button>
         <button class="btn soft" type="button" id="bdDlZip">${icon('save')}导出打板文件包 ZIP</button>
+        <button class="btn soft" type="button" id="bdDlReport">${icon('save')}导出设计总结报告 HTML</button>
         <button class="btn soft" type="button" id="bdSaveProj">${icon('save')}保存项目</button>
         <button class="btn ghost small" type="button" id="bdDlAuto">${icon('save')}下载本地自动设计脚本</button>
         <button class="btn ghost small" type="button" id="bdCopySpec">复制设计数据</button>
@@ -4531,8 +4663,8 @@ function renderBoardResult() {
     </div>
     <div class="card gate-card" id="gateBoardCard">
       <div class="gate-head"><div><h2 style="margin:0;font-size:18px">打板前最后检查 <span class="gate-badge ${g.overall}">${esc(g.overall)} · ${esc(g.plain)}</span></h2>
-        <p class="lead" style="margin:5px 0 0">20 条硬规则自动过一遍：电气规则、电源去耦、芯片外围、接口保护、板框工艺。有 FAIL 项时不会给出打板文件包，按提示改完再导出。</p></div></div>
-      ${bad.length ? `<div class="gate-list">${bad.map(gateItemHtml).join('')}</div>` : `<div class="notice ok" style="margin-top:10px">${icon('tick')}<div>20 项检查全部通过，没有硬伤。</div></div>`}
+        <p class="lead" style="margin:5px 0 0">${g.counts.total} 条硬规则自动过一遍：电气规则、电源去耦、芯片外围、接口保护、板框工艺。有 FAIL 项时不会给出打板文件包，按提示改完再导出。</p></div></div>
+      ${bad.length ? `<div class="gate-list">${bad.map(gateItemHtml).join('')}</div>` : `<div class="notice ok" style="margin-top:10px">${icon('tick')}<div>${g.counts.total} 项检查全部通过，没有硬伤。</div></div>`}
       <details style="margin-top:10px"><summary style="cursor:pointer;font-size:13px;font-weight:700;color:var(--ink-2)">查看全部 ${g.counts.total} 项检查明细（含 ${passCount} 项通过）</summary><div class="gate-list">${g.items.map(gateItemHtml).join('')}</div></details>
     </div>
     <div class="card" id="costCard">
@@ -4566,6 +4698,7 @@ function renderBoardResult() {
   const ds = $('#bdDlSch'); if (ds) ds.onclick = () => saveSvgText(r.res.svg, r.tid + '_原理图.svg');
   const dn = $('#bdDlNet'); if (dn) dn.onclick = () => downloadText(specNetlistText(r.autoSpec), r.tid + '.net', 'text/plain;charset=utf-8');
   const dz = $('#bdDlZip'); if (dz) dz.onclick = exportStudioZip;
+  const drep = $('#bdDlReport'); if (drep) drep.onclick = downloadDesignReport;
   const sp = $('#bdSaveProj'); if (sp) sp.onclick = () => saveCurrentProject();
   const da = $('#bdDlAuto'); if (da) da.onclick = downloadAutoDesign;
   const da2 = $('#bdDlAuto2'); if (da2) da2.onclick = downloadAutoDesign;
@@ -4621,9 +4754,67 @@ function exportCsvRows(rows, name) {
   downloadText(csv, name, 'text/csv;charset=utf-8'); toast('已导出：' + name, 'ok');
 }
 
-/* PCB 设计小助手 V1.0.0 · 09-studio.js
+/* PCB 设计小助手 V1.1.0 · 09-studio.js
  * 源码模块：由 pcb-core/build_console.py 按文件名顺序合成页面脚本。 */
 /* ---------- 页内设计台 ---------- */
+if (S.edaSnap == null) S.edaSnap = 0.5;
+if (S.edaZoom == null) S.edaZoom = 1;
+if (S.edaSel == null) S.edaSel = '';
+function studioLayoutIssues(place, board) {
+  const out = [];
+  if (!place || !board) return out;
+  const bw = +board.width_mm || 0, bh = +board.height_mm || 0, refs = Object.keys(place);
+  refs.forEach(ref => {
+    const q = place[ref]; if (!q) return;
+    if (q.x < -0.01 || q.y < -0.01 || q.x + q.w > bw + 0.01 || q.y + q.h > bh + 0.01) out.push({ type: 'bounds', refs: [ref], text: ref + ' 超出板框' });
+  });
+  for (let i = 0; i < refs.length; i++) for (let j = i + 1; j < refs.length; j++) {
+    const a = place[refs[i]], b = place[refs[j]]; if (!a || !b) continue;
+    const ox = Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x), oy = Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y);
+    if (ox > 0.05 && oy > 0.05) out.push({ type: 'overlap', refs: [refs[i], refs[j]], text: refs[i] + ' 与 ' + refs[j] + ' 重叠' });
+  }
+  return out;
+}
+function studioLayoutBadgeHtml(issues) {
+  const overlaps = issues.filter(x => x.type === 'overlap').length, bounds = issues.filter(x => x.type === 'bounds').length;
+  if (!issues.length) return '<span class="layout-ok">' + icon('tick') + '布局检查：没有器件重叠或超出板框</span>';
+  return '<span class="layout-bad">' + icon('alert') + '布局检查：' + (overlaps ? overlaps + ' 处重叠' : '') + (overlaps && bounds ? '、' : '') + (bounds ? bounds + ' 个超出板框' : '') + '（' + esc(issues.slice(0, 2).map(x => x.text).join('；')) + (issues.length > 2 ? '…' : '') + '）</span>';
+}
+function edaSetSelected(ref) {
+  S.edaSel = ref || '';
+  $$('#edaSvg .eda-part').forEach(g => g.classList.toggle('sel', g.dataset.ref === S.edaSel));
+  updateEdaSelInfo();
+}
+function updateEdaSelInfo() {
+  const el = $('#edaSelInfo'); if (!el || !S.bdResult) return;
+  const r = S.bdResult, q = S.edaSel && S.edaPlace ? S.edaPlace[S.edaSel] : null;
+  if (!q) { el.textContent = '点一下画布里的器件可以选中，再用方向键微调位置。'; return; }
+  const p = (r.autoSpec.parts || []).find(x => x.ref === S.edaSel) || {};
+  el.innerHTML = '当前选中：<b>' + esc(S.edaSel) + '</b> · ' + esc(p.value || p.name || '') + ' · ' + esc(p.package || '') + ' · 坐标 ' + (+q.x).toFixed(2) + ', ' + (+q.y).toFixed(2) + ' mm（方向键微调，Shift 加速）';
+}
+function applyEdaZoom() {
+  const svg = $('#edaSvg'); if (svg) svg.style.width = Math.round((S.edaZoom || 1) * 100) + '%';
+  const lbl = $('#edaZoomLbl'); if (lbl) lbl.textContent = Math.round((S.edaZoom || 1) * 100) + '%';
+}
+function setEdaZoom(z) {
+  S.edaZoom = Math.max(0.75, Math.min(2.5, Math.round(z * 100) / 100));
+  applyEdaZoom();
+}
+function moveSelectedEda(dx, dy) {
+  if (!S.bdResult || !S.edaPlace || !S.edaSel) return false;
+  const q = S.edaPlace[S.edaSel]; if (!q) return false;
+  const b = S.bdResult.autoSpec.board;
+  const step = S.edaSnap > 0 ? S.edaSnap : 0.5;
+  const nx = Math.max(0.5, Math.min(b.width_mm - q.w - 0.5, Math.round((q.x + dx * step) * 100) / 100));
+  const ny = Math.max(0.5, Math.min(b.height_mm - q.h - 0.5, Math.round((q.y + dy * step) * 100) / 100));
+  if (nx === q.x && ny === q.y) return false;
+  pushEdaHistory();
+  q.x = nx; q.y = ny;
+  S.bdResult._moved = edaMovedCount();
+  markDirty();
+  renderStudioBox();
+  return true;
+}
 function edaSize(p) {
   const pk = String(p.package || '').toUpperCase(), pre = pcPrefix(p.ref);
   if (['U', 'IC', 'MCU', 'MOD', 'FPGA'].indexOf(pre) >= 0) {
@@ -4700,9 +4891,11 @@ function edaNetsSvg() {
 function edaRenderSvg() {
   const r = S.bdResult, place = S.edaPlace; if (!r || !place) return '';
   const geo = edaGeometry(), b = r.autoSpec.board, o = [];
-  o.push(`<svg id="edaSvg" viewBox="0 0 ${geo.W} ${geo.H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="页内 PCB 设计台">`);
+  const issueRefs = {};
+  studioLayoutIssues(place, { width_mm: geo.bw, height_mm: geo.bh }).forEach(x => x.refs.forEach(rf => { issueRefs[rf] = true; }));
+  o.push(`<svg id="edaSvg" viewBox="0 0 ${geo.W} ${geo.H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="页内 PCB 设计台" style="width:${Math.round((S.edaZoom || 1) * 100)}%;min-width:100%">`);
   o.push(`<rect x="0" y="0" width="${geo.W}" height="${geo.H}" fill="#f8fafc"/><text x="${geo.PADX}" y="30" font-size="18" font-weight="800" fill="#0f172a">页内设计台 · ${esc(geo.bw)} × ${esc(geo.bh)} mm · ${esc(b.layers)} 层</text>`);
-  o.push(`<text x="${geo.PADX}" y="50" font-size="12" fill="#475569">直接拖动器件调整位置；彩色细线是还没布线的连接关系（飞线），最终走线请在本地 EDA 或自动设计脚本里完成。</text>`);
+  o.push(`<text x="${geo.PADX}" y="50" font-size="12" fill="#475569">拖动器件调整位置，点选后可用方向键微调；彩色细线是还没布线的连接关系（飞线），最终走线请在本地 EDA 或自动设计脚本里完成。</text>`);
   o.push(`<rect x="${geo.bx.toFixed(1)}" y="${geo.by.toFixed(1)}" width="${(geo.bw * geo.s).toFixed(1)}" height="${(geo.bh * geo.s).toFixed(1)}" rx="6" fill="#0e4d3a" stroke="#0a3628" stroke-width="2"/>`);
   const hr = Math.max(2, 1.6 * geo.s), hoff = Math.max(3.4, 3 * geo.s);
   if (geo.bw > 12 && geo.bh > 12) [[geo.bx + hoff, geo.by + hoff], [geo.bx + geo.bw * geo.s - hoff, geo.by + hoff], [geo.bx + hoff, geo.by + geo.bh * geo.s - hoff], [geo.bx + geo.bw * geo.s - hoff, geo.by + geo.bh * geo.s - hoff]].forEach(([x, y]) => { o.push(`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(hr * 0.55).toFixed(1)}" fill="#e8b45a"/>`); });
@@ -4713,8 +4906,11 @@ function edaRenderSvg() {
     const body = ['U', 'IC', 'MCU', 'MOD', 'FPGA'].indexOf(pre) >= 0 ? '#111827' : ['J', 'P', 'CN', 'H', 'JP'].indexOf(pre) >= 0 ? '#1f2937' : ['R', 'C', 'L', 'FB', 'D', 'TVS'].indexOf(pre) >= 0 || pre.startsWith('LED') ? '#e8d9b5' : '#334155';
     const txt = w >= 38 ? '#f8fafc' : '#0f172a';
     const fs = Math.max(7, Math.min(11, Math.min(w, h) * 0.48));
-    o.push(`<g class="eda-part" data-ref="${esc(p.ref)}" transform="translate(${x.toFixed(1)},${y.toFixed(1)})" style="cursor:grab"><title>${esc(p.ref)} ${esc(p.value || p.name || '')} ${esc(p.package || '')}</title>`);
-    o.push(`<rect x="0" y="0" width="${w.toFixed(1)}" height="${h.toFixed(1)}" rx="1.6" fill="${body}" stroke="#f8fafc" stroke-width="1.1"/>`);
+    const cls = 'eda-part' + (S.edaSel === p.ref ? ' sel' : '') + (issueRefs[p.ref] ? ' issue' : '');
+    const stroke = issueRefs[p.ref] ? '#ef4444' : (S.edaSel === p.ref ? '#2563eb' : '#f8fafc');
+    const sw = issueRefs[p.ref] || S.edaSel === p.ref ? '2.2' : '1.1';
+    o.push(`<g class="${cls}" data-ref="${esc(p.ref)}" transform="translate(${x.toFixed(1)},${y.toFixed(1)})" style="cursor:grab"><title>${esc(p.ref)} ${esc(p.value || p.name || '')} ${esc(p.package || '')}</title>`);
+    o.push(`<rect x="0" y="0" width="${w.toFixed(1)}" height="${h.toFixed(1)}" rx="1.6" fill="${body}" stroke="${stroke}" stroke-width="${sw}"/>`);
     o.push(`<circle cx="1.8" cy="${(h / 2).toFixed(1)}" r="1.2" fill="#e8b45a"/><circle cx="${(w - 1.8).toFixed(1)}" cy="${(h / 2).toFixed(1)}" r="1.2" fill="#e8b45a"/>`);
     o.push(`<text x="${(w / 2).toFixed(1)}" y="${(h / 2 + fs * 0.35).toFixed(1)}" text-anchor="middle" font-size="${fs.toFixed(1)}" font-weight="800" fill="${body === '#e8d9b5' ? '#0f172a' : '#f8fafc'}" style="pointer-events:none">${esc(p.ref)}</text></g>`);
   });
@@ -4726,10 +4922,19 @@ function renderStudioBox() {
   const r = S.bdResult; ensureStudioPlace(false);
   const b = r.autoSpec.board;
   const addonOpts = S.addons.map(a => `<option value="${esc(a.id)}" ${r.addons.indexOf(a.id) >= 0 ? 'selected' : ''}>${esc(a.name)}</option>`).join('');
+  const issues = studioLayoutIssues(S.edaPlace, b);
+  if (S.edaSel && !S.edaPlace[S.edaSel]) S.edaSel = '';
   box.innerHTML = `<div class="studio-wrap">
-    <div><div class="studio-canvas" id="edaCanvas">${edaRenderSvg()}</div>
+    <div>
+      <div class="studio-toolbar">
+        <div class="studio-zoom"><button class="btn small ghost" type="button" id="edaZoomOut" title="缩小画布">－</button><span id="edaZoomLbl">${Math.round((S.edaZoom || 1) * 100)}%</span><button class="btn small ghost" type="button" id="edaZoomIn" title="放大画布">＋</button><button class="btn small ghost" type="button" id="edaZoomReset" title="恢复 100% 显示">适应窗口</button></div>
+        <label class="studio-snap" for="edaSnap">拖动吸附 <select id="edaSnap">${[[0.1, '0.1 mm'], [0.5, '0.5 mm'], [1, '1 mm'], [2, '2 mm'], [0, '自由移动']].map(([v, t]) => `<option value="${v}" ${(+S.edaSnap === v ? 'selected' : '')}>${t}</option>`).join('')}</select></label>
+      </div>
+      <div class="studio-canvas" id="edaCanvas">${edaRenderSvg()}</div>
       <div class="studio-legend"><span><i style="background:#4f46e5"></i>飞线（连接关系）</span><span><i style="background:#e8d9b5"></i>阻容 / 二极管</span><span><i style="background:#111827"></i>芯片 / 模组</span><span><i style="background:#1f2937"></i>连接器</span><span id="edaMoveStat">${r._moved ? '已移动 ' + r._moved + ' 个器件，导出会按当前位置生成' : '还没有移动器件'}</span></div>
-      <div class="hintline" style="margin-top:6px">页内导出包含：KiCad 板文件（摆放 + 焊盘）、Gerber 焊盘 / 边框 / 阻焊 / 钻孔初稿、BOM、CPL、网表、打板前检查报告和成本估算。自动走线请用本地自动设计脚本。</div>
+      <div class="studio-layout-stat" id="edaLayoutStat">${studioLayoutBadgeHtml(issues)}</div>
+      <div class="hintline" id="edaSelInfo" style="margin-top:6px"></div>
+      <div class="hintline" style="margin-top:6px">页内导出包含：KiCad 板文件（摆放 + 焊盘）、Gerber 焊盘 / 边框 / 阻焊 / 钻孔初稿、BOM、CPL、网表、版图布局检查、设计总结报告、打板前检查报告和成本估算。自动走线请用本地自动设计脚本。</div>
     </div>
     <div class="studio-panel">
       <div class="sp-row"><div><label for="edaW">板宽 mm</label><input id="edaW" type="number" min="15" max="300" step="1" value="${esc(b.width_mm)}"></div><div><label for="edaH">板高 mm</label><input id="edaH" type="number" min="15" max="300" step="1" value="${esc(b.height_mm)}"></div></div>
@@ -4748,6 +4953,12 @@ function renderStudioBox() {
   </div>`;
   bindStudio();
   updateStudioHistoryButtons();
+  updateEdaSelInfo();
+  const zoomIn = $('#edaZoomIn'), zoomOut = $('#edaZoomOut'), zoomReset = $('#edaZoomReset'), snapSel = $('#edaSnap');
+  if (zoomIn) zoomIn.onclick = () => setEdaZoom((S.edaZoom || 1) + 0.25);
+  if (zoomOut) zoomOut.onclick = () => setEdaZoom((S.edaZoom || 1) - 0.25);
+  if (zoomReset) zoomReset.onclick = () => setEdaZoom(1);
+  if (snapSel) snapSel.onchange = () => { S.edaSnap = parseFloat(snapSel.value); if (isNaN(S.edaSnap)) S.edaSnap = 0.5; };
   const applyBtn = $('#edaApplyBoard'); if (applyBtn) applyBtn.onclick = () => {
     let w = Math.max(15, Math.min(300, Math.round(+(($('#edaW') || {}).value || b.width_mm)))), h = Math.max(15, Math.min(300, Math.round(+(($('#edaH') || {}).value || b.height_mm))));
     const layers = parseInt((($('#edaLayers') || {}).value || b.layers), 10) || 2;
@@ -4775,10 +4986,24 @@ function renderStudioBox() {
 function bindStudio() {
   const svg = $('#edaSvg'); if (!svg) return;
   let drag = null;
-  svg.addEventListener('pointerdown', ev => {
-    const g = ev.target.closest('.eda-part'); if (!g) return;
+  const refreshLayoutUi = () => {
     const r = S.bdResult; if (!r) return;
-    const ref = g.dataset.ref; const line = g.getAttribute('transform') || ''; const m = line.match(/translate\(([-0-9.]+),([-0-9.]+)\)/); if (!m) return;
+    const issues = studioLayoutIssues(S.edaPlace, r.autoSpec.board);
+    const bad = {}; issues.forEach(x => x.refs.forEach(rf => { bad[rf] = true; }));
+    $$('#edaSvg .eda-part').forEach(g => {
+      const isBad = !!bad[g.dataset.ref], isSel = g.dataset.ref === S.edaSel;
+      g.classList.toggle('issue', isBad); g.classList.toggle('sel', isSel);
+      const rect = g.querySelector('rect'); if (rect) { rect.setAttribute('stroke', isBad ? '#ef4444' : (isSel ? '#2563eb' : '#f8fafc')); rect.setAttribute('stroke-width', isBad || isSel ? '2.2' : '1.1'); }
+    });
+    const st = $('#edaLayoutStat'); if (st) st.innerHTML = studioLayoutBadgeHtml(issues);
+    updateEdaSelInfo();
+  };
+  svg.addEventListener('pointerdown', ev => {
+    const g = ev.target.closest('.eda-part');
+    if (!g) { edaSetSelected(''); return; }
+    const r = S.bdResult; if (!r) return;
+    const ref = g.dataset.ref; edaSetSelected(ref);
+    const line = g.getAttribute('transform') || ''; const m = line.match(/translate\(([-0-9.]+),([-0-9.]+)\)/); if (!m) return;
     drag = { ref, g, ox: +m[1], oy: +m[2], sx: ev.clientX, sy: ev.clientY, geo: edaGeometry(), q: S.edaPlace[ref], moved: false, snap: edaSnapshot() };
     drag.startX = drag.q.x; drag.startY = drag.q.y;
     try { svg.setPointerCapture(ev.pointerId); } catch (e) {}
@@ -4787,16 +5012,37 @@ function bindStudio() {
   svg.addEventListener('pointermove', ev => {
     if (!drag) return; const rect = svg.getBoundingClientRect(); if (!rect.width) return;
     const scalePx = rect.width / drag.geo.W; const dxMm = (ev.clientX - drag.sx) / scalePx / drag.geo.s, dyMm = (ev.clientY - drag.sy) / scalePx / drag.geo.s;
-    const b = S.bdResult.autoSpec.board; let nx = Math.max(0.5, Math.min(b.width_mm - drag.q.w - 0.5, drag.startX + dxMm)), ny = Math.max(0.5, Math.min(b.height_mm - drag.q.h - 0.5, drag.startY + dyMm));
+    const b = S.bdResult.autoSpec.board; let nx = drag.startX + dxMm, ny = drag.startY + dyMm;
+    if (S.edaSnap > 0) { nx = Math.round(nx / S.edaSnap) * S.edaSnap; ny = Math.round(ny / S.edaSnap) * S.edaSnap; }
+    nx = Math.max(0.5, Math.min(b.width_mm - drag.q.w - 0.5, nx)); ny = Math.max(0.5, Math.min(b.height_mm - drag.q.h - 0.5, ny));
     const nqx = Math.round(nx * 100) / 100, nqy = Math.round(ny * 100) / 100;
     if (nqx !== drag.q.x || nqy !== drag.q.y) drag.moved = true;
     drag.q.x = nqx; drag.q.y = nqy;
     const px = drag.geo.bx + drag.q.x * drag.geo.s, py = drag.geo.by + drag.q.y * drag.geo.s;
     drag.g.setAttribute('transform', 'translate(' + px.toFixed(1) + ',' + py.toFixed(1) + ')');
     const nets = $('#edaNets'); if (nets) nets.innerHTML = edaNetsSvg();
+    refreshLayoutUi();
   });
-  const end = () => { if (!drag) return; const d = drag; drag = null; if (!d.moved) return; const r = S.bdResult; if (!r) return; r._moved = (typeof edaMovedCount === 'function') ? edaMovedCount() : ((r._moved || 0) + 1); if (d.snap) pushEdaHistory(d.snap); markDirty(); updateStudioHistoryButtons(); const st = $('#edaMoveStat'); if (st) st.textContent = '已移动 ' + r._moved + ' 个器件，导出会按当前位置生成'; };
+  const end = () => { if (!drag) return; const d = drag; drag = null; if (!d.moved) return; const r = S.bdResult; if (!r) return; r._moved = (typeof edaMovedCount === 'function') ? edaMovedCount() : ((r._moved || 0) + 1); if (d.snap) pushEdaHistory(d.snap); markDirty(); updateStudioHistoryButtons(); const st = $('#edaMoveStat'); if (st) st.textContent = '已移动 ' + r._moved + ' 个器件，导出会按当前位置生成'; refreshLayoutUi(); };
   svg.addEventListener('pointerup', end); svg.addEventListener('pointercancel', end);
+  if (!bindStudio._keys) {
+    bindStudio._keys = true;
+    window.addEventListener('keydown', e => {
+      if (S.tab !== 'board' || !S.bdResult || !document.querySelector('#studioBox svg')) return;
+      const tag = (e.target && e.target.tagName || '').toLowerCase(); if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
+      if (document.querySelector('#projectModal:not(.hidden), #aboutModal:not(.hidden), #exportModal:not(.hidden)')) return;
+      if (e.key === 'Escape' && S.edaSel) { edaSetSelected(''); return; }
+      if (!S.edaSel || !S.edaPlace) return;
+      const map = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] };
+      const mv = map[e.key]; if (!mv) return;
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      e.preventDefault();
+      const mult = e.shiftKey ? 5 : 1;
+      if (moveSelectedEda(mv[0] * mult, mv[1] * mult)) {
+        const st = $('#edaMoveStat'); if (st && S.bdResult) st.textContent = '已移动 ' + S.bdResult._moved + ' 个器件，导出会按当前位置生成';
+      }
+    });
+  }
 }
 
 /* ---------- 纯浏览器 ZIP（store 模式 + CRC32） ---------- */
@@ -4929,7 +5175,7 @@ function exportStudioZip() {
   r.cost = costEstimateJS(r.autoSpec);
   const tid = r.tid || 'design', b = r.autoSpec.board, co = r.cost, g = r.gate;
   const files = [];
-  files.push({ name: 'README_先看我.md', data: `# ${r.name} · 打板文件包\n\n- 生成时间：${new Date().toLocaleString()}\n- 板框：${b.width_mm} × ${b.height_mm} mm，${b.layers} 层，最小线宽 ${b.min_trace_mm} mm，最小间距 ${b.min_space_mm} mm\n- 打板前检查：${g.overall}（${g.plain}）— 通过 ${g.counts.pass}，提醒 ${g.counts.warn}，不通过 ${g.counts.fail}\n- 5 片预估：¥${co.total_5_range[0]}–¥${co.total_5_range[1]}，${co.lead_time}\n\n## 包里有什么\n- schematic.svg：原理图\n- design.kicad_pcb：KiCad 板文件（按页内摆放位置生成，含焊盘和网络）\n- design.net：引脚级网表\n- gerber/：F_Cu、F_Mask、F_Silkscreen、Edge_Cuts 和 PTH.drl（焊盘 / 阻焊 / 丝印框 / 板框 / 安装孔）\n- bom_purchase.csv：带立创编号、参考价和商品链接的采购清单\n- cpl.csv：贴片坐标（按当前摆放）\n- check_report.md / .json：打板前最后检查报告\n- cost_estimate.json：成本、交期、手焊难度和最小验证建议\n\n## 注意\n页内导出的 Gerber 是焊盘和边框初稿，不包含自动走线（铜线）。需要完整走线和铺地，请用「下载本地自动设计脚本」运行后生成的 gerber/，或在 KiCad / 嘉立创 EDA 里补完整走线并跑 DRC 后再下单。\n` });
+  files.push({ name: 'README_先看我.md', data: `# ${r.name} · 打板文件包\n\n- 生成时间：${new Date().toLocaleString()}\n- 板框：${b.width_mm} × ${b.height_mm} mm，${b.layers} 层，最小线宽 ${b.min_trace_mm} mm，最小间距 ${b.min_space_mm} mm\n- 打板前检查：${g.overall}（${g.plain}）— 通过 ${g.counts.pass}，提醒 ${g.counts.warn}，不通过 ${g.counts.fail}\n- 5 片预估：¥${co.total_5_range[0]}–¥${co.total_5_range[1]}，${co.lead_time}\n\n## 包里有什么\n- schematic.svg：原理图\n- design.kicad_pcb：KiCad 板文件（按页内摆放位置生成，含焊盘和网络）\n- design.net：引脚级网表\n- gerber/：F_Cu、F_Mask、F_Silkscreen、Edge_Cuts 和 PTH.drl（焊盘 / 阻焊 / 丝印框 / 板框 / 安装孔）\n- bom_purchase.csv：带立创编号、参考价和商品链接的采购清单\n- cpl.csv：贴片坐标（按当前摆放）\n- check_report.md / .json：打板前最后检查报告\n- layout_check.json：版图布局检查（器件是否重叠或超出板框）\n- design_report.html：完整设计总结报告（浏览器打开后可打印成 PDF）\n- cost_estimate.json：成本、交期、手焊难度和最小验证建议\n\n## 注意\n页内导出的 Gerber 是焊盘和边框初稿，不包含自动走线（铜线）。需要完整走线和铺地，请用「下载本地自动设计脚本」运行后生成的 gerber/，或在 KiCad / 嘉立创 EDA 里补完整走线并跑 DRC 后再下单。\n` });
   files.push({ name: 'schematic.svg', data: r.res.svg || '<svg xmlns="http://www.w3.org/2000/svg"></svg>' });
   files.push({ name: 'design.kicad_pcb', data: edaKicadPcb(r, place) });
   files.push({ name: 'design.net', data: kicadNetlistText(r.autoSpec) });
@@ -4946,13 +5192,19 @@ function exportStudioZip() {
   files.push({ name: 'cpl.csv', data: '\ufeff' + cplRows.map(row => row.map(v => '"' + String(v).replace(/"/g, '""') + '"').join(',')).join('\r\n') });
   files.push({ name: 'check_report.md', data: gateReportMd(g) });
   files.push({ name: 'check_report.json', data: JSON.stringify(g, null, 2) });
+  const layoutIssues = studioLayoutIssues(place, b);
+  files.push({ name: 'layout_check.json', data: JSON.stringify({ checked_at: new Date().toISOString(), board: { width_mm: b.width_mm, height_mm: b.height_mm, layers: b.layers }, issue_count: layoutIssues.length, issues: layoutIssues.map(x => ({ type: x.type, refs: x.refs, message: x.text })) }, null, 2) });
+  if (typeof buildDesignReportHtml === 'function') files.push({ name: 'design_report.html', data: buildDesignReportHtml(r, { forZip: true }) });
   files.push({ name: 'cost_estimate.json', data: JSON.stringify({ bom_total: co.bom_total, bom_5: co.bom_5, pcb_cost_5: co.pcb_cost_5, smt_cost_5: co.smt_cost_5, total_5: co.total_5, total_5_range: co.total_5_range, lead_time: co.lead_time, hand_solder: co.hand_solder, library_match_pct: co.library_match_pct, min_validation: co.min_validation, plain: co.plain, note: co.note }, null, 2) });
   files.push({ name: 'spec_used.json', data: JSON.stringify(r.autoSpec, null, 2) });
   const zip = makeZipStore(files);
-  if (downloadBytes(zip, 'pcb_' + tid + '_打板文件包.zip')) toast('已导出 ZIP：' + files.length + ' 个文件（' + Math.round(zip.length / 1024) + ' KB）', 'ok');
+  if (downloadBytes(zip, 'pcb_' + tid + '_打板文件包.zip')) {
+    const msg = layoutIssues.length ? ('已导出 ZIP：' + files.length + ' 个文件，但布局还有 ' + layoutIssues.length + ' 处重叠 / 越界，建议先整理') : ('已导出 ZIP：' + files.length + ' 个文件（' + Math.round(zip.length / 1024) + ' KB）');
+    toast(msg, layoutIssues.length ? 'bad' : 'ok');
+  }
 }
 
-/* PCB 设计小助手 V1.0.0 · 10-simlink.js
+/* PCB 设计小助手 V1.1.0 · 10-simlink.js
  * 源码模块：由 pcb-core/build_console.py 按文件名顺序合成页面脚本。 */
 /* ================================================================ 仿真联动：从当前设计提取电路并验算 */
 function simRailOf(net) { return gcRailV(net) || (/5V|VBUS|VIN/i.test(net) ? 5 : /3V3|3\.3/i.test(net) ? 3.3 : 0); }
@@ -5141,7 +5393,7 @@ async function selectSimCaseAndRun(cid) {
   S.simCaseId = cid; S.simResult = null; renderSim(); runSimSelected();
 }
 
-/* PCB 设计小助手 V1.0.0 · 11-templates-import-gate.js
+/* PCB 设计小助手 V1.1.0 · 11-templates-import-gate.js
  * 源码模块：由 pcb-core/build_console.py 按文件名顺序合成页面脚本。 */
 /* ================================================================ 模板分级 / 原理图与导入升级 / 核对门禁面板 */
 function renderTemplates() {
@@ -5354,7 +5606,7 @@ function renderGateCheckCard() {
   const box = $('#gateCard'); if (!box) return;
   const r = S.bdResult;
   if (!r || !r.autoSpec) {
-    box.innerHTML = `<div class="card gate-card"><div class="card-h"><h2>打板前最后检查</h2><p class="lead">还没有当前设计。先到「画板」生成一套设计（或上传本地项目），这里会自动跑 20 条硬规则：ERC 电气规则、电源去耦、复位 / BOOT / 晶振、USB-C CC、LED 限流、电源入口保护、板框与工艺。</p></div><div class="btnrow"><button class="btn" type="button" id="btnGateToBoard">${icon('layers')}去画板生成设计</button></div></div>`;
+    box.innerHTML = `<div class="card gate-card"><div class="card-h"><h2>打板前最后检查</h2><p class="lead">还没有当前设计。先到「画板」生成一套设计（或上传本地项目），这里会自动跑 25 条硬规则：ERC 电气规则、电源去耦与储能、复位 / BOOT / 晶振 / 下载口、USB-C CC、LED 限流、电源入口保护、I2C 上拉、板框与工艺。</p></div><div class="btnrow"><button class="btn" type="button" id="btnGateToBoard">${icon('layers')}去画板生成设计</button></div></div>`;
     const b = $('#btnGateToBoard'); if (b) b.onclick = () => switchTab('board'); return;
   }
   const g = gateRun(r.autoSpec, { gerber_generated: false }); r.gate = g;
@@ -5401,15 +5653,16 @@ function wireExtra() {
   });
 }
 
-/* PCB 设计小助手 V1.0.0 · 11b-project-about.js
+/* PCB 设计小助手 V1.1.0 · 11b-project-about.js
  * 源码模块：由 pcb-core/build_console.py 按文件名顺序合成页面脚本。
  * 负责：版本身份、关于软件（信息 / 更新日志 / 开源许可）、项目保存与打开、最近项目、自动恢复、未保存提示。 */
-const APP_VERSION = 'V1.0.0';
+const APP_VERSION = 'V1.1.0';
 const APP_BUILD_DATE = '2026-12-26';
 const PROJECT_SCHEMA = 'pcb-assistant-project/v1';
 const RECENT_KEY = 'pcb_recent_projects_v1';
 const AUTOSAVE_KEY = 'pcb_autosave_v1';
 const MAX_RECENT = 5;
+const BACKUP_SCHEMA = 'pcb-assistant-backup/v1';
 
 S.appInfo = null;
 S.aboutTab = 'info';
@@ -5679,6 +5932,33 @@ async function handleProjectFileInput(file) {
   } catch (e) { toast('打开项目失败：' + (e && e.message ? e.message : '文件格式不正确'), 'bad'); }
 }
 
+/* ---------------- 本机数据备份 / 恢复 ---------------- */
+function backupKeys() { return [THEME_KEY, DRAFT_KEY, CHECK_KEY, CART_KEY, LOCAL_EDA_KEY, RECENT_KEY, AUTOSAVE_KEY]; }
+function exportLocalBackup() {
+  const keys = {};
+  backupKeys().forEach(k => { try { const v = localStorage.getItem(k); if (v != null) keys[k] = v; } catch (e) {} });
+  const payload = { schema: BACKUP_SCHEMA, app: 'PCB 设计小助手', app_version: APP_VERSION, exported_at: projectNow(), keys };
+  downloadText(JSON.stringify(payload, null, 2), 'pcb-assistant-backup-' + new Date().toISOString().slice(0, 10) + '.json', 'application/json;charset=utf-8');
+  toast('已备份本机数据（' + Object.keys(keys).length + ' 项）', 'ok');
+}
+function triggerRestoreBackup() { const inp = $('#backupFileInput'); if (inp) { inp.value = ''; inp.click(); } }
+async function handleBackupFileInput(file) {
+  if (!file) return;
+  try {
+    if (file.size > 15 * 1024 * 1024) throw new Error('备份文件太大（超过 15 MB）');
+    const raw = JSON.parse(await file.text());
+    if (!raw || raw.schema !== BACKUP_SCHEMA || !raw.keys || typeof raw.keys !== 'object') throw new Error('这不是 PCB 设计小助手的数据备份文件（缺少 ' + BACKUP_SCHEMA + ' 标记）');
+    const okKeys = Object.keys(raw.keys).filter(k => backupKeys().indexOf(k) >= 0 && typeof raw.keys[k] === 'string');
+    if (!okKeys.length) throw new Error('备份文件里没有可恢复的数据');
+    const yes = await confirmDialog({ icon: 'refresh', tone: 'brand', title: '恢复本机数据？', text: '将用备份里的 ' + okKeys.length + ' 项覆盖当前浏览器里的最近项目、自动恢复、核对勾选、选购清单、本地 EDA 记录或主题偏好。恢复后页面会重新加载。', ok: '恢复并刷新', cancel: '取消' });
+    if (!yes) return;
+    backupKeys().forEach(k => { try { localStorage.removeItem(k); } catch (e) {} });
+    okKeys.forEach(k => { try { localStorage.setItem(k, raw.keys[k]); } catch (e) {} });
+    toast('已恢复 ' + okKeys.length + ' 项，页面即将刷新', 'ok');
+    setTimeout(() => { try { location.reload(); } catch (e) {} }, 700);
+  } catch (e) { toast('恢复失败：' + ((e && e.message) || '文件格式不正确'), 'bad'); }
+}
+
 /* ---------------- 设计台撤销 / 重做（快照含摆放位置 + 板框尺寸 / 层数） ---------------- */
 function edaSnapshot() {
   if (!S.edaPlace || !S.bdResult) return null;
@@ -5749,6 +6029,9 @@ function wireProjectAbout() {
   bind('#projSaveBtn', 'click', () => { const p = saveCurrentProject(); if (p) renderRecentList(); });
   bind('#projOpenBtn', 'click', triggerOpenProjectFile);
   bind('#projFileInput', 'change', e => { const f = e.target && e.target.files && e.target.files[0]; if (f) handleProjectFileInput(f); });
+  bind('#projBackupBtn', 'click', exportLocalBackup);
+  bind('#projRestoreBtn', 'click', triggerRestoreBackup);
+  bind('#backupFileInput', 'change', e => { const f = e.target && e.target.files && e.target.files[0]; if (f) handleBackupFileInput(f); });
   window.addEventListener('beforeunload', e => { if (S.dirty && S.bdResult) { e.preventDefault(); e.returnValue = ''; } });
   window.addEventListener('keydown', e => {
     if ((e.ctrlKey || e.metaKey) && !e.shiftKey && String(e.key).toLowerCase() === 'z') {
@@ -5765,7 +6048,7 @@ function wireProjectAbout() {
   loadRecoverable();
 }
 
-/* PCB 设计小助手 V1.0.0 · 12-wire-boot.js
+/* PCB 设计小助手 V1.1.0 · 12-wire-boot.js
  * 源码模块：由 pcb-core/build_console.py 按文件名顺序合成页面脚本。 */
 /* ================================================================ 事件绑定 */
 function wire() {
