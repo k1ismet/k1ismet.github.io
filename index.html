@@ -332,8 +332,8 @@
   .prevgrid figcaption{font-size:11.5px;color:var(--muted);padding:8px 11px;word-break:break-all;line-height:1.5}
 
   /* ============ 学习页 ============ */
-  .learn{display:grid;grid-template-columns:304px minmax(0, 1fr);gap:16px;align-items:start}
-  .guide-side{padding:12px;margin-bottom:0;position:sticky;top:116px;max-height:calc(100vh - 140px);overflow:auto}
+  .learn{display:grid;grid-template-columns:minmax(0,304px) minmax(0, 1fr);gap:16px;align-items:start}
+  .guide-side{padding:12px;margin-bottom:0;position:sticky;top:116px;max-height:calc(100vh - 140px);overflow:auto;min-width:0}
   .side-h{font-size:14px;font-weight:800;color:var(--ink);padding:4px 8px 10px}
   .side-h span{display:block;font-weight:500;font-size:11.5px;color:var(--muted);margin-top:3px;line-height:1.5}
   .gitem{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;border:1px solid transparent;border-radius:13px;padding:10px 10px;margin-bottom:6px;background:transparent;color:inherit;cursor:pointer;transition:.16s}
@@ -376,6 +376,47 @@
   .md pre{background:#0b1224;color:#dbe4f3;padding:14px 16px;border-radius:12px;overflow:auto;font-size:12.5px;line-height:1.6}
   .md pre code{background:transparent;border:0;padding:0;color:inherit}
   .md hr{border:0;height:1px;background:var(--line);margin:22px 0}
+  .learn-head{display:flex;gap:18px;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;padding:22px 24px;margin-bottom:12px;background:linear-gradient(135deg, rgba(99,102,241,.09), rgba(14,165,233,.05));border:1px solid var(--line)}
+  .learn-head h2{font-size:22px;font-weight:800;color:var(--ink);margin:5px 0 6px;letter-spacing:.2px}
+  .learn-head p{margin:0;color:var(--muted);font-size:13.5px;line-height:1.7;max-width:660px}
+  .learn-tools{display:flex;flex-direction:column;gap:6px;align-items:flex-end;flex:1 1 280px;max-width:440px}
+  .learn-tools input{width:100%;font:inherit;font-size:14px;color:var(--ink);background:var(--surface);border:1.5px solid var(--line);border-radius:13px;padding:11px 14px}
+  .learn-tools input::placeholder{color:var(--faint)}
+  .learn-tools input:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 4px rgba(99,102,241,.14)}
+  #guideCount{white-space:nowrap}
+  .guide-cats{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}
+  .gcat{font:inherit;font-size:12.5px;font-weight:700;color:var(--ink-3);background:var(--surface);border:1.5px solid var(--line);border-radius:999px;padding:7px 12px;cursor:pointer;transition:.16s;display:inline-flex;align-items:center;gap:5px}
+  .gcat:hover{border-color:var(--brand);color:var(--brand)}
+  .gcat.on{background:var(--brand);border-color:var(--brand);color:#fff;box-shadow:0 8px 18px -12px rgba(79,70,229,.9)}
+  .gcat i{font-style:normal;font-weight:700;font-size:11px;opacity:.72}
+  .ggroup{margin-bottom:9px}
+  .ggroup-h{display:flex;align-items:center;justify-content:space-between;font-size:11px;font-weight:800;color:var(--faint);letter-spacing:.6px;padding:7px 8px 4px}
+  .ggroup-h i{font-style:normal;font-weight:700;letter-spacing:0}
+  .gitem{padding:8px 9px;margin-bottom:4px}
+  .gitem .gt{font-size:13px}
+  .gmeta{display:block;font-size:11px;color:var(--muted);margin-top:2px;font-weight:600}
+  .gnone{padding:14px 10px;font-size:12.5px;color:var(--muted);line-height:1.7}
+  .gnone button{margin-top:8px;border:1px solid var(--line);background:var(--surface-2);border-radius:9px;padding:5px 10px;font:inherit;font-size:12px;color:var(--brand);cursor:pointer}
+  .guide-meta{display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin:-2px 0 16px;padding-bottom:14px;border-bottom:1px dashed var(--line)}
+  .gtag{display:inline-flex;align-items:center;font-size:11.5px;font-weight:700;color:var(--muted);background:var(--surface-3);border-radius:999px;padding:4px 9px;line-height:1.3}
+  .gtag.brand{background:var(--brand-soft);color:var(--brand)}
+  .gtag.adv{background:rgba(245,158,11,.14);color:#b45309}
+  .guide-toc{margin:0 0 18px;border:1px solid var(--line);border-radius:14px;background:var(--surface-2);padding:11px 14px}
+  .guide-toc summary{cursor:pointer;font-size:13px;font-weight:800;color:var(--ink);list-style:none;display:flex;align-items:center;gap:6px}
+  .guide-toc summary::-webkit-details-marker{display:none}
+  .guide-toc summary::before{content:"▸";color:var(--brand);transition:.15s}
+  .guide-toc[open] summary::before{transform:rotate(90deg)}
+  .guide-toc ol{margin:10px 0 0;padding-left:20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:3px 18px;font-size:12.5px;line-height:1.65}
+  .guide-toc li{margin:0}
+  .guide-toc a{color:var(--ink-2);text-decoration:none;border-bottom:1px dashed transparent;cursor:pointer}
+  .guide-toc a:hover{color:var(--brand);border-bottom-color:rgba(99,102,241,.45)}
+  .guide-prevnext{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:30px;padding-top:18px;border-top:1px solid var(--line)}
+  .gpbtn{display:flex;flex-direction:column;gap:3px;text-align:left;border:1.5px solid var(--line);background:var(--surface-2);border-radius:14px;padding:11px 13px;cursor:pointer;font:inherit;color:inherit;transition:.16s;min-width:0}
+  .gpbtn:hover{border-color:var(--brand);background:var(--brand-soft)}
+  .gpbtn small{font-size:11px;color:var(--muted);font-weight:700}
+  .gpbtn b{font-size:13px;color:var(--ink);font-weight:700;line-height:1.45}
+  .gpbtn.next{text-align:right;align-items:flex-end}
+  .gpbtn.ghost{visibility:hidden}
 
   /* ============ 找元件 ============ */
   .partsrow{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px}
@@ -435,14 +476,26 @@
     .jstep{flex-direction:row;align-items:flex-start}
     .jstep .jbody{flex-direction:column}
     .learn{grid-template-columns:1fr}
-    .guide-side{position:static;max-height:none;display:block;padding:10px;overflow:visible}
+    .learn-head{padding:16px;align-items:stretch}
+    .learn-head h2{font-size:19px}
+    .learn-tools{align-items:flex-start;max-width:none;flex-basis:100%}
+    .guide-cats{gap:6px}
+    .gcat{padding:6px 10px;font-size:12px}
+    .guide-side{position:static;max-height:none;display:block;padding:10px;overflow:visible;width:100%;max-width:100%}
     .side-h{display:none}
-    #guideList{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
+    #guideList{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none;width:100%;max-width:100%}
     #guideList::-webkit-scrollbar{display:none}
-    .gitem{width:auto;min-width:170px;max-width:210px;margin:0;background:var(--surface-2);border:1px solid var(--line);flex:none}
+    .ggroup{display:contents}
+    .ggroup-h{display:none}
+    .gitem{width:auto;min-width:176px;max-width:220px;margin:0;background:var(--surface-2);border:1px solid var(--line);flex:none}
     .gitem .gs{display:none}
-    .gitem .gt{font-size:13px}
+    .gitem .gt{font-size:12.5px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+    .gmeta{font-size:10.5px}
+    .gnone{min-width:100%}
     .guide-card{padding:20px 18px}
+    .guide-prevnext{grid-template-columns:1fr}
+    .gpbtn.ghost{display:none}
+    .guide-toc ol{grid-template-columns:1fr}
     .hero{padding:22px 20px;border-radius:22px}
     .hero h1{font-size:22px}
     .hero-ring{align-self:flex-start}
@@ -477,6 +530,9 @@
     .toast{bottom:88px}
     .modal{padding:22px 18px 18px;border-radius:20px}
     .guide-card{padding:18px 15px}
+    .learn-head{padding:14px}
+    .learn-head p{font-size:12.5px}
+    .guide-meta{margin-top:0}
     .md h1{font-size:21px}
     .md h2{font-size:16.5px}
     .md{font-size:14px}
@@ -1261,9 +1317,21 @@
 
   <!-- ================= 学习 ================= -->
   <section class="tab" id="tab-learn">
+    <div class="learn-head card">
+      <div class="lh-l">
+        <span class="hub-kicker">学习中心</span>
+        <h2>把一块板做明白</h2>
+        <p>从第一次画板、选元件，到叠层、接地、电源、接口、制造、焊接调试和项目复盘。按主题筛选，或者直接搜关键词。</p>
+      </div>
+      <div class="learn-tools">
+        <input id="guideSearch" type="search" placeholder="搜文章或关键词：叠层、去耦、USB、DFM…" autocomplete="off" aria-label="搜索学习文章">
+        <span id="guideCount" class="muted small"></span>
+      </div>
+    </div>
+    <div class="guide-cats" id="guideCats"></div>
     <div class="learn">
       <aside class="guide-side card">
-        <div class="side-h">先从哪篇看起？<span>第一次做板：先看「从零开始」；画的时候卡住了：看「常见误区」。</span></div>
+        <div class="side-h">文章目录<span>共 <b id="guideTotal">0</b> 篇 · 按主题分组</span></div>
         <div id="guideList"><div class="muted small" style="padding:8px">正在读取…</div></div>
       </aside>
       <article class="card guide-card"><div class="md" id="guideBody"><div class="muted">点左边一篇文章开始看。</div></div></article>
@@ -1324,6 +1392,8 @@ const S = {
   jobRunning: false,
   initialized: false,
   currentGuide: '',
+  guideCat: '全部',
+  guideQuery: '',
   guideLoading: false,
   meta: null,
   // 模板库 / 设计参数 / 原理图
@@ -2515,7 +2585,7 @@ function renderMarkdown(text) {
     if (e > 0) text = text.slice(e + 4);
   }
   const lines = text.replace(/\r/g, '').split('\n');
-  let html = '', i = 0, listOpen = null, inCode = false, codeBuf = [];
+  let html = '', i = 0, listOpen = null, inCode = false, codeBuf = [], h2n = 0;
   const closeList = () => { if (listOpen) { html += `</${listOpen}>`; listOpen = null; } };
   const isTableSep = (l) => /^\s*\|?\s*:?-{2,}:?\s*(\|\s*:?-{2,}:?\s*)+\|?\s*$/.test(l);
   for (; i < lines.length; i++) {
@@ -2530,7 +2600,10 @@ function renderMarkdown(text) {
     if (/^---+$/.test(ln.trim())) { closeList(); html += '<hr>'; continue; }
     let m;
     if ((m = ln.match(/^(#{1,4})\s+(.*)$/))) {
-      closeList(); const lv = Math.min(m[1].length, 4); html += `<h${lv}>${inlineMd(m[2])}</h${lv}>`; continue;
+      closeList(); const lv = Math.min(m[1].length, 4);
+      if (lv === 2) html += `<h2 id="guide-sec-${h2n++}">${inlineMd(m[2])}</h2>`;
+      else html += `<h${lv}>${inlineMd(m[2])}</h${lv}>`;
+      continue;
     }
     if (/^\s*>/.test(ln)) {
       closeList(); const buf = [];
@@ -2568,43 +2641,139 @@ function renderMarkdown(text) {
   return html;
 }
 
+const GUIDE_CAT_ORDER = ['入门与流程','原理图与选型','布局与布线','信号与电源','制造与调试','术语与资料','工具与仿真','项目经验'];
+function guideCats() {
+  const set = [];
+  S.guides.forEach(g => { const c = g.category || '入门与流程'; if (set.indexOf(c) < 0) set.push(c); });
+  const ordered = GUIDE_CAT_ORDER.filter(c => set.indexOf(c) >= 0);
+  set.forEach(c => { if (ordered.indexOf(c) < 0) ordered.push(c); });
+  return ['全部'].concat(ordered);
+}
+function guideMatch(g, q) {
+  if (!q) return true;
+  const hay = [g.title, g.summary, g.category, g.level, g.doc_id, g.file].concat(g.tags || [], g.sections || []).join(' ').toLowerCase();
+  return q.toLowerCase().split(/\s+/).filter(Boolean).every(w => hay.indexOf(w) >= 0);
+}
+function filteredGuides() {
+  return S.guides.filter(g => (S.guideCat === '全部' || (g.category || '入门与流程') === S.guideCat) && guideMatch(g, S.guideQuery));
+}
 async function loadGuides() {
   S.currentGuide = '';
   try {
     let list = [];
     try { const r = await fetch('data/guides.json'); if (r.ok) list = (await r.json()).guides || []; } catch (e) { list = []; }
-    S.guides = list;
+    S.guides = list.map((g, i) => ({
+      ...g,
+      order: g.order || i + 1,
+      category: g.category || '入门与流程',
+      level: g.level || '入门',
+      read_minutes: g.read_minutes || 5,
+      tags: Array.isArray(g.tags) ? g.tags : [],
+      sections: Array.isArray(g.sections) ? g.sections : [],
+    }));
   } catch (e) {
     S.guides = [];
     toast('读取指南列表失败：' + e.message, 'bad');
   }
   renderGuideList();
 }
+function renderGuideCats() {
+  const box = $('#guideCats');
+  if (!box) return;
+  const cats = guideCats();
+  if (cats.indexOf(S.guideCat) < 0) S.guideCat = '全部';
+  box.innerHTML = cats.map(c => {
+    const n = c === '全部' ? S.guides.length : S.guides.filter(g => (g.category || '入门与流程') === c).length;
+    return `<button type="button" class="gcat ${S.guideCat === c ? 'on' : ''}" data-gcat="${esc(c)}">${esc(c)}<i>${n}</i></button>`;
+  }).join('');
+  $$('#guideCats .gcat').forEach(b => b.onclick = () => { S.guideCat = b.dataset.gcat; renderGuideList(); });
+}
 function renderGuideList() {
   const box = $('#guideList');
   if (!box) return;
-  if (!S.guides.length) { box.innerHTML = '<div class="muted small" style="padding:8px">知识库里还没有入门指南。</div>'; return; }
-  box.innerHTML = S.guides.map((g, i) => `
-    <button type="button" class="gitem ${S.currentGuide === g.file ? 'on' : ''}" data-file="${esc(g.file)}">
-      <span class="gnum">${i + 1}</span>
-      <span style="min-width:0"><span class="gt">${esc(g.title)}</span><span class="gs">${esc(g.summary || '')}</span></span>
-    </button>`).join('');
+  renderGuideCats();
+  const totalEl = $('#guideTotal'); if (totalEl) totalEl.textContent = String(S.guides.length);
+  const cntEl = $('#guideCount');
+  if (!S.guides.length) {
+    box.innerHTML = '<div class="muted small" style="padding:8px">知识库里还没有文章。</div>';
+    if (cntEl) cntEl.textContent = '';
+    return;
+  }
+  const list = filteredGuides();
+  if (cntEl) cntEl.textContent = (S.guideCat === '全部' && !S.guideQuery) ? `共 ${S.guides.length} 篇 · ${guideCats().length - 1} 个主题` : `找到 ${list.length} / ${S.guides.length} 篇`;
+  if (!list.length) {
+    box.innerHTML = `<div class="gnone">没有找到匹配「${esc(S.guideQuery || S.guideCat)}」的文章。<br><button type="button" id="guideReset">清空筛选</button></div>`;
+    const rb = $('#guideReset'); if (rb) rb.onclick = () => { S.guideCat = '全部'; S.guideQuery = ''; const inp = $('#guideSearch'); if (inp) inp.value = ''; renderGuideList(); };
+    return;
+  }
+  const cats = guideCats().filter(c => c !== '全部');
+  let html = '';
+  cats.forEach(cat => {
+    const items = list.filter(g => (g.category || '入门与流程') === cat);
+    if (!items.length) return;
+    html += `<div class="ggroup"><div class="ggroup-h"><span>${esc(cat)}</span><i>${items.length}</i></div>`;
+    html += items.map(g => `
+      <button type="button" class="gitem ${S.currentGuide === g.file ? 'on' : ''}" data-file="${esc(g.file)}">
+        <span class="gnum">${String(g.order).padStart(2, '0')}</span>
+        <span style="min-width:0"><span class="gt">${esc(g.title)}</span><span class="gmeta">${esc(g.level)} · 约 ${g.read_minutes} 分钟</span></span>
+      </button>`).join('');
+    html += '</div>';
+  });
+  box.innerHTML = html;
   $$('#guideList .gitem').forEach(el => el.onclick = () => openGuide(el.dataset.file));
 }
-async function openGuide(file) {
+async function openGuide(file, opts) {
+  opts = opts || {};
   S.currentGuide = file;
   $$('#guideList .gitem').forEach(el => el.classList.toggle('on', el.dataset.file === file));
   const body = $('#guideBody');
-  body.innerHTML = '<div class="skel"><i></i><i></i><i></i><i></i><i></i><i></i></div>';
+  const card = body ? body.closest('.guide-card') : null;
+  if (card && !opts.keepScroll) {
+    const top = card.getBoundingClientRect().top + window.scrollY;
+    if (window.scrollY > top - 100 && window.scrollY < top + card.offsetHeight) card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  if (body) body.innerHTML = '<div class="skel"><i></i><i></i><i></i><i></i><i></i><i></i></div>';
   try {
     let text = '';
     const r = await fetch('data/guides/' + encodeURIComponent(file.split('/').pop()));
     if (!r.ok) throw new Error('找不到这篇（' + r.status + '）');
     text = await r.text();
     body.innerHTML = renderMarkdown(text);
+    decorateGuide(body, file);
     postProcessGuide();
   } catch (e) {
     body.innerHTML = `<div class="notice warn">${icon('alert')}<div>读取文章失败：${esc(e.message)}</div></div>`;
+  }
+}
+function decorateGuide(body, file) {
+  if (!body) return;
+  const g = S.guides.find(x => x.file === file);
+  if (g) {
+    const tags = (g.tags || []).filter(t => t !== g.level && t !== g.category).slice(0, 5).map(t => `<span class="gtag">${esc(t)}</span>`).join('');
+    const meta = `<div class="guide-meta"><span class="gtag brand">${esc(g.category)}</span><span class="gtag ${g.level === '进阶' ? 'adv' : ''}">${esc(g.level)}</span><span class="gtag">约 ${g.read_minutes} 分钟</span>${tags}</div>`;
+    const h1 = body.querySelector('h1');
+    if (h1) h1.insertAdjacentHTML('afterend', meta); else body.insertAdjacentHTML('afterbegin', meta);
+  }
+  const hs = $$('#guideBody h2').filter(h => h.textContent.trim() !== '相关阅读');
+  if (hs.length >= 3) {
+    const toc = `<details class="guide-toc" open><summary>本文目录（${hs.length} 节）</summary><ol>${hs.map(h => `<li><a href="#${h.id}" data-toc="${h.id}">${esc(h.textContent)}</a></li>`).join('')}</ol></details>`;
+    const anchor = body.querySelector('.guide-meta') || body.querySelector('h1');
+    if (anchor) anchor.insertAdjacentHTML('afterend', toc);
+  }
+  $$('#guideBody a[data-toc]').forEach(a => a.onclick = (ev) => {
+    ev.preventDefault();
+    const target = document.getElementById(a.dataset.toc);
+    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+  const idx = S.guides.findIndex(x => x.file === file);
+  if (idx >= 0) {
+    const prev = S.guides[idx - 1], next = S.guides[idx + 1];
+    const nav = `<div class="guide-prevnext">`
+      + (prev ? `<button type="button" class="gpbtn prev" data-goto="${esc(prev.file)}"><small>← 上一篇</small><b>${esc(prev.title)}</b></button>` : `<span class="gpbtn ghost"></span>`)
+      + (next ? `<button type="button" class="gpbtn next" data-goto="${esc(next.file)}"><small>下一篇 →</small><b>${esc(next.title)}</b></button>` : `<span class="gpbtn ghost"></span>`)
+      + `</div>`;
+    body.insertAdjacentHTML('beforeend', nav);
+    $$('#guideBody .gpbtn[data-goto]').forEach(b => b.onclick = () => openGuide(b.dataset.goto));
   }
 }
 function postProcessGuide() {
@@ -3957,6 +4126,8 @@ function wire() {
   $('#pPower').addEventListener('input', e => { S.designParams.power = e.target.value; saveDraft(); });
   $('#pSize').addEventListener('input', e => { S.designParams.size = e.target.value; saveDraft(); });
   $('#pNote').addEventListener('input', e => { S.designParams.note = e.target.value; saveDraft(); });
+  const gsInp = $('#guideSearch');
+  if (gsInp) gsInp.addEventListener('input', () => { S.guideQuery = gsInp.value.trim(); renderGuideList(); });
   $('#btnGoTempl').onclick = () => switchTab('templ');
   const btnGB = $('#btnGoBoard'); if (btnGB) btnGB.onclick = () => switchTab('board');
   $('#btnGoSch').onclick = () => { if (S.tplId) { S.schTpl = S.tplId; S.schAddons = new Set(S.tplAddons); } S.schResult = null; switchTab('sch'); if (S.schTpl) generateSch(); };
