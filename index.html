@@ -817,6 +817,85 @@
     .sim-top .btn{flex:1 1 auto}
     .sim-top .btn.ghost{flex:1 1 100%}
   }
+
+/* ===== 实用性升级：入口 / 样板 / 门禁 / 成本 / 设计台 / 元件筛选 ===== */
+.entry-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px}
+.entry-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 18px 16px;display:flex;flex-direction:column;gap:8px;box-shadow:0 1px 2px rgba(15,23,42,.04)}
+.entry-card .ec-ic{width:40px;height:40px;border-radius:12px;background:var(--brand-soft);color:var(--brand);display:flex;align-items:center;justify-content:center}
+.entry-card .ec-ic svg{width:21px;height:21px}
+.entry-card b{font-size:17px}
+.entry-card p{margin:0;font-size:13px;line-height:1.6;color:var(--ink-2);flex:1}
+.entry-card .ec-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.entry-card.primary{border-color:var(--brand);background:linear-gradient(180deg,var(--brand-soft),var(--card) 60%)}
+.home-status{display:grid;grid-template-columns:1.05fr 1fr;gap:14px;margin-top:16px}
+.sample-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}
+.sample-card{border:1px solid var(--line);border-radius:14px;padding:13px;background:var(--card);display:flex;flex-direction:column;gap:7px;min-width:0}
+.sample-card .sc-top{display:flex;align-items:center;gap:8px;justify-content:space-between}
+.sample-card b{font-size:14px}
+.sample-card .sc-flow{display:flex;flex-wrap:wrap;gap:4px}
+.sample-card .sc-flow span{font-size:11px;padding:2px 6px;border-radius:6px;background:var(--ok-soft,#e8f7ef);color:var(--ok,#0f7a4f);font-weight:600}
+.sample-card .sc-meta{font-size:12px;color:var(--ink-2);line-height:1.55}
+.sample-card .sc-btns{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto}
+.sample-card img{width:100%;height:110px;object-fit:contain;background:#f8fafc;border-radius:8px;border:1px solid var(--line)}
+.grade{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:800;padding:3px 8px;border-radius:999px;white-space:nowrap}
+.grade.g-direct{background:#e8f7ef;color:#0b6b45}
+.grade.g-check{background:#fff6e5;color:#9a5b00}
+.grade.g-ref{background:#eef2f7;color:#475569}
+.grade-note{font-size:11px;line-height:1.5;color:var(--muted);margin-top:4px}
+.trust-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.parts-filters-2{display:grid;grid-template-columns:repeat(4,minmax(120px,1fr));gap:8px;margin-top:8px}
+.parts-filters-2 select,.parts-filters-2 input{width:100%;height:36px;border-radius:9px;border:1px solid var(--line);background:var(--card);padding:0 10px;font-size:13px;color:var(--ink)}
+.part-card .pc-badges{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.pc-badge{font-size:10.5px;font-weight:700;padding:2px 6px;border-radius:5px;background:#eef2f7;color:#475569}
+.pc-badge.easy{background:#e8f7ef;color:#0b6b45}.pc-badge.med{background:#fff6e5;color:#9a5b00}.pc-badge.hard{background:#fde8e8;color:#a32222}
+.pc-badge.stu{background:var(--brand-soft);color:var(--brand)}
+.pc-badge.out{background:#f1f5f9;color:#94a3b8}
+.parts-cartbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px;padding:10px 12px;border:1px dashed var(--line);border-radius:10px;background:var(--bg-soft,#f8fafc);font-size:13px}
+.gate-card .gate-head{display:flex;align-items:flex-start;gap:12px;justify-content:space-between;flex-wrap:wrap}
+.gate-badge{font-size:13px;font-weight:800;padding:6px 12px;border-radius:999px;white-space:nowrap}
+.gate-badge.PASS{background:#e8f7ef;color:#0b6b45}.gate-badge.WARN{background:#fff6e5;color:#9a5b00}.gate-badge.FAIL{background:#fde8e8;color:#a32222}
+.gate-list{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.gate-item{border:1px solid var(--line);border-radius:11px;padding:10px 12px;display:flex;gap:9px;align-items:flex-start;background:var(--card)}
+.gate-item .gi-ic{flex:none;width:21px;height:21px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:900;color:#fff}
+.gate-item.PASS .gi-ic{background:#15935f}.gate-item.WARN .gi-ic{background:#d98a00}.gate-item.FAIL .gi-ic{background:#d53737}
+.gate-item.PASS{opacity:.82}
+.gate-item b{font-size:13.5px}
+.gate-item .gi-id{font-size:10.5px;font-weight:700;color:var(--muted);margin-right:5px}
+.gate-item p{margin:3px 0 0;font-size:12.5px;line-height:1.55;color:var(--ink-2)}
+.gate-item .gi-fix{margin-top:4px;font-size:12.5px;line-height:1.55;color:#7a4a00;background:#fff8e8;border-radius:7px;padding:5px 8px}
+.gate-item .gi-where{font-size:11.5px;color:var(--muted);margin-top:3px}
+.cost-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:10px}
+.cost-box{border:1px solid var(--line);border-radius:11px;padding:10px 12px;background:var(--bg-soft,#f8fafc)}
+.cost-box span{display:block;font-size:11.5px;color:var(--muted)}
+.cost-box b{display:block;font-size:17px;margin-top:2px}
+.cost-box small{display:block;font-size:11.5px;color:var(--ink-2);margin-top:2px;line-height:1.45}
+.sim-design-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin-top:10px}
+.sim-find{border:1px solid var(--line);border-radius:11px;padding:11px 12px;background:var(--card)}
+.sim-find .sf-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px}
+.sim-find b{font-size:13.5px}
+.sim-find .sf-val{font-size:18px;font-weight:800;margin:2px 0}
+.sim-find p{margin:0;font-size:12.5px;line-height:1.55;color:var(--ink-2)}
+.sim-find .sf-advice{font-size:12px;color:#7a4a00;background:#fff8e8;border-radius:7px;padding:5px 7px;margin-top:6px;line-height:1.5}
+.sim-state{font-size:11px;font-weight:800;padding:2px 7px;border-radius:999px}
+.sim-state.pass{background:#e8f7ef;color:#0b6b45}.sim-state.warn{background:#fff6e5;color:#9a5b00}.sim-state.risk{background:#fde8e8;color:#a32222}
+.studio-wrap{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(230px,.55fr);gap:14px;margin-top:10px}
+.studio-canvas{border:1px solid var(--line);border-radius:12px;background:#f8fafc;padding:8px;overflow:auto}
+.studio-canvas svg{display:block;width:100%;height:auto;touch-action:none;user-select:none}
+.studio-panel{display:flex;flex-direction:column;gap:9px}
+.studio-panel .sp-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.studio-panel label{font-size:12px;font-weight:700;color:var(--ink-2);display:block;margin-bottom:2px}
+.studio-panel input,.studio-panel select{width:100%;height:34px;border-radius:8px;border:1px solid var(--line);background:var(--card);padding:0 8px;font-size:13px}
+.studio-panel select[multiple]{height:86px;padding:4px}
+.studio-legend{display:flex;flex-wrap:wrap;gap:8px;font-size:11.5px;color:var(--ink-2);margin-top:6px}
+.studio-legend i{display:inline-block;width:12px;height:3px;border-radius:2px;margin-right:4px;vertical-align:middle}
+.eda-local-list{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.eda-local-chip{font-size:12px;padding:4px 8px;border-radius:999px;background:var(--brand-soft);color:var(--brand);font-weight:700}
+.conf-meter{height:8px;border-radius:999px;background:var(--line);overflow:hidden;margin-top:6px}
+.conf-meter i{display:block;height:100%;border-radius:999px;background:var(--ok,#15935f)}
+.conf-meter.low i{background:#d98a00}.conf-meter.mid i{background:#4f46e5}
+.imp-edit{margin-top:10px}.imp-edit textarea{width:100%;min-height:150px;border-radius:10px;border:1px solid var(--line);padding:10px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;line-height:1.5}
+@media(max-width:900px){.entry-grid{grid-template-columns:1fr}.home-status{grid-template-columns:1fr}.sample-strip{grid-template-columns:1fr}.parts-filters-2{grid-template-columns:1fr 1fr}.cost-grid{grid-template-columns:1fr 1fr}.studio-wrap{grid-template-columns:1fr}}
+
 </style>
 </head>
 <body>
@@ -1127,6 +1206,45 @@
           </select>
           <input id="partSpec" placeholder="规格筛选，如 10k / 100nF / 3.3V / 0805" autocomplete="off">
         </div>
+        <div class="parts-filters-2">
+          <select id="partHand" aria-label="手焊难度">
+            <option value="">手焊难度：全部</option>
+            <option value="easy">容易手焊（0805 及以上 / 插件）</option>
+            <option value="easy+med">不挑焊接（排除 0402 / QFN）</option>
+            <option value="hard">只看难焊的小封装</option>
+          </select>
+          <select id="partStudent" aria-label="学生常用">
+            <option value="">全部器件</option>
+            <option value="1">只看学生常用</option>
+          </select>
+          <select id="partVolt" aria-label="耐压">
+            <option value="">耐压：不限</option>
+            <option value="6">≥ 6V</option><option value="10">≥ 10V</option>
+            <option value="16">≥ 16V</option><option value="25">≥ 25V</option><option value="50">≥ 50V</option>
+          </select>
+          <select id="partPower" aria-label="功率">
+            <option value="">功率：不限</option>
+            <option value="0.1">≥ 0.1W</option><option value="0.25">≥ 0.25W</option>
+            <option value="0.5">≥ 0.5W</option><option value="1">≥ 1W</option>
+          </select>
+          <select id="partPrec" aria-label="精度">
+            <option value="">精度：不限</option>
+            <option value="1">精度 ≤ ±1%</option><option value="5">精度 ≤ ±5%</option>
+          </select>
+          <select id="partStock" aria-label="库存">
+            <option value="">库存：不限</option>
+            <option value="1">有库存（≥ 1）</option>
+            <option value="100">库存充足（≥ 100）</option>
+            <option value="1000">库存很多（≥ 1000）</option>
+          </select>
+          <input id="partPriceMin" type="number" min="0" step="0.01" placeholder="最低价（元）" inputmode="decimal">
+          <input id="partPriceMax" type="number" min="0" step="0.01" placeholder="最高价（元）" inputmode="decimal">
+        </div>
+        <div class="parts-cartbar"><span id="partCartInfo">采购清单：还没有添加器件</span>
+          <button class="btn small soft" type="button" id="btnPartCartExport">导出采购清单 CSV</button>
+          <button class="btn small ghost" type="button" id="btnPartCartClear">清空</button>
+          <span class="hintline">在器件详情里点「加入采购清单」；导出的 CSV 带立创编号、封装、单价和商品链接，可直接对照采购。</span>
+        </div>
         <div class="tpl-cats" id="partCats"></div>
         <div class="parts-meta"><span class="hintline" id="partCount"></span><span class="hintline" id="partLibStat"></span></div>
       </div>
@@ -1177,11 +1295,15 @@
           <label for="bdPower">供电方式</label>
           <input id="bdPower" placeholder="例如 USB-C 5V 转 3.3V，留空按模板默认" autocomplete="off">
         </div>
+        <div class="pfield" style="grid-column:1/-1">
+          <span class="plabel small" style="font-weight:800;color:var(--ink-2);display:block;margin-bottom:5px">加装模块（可选，可多选）</span>
+          <div class="chips" id="bdAddonPick"></div>
+        </div>
       </div>
       <div class="btnrow">
         <button class="btn" type="button" id="btnBoardRun"><svg class="ic"><use href="#i-wand"/></svg>生成设计</button>
         <button class="btn ghost soft" type="button" id="btnBoardClear">清空重填</button>
-        <span class="hintline" id="bdHint">生成内容包括：原理图、自动检查、元件清单、在线 EDA 入口和本地自动设计包。</span>
+        <span class="hintline" id="bdHint">生成内容包括：原理图、打板前检查、成本估算、元件采购清单、页内设计台和本地自动设计包。</span>
       </div>
     </div>
     <div id="bdResult"></div>
@@ -1213,7 +1335,8 @@
         <div id="schMeta"></div>
         <div class="sch-actions hidden" id="schActions">
           <button class="btn ghost small" type="button" id="btnSchDl"><svg class="ic"><use href="#i-save"/></svg>下载 SVG</button>
-          <span class="hintline">图里同名同色的网络标签就是连在一起的；手机上看不清可以横着滑动，或点下载保存后放大看。</span>
+          <button class="btn ghost small" type="button" id="btnSchNet"><svg class="ic"><use href="#i-save"/></svg>下载网表（.net）</button>
+          <span class="hintline">图里同名同色的网络标签就是连在一起的；网表可以导入 KiCad 等 EDA，也可以拿去「仿真」页验算。</span>
         </div>
         <div class="sch-svg hidden" id="schSvg"></div>
         <div class="two-col" id="schExtra"></div>
@@ -1281,6 +1404,7 @@
       </div>
       <div class="sim-status" id="simStatus"><span class="sim-dot"></span><span id="simStatusText">选一个电路，点「开始仿真」。如果还没选模板，可以先从上面 8 个例子里挑一个。</span></div>
     </div>
+    <div id="simDesignPanel"></div>
     <div id="simResult"></div>
     <div class="card">
       <div class="card-h">
@@ -1301,10 +1425,11 @@
   <!-- ================= 核对 ================= -->
   <section class="tab" id="tab-check">
     <div id="checkVerdict"><div class="hero"><div class="hero-msg"><svg class="ic"><use href="#i-info"/></svg><span>正在整理核对清单…</span></div></div></div>
+    <div id="gateCard" style="margin-bottom:16px"></div>
     <div class="card">
       <div class="card-h">
         <h2>逐条核对清单</h2>
-        <p class="lead">这里列出你选的规则包、勾的常见要求和补充规则。画完板子后一条条对照，确认没问题就勾上；勾选进度会自动保存在这台设备的浏览器里。</p>
+        <p class="lead">上半部分是自动跑出来的「打板前最后检查」，有问题直接给位置和修改建议；下半部分是你选的规则包、常见要求和补充规则，画完板子后逐条对照勾选，进度自动保存在当前浏览器。</p>
       </div>
       <div id="checkList" style="margin-top:12px"></div>
       <div class="btnrow" style="margin-top:12px">
@@ -2900,7 +3025,8 @@ function renderReadyBoards() {
     return `<div class="tplcard rbcard" data-rb="${esc(b.id)}" data-rbkind="${esc(g.kind || '')}" style="cursor:default">
       <div class="rb-thumb">
         ${img}
-        <span class="rb-badge ${bundled ? '' : 'soft'}">${esc(bundled ? 'Gerber 已打包' : (kindTag[g.kind] || '成熟板'))}</span>
+        <span class="rb-badge ${bundled ? '' : 'soft'}">${esc(bundled ? '可直接打板 · Gerber 已打包' : (kindTag[g.kind] || '成熟板'))}</span>
+        <span class="grade ${bundled ? 'g-direct' : 'g-check'}" style="position:absolute;left:8px;top:8px">${bundled ? '可直接打板' : '需核对'}</span>
         ${layers ? `<span class="rb-layers">${esc(layers)}</span>` : ''}
       </div>
       <div class="rb-body">
@@ -2912,6 +3038,7 @@ function renderReadyBoards() {
           ${hs[1] ? `<span class="ok">✓ ${esc(hs[1])}</span>` : ''}
           ${ws[0] ? `<span class="warn">注意：${esc(ws[0])}</span>` : ''}
         </div>
+        <div class="grade-note">${bundled ? '已验证项：Gerber 压缩包完整、可直传下单。改动风险：自己改板框、换器件或改封装后需重新检查。' : '已验证项：有完整开源设计来源。改动风险：下载后要确认层数、板厚和孔径与下单选项一致。'}</div>
         ${more.length ? `<details class="rb-more"><summary>更多亮点 / 下单前注意</summary><ul>${more.map(x => `<li>${esc(x)}</li>`).join('')}</ul></details>` : ''}
         <div class="rb-tags">${(b.chips || []).slice(0, 3).map(c => `<span class="tag brand">${esc(c)}</span>`).join('')}${b.aliases && b.aliases[0] ? `<span class="tag">${esc(b.aliases[0])}</span>` : ''}</div>
         <div class="rb-foot">${gBtn}${extra.join('')}</div>
@@ -3633,7 +3760,7 @@ function impJS(filename, text) {
   const dup = Array.from(new Set(refs.filter((r, i) => refs.indexOf(r) !== i)));
   if (dup.length) warns.push('有重复位号：' + dup.slice(0, 8).join('、'));
   if (!comps.length && !nets.length && !labels.length) return { ok: false, error: '没识别出元件或网络。支持：KiCad .kicad_sch / .net、Eagle .sch、JSON、CSV、纯文本网络表；Altium 请先导出网表。', format: fmt, warnings: warns };
-  return { ok: true, format: fmt, filename, tool: impToolName(filename, fmt), stats: { components: comps.length, nets: nets.length, labels: labels.length, wires }, components: comps, nets, labels, warnings: warns, suggestions: impSuggest(comps, nets) };
+  const conf = impConfidence(fmt, comps, nets, warns); return { ok: true, format: fmt, filename, tool: impToolName(filename, fmt), stats: { components: comps.length, nets: nets.length, labels: labels.length, wires }, components: comps, nets, labels, warnings: warns, suggestions: impSuggest(comps, nets), confidence: conf };
 }
 function renderImpResult(res) {
   const box = $('#impResult'); if (!box) return;
@@ -4109,6 +4236,1654 @@ function simPickForTemplate() {
   }
 }
 
+/* ================================================================ 实用性升级：门禁检查 / 成本估算 / 采购与筛选 / 首页收口 */
+const CART_KEY = 'pcb_cart_v1';
+const LOCAL_EDA_KEY = 'pcb_local_eda_v1';
+S.samplesIndex = null; S.samples = []; S.partsCart = []; S.localEdas = []; S.bdAddons = new Set();
+S.edaPlace = null; S.edaExportFiles = null; S.impEditOpen = false;
+
+function pcPrefix(ref) { const m = String(ref || '').match(/^[A-Za-z]+/); return m ? m[0].toUpperCase() : ''; }
+function pcNorm(s) { return String(s == null ? '' : s).replace(/\s+/g, '').toUpperCase(); }
+function pcPkgKey(pkg) {
+  const m = String(pkg || '').toUpperCase().match(/(0201|0402|0603|0805|1206|LQFP-?\d+|QFN-?\d+|SOP-?\d+|SOIC-?\d+|SOT-?223|SOT-?23|DIP-?\d+|USB-?C|HC-?49S|TO-?92|TO-?220|DFN-?\d+)/);
+  return m ? m[1].replace(/-/g, '') : '';
+}
+function pcParseOhm(text) {
+  if (typeof text === 'number') return text;
+  let s = String(text || '').trim();
+  // 10k / 4.7k / 1M / 470R / 10KΩ
+  let m = s.match(/([0-9]+(?:\.[0-9]+)?)\s*(k|K|M|R|Ω)?/);
+  if (m && /^[0-9]/.test(s)) {
+    let v = parseFloat(m[1]); const u = (m[2] || '').toLowerCase();
+    if (u === 'k') v *= 1e3; else if (u === 'm') v *= 1e6;
+    return v;
+  }
+  // 4k7 / 1M5 / 4R7
+  m = s.match(/^([0-9]+)([kKmMR])([0-9]+)$/);
+  if (m) { const u = m[2].toLowerCase(); let v = parseFloat(m[1] + '.' + m[3]); if (u === 'k') v *= 1e3; else if (u === 'm') v *= 1e6; return v; }
+  return 0;
+}
+function pcParseCapUf(text) {
+  const m = String(text || '').match(/([0-9]+(?:\.[0-9]+)?)\s*(uF|μF|µF|nF|pF|mF)/i);
+  if (!m) return 0;
+  let v = parseFloat(m[1]); const u = m[2].toLowerCase();
+  if (u === 'nf') v /= 1e3; else if (u === 'pf') v /= 1e6; else if (u === 'mf') v *= 1e3;
+  return v;
+}
+function pcParseCapVolt(text) {
+  const m = String(text || '').match(/\/\s*([0-9]+(?:\.[0-9]+)?)\s*V\b|([0-9]+(?:\.[0-9]+)?)\s*V\b/i);
+  return m ? parseFloat(m[1] || m[2]) : 0;
+}
+function pcParsePowerW(text) {
+  const m = String(text || '').match(/([0-9]+(?:\.[0-9]+)?)\s*(mW|W)\b/i);
+  if (!m) return 0; let v = parseFloat(m[1]); return /mw/i.test(m[2]) ? v / 1000 : v;
+}
+function pcParsePrec(text) {
+  const m = String(text || '').match(/(?:±|\+\/-|\/-)\s*([0-9]+(?:\.[0-9]+)?)\s*%/);
+  return m ? parseFloat(m[1]) : 0;
+}
+function pcPartText(c) {
+  const specs = c && c.specs && typeof c.specs === 'object' ? Object.entries(c.specs).map(([k, v]) => k + ' ' + v).join(' ') : '';
+  let attrs = '';
+  if (Array.isArray(c && c.attrs)) attrs = c.attrs.map(p => Array.isArray(p) ? p.join(' ') : '').join(' ');
+  else if (c && c.attrs && typeof c.attrs === 'object') attrs = Object.entries(c.attrs).map(([k, v]) => k + ' ' + (Array.isArray(v) ? v.join(' ') : v)).join(' ');
+  return [c && c.mpn, c && c.brand, c && c.type_cn, c && c.desc, c && c.spec_text, specs, attrs].filter(Boolean).join(' ');
+}
+function pcIsStudent(c) {
+  const b = [c.mpn, c.type_cn, c.desc, c.pkg].join(' ');
+  if (/^(STM32F103|STM32F407|ESP32|ESP8266|RP2040|STC89|AT89|89C51|CH340|AMS1117|ME6211|LM1117|TP4056|NE555|LM358|LM324|1N4148|SS34|SS14|BAT54|AO3400|IRLZ44N|2N2222|S8050|S8550|HC-49|DS3231|SHT30|SHT31|BH1750|OLED|WS2812|LED|TYPE-C|USB-C|PH2|XH2|2\.54|KF301|MP1584|LM2596|TPS5430|MT3608|TP4057|DW01|FS312F)/i.test(b)) return true;
+  if (c.cat === 'resistor' || c.cat === 'capacitor') return !!(c.pref || (c.lib === 'base' && (c.stock || 0) > 5000));
+  return !!c.pref;
+}
+function pcHandLevel(c) {
+  const p = String(c.pkg || '').toUpperCase();
+  if (/0201|0402|QFN|DFN|BGA|LGA|WLCSP/.test(p)) return 'hard';
+  if (/LQFP|LGA|USB-?C|TYPE-?C|WROOM|WROOM|MINI|WIFI|模组|SOP-?16|SOIC-?16|TSSOP/.test(p)) return 'med';
+  return 'easy';
+}
+const PC_HAND_TXT = { easy: '容易手焊', med: '要点技巧', hard: '难手焊' };
+function pcPrice(c) { return c && (c.price_cny != null ? +c.price_cny : c.price != null ? +c.price : null); }
+function pcLcscUrl(c) { return 'https://item.szlcsc.com/' + String(c.id || '').replace(/^[Cc]/, '') + '.html'; }
+
+/* ---------- 打板前检查门禁（与 pcb-core/gate_check.py 同编号） ---------- */
+const GC_RAIL = /(^|[_\-/])(5V|3V3|3\.3V|1V8|1\.8V|12V|24V|VBAT|VSYS|VIN|VCC|VDD|VPP|BAT)([_\-/]|$)/i;
+const GC_GND = /(^|[_\-/])(GND|AGND|PGND|DGND|GNDA|GNDD|VSS|0V)([_\-/]|$)/i;
+const GC_RAILS = [[/24V/i, 24], [/12V/i, 12], [/(^|[^0-9])5V/i, 5], [/(3V3|3\.3V)/i, 3.3], [/(1V8|1\.8V)/i, 1.8], [/VBAT|BAT|锂电/i, 4.2]];
+function gcIsGnd(n) { return GC_GND.test(String(n || '')); }
+function gcIsRail(n) { return GC_RAIL.test(String(n || '')); }
+function gcRailV(n) { for (const [rx, v] of GC_RAILS) if (rx.test(String(n || ''))) return v; return 0; }
+function gateRun(spec, ctx) {
+  ctx = ctx || {};
+  const items = [];
+  const add = (id, group, level, title, detail, where, fix) => items.push({ id, group, level, title, detail, where: where || '', fix: fix || '' });
+  const parts = (spec && spec.parts) || [], nets = (spec && spec.nets) || [], b = (spec && spec.board) || {};
+  const refs = parts.map(p => String(p.ref || '')), byRef = {};
+  parts.forEach(p => { byRef[String(p.ref || '')] = p; });
+  const partName = r => { const p = byRef[r] || {}; return [p.name, p.value, p.package].filter(Boolean).join(' '); };
+  const pinNets = {}, netByName = {};
+  nets.forEach(n => {
+    const nm = String(n.name || ''); netByName[nm] = n;
+    (n.pins || []).forEach(pin => { const k = String(pin); (pinNets[k] = pinNets[k] || []).push(nm); });
+  });
+  const refNets = r => { const s = new Set(); Object.keys(pinNets).forEach(pin => { if (pin.split('.')[0] === r) pinNets[pin].forEach(n => s.add(n)); }); return s; };
+
+  // ERC
+  const seen = new Set(), dups = [];
+  refs.forEach(r => { if (seen.has(r) && dups.indexOf(r) < 0) dups.push(r); seen.add(r); });
+  if (dups.length) add('ERC-01', 'ERC 电气规则', 'FAIL', '元件位号重复', '同一个位号被用了两次：' + dups.join('、') + '。位号重复会让网表和贴片坐标对不上。', dups.join('、'), '把其中一个元件改成未占用的位号（例如 U1 → U2）。');
+  else add('ERC-01', 'ERC 电气规则', 'PASS', '元件位号唯一', '共 ' + parts.length + ' 个元件，位号没有重复。', '整板');
+
+  const multi = {};
+  Object.keys(pinNets).forEach(pin => { const u = Array.from(new Set(pinNets[pin])); if (u.length > 1) multi[pin] = u; });
+  const multiKeys = Object.keys(multi);
+  if (multiKeys.length) { const p0 = multiKeys[0]; add('ERC-02', 'ERC 电气规则', 'FAIL', '同一个引脚接到了多个网络', '引脚 ' + p0 + ' 同时出现在这些网络里：' + multi[p0].join('、') + '。这通常是网表连错，可能造成电源短路。', p0, '检查原理图里这个引脚是不是被两条线同时连接，只保留正确的一条。'); }
+  else add('ERC-02', 'ERC 电气规则', 'PASS', '没有引脚被重复连到多个网络', '逐引脚核对过，暂未发现电源—地直接短接的网表错误。', '整板');
+
+  const singles = [];
+  nets.forEach(n => { const pins = (n.pins || []).map(String); if (pins.length === 1 && !/NC|悬空|不接/i.test(String(n.name || ''))) singles.push(String(n.name || '') + '（' + pins[0] + '）'); });
+  if (singles.length) add('ERC-03', 'ERC 电气规则', 'FAIL', '有网络只连了一个引脚', '这些网络只有一端：' + singles.slice(0, 6).join('、') + (singles.length > 6 ? '…' : '') + '。常见原因是网络名拼错或忘了连另一端。', singles[0], '把网络名改成另一端使用的名字，或者补上它应该连接的引脚；确实不接就改名为 NC。');
+  else if (!nets.some(n => (n.pins || []).length >= 2)) add('ERC-03', 'ERC 电气规则', 'FAIL', '没有有效的电气连接', '网表里没有任何两个以上引脚的网络，无法继续设计。', '全部网络', '回到原理图检查元件引脚是否真的连到了网络标签。');
+  else add('ERC-03', 'ERC 电气规则', 'PASS', '没有只连一端的悬空网络', '所有用到的网络至少连接了两个引脚。', '整板');
+
+  const gnds = Array.from(new Set(nets.map(n => String(n.name || '')).filter(gcIsGnd))).sort();
+  if (!gnds.length) add('ERC-04', 'ERC 电气规则', 'FAIL', '没有地网络', '没有找到 GND / VSS 网络，电源没有回路。', '电源网络', '在原理图里给电源和芯片的地脚统一加上 GND 网络标签。');
+  else if (gnds.length > 1) add('ERC-04', 'ERC 电气规则', 'WARN', '出现了多个地网络', '检测到 ' + gnds.join('、') + '。如果它们本来就是同一个地，应在原理图里合并成一个网络，或在 PCB 上用网络连结点（Net-Tie）单点相连。', gnds.join('、'), '确认是否故意分地；不是就统一改名为 GND。');
+  else add('ERC-04', 'ERC 电气规则', 'PASS', '地网络统一', '全板统一使用 ' + gnds[0] + '。', '整板');
+
+  // 电源与去耦
+  const active = parts.filter(p => ['U', 'IC', 'MCU', 'MOD', 'FPGA'].indexOf(pcPrefix(p.ref)) >= 0 && !/WS2812|LED/i.test(partName(String(p.ref)))).map(p => String(p.ref));
+  const missingDec = [];
+  active.forEach(r => {
+    const rn = Array.from(refNets(r));
+    const rails = rn.filter(x => GC_RAIL.test(x) && !gcIsGnd(x)), gs = rn.filter(gcIsGnd);
+    if (!rails.length || !gs.length) return;
+    let ok = false;
+    refs.filter(x => pcPrefix(x) === 'C').forEach(cr => {
+      const cn = refNets(cr);
+      if ([...cn].some(x => rails.indexOf(x) >= 0) && [...cn].some(x => gs.indexOf(x) >= 0)) ok = true;
+    });
+    if (!ok) missingDec.push(r + '（' + partName(r).trim() + '）');
+  });
+  if (missingDec.length) add('PWR-01', '电源与去耦', 'FAIL', '有芯片电源脚没有去耦电容', '这些芯片的电源和地之间没有找到电容：' + missingDec.join('、') + '。缺去耦电容会导致芯片工作不稳、复位或无线重启。', missingDec[0], '在每个芯片的电源脚旁边放一颗 100nF（0.1uF）0805 电容到 GND；主电源入口再放 10uF。');
+  else add('PWR-01', '电源与去耦', 'PASS', '每个芯片都有去耦电容', '检查了 ' + active.length + ' 个芯片，电源与地之间都能找到电容。', '整板');
+
+  const railNets = nets.filter(n => GC_RAIL.test(String(n.name || '')) && !gcIsGnd(n.name));
+  if (!railNets.length) add('PWR-02', '电源与去耦', 'FAIL', '没有识别到电源网络', '网表里没有找到 5V / 3V3 / VCC / VDD / VBAT 这类电源网络。', '电源网络', '给电源输出脚加上明确的电源网络标签，例如 3V3、5V。');
+  else {
+    const mixed = railNets.filter(n => GC_RAILS.filter(([rx]) => rx.test(String(n.name || ''))).length > 1).map(n => String(n.name));
+    if (mixed.length) add('PWR-02', '电源与去耦', 'WARN', '电源网络名里混了多个电压', '网络 ' + mixed.join('、') + ' 的名字同时出现两种电压，容易接错电源。', mixed[0], '拆成两个独立网络，只保留实际使用的电压值。');
+    else add('PWR-02', '电源与去耦', 'PASS', '电源网络命名清楚', '找到电源网络：' + railNets.map(n => n.name).join('、') + '。', '电源网络');
+  }
+  let capNoRating = 0; const lowRating = [];
+  parts.filter(p => pcPrefix(p.ref) === 'C').forEach(p => {
+    const r = String(p.ref), val = String(p.value || ''); const rating = pcParseCapVolt(val); if (!rating) { if (pcParseCapUf(val) > 0) capNoRating++; return; }
+    const rn = Array.from(refNets(r)); const volt = Math.max(0, ...rn.filter(x => GC_RAIL.test(x) && !gcIsGnd(x)).map(gcRailV));
+    if (volt && rating < volt * 1.5) lowRating.push(r + '（' + val + ' 接在 ' + volt.toFixed(1) + 'V 上）');
+  });
+  if (lowRating.length) add('PWR-03', '电源与去耦', 'FAIL', '有电容耐压余量不够', '这些电容的额定电压不到工作电压的 1.5 倍：' + lowRating.slice(0, 5).join('、') + '。上电后可能击穿。', lowRating[0], '换成功耗余量更大、耐压至少为工作电压 2 倍的电容（例如 5V 电路用 16V 或 25V）。');
+  else if (capNoRating) add('PWR-03', '电源与去耦', 'WARN', '部分电容没写耐压', '有 ' + capNoRating + ' 颗电容的参数里没有标额定耐压。实际选型建议 3.3V/5V 电路至少用 16V 耐压。', '电容选型', '采购时优先选 0805/0603 X7R 或 X5R、耐压 16V 以上的电容。');
+  else add('PWR-03', '电源与去耦', 'PASS', '电容耐压有余量', '已标注耐压的电容都达到工作电压的 1.5 倍以上。', '电容选型');
+
+  // 芯片外围
+  const mcus = parts.filter(p => ['U', 'IC', 'MCU', 'MOD'].indexOf(pcPrefix(p.ref)) >= 0 && /STM32|GD32|CH32|ESP32|ESP8266|RP2040|ATmega|STC8|89C51|51单片机|MS51|NRF52|WS63/i.test(partName(String(p.ref)))).map(p => String(p.ref));
+  const resetWarn = [], bootWarn = [];
+  mcus.forEach(r => {
+    const nm = partName(r), rn = Array.from(refNets(r));
+    const hasReset = rn.some(x => /RST|RESET|^EN$|NRST|复位/i.test(x));
+    if (!hasReset) resetWarn.push(r + ' 没有看到复位/EN 网络');
+    else if (/ESP32|ESP8266/i.test(nm)) {
+      const en = rn.find(x => /^EN$|RST|RESET/i.test(x));
+      if (en) { const pins = ((netByName[en] || {}).pins || []).map(String); if (!pins.some(pin => pcPrefix(pin.split('.')[0]) === 'C')) resetWarn.push(r + ' 的 EN 网络（' + en + '）缺少对地延时电容'); }
+    }
+    if (/STM32|GD32|CH32|STC|51|ATmega/i.test(nm) && !rn.some(x => /BOOT/i.test(x))) bootWarn.push(r + ' 没有看到 BOOT 配置网络');
+  });
+  if (resetWarn.length) add('MCU-01', '芯片外围', 'WARN', '复位 / EN 电路需要核对', resetWarn.slice(0, 4).join('；') + '。ESP32 的 EN 脚通常需要 10k 上拉 + 1uF 对地电容 + 复位按键。', resetWarn.map(w => w.split(' ')[0]).filter((v, i, a) => a.indexOf(v) === i).join('、'), '给复位脚加 10k 上拉到 3V3、100nF（ESP32 可 1uF）到地，并确认按键按下时能把脚拉到地。');
+  else if (mcus.length) add('MCU-01', '芯片外围', 'PASS', '复位 / EN 电路齐全', '所有单片机都找到了复位或 EN 网络，ESP32 的 EN 带延时电容。', mcus.join('、'));
+  if (bootWarn.length) add('MCU-02', '芯片外围', 'WARN', 'BOOT 启动配置需要核对', bootWarn.slice(0, 4).join('；') + '。STM32 的 BOOT0 通常用 10k 电阻下拉到地，再用跳线或按键拉高进下载模式。', bootWarn.map(w => w.split(' ')[0]).join('、'), '确认 BOOT0 默认下拉到 GND，并留一个跳线或按键可以拉到 3V3。');
+  else if (mcus.some(r => /STM32|GD32|CH32|STC|51|ATmega/i.test(partName(r)))) add('MCU-02', '芯片外围', 'PASS', 'BOOT 启动配置有下拉', 'STM32 一类芯片找到了 BOOT 网络，并有下拉电阻。', mcus.join('、'));
+  const xtals = parts.filter(p => ['Y', 'X', 'XTAL'].indexOf(pcPrefix(p.ref)) >= 0 || /晶振|晶体/.test(String(p.name || '') + String(p.value || ''))).map(p => String(p.ref));
+  const xtalBad = [];
+  xtals.forEach(yr => {
+    const yn = Array.from(refNets(yr)).filter(x => !gcIsGnd(x));
+    if (yn.length < 2) { xtalBad.push(yr + ' 只连了一个信号网络'); return; }
+    yn.forEach(net => {
+      const pins = ((netByName[net] || {}).pins || []).map(String); let ok = false;
+      pins.forEach(pin => {
+        const cr = pin.split('.')[0]; if (pcPrefix(cr) !== 'C' || cr === yr) return;
+        if (Array.from(refNets(cr)).some(gcIsGnd)) ok = true;
+      });
+      if (!ok) xtalBad.push(yr + ' 的 ' + net + ' 网络缺少到地的负载电容');
+    });
+  });
+  if (xtalBad.length) add('MCU-03', '芯片外围', 'FAIL', '晶振负载电容不完整', xtalBad.slice(0, 4).join('；') + '。无源晶振缺负载电容通常不起振。', xtals[0] || '晶振', '在晶振两个信号脚各放一颗 12–22pF 电容到 GND（按晶振规格书选值，STM32 常见 20pF）。');
+  else if (xtals.length) add('MCU-03', '芯片外围', 'PASS', '晶振负载电容齐全', '检测到晶振 ' + xtals.join('、') + '，两个脚都有对地负载电容。', xtals.join('、'));
+  else add('MCU-03', '芯片外围', 'PASS', '未使用无源晶振', '本设计没有检测到无源晶振，或使用模组内部晶振。', '整板');
+
+  // 接口与保护
+  const usbConns = parts.filter(p => ['J', 'P', 'CN', 'USB'].indexOf(pcPrefix(p.ref)) >= 0 && /USB|TYPE-?C|TYPE_C/i.test(partName(String(p.ref)))).map(p => String(p.ref));
+  const ccIssues = [];
+  usbConns.forEach(jr => {
+    const jn = partName(jr); if (!/TYPE-?C|USB-?C|USB_C/i.test(jn)) return;
+    const jnets = Array.from(refNets(jr)); const ccNets = jnets.filter(x => /CC[12]?$|CC[12]_|USB_CC/i.test(x)); let cck = 0;
+    ccNets.forEach(net => {
+      ((netByName[net] || {}).pins || []).forEach(pin => {
+        const rr = String(pin).split('.')[0];
+        if (pcPrefix(rr) === 'R' && Array.from(refNets(rr)).some(gcIsGnd)) {
+          const rv = pcParseOhm((byRef[rr] || {}).value || '');
+          if (rv >= 4400 && rv <= 5600) cck++; else ccIssues.push(jr + ' 的 ' + net + ' 网络电阻 ' + ((byRef[rr] || {}).value || '') + ' 不是 5.1kΩ');
+        }
+      });
+    });
+    if (!ccNets.length) ccIssues.push(jr + '（USB-C）没有 CC1/CC2 下拉电阻');
+    else if (cck < 2 && !ccIssues.some(x => x.indexOf('不是 5.1k') >= 0)) ccIssues.push(jr + '（USB-C）的 CC1/CC2 没有各自用 5.1kΩ 下拉到 GND');
+  });
+  if (ccIssues.length) add('IO-01', '接口与保护', 'FAIL', 'USB-C 的 CC 电阻不对', ccIssues.slice(0, 3).join('；') + '。缺少 CC 下拉时，用 C-to-C 线接充电头可能完全没电。', usbConns.join('、'), '在 USB-C 的 CC1、CC2 脚各接一颗独立的 5.1kΩ 电阻到 GND，两颗不能共用。');
+  else if (usbConns.length) add('IO-01', '接口与保护', 'PASS', 'USB-C 的 CC 下拉正确', 'USB-C 座的 CC1、CC2 都有独立的 5.1kΩ 下拉到地。', usbConns.join('、'));
+  else add('IO-01', '接口与保护', 'PASS', '未使用 USB-C 接口', '本设计没有 USB-C 接口，跳过 CC 电阻检查。', '接口');
+
+  const leds = parts.filter(p => pcPrefix(p.ref).startsWith('LED') || (/LED|发光|灯珠/i.test(String(p.name || '')) && !/WS2812|RGB/i.test(partName(String(p.ref))))).map(p => String(p.ref));
+  const ledBad = [];
+  leds.forEach(lr => {
+    const ln = refNets(lr); let hasR = false;
+    ln.forEach(net => { if (((netByName[net] || {}).pins || []).some(pin => pcPrefix(String(pin).split('.')[0]) === 'R')) hasR = true; });
+    if (!hasR) ledBad.push(lr + ' 没有串限流电阻（直接接到 ' + (Array.from(ln).sort().join('、') || '网络') + '）');
+  });
+  if (ledBad.length) add('IO-02', '接口与保护', 'FAIL', 'LED 缺少限流电阻', ledBad.slice(0, 4).join('；') + '。LED 直接接电源或 IO 会过流烧坏。', leds.join('、'), '在 LED 任意一脚串一颗 1kΩ（3.3V 红/绿光）或 470Ω（5V）电阻，再接到 IO 或电源。');
+  else if (leds.length) add('IO-02', '接口与保护', 'PASS', 'LED 都有限流电阻', '检测到 ' + leds.length + ' 颗 LED，全部串联了限流电阻。', leds.join('、'));
+  else add('IO-02', '接口与保护', 'PASS', '未使用普通 LED', '本设计没有普通指示 LED，跳过限流电阻检查。', '整板');
+
+  const hasPowerIn = usbConns.length || parts.some(p => /DC|电池座|电源座|接线端子/i.test(partName(String(p.ref))));
+  const hasProt = parts.some(p => /TVS|ESD|保险丝|自恢复|FUSE|PTC|SMF|SMAJ|USBLC|SRV05/i.test(partName(String(p.ref))));
+  if (hasPowerIn && !hasProt) add('IO-03', '接口与保护', 'WARN', '电源入口没有保护器件', '板上有 USB 或其他电源入口，但没看到自恢复保险丝、TVS 或 ESD 保护。学习板可以先用，插拔频繁或给学生用建议补上。', '电源入口', 'USB 的 VBUS 串一颗 500mA 自恢复保险丝，CC/D+/D- 加一颗 USBLC6-2SC6（或同等级 ESD 管）。');
+  else if (hasPowerIn) add('IO-03', '接口与保护', 'PASS', '电源入口有保护', '检测到电源入口保护器件。', '电源入口');
+  else add('IO-03', '接口与保护', 'PASS', '电源入口无需额外保护', '未检测到 USB/电池座等易插拔电源入口。', '电源入口');
+  const polar = parts.filter(p => /(?:^|[^A-Za-z])LED|二极管|锂电|电池座|电解|钽|极性|TYPE-?C|USB-?C/i.test(partName(String(p.ref)))).map(p => String(p.ref));
+  if (polar.length) add('IO-04', '接口与保护', 'WARN', '极性器件投板前人工核对', '以下器件有方向：' + polar.slice(0, 8).join('、') + (polar.length > 8 ? '…' : '') + '。自动检查只能确认网络正确，无法替代你核对封装 1 脚和丝印方向。', polar.slice(0, 8).join('、'), '在 EDA 里逐个看：LED 阴极横杠、二极管色环、电池座红正黑负、USB-C 缺口朝向板边，并给丝印加上 + / − 或 1 脚标记。');
+  else add('IO-04', '接口与保护', 'PASS', '没有极性器件', '本设计不含需要人工核对方向的极性器件。', '整板');
+
+  // 板框与工艺
+  const bw = +b.width_mm || 0, bh = +b.height_mm || 0, layers = parseInt(b.layers || 2, 10) || 2;
+  if (bw < 10 || bh < 10) add('DFM-01', '板框与工艺', 'FAIL', '板框尺寸太小', '当前板框 ' + bw + ' × ' + bh + ' mm，小于常规打板 10 × 10 mm。', '板框', '把板框放大到至少 20 × 20 mm，给走线和安装孔留空间。');
+  else if (bw * bh < 400) add('DFM-01', '板框与工艺', 'WARN', '板子偏小，布局余量紧', '当前板框 ' + bw + ' × ' + bh + ' mm，器件较多时可能摆不下。', '板框', '生成后检查是否有未布通网络；需要时可加大到 50 × 35 mm。');
+  else add('DFM-01', '板框与工艺', 'PASS', '板框尺寸适合打样', '当前 ' + bw + ' × ' + bh + ' mm，' + layers + ' 层，在常规打板尺寸范围内。', '板框');
+  const mt = +(b.min_trace_mm || 0.254), ms = +(b.min_space_mm || 0.254);
+  if (mt < 0.1 || ms < 0.1) add('DFM-02', '板框与工艺', 'FAIL', '线宽 / 间距超出常规打板能力', '最小线宽 ' + mt + ' mm、最小间距 ' + ms + ' mm，低于普通 2 层板 0.1mm 的极限。', '布线规则', '把最小线宽和间距改到 0.15mm 以上；学习板直接用 0.254mm（10mil）。');
+  else if (mt < 0.15 || ms < 0.15) add('DFM-02', '板框与工艺', 'WARN', '线宽 / 间距接近工艺极限', '最小线宽 ' + mt + ' mm、最小间距 ' + ms + ' mm，普通打板能做但良率余量小。', '布线规则', '普通 2 层板建议 0.2–0.254mm；只有细间距芯片扇出时才局部用 0.15mm。');
+  else add('DFM-02', '板框与工艺', 'PASS', '线宽 / 间距适合普通打板', '最小线宽 ' + mt + ' mm、最小间距 ' + ms + ' mm，嘉立创等常规 2 层工艺可以稳定做出。', '布线规则');
+  const edge = +(b.edge_clearance_mm || 1.0);
+  if (edge < 0.5) add('DFM-03', '板框与工艺', 'WARN', '铜皮离板边太近', '当前板边间距 ' + edge + ' mm，铣刀切割时可能露铜或短路。', '板边', '把板边间距改到至少 0.8–1.0mm，安装孔周围再留 1mm。');
+  else add('DFM-03', '板框与工艺', 'PASS', '铜皮离板边有余量', '板边间距 ' + edge + ' mm，满足常规铣边工艺。', '板边');
+  const sig = String(b.signal_class || '');
+  if (/high|高速/i.test(sig) && layers < 4) add('DFM-04', '板框与工艺', 'WARN', '高速信号建议用 4 层板', '当前按高速信号设计，但只有 ' + layers + ' 层，信号回流路径不完整。', '叠层', '高速/USB 高速/以太网/摄像头这类信号建议改 4 层板：顶层信号、第二层完整地、第三层电源、底层信号。');
+  else add('DFM-04', '板框与工艺', 'PASS', '层数与信号类型匹配', '当前按' + (/high|高速/i.test(sig) ? '高速' : '低速') + '信号设计，' + layers + ' 层可以满足。', '叠层');
+  const unr = ctx.unrouted_nets || [];
+  if (unr.length) add('DFM-05', '板框与工艺', 'WARN', '还有 ' + unr.length + ' 个网络没有自动布通', '未布通网络：' + unr.slice(0, 8).join('、') + (unr.length > 8 ? '…' : '') + '。自动布线只负责出初稿，剩余飞线要在 EDA 里手工补完。', '未布通网络', '先尝试加大板框或改 4 层板重新生成；仍然布不通就在本地 EDA 里手工补线后跑 DRC。');
+  else add('DFM-05', '板框与工艺', 'PASS', '所有网络都已自动布通', '按当前板框和层数，自动布线没有留下未连接的网络。', '整板');
+  if (ctx.gerber_generated) add('DFM-06', '板框与工艺', 'WARN', '自动生成的丝印位号需在 EDA 中补齐', '自动导出的丝印目前只有器件外框，没有位号文字，贴片和手焊时不好找位置。', '丝印层', '在 KiCad 或嘉立创 EDA 中打开板文件，一键重排位号丝印，确认不压焊盘、不超出板边后再导出最终 Gerber。');
+  else add('DFM-06', '板框与工艺', 'PASS', '丝印位号将在投板前检查', '尚未生成最终 Gerber；导出前会在 EDA 里补齐位号和 DRC。', '丝印层');
+
+  const counts = { pass: items.filter(x => x.level === 'PASS').length, warn: items.filter(x => x.level === 'WARN').length, fail: items.filter(x => x.level === 'FAIL').length, total: items.length };
+  const overall = counts.fail ? 'FAIL' : (counts.warn ? 'WARN' : 'PASS');
+  return { overall, counts, title: '打板前最后检查', plain: { PASS: '可以打板', WARN: '基本可打，先看提醒', FAIL: '先别打板，有硬伤' }[overall], items };
+}
+function gateReportMd(res) {
+  const L = ['# 打板前最后检查报告', '', '- 结论：**' + res.overall + '**（' + res.plain + '）', '- 通过 ' + res.counts.pass + ' 项，提醒 ' + res.counts.warn + ' 项，不通过 ' + res.counts.fail + ' 项', ''];
+  [['FAIL', '不通过（必须改）'], ['WARN', '提醒（建议确认）'], ['PASS', '通过']].forEach(([lvl, name]) => {
+    const rows = res.items.filter(x => x.level === lvl); if (!rows.length) return;
+    L.push('## ' + name, '');
+    rows.forEach(x => { L.push('- **' + x.id + '** ' + x.title); L.push('  - 说明：' + x.detail); if (x.where) L.push('  - 位置：' + x.where); if (x.fix && lvl !== 'PASS') L.push('  - 怎么改：' + x.fix); });
+    L.push('');
+  });
+  return L.join('\n') + '\n';
+}
+function gateItemHtml(x) {
+  return `<div class="gate-item ${x.level}"><span class="gi-ic">${x.level === 'PASS' ? '✓' : x.level === 'WARN' ? '!' : '×'}</span><div style="min-width:0"><b><span class="gi-id">${esc(x.id)}</span>${esc(x.title)}</b><p>${esc(x.detail)}</p>${x.fix && x.level !== 'PASS' ? `<div class="gi-fix"><b>怎么改：</b>${esc(x.fix)}</div>` : ''}${x.where ? `<div class="gi-where">位置：${esc(x.where)}</div>` : ''}</div></div>`;
+}
+
+/* ---------- 成本 / 交期 / 手焊难度（与 pcb-core/cost_model.py 同口径） ---------- */
+let _pcResLib = null, _pcCapLib = null, _pcAllLib = null;
+function pcCompList() { return (S.components && S.components.components) || []; }
+function pcEnsureLibs() {
+  if (_pcAllLib) return;
+  _pcAllLib = pcCompList();
+  _pcResLib = _pcAllLib.filter(c => c.cat === 'resistor');
+  _pcCapLib = _pcAllLib.filter(c => c.cat === 'capacitor');
+}
+function pcPickBest(cands, pkg) {
+  if (!cands || !cands.length) return null; const pk = pcPkgKey(pkg);
+  const score = c => (pk && pcPkgKey(c.pkg) === pk ? 4 : 0) + ((c.stock || 0) > 1000 ? 2 : 0) + (c.pref ? 1 : 0);
+  return cands.slice().sort((a, b) => score(b) - score(a))[0];
+}
+function pcMatchPart(p) {
+  pcEnsureLibs();
+  const pref = pcPrefix(p.ref), val = String(p.value || ''), name = String(p.name || '');
+  if (pref === 'R') {
+    const ohm = pcParseOhm(val); if (!ohm) return null;
+    const tok = ohm >= 1e6 ? (ohm / 1e6) + 'MΩ' : ohm >= 1e3 ? (ohm / 1e3) + 'kΩ' : ohm + 'Ω';
+    return pcPickBest(_pcResLib.filter(c => String(c.spec_text || c.desc || '').indexOf(tok) >= 0), p.package);
+  }
+  if (pref === 'C') {
+    const uf = pcParseCapUf(val); if (!uf) return null;
+    let tok = uf >= 1000 ? (uf / 1000) + 'mF' : uf >= 0.001 ? uf + 'uF' : (uf * 1e6) + 'pF';
+    let alt = null;
+    if (Math.abs(uf - 0.1) < 1e-6) alt = '100nF'; else if (Math.abs(uf - 0.01) < 1e-6) alt = '10nF'; else if (Math.abs(uf - 0.001) < 1e-6) alt = '1nF'; else if (Math.abs(uf - 10) < 1e-6) alt = '10uF';
+    return pcPickBest(_pcCapLib.filter(c => String(c.spec_text || '').indexOf(tok) >= 0 || (alt && String(c.spec_text || '').indexOf(alt) >= 0)), p.package);
+  }
+  const key = pcNorm(val || name);
+  if (key) {
+    const exact = _pcAllLib.find(c => pcNorm(c.mpn) === key);
+    if (exact) return exact;
+    const base = key.split(/[-/]/)[0];
+    const okCats = ['mcu', 'ic', 'power', 'sensor', 'module', 'led', 'protection', 'crystal'];
+    const cands = _pcAllLib.filter(c => okCats.indexOf(c.cat) >= 0 && (pcNorm(c.mpn).indexOf(key) >= 0 || (base.length >= 4 && pcNorm(c.mpn).startsWith(base))));
+    const m = pcPickBest(cands, p.package); if (m) return m;
+  }
+  if (['Y', 'X', 'XTAL'].indexOf(pref) >= 0) {
+    const f = (val + ' ' + name).match(/[0-9.]+\s*[MK]Hz/i); const tok = f ? pcNorm(f[0]) : '';
+    return pcPickBest(_pcAllLib.filter(c => c.cat === 'crystal' && tok && (pcNorm(c.desc) + pcNorm(c.spec_text)).indexOf(tok) >= 0), p.package);
+  }
+  if (pref.startsWith('LED') || /LED|灯/i.test(name)) {
+    let cands = _pcAllLib.filter(c => c.cat === 'led');
+    const pk = pcPkgKey(p.package); const byPk = pk ? cands.filter(c => pcPkgKey(c.pkg) === pk) : [];
+    return pcPickBest(byPk.length ? byPk : cands, p.package);
+  }
+  if (['SW', 'K', 'KEY'].indexOf(pref) >= 0) return pcPickBest(_pcAllLib.filter(c => c.cat === 'switch'), p.package);
+  if (['J', 'P', 'CN', 'H', 'JP'].indexOf(pref) >= 0) {
+    let cands = _pcAllLib.filter(c => c.cat === 'connector');
+    if (/USB|TYPE-C/i.test(name)) cands = cands.filter(c => /USB|TYPE-C/i.test(c.desc || ''));
+    else if (/排针/.test(name)) cands = cands.filter(c => /排针|header|pin header/i.test(c.desc || ''));
+    else if (/电池/.test(name)) cands = cands.filter(c => /电池|battery/i.test(c.desc || ''));
+    const pm = (name + ' ' + val).match(/(\d+)\s*P/);
+    if (pm) { const c2 = cands.filter(c => new RegExp('(^|[^0-9])' + pm[1] + 'P([^0-9]|$)').test(pcNorm(c.desc) + pcNorm(c.spec_text))); cands = c2.length ? c2 : cands; }
+    return pcPickBest(cands, p.package);
+  }
+  return null;
+}
+function pcFallbackPrice(p) {
+  const ref = String(p.ref || ''), name = String(p.name || '') + String(p.value || '');
+  if (/^R/i.test(ref)) return 0.02; if (/^C/i.test(ref)) return 0.06; if (/^LED/i.test(ref)) return 0.12;
+  if (/^[YX]/i.test(ref)) return 1.5; if (/^(SW|K)/i.test(ref)) return 0.35; if (/^(J|P|CN|H)/i.test(ref)) return 1.0;
+  if (/稳压|LDO|芯片|MCU|单片机|模组|ESP|STM32|TP4056|SHT|BH1750|WS2812/i.test(name)) return 6.0;
+  return 2.0;
+}
+function pcSubstitute(p, matched, usedIds) {
+  if (!matched) return null; pcEnsureLibs();
+  const cat = matched.cat, pk = pcPkgKey(matched.pkg); const cands = [];
+  _pcAllLib.forEach(c => {
+    if (c.id === matched.id || usedIds.has(c.id) || c.cat !== cat || (c.stock || 0) < 100) return;
+    if (pk && pcPkgKey(c.pkg) !== pk) return;
+    if (cat === 'resistor' && pcParseOhm(p.value) !== pcParseOhm(matched.spec_text)) return;
+    if (cat === 'capacitor' && Math.abs(pcParseCapUf(p.value) - pcParseCapUf(matched.spec_text)) > 1e-9) return;
+    if (['mcu', 'power', 'ic', 'sensor'].indexOf(cat) >= 0 && pcNorm(c.mpn) !== pcNorm(matched.mpn)) return;
+    cands.push(c);
+  });
+  if (!cands.length) return null;
+  const price0 = matched.price_cny || 0;
+  cands.sort((a, b) => (((b.price_cny || 0) > price0 * 1.15) ? 1 : 0) - (((a.price_cny || 0) > price0 * 1.15) ? 1 : 0) || (b.stock || 0) - (a.stock || 0));
+  const c = cands[0];
+  return { id: c.id, mpn: c.mpn, brand: c.brand, pkg: c.pkg, price_cny: c.price_cny, stock: c.stock, url: pcLcscUrl(c) };
+}
+function pcSolderDifficulty(spec) {
+  const allp = ((spec.parts || []).map(p => String(p.package || '').toUpperCase())).join(' ');
+  const hard = [], medium = [];
+  if (/QFN|DFN|0402|0201|BGA|LGA/.test(allp)) hard.push('QFN/DFN/0402 这类小封装');
+  if (/LQFP-?\d+|USB-?C|TYPE-?C|WROOM|MINI|模组/.test(allp)) medium.push('LQFP 密脚芯片 / USB-C / 无线模组');
+  if (/SOP-?8|SOIC-?8|SOT-?23|0603/.test(allp)) medium.push('SOP/SOT 贴片芯片或 0603 阻容');
+  if (hard.length) return { level: 'hard', score: 5, plain: '不建议纯手工焊，建议嘉立创贴片，或用钢网 + 风枪 / 加热台', factors: Array.from(new Set(hard.concat(medium))) };
+  if (medium.length) return { level: 'medium', score: 3, plain: '能手焊，密脚芯片和 USB-C 需要拖焊技巧；第一次焊建议用钢网或找有经验的同学带一下', factors: Array.from(new Set(medium)) };
+  return { level: 'easy', score: 1, plain: '都是大封装 / 插件，普通电烙铁就能焊', factors: ['大封装 / 插件为主'] };
+}
+function costEstimateJS(spec) {
+  pcEnsureLibs();
+  const parts = (spec && spec.parts) || [], b = (spec && spec.board) || {};
+  const bw = +b.width_mm || 60, bh = +b.height_mm || 40, layers = parseInt(b.layers || 2, 10) || 2;
+  const used = new Set(); let bomTotal = 0, libHit = 0; const rows = [];
+  parts.forEach(p => {
+    const m = pcMatchPart(p); let unit;
+    if (m && m.id) { used.add(m.id); unit = +(m.price_cny || m.price || 0) || pcFallbackPrice(p); libHit++; } else unit = pcFallbackPrice(p);
+    unit = Math.round(unit * 10000) / 10000; bomTotal += unit;
+    const sub = m ? pcSubstitute(p, m, used) : null;
+    rows.push({ ref: p.ref, name: p.name, value: p.value, package: p.package, qty: 1, unit_price: unit, line_price: Math.round(unit * 1000) / 1000, matched: !!m,
+      part_id: m ? m.id : '', mpn: m ? m.mpn : (p.value || p.name || ''), brand: m ? m.brand : '', lib_pkg: m ? m.pkg : '', stock: m ? m.stock : 0,
+      lcsc_url: m ? pcLcscUrl(m) : '', datasheet: m ? m.ds : '', substitute: sub });
+  });
+  bomTotal = Math.round(bomTotal * 100) / 100;
+  const pcbBase = { 2: 18, 4: 75, 6: 260, 8: 600 }[layers] || 80 * (layers / 2);
+  const areaFactor = 1 + Math.max(0, bw * bh - 2500) / 6000;
+  const pcbCost = Math.round(pcbBase * areaFactor * 10) / 10;
+  const nonConn = parts.filter(p => !/^(J|P|H|SW)/.test(String(p.ref || ''))).length;
+  const joints = parts.reduce((n, p) => n + 2, 0);
+  let smtCost = nonConn > 3 ? Math.round((50 + joints * 0.02) * 10) / 10 : 0;
+  const solder = pcSolderDifficulty(spec);
+  const total5 = Math.round((pcbCost + (solder.level === 'hard' ? smtCost : 0) + bomTotal * 5) * 10) / 10;
+  const leadMap = { 2: '3–5', 4: '4–6', 6: '6–9' };
+  const pcbDays = leadMap[layers] || '5–8';
+  let assembly, lead;
+  if (solder.level === 'hard') { assembly = '建议嘉立创贴片约 2–4 天；自己手焊难度高，约 1–2 个晚上还不一定一次成功'; lead = '约 7–12 天（打板 + 贴片 + 快递）'; }
+  else if (solder.level === 'medium') { assembly = '拿到板后自己手焊约 1–2 个晚上；也可选贴片（约 ¥' + Math.round(smtCost) + ' 起，交期多 2–4 天）'; lead = '约 5–10 天（打板 + 快递 + 手焊）'; }
+  else { assembly = '拿到板后自己手焊约 0.5–1 天'; lead = '约 5–9 天（打板 + 快递 + 手焊）'; }
+  return { currency: 'CNY', bom_total: bomTotal, bom_5: Math.round(bomTotal * 5 * 100) / 100, pcb_cost_5: pcbCost, smt_cost_5: smtCost, total_5: total5,
+    total_5_range: [Math.round(total5 * 0.75), Math.round(total5 * 1.35 + 8)], lead_time: lead, pcb_days: pcbDays, assembly_note: assembly, hand_solder: solder,
+    library_match_pct: Math.round(libHit / Math.max(1, parts.length) * 100), library_hit: libHit, library_total: parts.length, part_rows: rows,
+    min_validation: layers >= 4 ? '建议先打 5 片：4 层板先确认内层地平面连通，再上电测各电源电压。' : '建议先打 5 片：先焊 1 片只装电源和主芯片，测 3.3V/5V 电压正常后再焊其余器件。',
+    plain: '5 片打样大概 ¥' + Math.round(total5 * 0.75) + '–¥' + Math.round(total5 * 1.35 + 8) + '，' + lead.replace(/^约 /, '') + '；' + solder.plain,
+    note: '估算基于 5 片打样、常规 2/4 层工艺与立创商城参考价；实际以嘉立创下单页和立创商城实时价格为准。' };
+}
+function pcCartQty(c) { const e = S.partsCart.find(x => x.id === c.id); return e ? e.qty : 0; }
+function pcSaveCart() { try { localStorage.setItem(CART_KEY, JSON.stringify(S.partsCart)); } catch (e) {} }
+function pcLoadCart() { try { const d = JSON.parse(localStorage.getItem(CART_KEY) || '[]'); S.partsCart = Array.isArray(d) ? d.filter(x => x && x.id) : []; } catch (e) { S.partsCart = []; } }
+function pcCartSummaryHtml() {
+  const n = S.partsCart.reduce((s, x) => s + (x.qty || 0), 0);
+  const cost = S.partsCart.reduce((s, x) => s + (x.qty || 0) * (x.price_cny || 0), 0);
+  return n ? `采购清单：已选 <b>${n}</b> 个（${S.partsCart.length} 种），参考合计 <b>¥${cost < 1 ? cost.toFixed(3) : cost.toFixed(2)}</b>` : '采购清单：还没有添加器件';
+}
+function pcRefreshCartBar() { const el = $('#partCartInfo'); if (el) el.innerHTML = pcCartSummaryHtml(); }
+function pcExportCartCsv() {
+  if (!S.partsCart.length) { toast('采购清单是空的，先在器件详情里点「加入采购清单」'); return; }
+  const rows = [['立创编号', '型号', '品牌', '封装', '数量', '参考单价(元)', '小计(元)', '库存', '商品链接']];
+  S.partsCart.forEach(x => rows.push([x.id, x.mpn || '', x.brand || '', x.pkg || '', x.qty || 1, (x.price_cny != null ? x.price_cny : ''), (x.price_cny != null ? (x.price_cny * (x.qty || 1)).toFixed(3) : ''), x.stock || '', 'https://item.szlcsc.com/' + String(x.id).replace(/^[Cc]/, '') + '.html']));
+  const csv = '\ufeff' + rows.map(r => r.map(v => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"').join(',')).join('\r\n');
+  try { const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' }); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = '采购清单.csv'; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 800); toast('采购清单已导出', 'ok'); } catch (e) { toast('导出失败：' + e.message, 'bad'); }
+}
+
+/* ---------- 样板闭环状态 ---------- */
+async function loadExtraStatic() {
+  try { const d = await jsonFetch('data/samples/index.json'); S.samplesIndex = d; S.samples = d.samples || []; } catch (e) { S.samplesIndex = null; S.samples = []; }
+  pcLoadCart();
+  try { const e = JSON.parse(localStorage.getItem(LOCAL_EDA_KEY) || '[]'); S.localEdas = Array.isArray(e) ? e : []; } catch (err) { S.localEdas = []; }
+  pcRefreshCartBar();
+}
+function sampleAsset(p) {
+  p = String(p || ''); if (!p) return '#';
+  return /^(data\/|https?:)/.test(p) ? p : 'data/' + p.replace(/^\/+/, '');
+}
+function sampleCardHtml(s, compact) {
+  const flow = (s.flow && s.flow.length ? s.flow : ['需求', '原理图', 'BOM', '布局', '打板文件', '检查报告']).map(x => '<span>✓ ' + esc(typeof x === 'string' ? x : (x.label || x.detail || '')) + '</span>').join('');
+  const c = s.check || {}, co = s.cost || {}, bd = s.board || {};
+  const sz = s.size_mm || (bd.width_mm && bd.height_mm ? bd.width_mm + ' × ' + bd.height_mm : '');
+  const sImg = sampleAsset(s.schematic), sZip = sampleAsset(s.zip);
+  return `<div class="sample-card">
+    <div class="sc-top"><b>${esc(s.name || s.id)}</b><span class="grade g-direct">样板包 · 已跑通</span></div>
+    ${s.schematic && !compact ? `<img loading="lazy" src="${esc(sImg)}" alt="${esc(s.name || '')} 原理图预览">` : ''}
+    <div class="sc-flow">${flow}</div>
+    <div class="sc-meta">${esc(sz)} mm · ${esc(s.layers || bd.layers || 2)} 层 · 检查 <b>${esc(c.overall || '—')}</b>（${esc(c.plain || '')}）<br>${co.plain ? esc(co.plain) : ''}</div>
+    <div class="sc-btns"><a class="btn small" href="${esc(sZip)}" download>下载打板包 ZIP</a><a class="btn small soft" href="${esc(sImg)}" target="_blank" rel="noopener">看原理图</a></div>
+  </div>`;
+}
+
+/* ---------- 首页：三个主入口 + 样板闭环状态 ---------- */
+function renderHome() {
+  const packs = (S.catalog && S.catalog.packs) || [], reqs = (S.catalog && S.catalog.requirements) || [];
+  const tplN = S.templates.length, readyN = (S.readyBoards || []).length, simN = (S.simCases || []).length || 8, odN = (S.openDesigns || []).length;
+  const compN = (S.components && (S.components.total || (S.components.components || []).length)) || 0;
+  const sampleN = S.samples.length, sampleOk = S.samples.filter(s => s.check && s.check.overall !== 'FAIL').length;
+  $('#homeHero').innerHTML = `<div class="hero">
+    <div class="hero-main">
+      <div class="hero-eyebrow">${icon('sparkles')}<span>PCB 设计小助手</span></div>
+      <h1>把一块板子从想法做到能打板</h1>
+      <p>选一块现成的板子或模板，填上你的约束，接下来原理图、检查、成本、布局和打板文件都在这里一步步给你。</p>
+      <div class="trust-row"><span class="tag brand">${readyN + tplN} 块现成板</span><span class="tag brand">${compN} 个元件</span><span class="tag brand">${sampleN} 套完整样板包</span><span class="tag brand">${simN} 个页内仿真</span><span class="tag brand">${S.guides.length} 篇学习文章</span></div>
+    </div>
+  </div>`;
+  $('#homeCards').className = 'entry-grid';
+  $('#homeCards').innerHTML = `
+    <div class="entry-card primary">
+      <span class="ec-ic">${icon('compass')}</span>
+      <b>做新板</b>
+      <p>从一句话需求或一套模板开始：自动配规则、出原理图、检查硬伤、估成本和交期，再进页内设计台或本地 EDA 布局布线。</p>
+      <div class="ec-btns"><button class="btn small" type="button" id="btnEntryDesign">开始做新板</button><button class="btn small soft" type="button" id="btnEntryTpl">挑现成模板</button></div>
+    </div>
+    <div class="entry-card">
+      <span class="ec-ic">${icon('upload')}</span>
+      <b>打开已有项目</b>
+      <p>手里已经有 KiCad、嘉立创 EDA、Eagle、Altium 的工程？把原理图、网表或 BOM 传进来，识别元件和网络，接着检查或重新设计。</p>
+      <div class="ec-btns"><button class="btn small" type="button" id="btnEntryImport">上传本地项目</button><button class="btn small soft" type="button" id="btnEntryBoard">打开画板页</button></div>
+    </div>
+    <div class="entry-card">
+      <span class="ec-ic">${icon('book')}</span>
+      <b>查资料</b>
+      <p>${compN} 个可筛选元件（含封装、耐压、库存、参考价和替代料）、${S.guides.length} 篇硬件经验文章，以及常见 PCB 设计误区。</p>
+      <div class="ec-btns"><button class="btn small" type="button" id="btnEntryLearn">看学习文章</button><button class="btn small soft" type="button" id="btnEntryParts">翻元件库</button></div>
+    </div>`;
+  $('#btnEntryDesign').onclick = () => switchTab('design');
+  $('#btnEntryTpl').onclick = () => { switchTab('templ'); setTplMode('tpl'); };
+  $('#btnEntryImport').onclick = () => { switchTab('sch'); setSchMode('imp'); const d = $('#impDrop'); if (d && d.scrollIntoView) try { d.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {} };
+  $('#btnEntryBoard').onclick = () => switchTab('board');
+  $('#btnEntryLearn').onclick = () => switchTab('learn');
+  $('#btnEntryParts').onclick = () => switchTab('parts');
+
+  const jc = $('#journeyCard'); if (jc) jc.classList.remove('hidden');
+  $('#homeSteps').className = '';
+  $('#homeSteps').innerHTML = `
+    <div class="home-status">
+      <div>
+        <div class="card-h" style="margin-bottom:0"><h2 style="font-size:17px">样板闭环：${sampleOk}/${sampleN} 套已跑完全流程</h2>
+          <p class="lead" style="margin:4px 0 0">下面是已经替你走通“需求 → 原理图 → BOM → 布局 → 打板文件 → 检查报告 → 成本估算”的样板，下载解压就能看到每一份文件。</p></div>
+        <div class="sample-strip" style="grid-template-columns:1fr">${sampleN ? sampleCardHtml(S.samples[0]) : `<div class="notice idle">${icon('info')}<div>样板包还没加载出来，刷新页面试试。</div></div>`}</div>
+      </div>
+      <div>
+        <div class="card-h" style="margin-bottom:0"><h2 style="font-size:17px">现在开始最省事的走法</h2></div>
+        <ol class="modal-list" style="font-size:13px;color:var(--ink-2);margin-top:10px;line-height:1.75">
+          <li><b>做新板：</b>选模板或写一句需求，页面生成原理图、打板前检查、成本和采购清单。</li>
+          <li><b>看和改：</b>在页内设计台拖器件、改板框和层数、加装模块；需要精细布线就回本地 EDA，下脚本自动走线。</li>
+          <li><b>投板前：</b>过一遍「打板前最后检查」，FAIL 项不解决不给出打板文件；再到「仿真」跑一遍当前设计的 LED / 分压 / RC / 电源估算。</li>
+        </ol>
+        <div class="sample-strip" style="grid-template-columns:1fr">${S.samples.slice(1).map(s => sampleCardHtml(s, true)).join('')}</div>
+      </div>
+    </div>`;
+  if (sampleN) {
+    $$('#homeSteps a[download]').forEach(a => {});
+  }
+}
+
+/* ---------- 元件库：新筛选、手焊/学生标记、采购清单、替代料 ---------- */
+function partCardHtml(c) {
+  const catName = PART_CAT_CN[c.cat] || c.cat || '';
+  const spec = c.spec_text || c.desc || '';
+  const hand = pcHandLevel(c), stu = pcIsStudent(c);
+  return `<button type="button" class="part-card" data-pid="${esc(c.id)}">
+    <div class="pc-top"><span class="pc-cat">${esc(catName)}</span>${c.type_cn && c.type_cn !== catName ? `<span class="pc-type">${esc(c.type_cn)}</span>` : ''}${c.lib === 'base' ? '<span class="pc-base">基础库</span>' : '<span class="pc-ext">扩展库</span>'}</div>
+    <div class="pc-mpn">${esc(c.mpn || c.id)}</div>
+    <div class="pc-brand">${esc(c.brand || '')}</div>
+    <div class="pc-specs">${esc(spec)}</div>
+    <div class="pc-badges"><span class="pc-badge ${hand}">${esc(PC_HAND_TXT[hand])}</span>${stu ? '<span class="pc-badge stu">学生常用</span>' : ''}${(c.stock || 0) > 0 ? '' : '<span class="pc-badge out">暂时缺货</span>'}${pcCartQty(c) ? `<span class="pc-badge easy">已加采购 ×${pcCartQty(c)}</span>` : ''}</div>
+    <div class="pc-foot"><span class="pc-pkg">${esc(c.pkg || '—')}</span><span>${esc(c.id)}</span><span>库存 ${esc(fmtStock(c.stock))}</span><span>${esc(fmtPrice(c))}</span></div>
+  </button>`;
+}
+function partsFilteredList() {
+  const comps = (S.components && S.components.components) || [];
+  const q = (S.partsQuery || '').trim().toLowerCase(), catId = S.partsCat || '', spec = (S.partsSpec || '').trim().toLowerCase(), pkg = S.partsPkg || '', lib = S.partsLib || '';
+  const hand = S.partsHand || '', student = S.partsStudent || '', voltMin = parseFloat(S.partsVolt || '0') || 0, powMin = parseFloat(S.partsPower || '0') || 0;
+  const precMax = parseFloat(S.partsPrec || '0') || 0, stockMin = parseFloat(S.partsStock || '0') || 0, pMinRaw = S.partsPriceMin, pMaxRaw = S.partsPriceMax;
+  const pMin = (pMinRaw === '' || pMinRaw == null) ? null : parseFloat(pMinRaw), pMax = (pMaxRaw === '' || pMaxRaw == null) ? null : parseFloat(pMaxRaw);
+  const toks = q.split(/\s+/).filter(Boolean);
+  const cache = S._partMetaCache || (S._partMetaCache = {});
+  const meta = c => {
+    if (cache[c.id]) return cache[c.id];
+    const text = pcPartText(c);
+    let maxV = pcParseCapVolt(text);
+    const vm = text.match(/(?:耐压|额定电压|电压)\s*[:：]?\s*([0-9]+(?:\.[0-9]+)?)\s*V/ig) || [];
+    vm.forEach(x => { const mm = x.match(/([0-9]+(?:\.[0-9]+)?)\s*V/); if (mm) maxV = Math.max(maxV, parseFloat(mm[1])); });
+    return (cache[c.id] = { text: text.toLowerCase(), volt: maxV, pow: pcParsePowerW(text), prec: pcParsePrec(text), hand: pcHandLevel(c), stu: pcIsStudent(c), price: pcPrice(c) });
+  };
+  return comps.filter(c => {
+    if (catId && c.cat !== catId) return false;
+    if (pkg && c.pkg !== pkg) return false;
+    if (lib && c.lib !== lib) return false;
+    if (spec) {
+      const sh = (String(c.spec_text || '') + ' ' + String(c.pkg || '') + ' ' + String(c.desc || '')).toLowerCase();
+      if (sh.indexOf(spec) < 0) return false;
+    }
+    if (toks.length) { const hay = [c.id, c.mpn, c.brand, c.type, c.type_cn, c.pkg, c.desc, c.spec_text].join(' ').toLowerCase(); if (!toks.every(t => hay.indexOf(t) >= 0)) return false; }
+    const m = meta(c);
+    if (hand === 'easy' && m.hand !== 'easy') return false;
+    if (hand === 'easy+med' && m.hand === 'hard') return false;
+    if (hand === 'hard' && m.hand !== 'hard') return false;
+    if (student === '1' && !m.stu) return false;
+    if (voltMin && m.volt < voltMin) return false;
+    if (powMin && m.pow < powMin) return false;
+    if (precMax && (!m.prec || m.prec > precMax)) return false;
+    if (stockMin && (c.stock || 0) < stockMin) return false;
+    if (pMin != null && !isNaN(pMin) && (m.price == null || m.price < pMin)) return false;
+    if (pMax != null && !isNaN(pMax) && (m.price == null || m.price > pMax)) return false;
+    return true;
+  });
+}
+function renderParts() {
+  const comps = (S.components && S.components.components) || [];
+  const box = $('#partGrid'); if (!box) return;
+  const cats = (S.components && S.components.categories) || [];
+  if (!S._partsReady && comps.length) {
+    S._partsReady = true;
+    const cnt = {}; comps.forEach(c => { if (c.pkg) cnt[c.pkg] = (cnt[c.pkg] || 0) + 1; });
+    S._partPkgs = Object.keys(cnt).sort((a, b) => cnt[b] - cnt[a]);
+    const pkgSel = $('#partPkg');
+    if (pkgSel) pkgSel.innerHTML = '<option value="">全部封装</option>' + S._partPkgs.map(p => `<option value="${esc(p)}">${esc(p)}（${cnt[p]}）</option>`).join('');
+    const catBox = $('#partCats');
+    if (catBox) catBox.innerHTML = `<button type="button" class="chip ${!S.partsCat ? 'on' : ''}" data-pcat="">全部<em>${comps.length}</em></button>` + cats.map(c => `<button type="button" class="chip ${S.partsCat === c.id ? 'on' : ''}" data-pcat="${esc(c.id)}">${esc(c.name)}<em>${c.count}</em></button>`).join('');
+  }
+  pcRefreshCartBar();
+  if (!comps.length) { box.innerHTML = '<div class="muted small" style="grid-column:1/-1">元件库数据还没加载出来，稍后再试。</div>'; return; }
+  const sort = S.partsSort || 'lib';
+  let list = partsFilteredList();
+  if (sort === 'stock') list.sort((a, b) => (b.stock || 0) - (a.stock || 0));
+  else if (sort === 'price_asc') list.sort((a, b) => (pcPrice(a) == null ? 1e9 : pcPrice(a)) - (pcPrice(b) == null ? 1e9 : pcPrice(b)));
+  else if (sort === 'price_desc') list.sort((a, b) => (pcPrice(b) == null ? -1 : pcPrice(b)) - (pcPrice(a) == null ? -1 : pcPrice(a)));
+  else if (sort === 'hand') list.sort((a, b) => ({ easy: 0, med: 1, hard: 2 })[pcHandLevel(a)] - ({ easy: 0, med: 1, hard: 2 })[pcHandLevel(b)] || (b.stock || 0) - (a.stock || 0));
+  else if (sort === 'student') list.sort((a, b) => (pcIsStudent(b) ? 1 : 0) - (pcIsStudent(a) ? 1 : 0) || (b.stock || 0) - (a.stock || 0));
+  else list.sort((a, b) => (b.lib === 'base' ? 1 : 0) - (a.lib === 'base' ? 1 : 0) || (b.stock || 0) - (a.stock || 0));
+  const limit = S.partsLimit || 60, shown = list.slice(0, limit);
+  const cntEl = $('#partCount'); if (cntEl) cntEl.textContent = `共 ${comps.length} 个器件，当前筛选出 ${list.length} 个` + (list.length > shown.length ? `（显示前 ${shown.length} 个）` : '');
+  const baseN = comps.filter(c => c.lib === 'base').length;
+  const libEl = $('#partLibStat'); if (libEl) libEl.textContent = `基础库 ${baseN} 个 · 扩展库 ${comps.length - baseN} 个 · 数据来自立创商城 / JLCPCB 公开信息`;
+  box.innerHTML = shown.length ? shown.map(partCardHtml).join('') : '<div class="muted small" style="grid-column:1/-1">没有匹配的器件，换个关键词或放宽筛选条件试试。</div>';
+  $$('#partGrid .part-card').forEach(el => el.addEventListener('click', () => openPartDetail(el.dataset.pid)));
+  const more = $('#btnPartMore'); if (more) more.classList.toggle('hidden', list.length <= shown.length);
+  const catBox = $('#partCats'); if (catBox) $$('#partCats .chip').forEach(b => b.classList.toggle('on', (b.dataset.pcat || '') === (S.partsCat || '')));
+}
+function pcPartSubstitutes(c) {
+  pcEnsureLibs();
+  const pk = pcPkgKey(c.pkg), price0 = pcPrice(c) || 0; const cands = [];
+  _pcAllLib.forEach(x => {
+    if (x.id === c.id || x.cat !== c.cat || (x.stock || 0) < 100) return;
+    if (['mcu', 'power', 'ic', 'sensor', 'module'].indexOf(c.cat) >= 0) { if (pcNorm(x.mpn) !== pcNorm(c.mpn)) return; }
+    else if (c.cat === 'resistor' || c.cat === 'capacitor') { const a = c.cat === 'resistor' ? pcParseOhm(c.spec_text) : pcParseCapUf(c.spec_text), b = c.cat === 'resistor' ? pcParseOhm(x.spec_text) : pcParseCapUf(x.spec_text); if (Math.abs(a - b) > (c.cat === 'resistor' ? 0.01 : Math.max(1e-6, a * 0.001))) return; }
+    else if (pk && pcPkgKey(x.pkg) !== pk) return;
+    cands.push(x);
+  });
+  cands.sort((a, b) => { const pa = pcPrice(a) == null ? 1e9 : pcPrice(a), pb = pcPrice(b) == null ? 1e9 : pcPrice(b); const ca = pa > price0 * 1.2 ? 1 : 0, cb = pb > price0 * 1.2 ? 1 : 0; return ca - cb || (b.stock || 0) - (a.stock || 0); });
+  return cands.slice(0, 3);
+}
+function openPartDetail(id) {
+  const c = ((S.components && S.components.components) || []).find(x => x.id === id);
+  const box = $('#partDetail'); if (!box) return;
+  if (!c) { box.innerHTML = ''; return; }
+  const catName = PART_CAT_CN[c.cat] || c.cat || '';
+  const specs = c.specs || {};
+  const specRows = Object.keys(specs).map(k => `<tr><th>${esc(k)}</th><td>${esc(specs[k])}</td></tr>`).join('');
+  let attrs = '';
+  if (Array.isArray(c.attrs)) attrs = c.attrs.map(p => Array.isArray(p) ? `<tr><th>${esc(p[0])}</th><td>${esc(Array.isArray(p[1]) ? p[1].join(' / ') : p[1])}</td></tr>` : '').join('');
+  else if (c.attrs && typeof c.attrs === 'object') attrs = Object.keys(c.attrs).map(k => `<tr><th>${esc(k)}</th><td>${esc(Array.isArray(c.attrs[k]) ? c.attrs[k].join(' / ') : c.attrs[k])}</td></tr>`).join('');
+  const hand = pcHandLevel(c), qty = pcCartQty(c);
+  const subs = pcPartSubstitutes(c);
+  const subHtml = subs.length ? subs.map(s => `<div style="display:flex;justify-content:space-between;gap:8px;align-items:center;padding:5px 0;border-bottom:1px dashed var(--line);font-size:12.5px"><span><b>${esc(s.mpn || s.id)}</b> · ${esc(s.pkg || '')} · ${esc(s.brand || '')} · 库存 ${esc(fmtStock(s.stock))}</span><span style="white-space:nowrap">${esc(fmtPrice(s))} <a href="${pcLcscUrl(s)}" target="_blank" rel="noopener">商品页</a></span></div>`).join('') : '<span class="muted small">库里暂时没有同规格、有库存的替代料。</span>';
+  const stockTxt = (c.stock || 0) > 100 ? '库存充足' : (c.stock || 0) > 0 ? '有库存但不多' : '暂时缺货';
+  box.innerHTML = `<div class="part-detail card">
+    <div class="pd-head"><div><b>${esc(c.mpn || c.id)}</b><span class="pd-sub">${esc(c.brand || '')} · ${esc(catName)} · 封装 ${esc(c.pkg || '—')} · 立创编号 ${esc(c.id)}</span></div><button class="btn ghost small" type="button" id="pdClose">收起</button></div>
+    <div class="pd-grid">
+      <div><div class="pd-k">关键规格</div><div class="pd-spec">${esc(c.spec_text || '—')}</div><div class="pd-desc">${esc(c.desc || '')}</div>
+        <div class="pd-stat"><span class="stat-chip">库存 <b>${esc(fmtStock(c.stock))}</b>（${stockTxt}）</span><span class="stat-chip">参考价 <b>${esc(fmtPrice(c))}</b></span><span class="stat-chip">手焊 <b>${esc(PC_HAND_TXT[hand])}</b></span>${pcIsStudent(c) ? '<span class="stat-chip">学生常用</span>' : ''}<span class="stat-chip">${c.lib === 'base' ? '基础库（贴片免费）' : '扩展库'}</span></div>
+        <div class="pd-links">${c.ds ? `<a href="${esc(c.ds)}" target="_blank" rel="noopener">数据手册</a>` : ''}<a href="${pcLcscUrl(c)}" target="_blank" rel="noopener">立创商城商品页</a></div>
+        <div class="btnrow" style="margin-top:10px"><button class="btn small" type="button" id="pdAddCart">${qty ? '再加 1 个（已有 ' + qty + '）' : '加入采购清单'}</button><button class="btn small soft" type="button" id="pdCopyId">复制立创编号</button></div>
+        <div style="margin-top:12px"><div class="pd-k">同规格替代料（有库存）</div>${subHtml}</div>
+      </div>
+      <div class="table-scroll"><table class="mini-table pd-table"><tbody>${specRows}${attrs}</tbody></table></div>
+    </div></div>`;
+  const cl = $('#pdClose'); if (cl) cl.onclick = () => { box.innerHTML = ''; };
+  const addBtn = $('#pdAddCart'); if (addBtn) addBtn.onclick = () => {
+    const e = S.partsCart.find(x => x.id === c.id);
+    if (e) e.qty = (e.qty || 1) + 1; else S.partsCart.push({ id: c.id, mpn: c.mpn, brand: c.brand, pkg: c.pkg, price_cny: pcPrice(c), stock: c.stock, qty: 1 });
+    pcSaveCart(); pcRefreshCartBar(); renderParts(); openPartDetail(id); toast('已加入采购清单：' + (c.mpn || c.id), 'ok');
+  };
+  const cpBtn = $('#pdCopyId'); if (cpBtn) cpBtn.onclick = () => fallbackCopy(String(c.id), () => toast('立创编号已复制：' + c.id, 'ok'));
+  try { box.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {}
+}
+/* ================================================================ 画板升级：门禁、成本、页内设计台、导出、本地 EDA */
+function boardGrade(t) {
+  if (S.samples.some(s => s.id === t.id)) return { cls: 'g-direct', label: '可直接打板', note: '这套有完整样板包（原理图 / BOM / 布局 / Gerber / 检查报告 / 成本），已跑通全流程。' };
+  const n = (t.parts || []).length || t.part_count || 0;
+  const layers = +(t.layers || (t.board && t.board.layers) || 2), sig = String(t.signal_class || (t.board && t.board.signal_class) || 'low');
+  if (n <= 24 && layers <= 2 && /low|低速|^$/i.test(sig)) return { cls: 'g-check', label: '需核对', note: '已验证项：元件清单、网络连接、去耦 / 晶振 / USB-C / LED 限流 / 板框规则。改动风险：换主控、改尺寸或加模块后要重新跑检查。' };
+  return { cls: 'g-ref', label: '仅参考', note: '元件较多（' + n + ' 个）或层数/信号等级更高，已验证项只覆盖原理图骨架和基础规则。改动风险：引脚多、板子密，打板前必须在本地 EDA 跑一遍 ERC / DRC 并逐脚核对芯片手册。' };
+}
+function renderBoardTab() {
+  if (!S.templates.length) return;
+  if (!S.bd) S.bd = { tpl: 'auto', desc: '', signal: '', layers: '', size: '', power: '' };
+  if (!S.bdTouched) {
+    const dp = S.designParams || {};
+    S.bd.tpl = S.tplId || 'auto'; S.bd.signal = dp.signal_class || ''; S.bd.layers = dp.layers || ''; S.bd.size = dp.size || ''; S.bd.power = dp.power || '';
+  }
+  const sel = $('#bdTpl');
+  if (sel) {
+    sel.innerHTML = '<option value="auto">自动匹配（按下面的方案描述挑最接近的）</option>' + S.templates.map(t => `<option value="${esc(t.id)}">${esc(t.name)}（${esc(t.category || '')}）</option>`).join('');
+    sel.value = (S.bd.tpl && (S.bd.tpl === 'auto' || S.templates.some(t => t.id === S.bd.tpl))) ? S.bd.tpl : 'auto';
+  }
+  const setVal = (id, v) => { const el = $(id); if (el && document.activeElement !== el) el.value = v || ''; };
+  setVal('#bdDesc', S.bd.desc); setVal('#bdSignal', S.bd.signal); setVal('#bdLayers', S.bd.layers); setVal('#bdSize', S.bd.size); setVal('#bdPower', S.bd.power);
+  const ap = $('#bdAddonPick');
+  if (ap) {
+    ap.innerHTML = S.addons.length ? S.addons.map(a => `<button type="button" class="chip ${S.bdAddons.has(a.id) ? 'on' : ''}" data-bdaddon="${esc(a.id)}" aria-pressed="${S.bdAddons.has(a.id) ? 'true' : 'false'}">${icon(S.bdAddons.has(a.id) ? 'tick' : 'plus')}<span>${esc(a.name)}</span></button>`).join('') : '<span class="muted small">没有加装模块</span>';
+    $$('#bdAddonPick .chip').forEach(b => b.onclick = () => {
+      const id = b.dataset.bdaddon;
+      if (S.bdAddons.has(id)) S.bdAddons.delete(id); else S.bdAddons.add(id);
+      renderBoardTab();
+    });
+  }
+  if (S.bdResult) renderBoardResult();
+}
+function readBoardInputs() {
+  const g = id => { const el = $(id); return el ? el.value : ''; };
+  S.bd = { tpl: g('#bdTpl') || 'auto', desc: g('#bdDesc'), signal: g('#bdSignal'), layers: g('#bdLayers'), size: g('#bdSize'), power: g('#bdPower') };
+  S.bdTouched = true; return S.bd;
+}
+async function runBoardDesign() {
+  if (!S.templates.length) { toast('模板还没加载好，稍等一下'); return; }
+  const bd = readBoardInputs();
+  const desc = (bd.desc || '').trim();
+  const tid = (bd.tpl && bd.tpl !== 'auto') ? bd.tpl : matchBoardTemplate(desc);
+  const meta = S.templates.find(t => t.id === tid) || S.templates[0];
+  if (!meta) { toast('没有可用模板'); return; }
+  let detail; try { detail = await getTemplateDetail(meta.id); } catch (e) { toast('读取模板失败：' + e.message, 'bad'); return; }
+  const tpl = detail.template || meta;
+  let addons = Array.from(S.bdAddons || []);
+  if (!addons.length) addons = detectBoardAddons(desc);
+  const res = schGenJS(tpl, addons);
+  if (!res || !res.ok) { toast((res && res.error) || '生成失败', 'bad'); return; }
+  const b = tpl.board || {};
+  const size = parseBoardSize(bd.size) || (Array.isArray(b.size_mm) ? b.size_mm.slice(0, 2).map(Number) : [80, 60]);
+  const sig = bd.signal || (b.signal_class === 'high' ? 'high' : (b.signal_class === 'low' ? 'low' : ''));
+  let layers = parseInt(bd.layers || b.layers || (sig === 'high' ? 4 : 2), 10) || 2;
+  if (!bd.layers && sig === 'high' && layers < 4) layers = 4;
+  const cons = { size, layers, signal: sig, power: (bd.power || '').trim() || b.power || '', desc };
+  const merged = res._merged || { parts: tpl.parts || [], nets: tpl.nets || [] };
+  const autoSpec = buildAutoSpec(tpl, cons, merged);
+  const gate = gateRun(autoSpec, { gerber_generated: false });
+  const cost = costEstimateJS(autoSpec);
+  S.edaPlace = null;
+  S.bdResult = { tid: meta.id, name: tpl.name || meta.name, addons, res, cons, gate, cost, desc, tpl, autoSpec, grade: boardGrade(tpl) };
+  $('#bdHint').textContent = '已生成：' + (tpl.name || meta.name) + ' · ' + cons.size.join('×') + ' mm · ' + cons.layers + ' 层';
+  renderBoardResult();
+  try { $('#bdResult').scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {}
+}
+function reviewBoard(parts, nets, cons, tpl, desc) {
+  const sp = buildAutoSpec(tpl || {}, cons || { size: [60, 40], layers: 2 }, { parts: parts || [], nets: nets || [] });
+  const g = gateRun(sp, {});
+  return g.items.map(x => ({ st: x.level === 'PASS' ? 'pass' : x.level === 'WARN' ? 'warn' : 'warn', t: x.title, d: x.detail }));
+}
+function localEdaOptions() {
+  return ['KiCad', '嘉立创 EDA 专业版', '嘉立创 EDA 标准版', 'EasyEDA', 'Altium Designer', 'Autodesk Eagle', 'Fritzing'];
+}
+function renderLocalEdaBlock(r) {
+  const cmdWin = 'python pcb_auto_design_' + r.tid + '.py --open';
+  const cmdNix = 'python3 pcb_auto_design_' + r.tid + '.py --open';
+  const devChips = S.localEdas.length ? S.localEdas.map(d => `<span class="eda-local-chip">${esc(d.name)}${d.alias ? ' · ' + esc(d.alias) : ''} <button type="button" data-del-eda="${esc(d.id)}" style="border:0;background:none;color:inherit;cursor:pointer;padding:0 0 0 4px" title="移除">×</button></span>`).join('') : '<span class="muted small">还没记录。下面选一台设备，页面会记住你常用的本地 EDA。</span>';
+  return `<div class="card" id="localAutoCard">
+    <div class="card-h"><h2>本地 EDA 接入：装好软件就能一键自动设计</h2>
+      <p class="lead">本机装了 KiCad、嘉立创 EDA 专业版 / 标准版、EasyEDA、Altium、Eagle 或 Fritzing 任意一款，都能用下面这个脚本接着设计。脚本会自动扫描这些软件的常见安装位置（也可以先跑 <code>--list-eda</code> 看识别结果），然后按这次设计的硬约束自动摆件、布线、生成 Gerber / BOM / 贴片坐标 / 网表，并在本机有 <code>kicad-cli</code> 时跑一遍 DRC。</p></div>
+    <div class="imp-stat">
+      <span class="stat-chip">板框 <b>${esc(r.cons.size.join('×'))} mm</b></span>
+      <span class="stat-chip">层数 <b>${esc(r.cons.layers)} 层</b></span>
+      <span class="stat-chip">线宽 / 间距 <b>${esc(r.autoSpec.board.min_trace_mm)} / ${esc(r.autoSpec.board.min_space_mm)} mm</b></span>
+      <span class="stat-chip">板边 <b>${esc(r.autoSpec.board.edge_clearance_mm)} mm</b></span>
+      <span class="stat-chip">元件 <b>${r.autoSpec.parts.length}</b></span>
+      <span class="stat-chip">网络 <b>${r.autoSpec.nets.length}</b></span>
+    </div>
+    <div class="btnrow" style="margin-top:10px">
+      <button class="btn" type="button" id="bdDlAuto2">${icon('save')}下载本地自动设计脚本（.py）</button>
+      <button class="btn soft" type="button" id="bdCopyCmd">复制运行命令</button>
+      <button class="btn ghost small" type="button" id="bdCopyAutoCmd">复制检测命令</button>
+    </div>
+    <ol class="modal-list" style="font-size:13px;color:var(--ink-2);margin-top:10px;line-height:1.75">
+      <li>下载 <code>pcb_auto_design_${esc(r.tid)}.py</code>，放到任意空文件夹（里面已经带好这次设计的元件、网络和约束）。</li>
+      <li>Windows 双击打开命令行运行 <code>${esc(cmdWin)}</code>；macOS / Linux 用 <code>${esc(cmdNix)}</code>。加了 <code>--open</code> 会自动识别并拉起本机 EDA。</li>
+      <li>Windows 默认输出到 <code>E:\\pcb-projects\\${esc(r.tid)}</code>（没有 E 盘时才落到当前目录），本机只在上一级目录留一条 <code>_history.jsonl</code> 记录用于核对；macOS / Linux 默认输出到当前目录的 <code>pcb_auto_out</code>。</li>
+      <li>输出里有 <code>design.kicad_pcb</code>、<code>gerber/</code>、<code>bom.csv</code>、<code>cpl.csv</code>、<code>design.net</code>、<code>report.md</code>，可直接导入嘉立创 EDA 或 KiCad 微调后打板。</li>
+    </ol>
+    <div class="notice idle" style="margin-top:10px">${icon('info')}<div>自动布线不保证一次全布通：没布通的网络会在 <code>report.md</code> 里逐条列出，在本地 EDA 里补几条线即可；也可以把板框加大或改 4 层后重新生成脚本。原理图里「先跳过」的参数不会阻塞设计。</div></div>
+    <div style="margin-top:12px"><b style="font-size:13.5px">我常用的本地 EDA / 设备</b>
+      <div class="eda-local-list" id="edaLocalList">${devChips}</div>
+      <div class="btnrow" style="margin-top:8px;gap:6px">
+        <select id="edaDevPick" style="height:34px;border-radius:8px;border:1px solid var(--line);background:var(--card);padding:0 8px;font-size:13px">${localEdaOptions().map(x => `<option value="${esc(x)}">${esc(x)}</option>`).join('')}</select>
+        <input id="edaDevName" placeholder="给这台电脑起个名，例如：实验室台机" style="height:34px;border-radius:8px;border:1px solid var(--line);background:var(--card);padding:0 9px;font-size:13px;min-width:180px" autocomplete="off">
+        <button class="btn small soft" type="button" id="edaDevAdd">记下这台设备</button>
+      </div>
+      <div class="hintline" style="margin-top:6px">脚本运行时会自己扫描本机已装的 EDA，不依赖这里填的路径；这里只是帮你记一下常用设备，下次一键套用。</div>
+    </div>
+  </div>`;
+}
+function renderBomProcure(r) {
+  const rows = (r.cost && r.cost.part_rows) || [];
+  const matched = rows.filter(x => x.matched).length;
+  return `<div class="card" id="bomCard">
+    <div class="card-h"><h2>元件清单与采购（${r.autoSpec.parts.length} 个元件，库匹配 ${matched}/${rows.length}）</h2>
+      <p class="lead">每个元件都对到立创商城公开料号、参考价和库存；有更便宜或库存更多的同规格料会列在「替代料」里。点料号可打开商品页核对，导出 CSV 可直接带去采购。</p></div>
+    <div class="btnrow"><button class="btn small soft" type="button" id="bdDlPurchase">${icon('save')}导出采购清单 CSV</button><button class="btn small ghost" type="button" id="bdDlCpl">${icon('save')}导出贴片坐标 CPL</button><span class="hintline">BOM 成本约 ¥${(r.cost.bom_total || 0).toFixed(2)} / 单板</span></div>
+    <div class="table-scroll" style="max-height:420px;margin-top:10px"><table class="mini-table"><thead><tr><th>位号</th><th>型号 / 值</th><th>名称</th><th>封装</th><th>立创编号 / 参考价</th><th>库存</th><th>替代料</th></tr></thead><tbody>${rows.map(x => `<tr>
+      <td>${esc(x.ref)}</td><td>${esc(x.value || '')}</td><td>${esc(x.name || '')}</td><td>${esc(x.package || '')}</td>
+      <td>${x.matched ? `<a href="${esc(x.lcsc_url)}" target="_blank" rel="noopener">${esc(x.part_id)}</a> · ¥${(+x.unit_price).toFixed(x.unit_price < 0.01 ? 4 : 2)}` : `<span class="muted">未匹配库 · 估算 ¥${(+x.unit_price).toFixed(2)}</span>`}</td>
+      <td>${x.matched ? esc(fmtStock(x.stock)) : '—'}</td>
+      <td>${x.substitute ? `<a href="${esc(x.substitute.url)}" target="_blank" rel="noopener">${esc(x.substitute.mpn || x.substitute.id)}</a> · ${esc(x.substitute.pkg || '')} · ¥${(+x.substitute.price_cny || 0).toFixed(3)}` : '<span class="muted">—</span>'}</td>
+    </tr>`).join('')}</tbody></table></div>
+    ${(r.res.blocks || []).length ? `<div class="tpl-blocks" style="margin-top:14px">${r.res.blocks.map(b => `<div class="tpl-block"><b>${esc(b.title || '')}</b><span>${esc(b.desc || '')}</span></div>`).join('')}</div>` : ''}
+  </div>`;
+}
+function renderBoardResult() {
+  const r = S.bdResult; const box = $('#bdResult'); if (!box || !r) return;
+  const g = r.gate || gateRun(r.autoSpec, { gerber_generated: false }); r.gate = g;
+  const co = r.cost || costEstimateJS(r.autoSpec); r.cost = co;
+  const bad = g.items.filter(x => x.level !== 'PASS');
+  const passCount = g.counts.pass;
+  const simFinds = (typeof simAnalyzeDesign === 'function' ? simAnalyzeDesign(r.autoSpec) : []).slice(0, 3);
+  box.innerHTML = `
+    <div class="card" id="boardSummaryCard">
+      <div class="card-h"><div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:flex-start">
+        <div><h2>设计结果：${esc(r.name)}</h2>
+        <p class="lead">按 ${esc(r.cons.size.join(' × '))} mm、${esc(r.cons.layers)} 层生成。${r.desc ? '方案描述：' + esc(schShort(r.desc, 120)) : '未填写方案描述，按模板默认设计。'}</p></div>
+        <span class="gate-badge ${g.overall}" title="${esc(g.plain)}">${g.overall === 'PASS' ? '✓' : g.overall === 'WARN' ? '!' : '×'} ${esc(g.plain)}（${g.counts.pass} 通过 / ${g.counts.warn} 提醒 / ${g.counts.fail} 不通过）</span>
+      </div></div>
+      <div class="imp-stat">
+        <span class="stat-chip">模板 <b>${esc(r.name)}</b></span>
+        <span class="stat-chip">层数 <b>${esc(r.cons.layers)} 层</b></span>
+        <span class="stat-chip">尺寸 <b>${esc(r.cons.size.join('×'))} mm</b></span>
+        <span class="stat-chip">信号 <b>${r.cons.signal === 'high' ? '高速' : r.cons.signal === 'low' ? '低速' : '按模板'}</b></span>
+        <span class="stat-chip">元件 <b>${r.res.stats.parts}</b></span>
+        <span class="stat-chip">网络 <b>${r.res.stats.nets}</b></span>
+        ${r.addons.length ? `<span class="stat-chip">加装 <b>${esc(r.addons.map(id => { const a = S.addons.find(x => x.id === id); return a ? a.name : id; }).join('、'))}</b></span>` : ''}
+        <span class="stat-chip">5 片预估 <b>¥${co.total_5_range[0]}–${co.total_5_range[1]}</b></span>
+      </div>
+      <div class="btnrow">
+        <button class="btn" type="button" id="bdApply">${icon('compass')}把参数带回设计页</button>
+        <button class="btn soft" type="button" id="bdDlSch">${icon('save')}下载原理图 SVG</button>
+        <button class="btn soft" type="button" id="bdDlNet">${icon('save')}下载网表 .net</button>
+        <button class="btn soft" type="button" id="bdDlZip">${icon('save')}导出打板文件包 ZIP</button>
+        <button class="btn ghost small" type="button" id="bdDlAuto">${icon('save')}下载本地自动设计脚本</button>
+        <button class="btn ghost small" type="button" id="bdCopySpec">复制设计数据</button>
+        <span class="hintline">${esc(r.cons.power ? '供电：' + r.cons.power : '')}</span>
+      </div>
+      ${(r.res.warnings || []).map(w => `<div class="notice warn" style="margin-top:10px">${icon('alert')}<div>${esc(w)}</div></div>`).join('')}
+    </div>
+    <div class="card gate-card" id="gateBoardCard">
+      <div class="gate-head"><div><h2 style="margin:0;font-size:18px">打板前最后检查 <span class="gate-badge ${g.overall}">${esc(g.overall)} · ${esc(g.plain)}</span></h2>
+        <p class="lead" style="margin:5px 0 0">20 条硬规则自动过一遍：电气规则、电源去耦、芯片外围、接口保护、板框工艺。有 FAIL 项时不会给出打板文件包，按提示改完再导出。</p></div></div>
+      ${bad.length ? `<div class="gate-list">${bad.map(gateItemHtml).join('')}</div>` : `<div class="notice ok" style="margin-top:10px">${icon('tick')}<div>20 项检查全部通过，没有硬伤。</div></div>`}
+      <details style="margin-top:10px"><summary style="cursor:pointer;font-size:13px;font-weight:700;color:var(--ink-2)">查看全部 ${g.counts.total} 项检查明细（含 ${passCount} 项通过）</summary><div class="gate-list">${g.items.map(gateItemHtml).join('')}</div></details>
+    </div>
+    <div class="card" id="costCard">
+      <div class="card-h"><h2>成本、交期和手焊难度估算</h2><p class="lead">${esc(co.plain)}</p></div>
+      <div class="cost-grid">
+        <div class="cost-box"><span>5 片打样总花费（估）</span><b>¥${co.total_5_range[0]}–¥${co.total_5_range[1]}</b><small>PCB + 器件 + 必要贴片</small></div>
+        <div class="cost-box"><span>PCB 打样费（5 片）</span><b>¥${co.pcb_cost_5}</b><small>${esc(r.cons.layers)} 层 · 板期约 ${esc(co.pcb_days)} 天</small></div>
+        <div class="cost-box"><span>器件 BOM（单板 / 5 片）</span><b>¥${co.bom_total.toFixed(2)} / ¥${co.bom_5.toFixed(1)}</b><small>库存匹配 ${co.library_hit}/${co.library_total} 个（${co.library_match_pct}%）</small></div>
+        <div class="cost-box"><span>预计交期</span><b>${esc(co.lead_time.replace(/^约 /, ''))}</b><small>${esc(co.assembly_note)}</small></div>
+      </div>
+      <div class="notice idle" style="margin-top:10px">${icon('info')}<div><b>手焊难度：${co.hand_solder.level === 'easy' ? '容易' : co.hand_solder.level === 'medium' ? '要点技巧' : '偏难'}。</b>${esc(co.hand_solder.plain)}。${esc(co.min_validation)}</div></div>
+      <div class="hintline" style="margin-top:7px">${esc(co.note)}</div>
+    </div>
+    <div class="card" id="onlineEdaCard">
+      <div class="card-h"><h2>页内在线设计台：拖器件、改板框 / 层数 / 模块，直接导出</h2>
+        <p class="lead">不用跳转外站。左边画布可以直接拖动器件位置，右边改板框尺寸、层数和加装模块；改完点「导出打板文件包 ZIP」，里面有 KiCad 板文件、Gerber 焊盘与边框初稿、BOM、CPL、网表和检查报告。需要自动走线和完整铜层，用下面的本地脚本或本地 EDA 接着做。</p></div>
+      <div id="studioBox"></div>
+    </div>
+    <div class="card" id="simLinkCard">
+      <div class="card-h"><h2>当前设计的电路验算</h2><p class="lead">按这次设计的元件和网络自动提取 LED 限流、分压、RC 滤波、电源预算、LDO 压差、Buck 纹波等项目，给出通过 / 风险和建议值。</p></div>
+      ${simFinds.length ? `<div class="sim-design-grid">${simFinds.map(simFindHtml).join('')}</div>` : `<div class="muted small" style="margin-top:8px">这套设计里暂时没提取到可估算的小电路，可以到仿真页挑一个接近的例子手动改参数。</div>`}
+      <div class="btnrow" style="margin-top:10px"><button class="btn small soft" type="button" id="bdGoSim">${icon('pulse')}去仿真页看全部</button></div>
+    </div>
+    ${renderLocalEdaBlock(r)}
+    ${r.res.svg ? `<div class="card">
+      <div class="card-h"><h2>原理图</h2><p class="lead">按常见 EDA 原理图的画法生成：有器件符号、引脚编号、导线和网络标签，电源与地用专门符号，右下角是图框标题栏。</p></div>
+      <div class="tpl-sch-box bd-sch">${r.res.svg}</div>
+    </div>` : `<div class="card"><div class="card-h"><h2>原理图</h2></div><div class="notice idle">${icon('info')}<div>这份设计来自外部导入，页面没有重画原理图；下面的检查和设计台按导入的元件和网络生成，原理图请以原工程为准。</div></div></div>`}
+    ${renderBomProcure(r)}`;
+  const a = $('#bdApply'); if (a) a.onclick = applyBoardToDesign;
+  const ds = $('#bdDlSch'); if (ds) ds.onclick = () => saveSvgText(r.res.svg, r.tid + '_原理图.svg');
+  const dn = $('#bdDlNet'); if (dn) dn.onclick = () => downloadText(specNetlistText(r.autoSpec), r.tid + '.net', 'text/plain;charset=utf-8');
+  const dz = $('#bdDlZip'); if (dz) dz.onclick = exportStudioZip;
+  const da = $('#bdDlAuto'); if (da) da.onclick = downloadAutoDesign;
+  const da2 = $('#bdDlAuto2'); if (da2) da2.onclick = downloadAutoDesign;
+  const cp = $('#bdCopySpec'); if (cp) cp.onclick = copyAutoSpec;
+  const cc = $('#bdCopyCmd'); if (cc) cc.onclick = () => { const win = /Windows/i.test(navigator.platform || navigator.userAgent || ''); const cmd = (win ? 'python ' : 'python3 ') + 'pcb_auto_design_' + r.tid + '.py --open'; fallbackCopy(cmd, () => toast('运行命令已复制', 'ok')); };
+  const ccc = $('#bdCopyAutoCmd'); if (ccc) ccc.onclick = () => { const win = /Windows/i.test(navigator.platform || navigator.userAgent || ''); fallbackCopy((win ? 'python ' : 'python3 ') + 'pcb_auto_design_' + r.tid + '.py --list-eda', () => toast('检测命令已复制', 'ok')); };
+  const dp = $('#bdDlPurchase'); if (dp) dp.onclick = () => exportPurchaseCsv(r.cost, r.tid);
+  const dc = $('#bdDlCpl'); if (dc) dc.onclick = () => exportCplCsv(r);
+  const gs = $('#bdGoSim'); if (gs) gs.onclick = () => switchTab('sim');
+  const devAdd = $('#edaDevAdd'); if (devAdd) devAdd.onclick = () => {
+    const name = ($('#edaDevPick') || {}).value || localEdaOptions()[0], alias = (($('#edaDevName') || {}).value || '').trim();
+    S.localEdas.push({ id: 'dev_' + Date.now(), name, alias }); try { localStorage.setItem(LOCAL_EDA_KEY, JSON.stringify(S.localEdas)); } catch (e) {}
+    renderBoardResult(); toast('已记下：' + name + (alias ? '（' + alias + '）' : ''), 'ok');
+  };
+  $$('#edaLocalList [data-del-eda]').forEach(b => b.onclick = () => { S.localEdas = S.localEdas.filter(x => x.id !== b.dataset.delEda); try { localStorage.setItem(LOCAL_EDA_KEY, JSON.stringify(S.localEdas)); } catch (e) {} renderBoardResult(); });
+  renderStudioBox();
+}
+function applyBoardToDesign() {
+  const r = S.bdResult; if (!r) return;
+  S.tplId = r.tid; S.tplAddons = new Set(r.addons || []);
+  const meta = S.templates.find(x => x.id === r.tid); const catPacks = (S.catalog && S.catalog.packs) || [];
+  if (meta) { const pk = new Set(); (meta.packs || []).forEach(pid => { const p = catPacks.find(x => x.pack_id === pid || x.spec === pid); pk.add(p ? p.spec : pid); }); S.selectedPacks = pk; S.selectedReqs = new Set(meta.requirements || []); }
+  S.designParams = { signal_class: r.cons.signal || '', layers: String(r.cons.layers || ''), power: r.cons.power || '', size: r.cons.size.join('×'), note: r.desc ? ('方案：' + r.desc.slice(0, 120)) : '', skipped: !r.cons.signal, layersTouched: true };
+  S.paramsInit = true; S.preview = null; saveDraft(); switchTab('design'); toast('已把模板、参数和默认规矩带回设计页', 'ok');
+}
+function downloadText(text, name, mime) {
+  try { const blob = new Blob([text], { type: mime || 'text/plain;charset=utf-8' }); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 800); return true; } catch (e) { toast('下载失败：' + e.message, 'bad'); return false; }
+}
+async function downloadAutoDesign() {
+  const r = S.bdResult; if (!r) { toast('请先生成设计'); return; }
+  try {
+    const resp = await fetch('data/local_auto_design.py', { cache: 'no-store' });
+    if (!resp.ok) throw new Error('读取自动设计脚本失败（HTTP ' + resp.status + '）');
+    const tplText = await resp.text();
+    if (tplText.indexOf('SPEC = None  # AUTO_SPEC') < 0) throw new Error('自动设计脚本模板不完整');
+    const code = tplText.replace('SPEC = None  # AUTO_SPEC', 'SPEC = ' + JSON.stringify(r.autoSpec));
+    const blob = new Blob([code], { type: 'text/x-python;charset=utf-8' }); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'pcb_auto_design_' + r.tid + '.py'; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 800);
+    toast('已下载：运行 python pcb_auto_design_' + r.tid + '.py --open', 'ok');
+  } catch (e) { toast('下载失败：' + e.message, 'bad'); }
+}
+function exportPurchaseCsv(cost, tid) {
+  const rows = [['位号', '型号/值', '名称', '封装', '立创编号', '匹配型号', '品牌', '参考单价(元)', '库存', '替代料型号', '替代料编号', '商品链接']];
+  (cost.part_rows || []).forEach(x => rows.push([x.ref, x.value || '', x.name || '', x.package || '', x.part_id || '', x.mpn || '', x.brand || '', (+x.unit_price).toFixed(4), x.matched ? x.stock : '', x.substitute ? x.substitute.mpn : '', x.substitute ? x.substitute.id : '', x.lcsc_url || '']));
+  exportCsvRows(rows, (tid || 'design') + '_采购清单.csv');
+}
+function exportCplCsv(r) {
+  const place = ensureStudioPlace(); const rows = [['Designator', 'Val', 'Package', 'Mid X', 'Mid Y', 'Rotation', 'Layer']];
+  r.autoSpec.parts.forEach(p => { const q = place[p.ref] || { x: 0, y: 0, w: 4, h: 3 }; rows.push([p.ref, p.value || p.name || '', p.package || '', (q.x + q.w / 2).toFixed(2), (q.y + q.h / 2).toFixed(2), '0', 'Top']); });
+  exportCsvRows(rows, (r.tid || 'design') + '_CPL.csv');
+}
+function exportCsvRows(rows, name) {
+  const csv = '\ufeff' + rows.map(row => row.map(v => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"').join(',')).join('\r\n');
+  downloadText(csv, name, 'text/csv;charset=utf-8'); toast('已导出：' + name, 'ok');
+}
+
+/* ---------- 页内设计台 ---------- */
+function edaSize(p) {
+  const pk = String(p.package || '').toUpperCase(), pre = pcPrefix(p.ref);
+  if (['U', 'IC', 'MCU', 'MOD', 'FPGA'].indexOf(pre) >= 0) {
+    if (/LQFP-?144/.test(pk)) return [18, 18]; if (/LQFP-?100/.test(pk)) return [14, 14]; if (/LQFP-?64/.test(pk)) return [10, 10]; if (/LQFP-?48/.test(pk)) return [7, 7];
+    if (/LQFP-?32|QFN-?32|QFN-?28/.test(pk)) return [6, 6]; if (/SOT-?223|TO-?252/.test(pk)) return [6.6, 3.6]; if (/TO-?220/.test(pk)) return [10, 4.6];
+    if (/SOT-?23/.test(pk)) return [4.2, 3.0]; if (/SOP-?16|SOIC-?16/.test(pk)) return [10, 6]; if (/SOP-?8|SOIC-?8/.test(pk)) return [5, 4];
+    if (/DIP-?40/.test(pk)) return [42, 14]; if (/DIP-?28/.test(pk)) return [32, 12]; if (/DIP-?16|DIP-?14/.test(pk)) return [18, 8]; if (/DIP-?8/.test(pk)) return [10, 8];
+    if (/WROOM|ESP32|模组|MINI/.test(pk)) return [18, 24]; return [8, 6];
+  }
+  if (['J', 'P', 'CN', 'H', 'JP'].indexOf(pre) >= 0) {
+    if (/TYPE-?C|USB-?C/.test(pk)) return [9, 7.5]; if (/USB/.test(pk)) return [12, 6]; if (/HEADER|HDR|PIN|2\.54/.test(pk)) return [10, 4];
+    if (/PH2|XH2|ZH2|HY2|MX/.test(pk)) return [8, 5]; if (/SCREW|KF301|5\.08/.test(pk)) return [10, 8]; if (/DC-?005|DCJACK/.test(pk)) return [9, 11]; return [8, 5];
+  }
+  if (['R', 'C', 'L', 'FB', 'D', 'TVS', 'LED'].indexOf(pre) >= 0 || pre.startsWith('LED')) {
+    if (/1206/.test(pk)) return [3.2, 1.6]; if (/0805/.test(pk)) return [2.4, 1.4]; if (/0603/.test(pk)) return [1.9, 1.2]; if (/0402/.test(pk)) return [1.3, 0.9]; if (/SMA|SMB|SMC/.test(pk)) return [4.5, 2.7]; return [2.4, 1.4];
+  }
+  if (['Y', 'X', 'XTAL'].indexOf(pre) >= 0) return [5, 3.2];
+  if (['SW', 'K', 'KEY'].indexOf(pre) >= 0) return [6, 6];
+  if (['BZ', 'LS'].indexOf(pre) >= 0) return [12, 12];
+  if (['Q', 'T', 'VT'].indexOf(pre) >= 0) return /TO-?220/.test(pk) ? [10, 4.6] : [4.5, 3.2];
+  return [4.5, 3.5];
+}
+function studioKey(spec) { const b = spec.board; return [spec.template_id || '', b.width_mm, b.height_mm, b.layers, (spec.parts || []).length, (spec.nets || []).reduce((n, x) => n + (x.pins || []).length, 0)].join('|'); }
+function edaLayout(spec) {
+  const bw = +spec.board.width_mm || 60, bh = +spec.board.height_mm || 40;
+  const margin = Math.min(2.5, Math.min(bw, bh) * 0.06);
+  const pri = p => { const pre = pcPrefix(p.ref); return ['J', 'P', 'CN', 'H', 'JP'].indexOf(pre) >= 0 ? 0 : (['U', 'IC', 'MCU', 'MOD', 'FPGA'].indexOf(pre) >= 0 ? 1 : (['Y', 'X', 'XTAL', 'SW', 'K', 'BZ'].indexOf(pre) >= 0 ? 2 : 3)); };
+  const parts = (spec.parts || []).slice().sort((a, b) => pri(a) - pri(b) || schCmp(a, b));
+  const out = {};
+  for (const k of [1, 0.85, 0.72, 0.62, 0.52, 0.44, 0.36]) {
+    Object.keys(out).forEach(kk => delete out[kk]);
+    let x = margin, y = margin, rowH = 0, ok = true;
+    const gap = Math.max(0.8, Math.min(2.2, Math.min(bw, bh) * 0.04)) * Math.max(0.6, k);
+    for (const p of parts) {
+      const sz = edaSize(p); let w = Math.max(1.2, sz[0] * k), h = Math.max(1.0, sz[1] * k);
+      if (w > bw - 2 * margin) w = bw - 2 * margin; if (h > bh - 2 * margin) h = bh - 2 * margin;
+      if (x + w > bw - margin + 1e-6) { x = margin; y += rowH + gap; rowH = 0; }
+      if (y + h > bh - margin + 1e-6) { ok = false; break; }
+      out[p.ref] = { x, y, w, h }; x += w + gap; rowH = Math.max(rowH, h);
+    }
+    if (ok) return out;
+  }
+  // 兜底：网格平铺，可能略挤，用户可以手动拖开
+  const n = Math.max(1, parts.length), cols = Math.ceil(Math.sqrt(n * (bw / bh)));
+  parts.forEach((p, i) => { const w = Math.min(6, (bw - 2 * margin) / cols - 1), h = Math.min(5, (bh - 2 * margin) / Math.ceil(n / cols) - 1); out[p.ref] = { x: margin + (i % cols) * ((bw - 2 * margin) / cols), y: margin + Math.floor(i / cols) * ((bh - 2 * margin) / Math.ceil(n / cols)), w: Math.max(1.5, w), h: Math.max(1.5, h) }; });
+  return out;
+}
+function ensureStudioPlace(force) {
+  const r = S.bdResult; if (!r) return {};
+  const key = studioKey(r.autoSpec);
+  if (force || !r._placeKey || r._placeKey !== key || !S.edaPlace) { S.edaPlace = edaLayout(r.autoSpec); r._placeKey = key; r._moved = 0; }
+  return S.edaPlace;
+}
+function edaGeometry() {
+  const r = S.bdResult; const b = r.autoSpec.board; const bw = +b.width_mm, bh = +b.height_mm;
+  const W = 960, H = 600, PADX = 44, TOP = 66; const availW = W - PADX * 2, availH = H - TOP - 30;
+  const s = Math.min(availW / bw, availH / bh); const bx = (W - bw * s) / 2, by = TOP + (availH - bh * s) / 2;
+  return { W, H, s, bx, by, bw, bh, PADX, TOP };
+}
+function edaNetColor(name) { let h = 0; for (const ch of String(name)) h = (h * 31 + ch.charCodeAt(0)) % 360; return 'hsl(' + h + ' 72% 45%)'; }
+function edaNetsSvg() {
+  const r = S.bdResult, place = S.edaPlace; if (!r || !place) return '';
+  const geo = edaGeometry(), o = []; let cnt = 0;
+  (r.autoSpec.nets || []).forEach(n => {
+    if (cnt >= 70 || /^(GND|AGND|PGND|DGND|VSS)$/i.test(n.name)) return;
+    const pts = [];
+    (n.pins || []).forEach(pin => { const ref = String(pin).split('.')[0], q = place[ref]; if (!q) return; const cx = geo.bx + (q.x + q.w / 2) * geo.s, cy = geo.by + (q.y + q.h / 2) * geo.s; if (!pts.some(pt => Math.abs(pt[0] - cx) < 0.5 && Math.abs(pt[1] - cy) < 0.5)) pts.push([cx, cy]); });
+    if (pts.length < 2) return; cnt++;
+    const col = edaNetColor(n.name);
+    for (let i = 1; i < pts.length; i++) o.push(`<line x1="${pts[0][0].toFixed(1)}" y1="${pts[0][1].toFixed(1)}" x2="${pts[i][0].toFixed(1)}" y2="${pts[i][1].toFixed(1)}" stroke="${col}" stroke-width="1.3" opacity="0.38" stroke-linecap="round"/>`);
+  });
+  return o.join('');
+}
+function edaRenderSvg() {
+  const r = S.bdResult, place = S.edaPlace; if (!r || !place) return '';
+  const geo = edaGeometry(), b = r.autoSpec.board, o = [];
+  o.push(`<svg id="edaSvg" viewBox="0 0 ${geo.W} ${geo.H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="页内 PCB 设计台">`);
+  o.push(`<rect x="0" y="0" width="${geo.W}" height="${geo.H}" fill="#f8fafc"/><text x="${geo.PADX}" y="30" font-size="18" font-weight="800" fill="#0f172a">页内设计台 · ${esc(geo.bw)} × ${esc(geo.bh)} mm · ${esc(b.layers)} 层</text>`);
+  o.push(`<text x="${geo.PADX}" y="50" font-size="12" fill="#475569">直接拖动器件调整位置；彩色细线是还没布线的连接关系（飞线），最终走线请在本地 EDA 或自动设计脚本里完成。</text>`);
+  o.push(`<rect x="${geo.bx.toFixed(1)}" y="${geo.by.toFixed(1)}" width="${(geo.bw * geo.s).toFixed(1)}" height="${(geo.bh * geo.s).toFixed(1)}" rx="6" fill="#0e4d3a" stroke="#0a3628" stroke-width="2"/>`);
+  const hr = Math.max(2, 1.6 * geo.s), hoff = Math.max(3.4, 3 * geo.s);
+  if (geo.bw > 12 && geo.bh > 12) [[geo.bx + hoff, geo.by + hoff], [geo.bx + geo.bw * geo.s - hoff, geo.by + hoff], [geo.bx + hoff, geo.by + geo.bh * geo.s - hoff], [geo.bx + geo.bw * geo.s - hoff, geo.by + geo.bh * geo.s - hoff]].forEach(([x, y]) => { o.push(`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(hr * 0.55).toFixed(1)}" fill="#e8b45a"/>`); });
+  o.push(`<g id="edaNets">${edaNetsSvg()}</g><g id="edaParts">`);
+  r.autoSpec.parts.forEach(p => {
+    const q = place[p.ref]; if (!q) return; const pre = pcPrefix(p.ref);
+    const x = geo.bx + q.x * geo.s, y = geo.by + q.y * geo.s, w = Math.max(11, q.w * geo.s), h = Math.max(7, q.h * geo.s);
+    const body = ['U', 'IC', 'MCU', 'MOD', 'FPGA'].indexOf(pre) >= 0 ? '#111827' : ['J', 'P', 'CN', 'H', 'JP'].indexOf(pre) >= 0 ? '#1f2937' : ['R', 'C', 'L', 'FB', 'D', 'TVS'].indexOf(pre) >= 0 || pre.startsWith('LED') ? '#e8d9b5' : '#334155';
+    const txt = w >= 38 ? '#f8fafc' : '#0f172a';
+    const fs = Math.max(7, Math.min(11, Math.min(w, h) * 0.48));
+    o.push(`<g class="eda-part" data-ref="${esc(p.ref)}" transform="translate(${x.toFixed(1)},${y.toFixed(1)})" style="cursor:grab"><title>${esc(p.ref)} ${esc(p.value || p.name || '')} ${esc(p.package || '')}</title>`);
+    o.push(`<rect x="0" y="0" width="${w.toFixed(1)}" height="${h.toFixed(1)}" rx="1.6" fill="${body}" stroke="#f8fafc" stroke-width="1.1"/>`);
+    o.push(`<circle cx="1.8" cy="${(h / 2).toFixed(1)}" r="1.2" fill="#e8b45a"/><circle cx="${(w - 1.8).toFixed(1)}" cy="${(h / 2).toFixed(1)}" r="1.2" fill="#e8b45a"/>`);
+    o.push(`<text x="${(w / 2).toFixed(1)}" y="${(h / 2 + fs * 0.35).toFixed(1)}" text-anchor="middle" font-size="${fs.toFixed(1)}" font-weight="800" fill="${body === '#e8d9b5' ? '#0f172a' : '#f8fafc'}" style="pointer-events:none">${esc(p.ref)}</text></g>`);
+  });
+  o.push('</g></svg>');
+  return o.join('');
+}
+function renderStudioBox() {
+  const box = $('#studioBox'); if (!box || !S.bdResult) return;
+  const r = S.bdResult; ensureStudioPlace(false);
+  const b = r.autoSpec.board;
+  const addonOpts = S.addons.map(a => `<option value="${esc(a.id)}" ${r.addons.indexOf(a.id) >= 0 ? 'selected' : ''}>${esc(a.name)}</option>`).join('');
+  box.innerHTML = `<div class="studio-wrap">
+    <div><div class="studio-canvas" id="edaCanvas">${edaRenderSvg()}</div>
+      <div class="studio-legend"><span><i style="background:#4f46e5"></i>飞线（连接关系）</span><span><i style="background:#e8d9b5"></i>阻容 / 二极管</span><span><i style="background:#111827"></i>芯片 / 模组</span><span><i style="background:#1f2937"></i>连接器</span><span id="edaMoveStat">${r._moved ? '已移动 ' + r._moved + ' 个器件，导出会按当前位置生成' : '还没有移动器件'}</span></div>
+      <div class="hintline" style="margin-top:6px">页内导出包含：KiCad 板文件（摆放 + 焊盘）、Gerber 焊盘 / 边框 / 阻焊 / 钻孔初稿、BOM、CPL、网表、打板前检查报告和成本估算。自动走线请用本地自动设计脚本。</div>
+    </div>
+    <div class="studio-panel">
+      <div class="sp-row"><div><label for="edaW">板宽 mm</label><input id="edaW" type="number" min="15" max="300" step="1" value="${esc(b.width_mm)}"></div><div><label for="edaH">板高 mm</label><input id="edaH" type="number" min="15" max="300" step="1" value="${esc(b.height_mm)}"></div></div>
+      <div><label for="edaLayers">层数</label><select id="edaLayers">${[2, 4, 6].map(n => `<option value="${n}" ${(+b.layers === n ? 'selected' : '')}>${n} 层</option>`).join('')}</select></div>
+      <div><label for="edaAddons">加装模块（可多选，点下面按钮重新生成）</label><select id="edaAddons" multiple>${addonOpts}</select></div>
+      <div class="ec-btns" style="display:flex;flex-direction:column;gap:6px">
+        <button class="btn small" type="button" id="edaApplyBoard">应用板框和层数</button>
+        <button class="btn small soft" type="button" id="edaRegenAddons">按所选模块重新生成</button>
+        <button class="btn small ghost" type="button" id="edaResetPlace">恢复自动摆件</button>
+        <button class="btn small" type="button" id="edaExportBtn">${icon('save')}导出打板文件包 ZIP</button>
+      </div>
+      <div class="small muted">检查状态：<b style="color:${r.gate.overall === 'PASS' ? 'var(--ok,#15935f)' : r.gate.overall === 'WARN' ? '#9a5b00' : '#a32222'}">${esc(r.gate.overall)} · ${esc(r.gate.plain)}</b></div>
+    </div>
+  </div>`;
+  bindStudio();
+  const applyBtn = $('#edaApplyBoard'); if (applyBtn) applyBtn.onclick = () => {
+    let w = Math.max(15, Math.min(300, Math.round(+(($('#edaW') || {}).value || b.width_mm)))), h = Math.max(15, Math.min(300, Math.round(+(($('#edaH') || {}).value || b.height_mm))));
+    const layers = parseInt((($('#edaLayers') || {}).value || b.layers), 10) || 2;
+    r.autoSpec.board.width_mm = w; r.autoSpec.board.height_mm = h; r.autoSpec.board.layers = layers;
+    r.cons.size = [w, h]; r.cons.layers = layers;
+    S.edaPlace = null; r._placeKey = ''; S.edaPlace = edaLayout(r.autoSpec); r._placeKey = studioKey(r.autoSpec); r._moved = 0;
+    r.gate = gateRun(r.autoSpec, { gerber_generated: true }); r.cost = costEstimateJS(r.autoSpec);
+    renderBoardResult(); toast('已更新板框：' + w + '×' + h + ' mm · ' + layers + ' 层', 'ok');
+  };
+  const regenBtn = $('#edaRegenAddons'); if (regenBtn) regenBtn.onclick = () => {
+    const sel = $('#edaAddons'); const ids = sel ? Array.from(sel.selectedOptions).map(o => o.value) : [];
+    S.bdAddons = new Set(ids);
+    if ($('#bdSize')) $('#bdSize').value = b.width_mm + '×' + b.height_mm;
+    if ($('#bdLayers')) $('#bdLayers').value = String(b.layers);
+    if ($('#bdTpl') && r.tid) $('#bdTpl').value = r.tid;
+    runBoardDesign();
+  };
+  const resetBtn = $('#edaResetPlace'); if (resetBtn) resetBtn.onclick = () => { S.edaPlace = edaLayout(r.autoSpec); r._moved = 0; renderStudioBox(); };
+  const expBtn = $('#edaExportBtn'); if (expBtn) expBtn.onclick = exportStudioZip;
+}
+function bindStudio() {
+  const svg = $('#edaSvg'); if (!svg) return;
+  let drag = null;
+  svg.addEventListener('pointerdown', ev => {
+    const g = ev.target.closest('.eda-part'); if (!g) return;
+    const r = S.bdResult; if (!r) return;
+    const ref = g.dataset.ref; const line = g.getAttribute('transform') || ''; const m = line.match(/translate\(([-0-9.]+),([-0-9.]+)\)/); if (!m) return;
+    drag = { ref, g, ox: +m[1], oy: +m[2], sx: ev.clientX, sy: ev.clientY, geo: edaGeometry(), q: S.edaPlace[ref] };
+    drag.startX = drag.q.x; drag.startY = drag.q.y;
+    try { svg.setPointerCapture(ev.pointerId); } catch (e) {}
+    ev.preventDefault();
+  });
+  svg.addEventListener('pointermove', ev => {
+    if (!drag) return; const rect = svg.getBoundingClientRect(); if (!rect.width) return;
+    const scalePx = rect.width / drag.geo.W; const dxMm = (ev.clientX - drag.sx) / scalePx / drag.geo.s, dyMm = (ev.clientY - drag.sy) / scalePx / drag.geo.s;
+    const b = S.bdResult.autoSpec.board; let nx = Math.max(0.5, Math.min(b.width_mm - drag.q.w - 0.5, drag.startX + dxMm)), ny = Math.max(0.5, Math.min(b.height_mm - drag.q.h - 0.5, drag.startY + dyMm));
+    drag.q.x = Math.round(nx * 100) / 100; drag.q.y = Math.round(ny * 100) / 100;
+    const px = drag.geo.bx + drag.q.x * drag.geo.s, py = drag.geo.by + drag.q.y * drag.geo.s;
+    drag.g.setAttribute('transform', 'translate(' + px.toFixed(1) + ',' + py.toFixed(1) + ')');
+    const nets = $('#edaNets'); if (nets) nets.innerHTML = edaNetsSvg();
+  });
+  const end = () => { if (!drag) return; const r = S.bdResult; r._moved = (r._moved || 0) + 1; const st = $('#edaMoveStat'); if (st) st.textContent = '已移动 ' + r._moved + ' 个器件，导出会按当前位置生成'; drag = null; };
+  svg.addEventListener('pointerup', end); svg.addEventListener('pointercancel', end);
+}
+
+/* ---------- 纯浏览器 ZIP（store 模式 + CRC32） ---------- */
+let _crcTable = null;
+function crc32(u8) {
+  if (!_crcTable) { _crcTable = new Uint32Array(256); for (let i = 0; i < 256; i++) { let c = i; for (let k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1); _crcTable[i] = c >>> 0; } }
+  let c = 0xFFFFFFFF; for (let i = 0; i < u8.length; i++) c = _crcTable[(c ^ u8[i]) & 0xFF] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0;
+}
+function makeZipStore(files) {
+  const enc = new TextEncoder(), chunks = [], central = []; let offset = 0;
+  const now = new Date(); const dosTime = ((now.getHours() & 31) << 11) | ((now.getMinutes() & 63) << 5) | ((now.getSeconds() >> 1) & 31); const dosDate = (((now.getFullYear() - 1980) & 127) << 9) | (((now.getMonth() + 1) & 15) << 5) | (now.getDate() & 31);
+  const w16 = (arr, pos, v) => { arr[pos] = v & 255; arr[pos + 1] = (v >>> 8) & 255; };
+  const w32 = (arr, pos, v) => { arr[pos] = v & 255; arr[pos + 1] = (v >>> 8) & 255; arr[pos + 2] = (v >>> 16) & 255; arr[pos + 3] = (v >>> 24) & 255; };
+  files.forEach(f => {
+    const nameB = enc.encode(f.name), data = typeof f.data === 'string' ? enc.encode(f.data) : (f.data instanceof Uint8Array ? f.data : new Uint8Array(f.data));
+    const crc = crc32(data);
+    const lh = new Uint8Array(30 + nameB.length); w32(lh, 0, 0x04034b50); w16(lh, 4, 20); w16(lh, 6, 0x0800); w16(lh, 8, 0); w16(lh, 10, dosTime); w16(lh, 12, dosDate); w32(lh, 14, crc); w32(lh, 18, data.length); w32(lh, 22, data.length); w16(lh, 26, nameB.length); w16(lh, 28, 0); lh.set(nameB, 30);
+    chunks.push(lh, data);
+    const ch = new Uint8Array(46 + nameB.length); w32(ch, 0, 0x02014b50); w16(ch, 4, 20); w16(ch, 6, 20); w16(ch, 8, 0x0800); w16(ch, 10, 0); w16(ch, 12, dosTime); w16(ch, 14, dosDate); w32(ch, 16, crc); w32(ch, 20, data.length); w32(ch, 24, data.length); w16(ch, 28, nameB.length); w16(ch, 30, 0); w16(ch, 32, 0); w16(ch, 34, 0); w16(ch, 36, 0); w32(ch, 38, 0); w32(ch, 42, offset); ch.set(nameB, 46);
+    central.push(ch); offset += lh.length + data.length;
+  });
+  let cdSize = 0; central.forEach(c => cdSize += c.length);
+  const end = new Uint8Array(22); w32(end, 0, 0x06054b50); w16(end, 4, 0); w16(end, 6, 0); w16(end, 8, files.length); w16(end, 10, files.length); w32(end, 12, cdSize); w32(end, 16, offset); w16(end, 20, 0);
+  const total = offset + cdSize + 22; const out = new Uint8Array(total); let p = 0;
+  chunks.concat(central, [end]).forEach(c => { out.set(c, p); p += c.length; });
+  return out;
+}
+function downloadBytes(bytes, name) {
+  try { const blob = new Blob([bytes], { type: 'application/zip' }); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000); return true; } catch (e) { toast('下载失败：' + e.message, 'bad'); return false; }
+}
+
+/* ---------- 导出文件生成：KiCad 板文件 / 网表 / Gerber / BOM / CPL / 报告 ---------- */
+function specNetlistText(spec) {
+  const L = ['# PCB 设计小助手 网表', '# 格式：网络名: 位号.引脚（可直接参考，也可用 KiCad 网表导入）', ''];
+  (spec.nets || []).forEach(n => L.push(n.name + ': ' + (n.pins || []).join(' ')));
+  L.push('', '# 元件'); (spec.parts || []).forEach(p => L.push([p.ref, p.value || p.name || '', p.package || ''].join(' ')));
+  return L.join('\n') + '\n';
+}
+function kicadNetlistText(spec) {
+  const q = s => '"' + String(s == null ? '' : s).replace(/"/g, '\\"') + '"';
+  const L = ['(export (version "E")', '  (design (source "pcb-assistant") (date "' + new Date().toISOString().slice(0, 10) + '") (tool "PCB 设计小助手") (sheet (number "1") (name "/") (tstamps "/")))'];
+  L.push('  (components'); (spec.parts || []).forEach(p => { L.push(`    (comp (ref ${q(p.ref)}) (value ${q(p.value || p.name || '')}) (footprint ${q(p.package || '')}) (libsource (lib "assistant") (part ${q(p.name || p.value || p.ref)}) (description "")))`); }); L.push('  )');
+  L.push('  (nets'); (spec.nets || []).forEach((n, i) => { L.push(`    (net (code "${i + 1}") (name ${q(n.name)})`); (n.pins || []).forEach(pin => { const [ref, pn] = String(pin).split('.'); L.push(`      (node (ref ${q(ref)}) (pin ${q(pn || '1')}))`); }); L.push('    )'); }); L.push('  )');
+  L.push('  (libparts)', '  (libraries)', ')');
+  return L.join('\n') + '\n';
+}
+function edaKicadPcb(r, place) {
+  const b = r.autoSpec.board, q = s => '"' + String(s == null ? '' : s).replace(/"/g, '\\"') + '"';
+  const L = ['(kicad_pcb (version 20240108) (generator "pcb_assistant")', '  (general (thickness ' + (b.thickness_mm || 1.6) + ') (legacy_teardrops no))', '  (paper "A4")',
+    '  (layers (0 "F.Cu" signal) (31 "B.Cu" signal) (36 "B.SilkS" user "B.Silkscreen") (37 "F.SilkS" user "F.Silkscreen") (44 "Edge.Cuts" user) (46 "B.CrtYd" user "B.Courtyard") (47 "F.CrtYd" user "F.Courtyard"))',
+    '  (setup (pad_to_mask_clearance 0.05))', '  (net 0 "")'];
+  (r.autoSpec.nets || []).forEach((n, i) => L.push('  (net ' + (i + 1) + ' ' + q(n.name) + ')'));
+  const netIdx = {}; (r.autoSpec.nets || []).forEach((n, i) => { netIdx[n.name] = i + 1; });
+  const pinNet = {}; (r.autoSpec.nets || []).forEach(n => (n.pins || []).forEach(pin => { pinNet[String(pin)] = n.name; }));
+  L.push('  (gr_rect (start 0 0) (end ' + b.width_mm + ' ' + b.height_mm + ') (stroke (width 0.1) (type default)) (fill none) (layer "Edge.Cuts"))');
+  const holes = [[3.5, 3.5], [b.width_mm - 3.5, 3.5], [3.5, b.height_mm - 3.5], [b.width_mm - 3.5, b.height_mm - 3.5]];
+  if (b.width_mm > 20 && b.height_mm > 20) holes.forEach(([x, y]) => { L.push('  (footprint "MountingHole:MountingHole_3.2mm_M3" (layer "F.Cu") (at ' + x + ' ' + y + ') (property "Reference" "H' + (holes.indexOf([x, y]) + 1) + '" (at 0 0 0) (layer "F.SilkS") (effects (font (size 1 1) (thickness 0.15)))) (pad "" np_thru_hole circle (at 0 0) (size 3.2 3.2) (drill 3.2) (layers "*.Cu" "*.Mask")))'); });
+  (r.autoSpec.parts || []).forEach(p => {
+    const pos = place[p.ref] || { x: 2, y: 2, w: 4, h: 3 }; const x = pos.x + pos.w / 2, y = pos.y + pos.h / 2;
+    const pre = pcPrefix(p.ref); const twoPin = /^(R|C|L|FB|D|TVS|LED)|^LED/.test(pre) || pre.startsWith('LED');
+    const nPads = twoPin ? 2 : (/LQFP-?48|LQFP-?44/.test(String(p.package || '').toUpperCase()) ? 12 : (/LQFP|QFP|QFN/.test(String(p.package || '').toUpperCase()) ? 8 : 2));
+    const fpName = 'Assistant:' + String(p.package || 'Module').replace(/[^A-Za-z0-9_\-]/g, '_');
+    L.push('  (footprint ' + q(fpName) + ' (layer "F.Cu") (at ' + x.toFixed(2) + ' ' + y.toFixed(2) + ') (property "Reference" ' + q(p.ref) + ' (at 0 ' + (-pos.h / 2 - 0.8).toFixed(2) + ' 0) (layer "F.SilkS") (effects (font (size 1 1) (thickness 0.15)))) (property "Value" ' + q(p.value || p.name || '') + ' (at 0 ' + (pos.h / 2 + 0.8).toFixed(2) + ' 0) (layer "F.Fab") (effects (font (size 1 1) (thickness 0.15))))) (property "Footprint" ' + q(p.package || '') + ' (at 0 0 0) (layer "F.Fab") (hide yes) (effects (font (size 1 1) (thickness 0.15))))');
+    for (let i = 1; i <= nPads; i++) {
+      const net = pinNet[p.ref + '.' + i] || ''; const netPart = net ? ' (net ' + netIdx[net] + ' ' + q(net) + ')' : '';
+      const px = nPads === 2 ? (i === 1 ? -pos.w / 2 + 0.6 : pos.w / 2 - 0.6) : 0, py = nPads === 2 ? 0 : (-pos.h / 2 + 0.7 + (i - 1) * Math.max(0.6, (pos.h - 1.4) / Math.max(1, nPads - 1)));
+      L.push('    (pad "' + i + '" smd rect (at ' + px.toFixed(2) + ' ' + py.toFixed(2) + ') (size 1.0 0.8) (layers "F.Cu" "F.Paste" "F.Mask")' + netPart + ')');
+    }
+    L.push('  )');
+  });
+  L.push(')'); return L.join('\n') + '\n';
+}
+function gerberPadData(r, place) {
+  const pads = []; let idx = 1;
+  (r.autoSpec.parts || []).forEach(p => {
+    const pos = place[p.ref] || { x: 2, y: 2, w: 4, h: 3 }; const pre = pcPrefix(p.ref);
+    const twoPin = /^(R|C|L|FB|D|TVS|LED)|^LED/.test(pre) || pre.startsWith('LED');
+    const nPads = twoPin ? 2 : (/LQFP|QFP|QFN/.test(String(p.package || '').toUpperCase()) ? 8 : 2);
+    const pk = String(p.package || '').toUpperCase(); const pw = /0402|0603/.test(pk) ? 0.6 : /0805/.test(pk) ? 0.9 : /LQFP|QFP|QFN/.test(pk) ? 0.5 : 1.0; const ph = /0402|0603/.test(pk) ? 0.5 : pw;
+    for (let i = 1; i <= nPads; i++) {
+      let x, y;
+      if (nPads === 2) { x = pos.x + (i === 1 ? Math.min(1.2, pos.w * 0.28) : pos.w - Math.min(1.2, pos.w * 0.28)); y = pos.y + pos.h / 2; }
+      else { const nL = Math.ceil(nPads / 2), j = i <= nL ? i - 1 : i - nL - 1; x = i <= nL ? pos.x + 0.5 : pos.x + pos.w - 0.5; y = pos.y + 0.6 + j * ((pos.h - 1.2) / Math.max(1, nL - 1)); }
+      pads.push({ x, y, w: pw, h: ph });
+    }
+  });
+  return pads;
+}
+function gerberCopper(r, place, layerName) {
+  const pads = gerberPadData(r, place);
+  const L = ['%TF.GenerationSoftware,pcb-assistant,inline,1.0*%', '%TF.FileFunction,' + (layerName === 'F.Mask' ? 'Soldermask,Top' : 'Copper,L1,Top') + '*%', '%FSLAX34Y34*%', '%MOMM*%', '%LPD*%', '%ADD10R,1.000000X0.800000*%', '%ADD11R,0.600000X0.500000*%', '%ADD12R,0.900000X0.900000*%', '%ADD13R,0.500000X0.500000*%'];
+  L.push('G01*');
+  pads.forEach(p => {
+    const ap = Math.abs(p.w - 0.6) < 0.01 ? 11 : Math.abs(p.w - 0.9) < 0.01 ? 12 : Math.abs(p.w - 0.5) < 0.01 ? 13 : 10;
+    L.push('D' + ap + '*', 'X' + Math.round(p.x * 10000) + 'Y' + Math.round(p.y * 10000) + 'D03*');
+  });
+  L.push('M02*'); return L.join('\n') + '\n';
+}
+function gerberEdge(r) {
+  const b = r.autoSpec.board, X = v => Math.round(v * 10000), Y = v => Math.round(v * 10000);
+  return ['%TF.GenerationSoftware,pcb-assistant,inline,1.0*%', '%TF.FileFunction,Profile,NP*%', '%FSLAX34Y34*%', '%MOMM*%', '%ADD10C,0.150000*%', 'D10*', 'G01*', 'X' + X(0) + 'Y' + Y(0) + 'D02*', 'X' + X(b.width_mm) + 'Y' + Y(0) + 'D01*', 'X' + X(b.width_mm) + 'Y' + Y(b.height_mm) + 'D01*', 'X' + X(0) + 'Y' + Y(b.height_mm) + 'D01*', 'X' + X(0) + 'Y' + Y(0) + 'D01*', 'M02*'].join('\n') + '\n';
+}
+function gerberSilk(r, place) {
+  const b = r.autoSpec.board;
+  const L = ['%TF.GenerationSoftware,pcb-assistant,inline,1.0*%', '%TF.FileFunction,Legend,Top*%', '%FSLAX34Y34*%', '%MOMM*%', '%ADD10C,0.120000*%', 'D10*', 'G01*'];
+  (r.autoSpec.parts || []).forEach(p => {
+    const q = place[p.ref] || { x: 2, y: 2, w: 4, h: 3 }; const x = q.x, y = q.y, w = q.w, h = q.h;
+    L.push('X' + Math.round(x * 10000) + 'Y' + Math.round(y * 10000) + 'D02*', 'X' + Math.round((x + w) * 10000) + 'Y' + Math.round(y * 10000) + 'D01*', 'X' + Math.round((x + w) * 10000) + 'Y' + Math.round((y + h) * 10000) + 'D01*', 'X' + Math.round(x * 10000) + 'Y' + Math.round((y + h) * 10000) + 'D01*', 'X' + Math.round(x * 10000) + 'Y' + Math.round(y * 10000) + 'D01*');
+  });
+  L.push('M02*'); return L.join('\n') + '\n';
+}
+function drillFile(r) {
+  const b = r.autoSpec.board; const holes = [[3.5, 3.5], [b.width_mm - 3.5, 3.5], [3.5, b.height_mm - 3.5], [b.width_mm - 3.5, b.height_mm - 3.5]];
+  const L = ['M48', '; DRILL file from pcb-assistant', 'METRIC,TZ', 'T1C3.200', '%', 'G90', 'G05', 'T1'];
+  if (b.width_mm > 20 && b.height_mm > 20) holes.forEach(([x, y]) => L.push('X' + x.toFixed(3) + 'Y' + y.toFixed(3)));
+  L.push('M30'); return L.join('\n') + '\n';
+}
+function exportStudioZip() {
+  const r = S.bdResult; if (!r) { toast('请先生成设计'); return; }
+  const place = ensureStudioPlace(false);
+  // 导出前强制跑一遍“打板前最后检查”，有 FAIL 直接拦下
+  r.gate = gateRun(r.autoSpec, { gerber_generated: true });
+  if (r.gate.overall === 'FAIL') {
+    renderBoardResult();
+    const fail = r.gate.items.filter(x => x.level === 'FAIL');
+    toast('打板前检查有 ' + fail.length + ' 项不通过，先改完再导出：' + (fail[0] ? fail[0].title : ''), 'bad');
+    const el = $('#gateBoardCard'); if (el && el.scrollIntoView) try { el.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {}
+    return;
+  }
+  r.cost = costEstimateJS(r.autoSpec);
+  const tid = r.tid || 'design', b = r.autoSpec.board, co = r.cost, g = r.gate;
+  const files = [];
+  files.push({ name: 'README_先看我.md', data: `# ${r.name} · 打板文件包\n\n- 生成时间：${new Date().toLocaleString()}\n- 板框：${b.width_mm} × ${b.height_mm} mm，${b.layers} 层，最小线宽 ${b.min_trace_mm} mm，最小间距 ${b.min_space_mm} mm\n- 打板前检查：${g.overall}（${g.plain}）— 通过 ${g.counts.pass}，提醒 ${g.counts.warn}，不通过 ${g.counts.fail}\n- 5 片预估：¥${co.total_5_range[0]}–¥${co.total_5_range[1]}，${co.lead_time}\n\n## 包里有什么\n- schematic.svg：原理图\n- design.kicad_pcb：KiCad 板文件（按页内摆放位置生成，含焊盘和网络）\n- design.net：引脚级网表\n- gerber/：F_Cu、F_Mask、F_Silkscreen、Edge_Cuts 和 PTH.drl（焊盘 / 阻焊 / 丝印框 / 板框 / 安装孔）\n- bom_purchase.csv：带立创编号、参考价和商品链接的采购清单\n- cpl.csv：贴片坐标（按当前摆放）\n- check_report.md / .json：打板前最后检查报告\n- cost_estimate.json：成本、交期、手焊难度和最小验证建议\n\n## 注意\n页内导出的 Gerber 是焊盘和边框初稿，不包含自动走线（铜线）。需要完整走线和铺地，请用「下载本地自动设计脚本」运行后生成的 gerber/，或在 KiCad / 嘉立创 EDA 里补完整走线并跑 DRC 后再下单。\n` });
+  files.push({ name: 'schematic.svg', data: r.res.svg || '<svg xmlns="http://www.w3.org/2000/svg"></svg>' });
+  files.push({ name: 'design.kicad_pcb', data: edaKicadPcb(r, place) });
+  files.push({ name: 'design.net', data: kicadNetlistText(r.autoSpec) });
+  files.push({ name: 'gerber/F_Cu.gbr', data: gerberCopper(r, place, 'F_Cu') });
+  files.push({ name: 'gerber/F_Mask.gbr', data: gerberCopper(r, place, 'F_Mask') });
+  files.push({ name: 'gerber/F_Silkscreen.gbr', data: gerberSilk(r, place) });
+  files.push({ name: 'gerber/Edge_Cuts.gbr', data: gerberEdge(r) });
+  files.push({ name: 'gerber/PTH.drl', data: drillFile(r) });
+  const bomRows = [['位号', '型号/值', '名称', '封装', '立创编号', '参考单价(元)', '数量', '商品链接', '替代料']];
+  (co.part_rows || []).forEach(x => bomRows.push([x.ref, x.value || '', x.name || '', x.package || '', x.part_id || '', (+x.unit_price).toFixed(4), 1, x.lcsc_url || '', x.substitute ? (x.substitute.mpn + ' / ' + x.substitute.id) : '']));
+  files.push({ name: 'bom_purchase.csv', data: '\ufeff' + bomRows.map(row => row.map(v => '"' + String(v).replace(/"/g, '""') + '"').join(',')).join('\r\n') });
+  const cplRows = [['Designator', 'Val', 'Package', 'Mid X', 'Mid Y', 'Rotation', 'Layer']];
+  (r.autoSpec.parts || []).forEach(p => { const q = place[p.ref] || { x: 0, y: 0, w: 4, h: 3 }; cplRows.push([p.ref, p.value || p.name || '', p.package || '', (q.x + q.w / 2).toFixed(2), (q.y + q.h / 2).toFixed(2), '0', 'Top']); });
+  files.push({ name: 'cpl.csv', data: '\ufeff' + cplRows.map(row => row.map(v => '"' + String(v).replace(/"/g, '""') + '"').join(',')).join('\r\n') });
+  files.push({ name: 'check_report.md', data: gateReportMd(g) });
+  files.push({ name: 'check_report.json', data: JSON.stringify(g, null, 2) });
+  files.push({ name: 'cost_estimate.json', data: JSON.stringify({ bom_total: co.bom_total, bom_5: co.bom_5, pcb_cost_5: co.pcb_cost_5, smt_cost_5: co.smt_cost_5, total_5: co.total_5, total_5_range: co.total_5_range, lead_time: co.lead_time, hand_solder: co.hand_solder, library_match_pct: co.library_match_pct, min_validation: co.min_validation, plain: co.plain, note: co.note }, null, 2) });
+  files.push({ name: 'spec_used.json', data: JSON.stringify(r.autoSpec, null, 2) });
+  const zip = makeZipStore(files);
+  if (downloadBytes(zip, 'pcb_' + tid + '_打板文件包.zip')) toast('已导出 ZIP：' + files.length + ' 个文件（' + Math.round(zip.length / 1024) + ' KB）', 'ok');
+}
+/* ================================================================ 仿真联动：从当前设计提取电路并验算 */
+function simRailOf(net) { return gcRailV(net) || (/5V|VBUS|VIN/i.test(net) ? 5 : /3V3|3\.3/i.test(net) ? 3.3 : 0); }
+function simPartNetsMap(spec) {
+  const map = {}; (spec.nets || []).forEach(n => (n.pins || []).forEach(pin => { const r = String(pin).split('.')[0]; (map[r] = map[r] || []).push({ pin: String(pin), net: String(n.name || ''), pins: (n.pins || []).map(String) }); }));
+  return map;
+}
+function simFindR(spec, pinMap, net, excludeRef) {
+  const n = (spec.nets || []).find(x => x.name === net); if (!n) return null;
+  for (const pin of (n.pins || [])) {
+    const ref = String(pin).split('.')[0]; if (ref === excludeRef || pcPrefix(ref) !== 'R') continue;
+    const p = (spec.parts || []).find(x => x.ref === ref); if (!p) continue;
+    const ohm = pcParseOhm(p.value); if (ohm > 0) return { ref, part: p, ohm };
+  }
+  return null;
+}
+function simFindC(spec, net, excludeRef) {
+  const n = (spec.nets || []).find(x => x.name === net); if (!n) return null;
+  for (const pin of (n.pins || [])) { const ref = String(pin).split('.')[0]; if (ref === excludeRef || pcPrefix(ref) !== 'C') continue; const p = (spec.parts || []).find(x => x.ref === ref); if (p) { const uf = pcParseCapUf(p.value); if (uf > 0) return { ref, part: p, uf }; } }
+  return null;
+}
+function simAnalyzeDesign(spec) {
+  const out = []; if (!spec || !(spec.parts || []).length) return out;
+  const parts = spec.parts || [], nets = spec.nets || [], pinMap = simPartNetsMap(spec);
+  const b = spec.board || {};
+  const push = (title, value, status, detail, advice, caseId) => out.push({ title, value, status, detail, advice: advice || '', caseId: caseId || '' });
+  const refs = {}; parts.forEach(p => refs[p.ref] = p);
+  const ptext = p => [p.name, p.value, p.package].filter(Boolean).join(' ');
+  const netByName = {}; nets.forEach(n => netByName[n.name] = n);
+
+  // 1) LED 限流
+  const leds = parts.filter(p => pcPrefix(p.ref).startsWith('LED') || (/LED|发光|灯珠/i.test(String(p.name || '')) && !/WS2812|RGB/i.test(ptext(p)))).slice(0, 3);
+  leds.forEach(l => {
+    const ns = pinMap[l.ref] || []; let rHit = null, rail = 0;
+    for (const e of ns) {
+      if (gcIsGnd(e.net)) continue;
+      if (gcIsRail(e.net)) { rail = Math.max(rail, simRailOf(e.net)); continue; }
+      const r = simFindR(spec, pinMap, e.net, l.ref); if (r && !rHit) rHit = r;
+    }
+    if (rHit) {
+      const v = rail || 3.3, vf = /蓝|白|blue|white/i.test(ptext(l)) ? 3.0 : 2.0; const i = (v - vf) / rHit.ohm * 1000;
+      const st = i < 1 ? 'warn' : i > 30 ? 'risk' : i > 20 ? 'warn' : 'pass';
+      push('LED 限流 ' + l.ref, i.toFixed(1) + ' mA', st, '按电源 ' + v + 'V、' + l.ref + ' 压降约 ' + vf + 'V、限流电阻 ' + rHit.ref + ' = ' + rHit.part.value + ' 估算，电流 = (' + v + ' − ' + vf + ') ÷ R。', st === 'pass' ? '亮度合适，电阻 ' + rHit.part.value + ' 可以保留（常见 2–15mA）。' : '建议把 ' + rHit.ref + ' 改成 ' + Math.round((v - vf) / 0.008) + 'Ω 左右（目标约 8mA，可取 220Ω–1kΩ 常见值）。', 'led-current');
+    } else if (ns.length) {
+      push('LED 限流 ' + l.ref, '未找到限流电阻', 'risk', l.ref + ' 所在网络没有看到串联电阻，直接接电源或 IO 会过流。', '串一颗 1kΩ（3.3V）或 470Ω（5V）电阻再接到电源或 IO。', '');
+    }
+  });
+
+  // 2) 分压（找两电阻 + 地 + 电源）
+  let dividerDone = false;
+  for (const n of nets) {
+    if (dividerDone) break; if (gcIsGnd(n.name) || gcIsRail(n.name)) continue; const pins = (n.pins || []).map(String);
+    const rs = pins.map(pin => pin.split('.')[0]).filter(ref => refs[ref] && pcPrefix(ref) === 'R').filter((v, i, a) => a.indexOf(v) === i);
+    if (rs.length !== 2) continue;
+    const [r1, r2] = rs.map(r => ({ ref: r, ohm: pcParseOhm(refs[r].value) })); if (!r1.ohm || !r2.ohm) continue;
+    const other = r => (pinMap[r.ref] || []).map(e => e.net).filter(x => x !== n.name);
+    const getEnd = r => { const arr = other(r); for (const x of arr) { if (gcIsGnd(x)) return { kind: 'gnd', net: x }; if (gcIsRail(x) && !gcIsGnd(x)) return { kind: 'rail', net: x, v: simRailOf(x) }; } return null; };
+    const e1 = getEnd(r1), e2 = getEnd(r2); if (!e1 || !e2) continue;
+    const rail = e1.kind === 'rail' ? e1 : (e2.kind === 'rail' ? e2 : null), gnd = e1.kind === 'gnd' ? e1 : (e2.kind === 'gnd' ? e2 : null);
+    if (!rail || !gnd || e1.kind === e2.kind) continue;
+    const top = e1.kind === 'rail' ? r1 : r2, bot = e1.kind === 'gnd' ? r1 : r2;
+    const vout = rail.v * bot.ohm / (top.ohm + bot.ohm);
+    const st = vout > 3.3 ? 'risk' : vout < 0.1 ? 'warn' : 'pass';
+    push('电阻分压（' + n.name + '）', vout.toFixed(2) + ' V', st, rail.net + ' = ' + rail.v + 'V 经过 ' + top.ref + '（' + refs[top.ref].value + '）和 ' + bot.ref + '（' + refs[bot.ref].value + '）分压，输出约 ' + vout.toFixed(2) + 'V。', st === 'risk' ? '输出超过 3.3V，接单片机 ADC 会超量程甚至损坏；把上臂 ' + top.ref + ' 加大或下臂 ' + bot.ref + ' 减小，让分压不超过 3.3V。' : '给 ADC 采样用时，建议在采样脚并一颗 100nF 到地，并确认分压电阻总阻值不要太大（常用 10k–100k）。', 'divider-adc');
+    dividerDone = true;
+  }
+
+  // 3) RC 滤波 / 延时
+  let rcDone = false;
+  for (const n of nets) {
+    if (rcDone) break; if (gcIsGnd(n.name) || gcIsRail(n.name)) continue; const pins = (n.pins || []).map(String);
+    const rRef = pins.map(pin => pin.split('.')[0]).find(ref => refs[ref] && pcPrefix(ref) === 'R'); if (!rRef) continue;
+    const r = refs[rRef], ohm = pcParseOhm(r.value); if (!ohm) continue;
+    const cRef = pins.map(pin => pin.split('.')[0]).find(ref => refs[ref] && pcPrefix(ref) === 'C' && ref !== rRef); if (!cRef) continue;
+    const c = refs[cRef], uf = pcParseCapUf(c.value); if (!uf) continue;
+    const cNets = (pinMap[cRef] || []).map(e => e.net); const cGnd = cNets.some(gcIsGnd);
+    const rOther = (pinMap[rRef] || []).map(e => e.net).filter(x => x !== n.name);
+    const driven = rOther.some(x => gcIsRail(x) && !gcIsGnd(x)) || /RST|RESET|EN|BOOT/i.test(n.name) || rOther.length > 0;
+    if (!cGnd || !driven) continue;
+    const tau = ohm * uf * 1e-6, fc = 1 / (2 * Math.PI * tau);
+    const st = 'pass';
+    push('RC 滤波 / 延时（' + n.name + '）', fc >= 1000 ? (fc / 1000).toFixed(2) + ' kHz' : fc.toFixed(1) + ' Hz', st, rRef + ' = ' + r.value + '、' + cRef + ' = ' + c.value + '，时间常数 τ ≈ ' + (tau * 1000 < 1 ? (tau * 1e6).toFixed(1) + ' µs' : (tau * 1000).toFixed(2) + ' ms') + '，截止频率 fc = 1/(2πRC) ≈ ' + (fc >= 1000 ? (fc / 1000).toFixed(2) + ' kHz' : fc.toFixed(1) + ' Hz') + '。', fc < 50 ? '截止频率很低，适合按键消抖或复位延时；如果用来滤高频噪声，可把电容 ' + cRef + ' 减小到 100nF–1uF。' : '这是常见低通/延时参数，保持电阻电容靠近芯片引脚摆放。', 'rc-lp');
+    rcDone = true;
+  }
+
+  // 4) 三极管 / MOS 开关
+  const qs = parts.filter(p => ['Q', 'T', 'VT'].indexOf(pcPrefix(p.ref)) >= 0 || /MOS|AO3400|IRF|SI23/i.test(ptext(p))).slice(0, 2);
+  qs.forEach(q => {
+    const qn = pinMap[q.ref] || []; const isMos = /MOS|AO34|IRF|SI23|2N7002/i.test(ptext(q)); let rHit = null;
+    for (const e of qn) { const r = simFindR(spec, pinMap, e.net, q.ref); if (r) { rHit = r; break; } }
+    if (rHit) {
+      const vdrive = 3.3, rbase = rHit.ohm, ib = isMos ? 0 : (vdrive - 0.7) / rbase * 1000;
+      if (isMos) push('MOS 开关 ' + q.ref, '栅极由 ' + rHit.part.value + ' 驱动', 'pass', 'MOS 栅极几乎不吃电流，' + rHit.ref + ' = ' + rHit.part.value + ' 主要起限流/防振；3.3V 控制时确认所选 MOS 的 Vgs(th) 足够低（逻辑电平 MOS，如 AO3400）。', '如果是控制电机/继电器等大电流负载，给栅极补一颗 10k 下拉到 GND，避免单片机上电瞬间误导通。', '');
+      else push('三极管开关 ' + q.ref, '基极电流 ' + ib.toFixed(2) + ' mA', ib < 1 ? 'warn' : 'pass', '按控制电压 3.3V、Vbe≈0.7V、基极限流电阻 ' + rHit.ref + ' = ' + rHit.part.value + ' 估算，Ib = (3.3 − 0.7) ÷ R。', ib < 1 ? '基极电流偏小，三极管可能饱和不充分；把 ' + rHit.ref + ' 减小到 1kΩ 左右（约 2.6mA），并确认负载电流小于三极管额定值。' : '基极电流够用；若驱动继电器/电机，确认负载电流和续流二极管都留有余量。', '');
+    }
+  });
+
+  // 5) 电源预算（按常见峰值电流粗估）
+  let i5 = 0, i33 = 0; const loads = [];
+  parts.forEach(p => {
+    const t = ptext(p), pre = pcPrefix(p.ref);
+    if (/ESP32|WROOM|ESP8266/i.test(t)) { i33 += /ESP8266/i.test(t) ? 170 : 350; loads.push([p.ref, '无线主控峰值', 350, '3V3']); }
+    else if (/STM32|GD32|CH32|RP2040|ATmega|STC8|89C51|WS63|51单片机/i.test(t)) { const ma = /RP2040/i.test(t) ? 80 : /WS63/i.test(t) ? 120 : 60; i33 += ma; loads.push([p.ref, '主控', ma, '3V3']); }
+    else if (/OLED|屏幕/i.test(t)) { i33 += 25; loads.push([p.ref, '屏幕', 25, '3V3']); }
+    else if (/SHT|BH1750|BMP|传感器|sensor/i.test(t) && ['U', 'IC', 'MOD', 'MCU'].indexOf(pre) >= 0) { i33 += 5; loads.push([p.ref, '传感器', 5, '3V3']); }
+    else if (/继电器|RELAY/i.test(String(p.name || '')) || pre === 'RY') { i5 += 70; loads.push([p.ref, '继电器线圈', 70, '5V']); }
+  });
+  const ledsOnNets = parts.filter(p => pcPrefix(p.ref).startsWith('LED')).length; i5 += ledsOnNets * 5; if (ledsOnNets) loads.push(['LED', '指示灯合计', ledsOnNets * 5, '5V/3V3']);
+  const ldo = parts.find(p => /AMS1117|LM1117|ME6211|HT7333|HT7533|TLV1117|XC6206|RT9193|LDO|稳压/i.test(ptext(p)));
+  const ldoCap = ldo ? (/AMS1117|LM1117|1117/i.test(ptext(ldo)) ? 800 : /ME6211|RT9193/i.test(ptext(ldo)) ? 500 : /HT7333|HT7533/i.test(ptext(ldo)) ? 250 : /XC6206/i.test(ptext(ldo)) ? 200 : 500) : (/3\.3V.*1A|1A.*3\.3V/i.test(b.power || '') ? 1000 : 0);
+  const peak33 = i33 || 0;
+  if (ldo || peak33) {
+    const ratio = ldoCap ? peak33 / ldoCap : 0; const st = !ldoCap ? 'warn' : ratio > 1 ? 'risk' : ratio > 0.6 ? 'warn' : 'pass';
+    push('3.3V 电源预算', peak33 + ' mA 峰值' + (ldoCap ? ' / 可用 ' + ldoCap + ' mA' : ''), st, '按板上主要用电：' + (loads.filter(x => x[3] !== '5V').map(x => x[0] + ' ' + x[1] + '≈' + x[2] + 'mA').join('、') || '未识别到 3.3V 负载') + '。' + (ldo ? '稳压芯片：' + ptext(ldo).trim() + '，按常见规格估可用 ' + ldoCap + 'mA。' : '未识别到稳压芯片，按供电描述估算。'), st === 'pass' ? '余量够用；注意无线模组发射瞬间的峰值电流，输入和输出电容尽量靠近芯片。' : st === 'warn' ? '余量偏紧或没识别到稳压芯片：确认 3.3V 稳压器电流能力 ≥ ' + Math.ceil(peak33 * 1.3) + 'mA，并给无线模组电源脚并 10uF + 100nF。' : '3.3V 负载超过稳压器能力，换更大电流的 LDO（如 AMS1117 1A 仍偏紧时用 DC-DC 3A 方案），或减少同时开启的外设。', '');
+  }
+  if (ldo) {
+    const is1117 = /AMS1117|LM1117|1117/i.test(ptext(ldo)); const vdrop = is1117 ? 1.1 : 0.3; const vin = i5 > 0 || nets.some(n => /5V|VBUS|VIN/i.test(n.name)) ? 5 : 3.3;
+    const margin = vin - 3.3 - vdrop; const pavg = (vin - 3.3) * (peak33 * 0.4) / 1000; const theta = /SOT-?223/i.test(ptext(ldo)) ? 85 : 180; const tr = pavg * theta;
+    const st = margin < 0 ? 'risk' : tr > 70 ? 'risk' : tr > 45 ? 'warn' : 'pass';
+    push('LDO 压差与温升（' + ldo.ref + '）', '功耗约 ' + (pavg * 1000).toFixed(0) + ' mW · 温升约 ' + tr.toFixed(0) + '℃', st, '输入 ' + vin + 'V 降到 3.3V，压差 ' + (vin - 3.3).toFixed(1) + 'V；' + (is1117 ? 'AMS1117 类器件最小压差约 1.1V' : '低压差 LDO 最小压差约 0.3V') + '；按平均电流 ' + (peak33 * 0.4).toFixed(0) + 'mA 估算功耗，' + (/SOT-?223/i.test(ptext(ldo)) ? 'SOT-223 结到环境热阻按 85℃/W ' : '小封装热阻按 180℃/W ') + '估算温升。', margin < 0 ? '输入电压不够，换低压差 LDO（如 ME6211 / HT7333）或提高输入到 5V。' : 'SOT-223 封装可在散热脚铺一块铜降温；如果长期平均电流大、摸起来烫手，改用同步 Buck 降压模块。', '');
+  }
+  if (i5 > 0) {
+    const usbCap = 500, st = i5 > usbCap ? 'risk' : i5 > usbCap * 0.7 ? 'warn' : 'pass';
+    push('5V 电源预算', i5 + ' mA', st, '按板上 5V 负载粗估：' + loads.filter(x => x[3] === '5V' || x[3] === '5V/3V3').map(x => x[1] + '≈' + x[2] + 'mA').join('、') + '。USB 2.0 口常规可用约 500mA。', st === 'pass' ? '5V 电流在 USB 供电范围内；如果后接继电器、电机等感性负载，建议单独供电并在线圈 / 电机两端加续流二极管。' : '5V 负载接近或超过 USB 500mA 上限：外接 5V/2A 电源，VBUS 入口加自恢复保险丝，大电流负载单独走线。', '');
+  }
+
+  // 6) Buck 纹波
+  const isBuck = /buck|降压|LM2596|MP1584|TPS5430|MT3608|XL4015|SY8120/i.test(parts.map(ptext).join(' ') + ' ' + (spec.template_id || '') + ' ' + (spec.name || ''));
+  if (isBuck) {
+    const vin = /12V/i.test((b.power || '') + ' ' + (spec.name || '') + ' ' + parts.map(ptext).join(' ')) ? 12 : 12, vout = 5, f = 500e3, L = 10e-6, C = 22e-6;
+    const D = vout / vin, dIL = (vin - vout) * D / (L * f), dV = dIL / (8 * f * C);
+    const st = dV * 1000 > 50 ? 'warn' : 'pass';
+    push('Buck 降压纹波估算', (dV * 1000).toFixed(1) + ' mV（峰峰）', st, '按典型 12V→5V、开关频率 500kHz、电感 10µH、输出电容 22µF 估算：ΔI_L ≈ ' + dIL.toFixed(2) + 'A，ΔV_out = ΔI_L ÷ (8·f·C) ≈ ' + (dV * 1000).toFixed(1) + 'mV。实际以所选芯片手册的计算公式和电感饱和电流为准。', st === 'pass' ? '纹波小于 50mV，普通数字电路够用；输出端再并一颗 100nF，电感选饱和电流 ≥ ' + (dIL * 1.5).toFixed(1) + 'A 的一体成型电感。' : '纹波偏大：把输出电容加大到 47–100µF 低 ESR 固态电容，或把电感加大到 22µH 并提高开关频率。', '');
+  }
+  return out;
+}
+function simFindHtml(f) {
+  const lbl = f.status === 'pass' ? '通过' : f.status === 'warn' ? '注意' : '风险';
+  return `<div class="sim-find"><div class="sf-top"><b>${esc(f.title)}</b><span class="sim-state ${f.status}">${lbl}</span></div><div class="sf-val">${esc(f.value)}</div><p>${esc(f.detail)}</p>${f.advice ? `<div class="sf-advice">${esc(f.advice)}</div>` : ''}${f.caseId ? `<div style="margin-top:7px"><button class="btn small ghost" type="button" data-simcase="${esc(f.caseId)}">用页内仿真跑这个电路</button></div>` : ''}</div>`;
+}
+function ensureSimSpec() {
+  if (S.bdResult && S.bdResult.autoSpec) return { spec: S.bdResult.autoSpec, name: S.bdResult.name, from: 'board' };
+  const tid = S.tplId || S.schTpl || ((S.templates[0] || {}).id || '');
+  if (S.simAutoSpec && S.simAutoTpl === tid) return { spec: S.simAutoSpec, name: S.simAutoName || tid, from: 'template' };
+  return { spec: null, name: tid };
+}
+async function prepSimFromTemplate() {
+  const tid = S.tplId || S.schTpl || ((S.templates[0] || {}).id || ''); if (!tid) return;
+  try {
+    const d = await getTemplateDetail(tid); const tpl = d.template || d;
+    const addons = S.tplId ? Array.from(S.tplAddons || []) : Array.from(S.schAddons || []);
+    const merged = schMergeTpl(tpl, addons).m;
+    const b = tpl.board || {}; const cons = { size: Array.isArray(b.size_mm) ? b.size_mm.slice(0, 2).map(Number) : [60, 40], layers: +(b.layers || 2), signal: b.signal_class || '', power: b.power || '', desc: '' };
+    S.simAutoSpec = buildAutoSpec(tpl, cons, merged); S.simAutoTpl = tid; S.simAutoName = tpl.name || tid;
+    renderSimDesignPanel();
+  } catch (e) { toast('读取模板失败：' + e.message, 'bad'); }
+}
+function renderSimDesignPanel() {
+  const box = $('#simDesignPanel'); if (!box) return;
+  const cur = ensureSimSpec();
+  if (!cur.spec) {
+    if (!S.templates.length) { box.innerHTML = ''; return; }
+    const tid = S.tplId || S.schTpl || S.templates[0].id; const t = S.templates.find(x => x.id === tid) || S.templates[0];
+    box.innerHTML = `<div class="card"><div class="card-h"><h2>按当前设计自动验算</h2><p class="lead">还没生成画板设计。可以先按当前模板「${esc(t.name)}」加载元件和网络，自动验算 LED 限流、分压、RC、电源预算、LDO 压差和 Buck 纹波。</p></div><div class="btnrow"><button class="btn" type="button" id="btnSimPrep">${icon('pulse')}加载当前模板并验算</button><span class="hintline">或者直接到「画板」生成一套设计，这里会自动跟着变。</span></div></div>`;
+    const b = $('#btnSimPrep'); if (b) b.onclick = () => prepSimFromTemplate();
+    return;
+  }
+  const finds = simAnalyzeDesign(cur.spec); const badN = finds.filter(f => f.status !== 'pass').length;
+  box.innerHTML = `<div class="card"><div class="card-h" style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap">
+      <div><span class="hub-kicker">${icon('pulse')}仿真联动</span><h2 style="font-size:18px;margin-top:5px">当前设计验算：${esc(cur.name)}</h2>
+      <p class="lead" style="margin:4px 0 0">从这套设计的元件和网络里自动提取可估算的电路，按常见工程经验算一遍；${finds.length} 项里 ${badN ? badN + ' 项需要留意' : '全部在合理范围'}。结果只作投板前初筛，精确波形请用下面的 SPICE 仿真。</p></div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:flex-start">${cur.from === 'template' ? '<button class="btn small soft" type="button" id="btnSimToBoard">用这套模板去画板</button>' : '<button class="btn small soft" type="button" id="btnSimToBoard">去画板改设计</button>'}</div></div>
+    ${finds.length ? `<div class="sim-design-grid">${finds.map(simFindHtml).join('')}</div>` : `<div class="notice idle" style="margin-top:8px">${icon('info')}<div>这套设计里没提取到 LED、分压、RC、三极管、稳压或 Buck 这类小电路，可以从上面的例子里挑一个接近的改参数仿真。</div></div>`}
+  </div>`;
+  $$('#simDesignPanel [data-simcase]').forEach(b => b.onclick = async () => {
+    const cid = b.dataset.simcase; await loadSimCases();
+    if (!S.simCases.some(c => c.id === cid)) { toast('仿真案例里没有找到对应的例子'); return; }
+    S.simCaseId = cid; const sel = $('#simCase'); if (sel) sel.value = cid; S.simResult = null;
+    const curC = simSelectedCase(); const ta = $('#simNetlist'); if (ta && curC) { ta.value = curC.netlist; delete ta.dataset.dirty; }
+    renderSim(); runSimSelected();
+  });
+  const tb = $('#btnSimToBoard'); if (tb) tb.onclick = () => { if (cur.from === 'template') { const tid = S.tplId || S.schTpl; if (tid) applyTemplate(tid, []); } switchTab('board'); };
+}
+async function selectSimCaseAndRun(cid) {
+  await loadSimCases(); if (!S.simCases.some(c => c.id === cid)) return;
+  S.simCaseId = cid; S.simResult = null; renderSim(); runSimSelected();
+}
+
+/* ================================================================ 模板分级 / 原理图与导入升级 / 核对门禁面板 */
+function renderTemplates() {
+  const cats = tplCats(); if (cats.indexOf(S.tplCat) < 0) S.tplCat = '全部';
+  const cb = $('#tplCats');
+  if (cb) { cb.innerHTML = cats.map(c => `<button type="button" class="chip ${S.tplCat === c ? 'on' : ''}" data-cat="${esc(c)}">${esc(c)}</button>`).join(''); $$('.chip', cb).forEach(b => b.onclick = () => { S.tplCat = b.dataset.cat; renderTemplates(); }); }
+  const q = (S.tplQuery || '').trim().toLowerCase();
+  const list = S.templates.filter(t => {
+    if (S.tplCat !== '全部' && (t.category || '其他') !== S.tplCat) return false;
+    if (!q) return true;
+    const blob = [t.name, t.tagline, t.why, (t.chips || []).join(' '), (t.tags || []).join(' '), t.id, t.category, t.level].join(' ').toLowerCase();
+    return q.split(/\s+/).every(w => blob.indexOf(w) >= 0);
+  });
+  const cnt = $('#tplCount'); if (cnt) cnt.textContent = '共 ' + S.templates.length + ' 套 · 可直接打板 ' + S.templates.filter(t => boardGrade(t).cls === 'g-direct').length + ' · 需核对 ' + S.templates.filter(t => boardGrade(t).cls === 'g-check').length + ' · 仅参考 ' + S.templates.filter(t => boardGrade(t).cls === 'g-ref').length;
+  const grid = $('#tplGrid'); if (!grid) return;
+  if (!S.templates.length) grid.innerHTML = `<div class="notice idle" style="grid-column:1/-1">${icon('info')}<div>还没有读到模板库数据（需要 data/templates.json）。</div></div>`;
+  else if (!list.length) grid.innerHTML = `<div class="notice idle" style="grid-column:1/-1">${icon('info')}<div>没找到匹配的模板，换个词试试，或把分类切回“全部”。</div></div>`;
+  else {
+    grid.innerHTML = list.map(t => {
+      const img = TPL_IMG[t.id] || ''; const gr = boardGrade(t);
+      const thumb = img ? `<span class="tpl-thumb"><img loading="lazy" src="data/board_images/${esc(img)}" alt="${esc(t.name)}" onerror="this.style.display='none';this.parentNode.classList.add('gen');this.insertAdjacentHTML('afterbegin','${icon('cpu')}')"><span class="cat-badge">${esc(t.category || '模板')} · ${esc(t.layers || 2)} 层</span></span>` : `<span class="tpl-thumb gen">${icon('cpu')}<span class="cat-badge">${esc(t.category || '模板')} · ${esc(t.layers || 2)} 层</span></span>`;
+      return `<button type="button" class="tplcard has-thumb ${S.tplId === t.id ? 'on' : ''}" data-tpl="${esc(t.id)}">
+        ${thumb}
+        <span class="tplcard-in">
+          <span class="tplcard-h"><span style="min-width:0"><b>${esc(t.name)}</b><span class="tplcard-tag">${esc(t.level || '入门')} · ${t.part_count} 个元件</span></span><span class="grade ${gr.cls}">${esc(gr.label)}</span></span>
+          <p>${esc(t.tagline || '')}</p>
+          <span class="tplcard-meta">${(t.chips || []).slice(0, 3).map(c => `<span class="tag brand">${esc(c)}</span>`).join('')}<span class="tag">${esc(t.layers || 2)} 层</span></span>
+          <span class="grade-note">${esc(gr.note)}</span>
+          <span class="tplcard-foot"><span>${S.tplId === t.id ? '✓ 当前已选 · ' : ''}${esc((t.tags || []).slice(0, 2).join(' · '))}</span><span class="btn small soft" style="margin:0">看详情${icon('arrow')}</span></span>
+        </span>
+      </button>`;
+    }).join('');
+    $$('.tplcard', grid).forEach(el => el.onclick = () => openTemplate(el.dataset.tpl));
+  }
+  const ab = $('#addonList');
+  if (ab) ab.innerHTML = S.addons.length ? S.addons.map(a => `<div class="addon" style="cursor:default"><div><b>${esc(a.name)}</b><span>${esc(a.desc || '')} · ${(a.parts || []).length} 个元件</span></div></div>`).join('') : '<span class="muted small">没有加装模块。</span>';
+  setTplMode(S.tplMode || 'ready');
+}
+function renderTemplateDetail() {
+  const d = S.tplDetail; if (!d) return;
+  const t = d.template || d; const b = t.board || {}; const gr = boardGrade(t);
+  const tmpAddons = S._tplAddonTmp || new Set();
+  const addonsHtml = S.addons.map(a => `<label class="addon ${tmpAddons.has(a.id) ? 'on' : ''}"><input type="checkbox" data-addon="${esc(a.id)}" ${tmpAddons.has(a.id) ? 'checked' : ''}><span style="min-width:0"><b>${esc(a.name)}</b><span>${esc(a.desc || '')}</span></span></label>`).join('');
+  const parts = t.parts || []; const sz = Array.isArray(b.size_mm) ? b.size_mm.join('×') : '';
+  const ver = gr.cls === 'g-direct' ? ['原理图网络、去耦、晶振负载电容、USB-C CC 5.1k、LED 限流', '板框尺寸和工艺规则', '完整打板包：Gerber / BOM / 检查报告 / 成本'] : gr.cls === 'g-check' ? ['元件清单和网络连接', '去耦 / 晶振 / USB-C / LED 限流 / 板框规则'] : ['原理图骨架和基础规则', '元件清单和封装建议'];
+  const html = `
+    <h3 id="tplTitle" style="padding-right:36px;margin-bottom:2px">${esc(t.name)} <span class="grade ${gr.cls}" style="vertical-align:middle;margin-left:6px">${esc(gr.label)}</span></h3>
+    <div class="small muted">${esc(t.category || '')} · ${esc(t.level || '')} · ${esc(t.tagline || '')}</div>
+    <p class="modal-text" style="margin-top:10px">${esc(t.why || '')}</p>
+    <div class="notice ${gr.cls === 'g-direct' ? 'ok' : 'idle'}" style="margin-top:6px"><div><b>分级说明：${esc(gr.label)}。</b>${esc(gr.note)}<br><b>已验证项：</b>${esc(ver.join('；'))}。<br><b>改动风险：</b>${gr.cls === 'g-direct' ? '改器件、改尺寸或加模块后，都要重新跑打板前检查再导出。' : '换芯片、改引脚或加大尺寸后，必须在本地 EDA 跑 ERC / DRC 并逐脚核对芯片手册。'}</div></div>
+    <div class="tpl-detail-grid">
+      <div>
+        <h4 style="margin:14px 0 4px;font-size:14px">板子参数</h4>
+        <dl class="dl">
+          <dt>层数</dt><dd>${esc(b.layers || 2)} 层 · 板厚 ${esc(b.thickness_mm || 1.6)} mm · 铜厚 ${esc(b.copper_oz || 1)} oz</dd>
+          <dt>尺寸</dt><dd>${esc(sz)} mm ${b.size_note ? '· ' + esc(b.size_note) : ''}</dd>
+          <dt>线宽 / 间距</dt><dd>${esc(b.min_trace_mm || '—')} mm / ${esc(b.min_space_mm || '—')} mm · 最小孔 ${esc(b.min_hole_mm || '—')} mm</dd>
+          <dt>供电</dt><dd>${esc(b.power || '—')}</dd>
+          <dt>信号类型</dt><dd>${b.signal_class === 'high' ? '高速信号板' : '低速信号板'}${b.signal_note ? ' · ' + esc(b.signal_note) : ''}</dd>
+          <dt>主控 / 芯片</dt><dd>${esc((t.chips || []).join('、') || '—')}</dd>
+          <dt>默认规矩</dt><dd>${(t.packs || []).length} 套规则包 · ${(t.requirements || []).length} 条常见要求（套用后自动勾好）</dd>
+        </dl>
+        <h4 style="margin:16px 0 4px;font-size:14px">板子分成哪几块</h4>
+        <div class="tpl-blocks">${(t.blocks || []).map(bk => `<div class="tpl-block"><b>${esc(bk.title || '')}</b><span>${esc(bk.desc || '')}</span></div>`).join('') || '<span class="muted small">—</span>'}</div>
+        <h4 style="margin:16px 0 4px;font-size:14px">拼装步骤</h4>
+        <ol class="modal-list" style="font-size:13px;color:var(--ink-2)">${(t.steps || []).map(s => `<li>${esc(s)}</li>`).join('') || '<li>—</li>'}</ol>
+        ${(t.pitfalls || []).length ? `<h4 style="margin:14px 0 4px;font-size:14px">容易踩的坑</h4><ul class="modal-list" style="font-size:13px;color:var(--ink-2)">${t.pitfalls.map(s => `<li>${esc(s)}</li>`).join('')}</ul>` : ''}
+      </div>
+      <div>
+        <h4 style="margin:14px 0 4px;font-size:14px">加装模块（勾上会自动拼进原理图）</h4>
+        <div class="addon-grid" id="tplAddonsBox">${addonsHtml || '<span class="muted small">没有加装模块</span>'}</div>
+        <div id="tplDetailSch"></div>
+        <h4 style="margin:14px 0 4px;font-size:14px">元件清单（${parts.length} 个）</h4>
+        <div class="table-scroll"><table class="mini-table"><thead><tr><th>位号</th><th>名称</th><th>型号 / 值</th><th>封装</th></tr></thead><tbody>${parts.map(p => `<tr><td>${esc(p.ref)}</td><td>${esc(p.name || '')}</td><td>${esc(p.value || '')}</td><td>${esc(p.package || '')}</td></tr>`).join('')}</tbody></table></div>
+      </div>
+    </div>
+    <div class="modal-actions" style="justify-content:flex-start;margin-top:18px">
+      <button class="btn" type="button" id="btnUseTpl">${icon('tick')}用这套模板开始设计</button>
+      <button class="btn soft" type="button" id="btnTplSch">${icon('sch')}在原理图页打开</button>
+    </div>`;
+  $('#tplBody').innerHTML = html;
+  $$('#tplAddonsBox input[data-addon]').forEach(cb => cb.addEventListener('change', () => { const id = cb.dataset.addon; if (cb.checked) tmpAddons.add(id); else tmpAddons.delete(id); cb.closest('.addon').classList.toggle('on', cb.checked); renderTplDetailSch(); }));
+  renderTplDetailSch();
+  $('#btnUseTpl').onclick = () => { applyTemplate(t.id, Array.from(tmpAddons)); closeTemplate(); };
+  $('#btnTplSch').onclick = () => { closeTemplate(); S.schTpl = t.id; S.schAddons = new Set(tmpAddons); S.schResult = null; S.schBooted = true; switchTab('sch'); generateSch(); };
+}
+
+/* ---------- 原理图：网表 + ERC 摘要 + 导入置信度与人工修正 ---------- */
+function renderSchResult(res) {
+  const m = res._merged || { parts: [], nets: [] };
+  let gate = null;
+  if (typeof buildAutoSpec === 'function') {
+    const meta = S.templates.find(t => t.id === (res.template_id || S.schTpl)) || {}; const b = meta.board || {};
+    const sp = buildAutoSpec(meta, { size: Array.isArray(b.size_mm) ? b.size_mm.slice(0, 2).map(Number) : [60, 40], layers: +(b.layers || 2), signal: b.signal_class || '', power: b.power || '' }, m);
+    gate = gateRun(sp, {});
+  }
+  const bad = gate ? gate.items.filter(x => x.level !== 'PASS') : [];
+  $('#schMeta').innerHTML = `<div class="imp-stat"><span class="stat-chip">元件 <b>${res.stats.parts}</b></span><span class="stat-chip">网络 <b>${res.stats.nets}</b></span><span class="stat-chip">引脚连接 <b>${res.stats.pins}</b></span>${res.addons && res.addons.length ? `<span class="stat-chip">加装 <b>${esc(res.addons.join('、'))}</b></span>` : ''}${gate ? `<span class="stat-chip">ERC <b>${esc(gate.overall)} · ${gate.counts.fail} 不通过 / ${gate.counts.warn} 提醒</b></span>` : ''}</div>
+    ${(res.warnings || []).map(w => `<div class="notice warn" style="margin-top:10px">${icon('alert')}<div>${esc(w)}</div></div>`).join('')}
+    ${gate && bad.length ? `<details style="margin-top:10px"><summary style="cursor:pointer;font-size:13px;font-weight:700;color:var(--ink-2)">原理图电气检查：${bad.length} 项需要留意（点开看位置和修改建议）</summary><div class="gate-list">${bad.map(gateItemHtml).join('')}</div></details>` : ''}
+    ${(res.blocks || []).length ? `<div class="tpl-blocks">${res.blocks.map(b => `<div class="tpl-block"><b>${esc(b.title || '')}</b><span>${esc(b.desc || '')}</span></div>`).join('')}</div>` : ''}`;
+  const box = $('#schSvg'); box.classList.remove('hidden'); box.innerHTML = res.svg;
+  $('#schActions').classList.remove('hidden');
+  $('#schExtra').innerHTML = `${(res.steps || []).length ? `<div class="card" style="margin:0;box-shadow:none;padding:16px"><div class="card-h"><h2 style="font-size:15px">操作步骤</h2></div><ol class="modal-list" style="font-size:13px;color:var(--ink-2);margin-top:8px">${res.steps.map(s => `<li>${esc(s)}</li>`).join('')}</ol></div>` : ''}
+    ${(res.pitfalls || []).length ? `<div class="card" style="margin:0;box-shadow:none;padding:16px"><div class="card-h"><h2 style="font-size:15px">容易踩的坑</h2></div><ul class="modal-list" style="font-size:13px;color:var(--ink-2);margin-top:8px">${res.pitfalls.map(s => `<li>${esc(s)}</li>`).join('')}</ul></div>` : ''}`;
+  const bom = res.bom || [];
+  $('#schBom').innerHTML = `<h4 style="margin:16px 0 2px;font-size:14px">元件清单（共 ${res.stats.parts} 个，合并同型号后 ${bom.length} 行）</h4>
+    <div class="table-scroll" style="max-height:320px"><table class="mini-table"><thead><tr><th>数量</th><th>型号 / 值</th><th>名称</th><th>封装</th><th>位号</th></tr></thead><tbody>${bom.map(g => `<tr><td>${g.qty}</td><td>${esc(g.value)}</td><td>${esc(g.name || '')}</td><td>${esc(g.package || '')}</td><td>${esc((g.refs || []).join(' '))}</td></tr>`).join('')}</tbody></table></div>`;
+}
+function impConfidence(fmt, comps, nets, warns) {
+  const base = { kicad_net: 90, eagle: 78, json: 78, csv: 58, text: 64, kicad_sch: 55 }[fmt] || 55;
+  const cN = comps.length, nN = nets.length;
+  const pinNets = nets.filter(n => (n.pins || []).length >= 1).length;
+  const validNets = nets.filter(n => (n.pins || []).length >= 2).length;
+  const refsInNets = new Set(); nets.forEach(n => (n.pins || []).forEach(pin => refsInNets.add(String(pin).split('.')[0])));
+  const connRatio = cN ? Array.from(refsInNets).filter(r => comps.some(c => c.ref === r)).length / cN : 0;
+  let score = base * 0.45 + (cN ? connRatio * 35 : 0) + (nN ? (pinNets / nN) * 10 + (validNets / nN) * 8 : 0) + Math.min(5, cN / 10);
+  if (!cN) score -= 18; if (!nN) score -= 15; score -= Math.min(12, (warns || []).length * 4); score = Math.max(15, Math.min(98, Math.round(score)));
+  const level = score >= 80 ? 'high' : score >= 60 ? 'medium' : 'low';
+  const reasons = [];
+  if (fmt === 'kicad_net') reasons.push('KiCad 网表带完整引脚级连接');
+  if (fmt === 'kicad_sch') reasons.push('KiCad 原理图只直接抽出元件和网络标签，引脚级连接需要导网表');
+  if (fmt === 'csv') reasons.push('CSV 只有元件清单，没有引脚级网络');
+  if (fmt === 'eagle') reasons.push('Eagle 原理图已解析出 part / net');
+  if (pinNets < nN) reasons.push((nN - pinNets) + ' 个网络没有引脚信息');
+  if (cN && connRatio < 0.6) reasons.push('只有 ' + Math.round(connRatio * 100) + '% 的元件出现在网络里');
+  if ((warns || []).length) reasons.push('有 ' + warns.length + ' 条识别提醒');
+  return { score, level, edited: false, label: level === 'high' ? '置信度高' : level === 'medium' ? '置信度中等' : '置信度偏低', reasons };
+}
+function renderImpResult(res) {
+  const box = $('#impResult'); if (!box) return;
+  if (!res) { box.innerHTML = ''; return; }
+  if (!res.ok) { box.innerHTML = `<div class="notice warn" style="margin-top:12px">${icon('alert')}<div>识别失败：${esc(res.error || '未知错误')}</div></div>`; return; }
+  const sg = res.suggestions || {}, cList = res.components || [], nList = res.nets || [];
+  const conf = res.confidence || impConfidence(res.format, cList, nList, res.warnings || []);
+  const packNames = (sg.packs || []).map(pid => { const p = ((S.catalog && S.catalog.packs) || []).find(x => x.pack_id === pid); return p ? p.title : pid; });
+  const cBanner = conf.level === 'high' ? 'ok' : conf.level === 'medium' ? 'warn' : 'warn';
+  const cText = conf.edited ? '你已经人工核对 / 修改过识别结果，可以放心继续。' : conf.level === 'high' ? '识别结果完整，可以直接继续。' : conf.level === 'medium' ? '识别结果大体可用，请先核对下面列出的元件和网络，有错就点「人工修正」。' : '识别置信度偏低：这份文件缺少引脚级连接或元件信息。请点「人工修正」补齐 / 改正元件和网络后再继续设计。';
+  box.innerHTML = `
+    <div class="notice ${cBanner}" style="margin-top:12px">${icon(conf.level === 'high' ? 'tick' : 'alert')}<div style="min-width:0;flex:1"><b>识别置信度 ${conf.score}% · ${esc(conf.label)}</b>${conf.edited ? '' : `<div class="conf-meter ${conf.level === 'low' ? 'low' : conf.level === 'medium' ? 'mid' : ''}"><i style="width:${conf.score}%"></i></div>`}<div>${esc(cText)}</div>${(conf.reasons || []).length ? `<div class="small muted" style="margin-top:3px">依据：${esc(conf.reasons.join('；'))}</div>` : ''}</div></div>
+    <div class="btnrow" style="margin-top:10px">
+      <button class="btn small soft" type="button" id="btnImpEdit">${icon('wand')}人工修正识别结果</button>
+      <button class="btn small" type="button" id="btnImpToBoard">${icon('layers')}按识别结果去设计与检查</button>
+    </div>
+    <div id="impEditBox"></div>
+    <div class="imp-stat" style="margin-top:10px">${res.tool ? `<span class="stat-chip">来源 <b>${esc(res.tool)}</b></span>` : ''}<span class="stat-chip">格式 <b>${esc(res.format)}</b></span><span class="stat-chip">元件 <b>${res.stats.components}</b></span><span class="stat-chip">网络 <b>${res.stats.nets}</b></span>${res.stats.labels ? `<span class="stat-chip">网络标签 <b>${res.stats.labels}</b></span>` : ''}${res.stats.wires ? `<span class="stat-chip">连线 <b>${res.stats.wires}</b></span>` : ''}</div>
+    ${(res.warnings || []).map(w => `<div class="notice warn" style="margin-top:10px">${icon('alert')}<div>${esc(w)}</div></div>`).join('')}
+    <div class="two-col">
+      <div><h4 style="margin:6px 0 6px;font-size:14px">识别出的元件（${cList.length}）</h4><div class="table-scroll"><table class="mini-table"><thead><tr><th>位号</th><th>型号 / 值</th><th>封装</th></tr></thead><tbody>${cList.slice(0, 200).map(c => `<tr><td>${esc(c.ref)}</td><td>${esc(c.value || '')}</td><td>${esc(c.package || '')}</td></tr>`).join('')}</tbody></table></div></div>
+      <div><h4 style="margin:6px 0 6px;font-size:14px">识别出的网络（${nList.length}）</h4><div class="table-scroll"><table class="mini-table"><thead><tr><th>网络名</th><th>连到的引脚</th></tr></thead><tbody>${nList.length ? nList.slice(0, 200).map(n => `<tr><td>${esc(n.name)}</td><td>${esc((n.pins || []).slice(0, 12).join(' ') || '—')}${(n.pins || []).length > 12 ? ' …' : ''}</td></tr>`).join('') : '<tr><td colspan="2" class="muted">这个文件里没有引脚级的网络信息（比如 CSV 元件清单）</td></tr>'}</tbody></table></div></div>
+    </div>
+    <h4 style="margin:16px 0 6px;font-size:14px">建议带上的规矩</h4>
+    ${(sg.notes || []).map(n => `<div class="notice idle" style="margin-top:6px">${icon('info')}<div>${esc(n)}</div></div>`).join('')}
+    <div class="chips" style="margin-top:10px">${(sg.requirements || []).map(r => `<span class="chip on" title="${esc((r.matched || []).join('、'))}">${icon('tick')}<span>${esc(r.title || r.id)}</span></span>`).join('') || '<span class="muted small">没有自动匹配到常见要求，可以到「设计」页手动勾。</span>'}</div>
+    <div class="small muted" style="margin-top:6px">建议规则包：${esc(packNames.join('、'))} · 层数建议：${esc(sg.layers_hint || 2)} 层 · 信号类型：${sg.signal_class === 'high' ? '高速' : '低速'}</div>`;
+  $('#btnImpApply').classList.remove('hidden');
+  const eBtn = $('#btnImpEdit'); if (eBtn) eBtn.onclick = () => toggleImpEditor();
+  const tBtn = $('#btnImpToBoard'); if (tBtn) tBtn.onclick = applyImportedToBoard;
+  if (S.impEditOpen) renderImpEditor();
+}
+function toggleImpEditor() {
+  S.impEditOpen = !S.impEditOpen;
+  const box = $('#impEditBox'); if (!box) return;
+  if (S.impEditOpen) renderImpEditor(); else box.innerHTML = '';
+}
+function renderImpEditor() {
+  const box = $('#impEditBox'); const res = S.impResult; if (!box || !res) return;
+  const data = { components: (res.components || []).map(c => ({ ref: c.ref, value: c.value || '', package: c.package || '' })), nets: (res.nets || []).map(n => ({ name: n.name, pins: n.pins || [] })) };
+  box.innerHTML = `<div class="imp-edit card" style="box-shadow:none;padding:12px">
+    <b style="font-size:13.5px">人工修正识别结果</b><div class="small muted" style="margin:4px 0 6px">直接改下面的元件和网络（JSON 格式）：<code>components</code> 里每项有 <code>ref / value / package</code>；<code>nets</code> 里每项有 <code>name / pins</code>（引脚写成 R1.1）。改完点保存，置信度会记为「已人工修正」。</div>
+    <textarea id="impEditText" spellcheck="false">${esc(JSON.stringify(data, null, 1))}</textarea>
+    <div class="btnrow" style="margin-top:8px"><button class="btn small" type="button" id="btnImpSaveEdit">保存修正</button><button class="btn small ghost" type="button" id="btnImpCancelEdit">取消</button><span class="hintline" id="impEditHint"></span></div></div>`;
+  const save = $('#btnImpSaveEdit'); if (save) save.onclick = () => {
+    try {
+      const raw = JSON.parse($('#impEditText').value || '{}'); const comps = Array.isArray(raw.components) ? raw.components : [], nets = Array.isArray(raw.nets) ? raw.nets : [];
+      const refs = new Set();
+      const cleanC = comps.map(c => ({ ref: String(c.ref || '').trim(), value: String(c.value || '').trim(), package: String(c.package || '').trim(), lib_id: '', source: 'manual' })).filter(c => c.ref && !refs.has(c.ref) && refs.add(c.ref));
+      const cleanN = nets.map((n, i) => { const pins = impDedupe(Array.isArray(n.pins) ? n.pins.map(String) : String(n.pins || '').split(/[\s,;]+/).filter(Boolean)); return { name: String(n.name || ('NET_' + (i + 1))).trim(), pins, count: pins.length }; }).filter(n => n.name && n.pins.length);
+      if (!cleanC.length && !cleanN.length) { $('#impEditHint').textContent = '至少要有一个元件或网络。'; return; }
+      res.components = cleanC; res.nets = cleanN; res.stats = Object.assign({}, res.stats, { components: cleanC.length, nets: cleanN.length });
+      res.confidence = { score: 96, level: 'high', label: '已人工修正', edited: true, reasons: ['你已经人工核对 / 修改了元件和网络'] };
+      res.suggestions = impSuggest(cleanC, cleanN); res.warnings = (res.warnings || []).filter(w => !/重复位号|没在|没识别|没找到/.test(w));
+      S.impEditOpen = false; renderImpResult(res); toast('识别结果已保存修正', 'ok');
+    } catch (e) { $('#impEditHint').textContent = 'JSON 解析失败：' + e.message; }
+  };
+  const cancel = $('#btnImpCancelEdit'); if (cancel) cancel.onclick = () => { S.impEditOpen = false; const b = $('#impEditBox'); if (b) b.innerHTML = ''; };
+}
+function applyImportedToBoard() {
+  const res = S.impResult; if (!res || !res.ok) { toast('先识别一个文件'); return; }
+  const sg = res.suggestions || {};
+  const parts = (res.components || []).map(c => ({ ref: c.ref, name: c.note || '', value: c.value || '', package: c.package || '' }));
+  const nets = (res.nets || []).map(n => ({ name: n.name, pins: (n.pins || []).map(String) })).filter(n => n.pins.length);
+  if (!parts.length) { toast('识别结果里没有元件，先修正一下再继续'); return; }
+  const size = [60, 40], layers = +(sg.layers_hint || 2) || 2, sig = sg.signal_class || 'low';
+  const pseudo = { id: 'imported', name: '导入项目 · ' + (res.filename || '外部文件'), board: { size_mm: size, layers, thickness_mm: 1.6, copper_oz: 1, min_trace_mm: 0.2, min_space_mm: 0.2, signal_class: sig, power: '' } };
+  const cons = { size, layers, signal: sig, power: '', desc: '由「' + (res.tool || res.format || '外部文件') + '」导入识别' };
+  const autoSpec = buildAutoSpec(pseudo, cons, { parts, nets });
+  const gate = gateRun(autoSpec, { gerber_generated: false }), cost = costEstimateJS(autoSpec);
+  S.edaPlace = null;
+  S.bdResult = { tid: 'imported', name: pseudo.name, addons: [], res: { svg: '', bom: [], stats: { parts: parts.length, nets: nets.length }, blocks: [], warnings: [] }, cons, gate, cost, desc: cons.desc, tpl: pseudo, autoSpec, grade: { cls: 'g-check', label: '需核对', note: '来自外部导入，已按识别结果生成检查、成本和设计台；原理图未重画，请以原工程为准。' } };
+  switchTab('board'); renderBoardResult();
+  toast('已按识别结果生成设计：' + parts.length + ' 个元件 / ' + nets.length + ' 个网络', 'ok');
+}
+
+/* ---------- 核对页：打板前最后检查面板 ---------- */
+function renderGateCheckCard() {
+  const box = $('#gateCard'); if (!box) return;
+  const r = S.bdResult;
+  if (!r || !r.autoSpec) {
+    box.innerHTML = `<div class="card gate-card"><div class="card-h"><h2>打板前最后检查</h2><p class="lead">还没有当前设计。先到「画板」生成一套设计（或上传本地项目），这里会自动跑 20 条硬规则：ERC 电气规则、电源去耦、复位 / BOOT / 晶振、USB-C CC、LED 限流、电源入口保护、板框与工艺。</p></div><div class="btnrow"><button class="btn" type="button" id="btnGateToBoard">${icon('layers')}去画板生成设计</button></div></div>`;
+    const b = $('#btnGateToBoard'); if (b) b.onclick = () => switchTab('board'); return;
+  }
+  const g = gateRun(r.autoSpec, { gerber_generated: false }); r.gate = g;
+  const bad = g.items.filter(x => x.level !== 'PASS'), okItems = g.items.filter(x => x.level === 'PASS');
+  box.innerHTML = `<div class="card gate-card">
+    <div class="gate-head"><div><span class="hub-kicker">${icon('shield')}打板前最后检查</span><h2 style="margin:6px 0 0;font-size:19px">${esc(r.name)} <span class="gate-badge ${g.overall}">${esc(g.overall)} · ${esc(g.plain)}</span></h2>
+      <p class="lead" style="margin:5px 0 0">通过 ${g.counts.pass} 项，提醒 ${g.counts.warn} 项，不通过 ${g.counts.fail} 项。FAIL 项是硬伤，改完前不能导出打板文件；WARN 项建议逐条确认。</p></div>
+      <div class="btnrow" style="margin-top:0"><button class="btn small soft" type="button" id="btnGateRerun">重新检查</button><button class="btn small ghost" type="button" id="btnGateDl">下载检查报告</button><button class="btn small ghost" type="button" id="btnGateBoard">去画板改设计</button></div></div>
+    <div class="gate-list">${bad.map(gateItemHtml).join('') || `<div class="notice ok">${icon('tick')}<div>所有检查项全部通过。</div></div>`}</div>
+    ${okItems.length ? `<details style="margin-top:10px"><summary style="cursor:pointer;font-size:13px;font-weight:700;color:var(--ink-2)">已通过的 ${okItems.length} 项</summary><div class="gate-list">${okItems.map(gateItemHtml).join('')}</div></details>` : ''}
+  </div>`;
+  const rr = $('#btnGateRerun'); if (rr) rr.onclick = () => { renderGateCheckCard(); toast('已重新跑一遍打板前检查'); };
+  const dl = $('#btnGateDl'); if (dl) dl.onclick = () => downloadText(gateReportMd(g), '打板前最后检查报告.md', 'text/markdown;charset=utf-8');
+  const bd = $('#btnGateBoard'); if (bd) bd.onclick = () => switchTab('board');
+}
+function renderTab(name) {
+  if (name === 'home') renderHome();
+  else if (name === 'templ') { renderTemplates(); renderReadyBoards(); renderOpenDesigns(); }
+  else if (name === 'parts') renderParts();
+  else if (name === 'design') renderDesign();
+  else if (name === 'board') renderBoardTab();
+  else if (name === 'sch') renderSch();
+  else if (name === 'sim') { renderSim(); renderSimDesignPanel(); }
+  else if (name === 'check') { renderGateCheckCard(); renderChecklist(); }
+  else if (name === 'learn') { renderGuideList(); if (!S.currentGuide && S.guides.length) openGuide(S.guides[0].file); }
+}
+function wireExtra() {
+  const bindP = (id, ev, fn) => { const el = $(id); if (el) el.addEventListener(ev, fn); };
+  bindP('#partHand', 'change', e => { S.partsHand = e.target.value; S.partsLimit = 60; renderParts(); });
+  bindP('#partStudent', 'change', e => { S.partsStudent = e.target.value; S.partsLimit = 60; renderParts(); });
+  bindP('#partVolt', 'change', e => { S.partsVolt = e.target.value; S.partsLimit = 60; renderParts(); });
+  bindP('#partPower', 'change', e => { S.partsPower = e.target.value; S.partsLimit = 60; renderParts(); });
+  bindP('#partPrec', 'change', e => { S.partsPrec = e.target.value; S.partsLimit = 60; renderParts(); });
+  bindP('#partStock', 'change', e => { S.partsStock = e.target.value; S.partsLimit = 60; renderParts(); });
+  bindP('#partPriceMin', 'input', e => { S.partsPriceMin = e.target.value; S.partsLimit = 60; renderParts(); });
+  bindP('#partPriceMax', 'input', e => { S.partsPriceMax = e.target.value; S.partsLimit = 60; renderParts(); });
+  const so = $('#partSort'); if (so && !so.querySelector('option[value="hand"]')) { so.insertAdjacentHTML('beforeend', '<option value="hand">手焊容易优先</option><option value="student">学生常用优先</option>'); }
+  bindP('#btnPartCartExport', 'click', pcExportCartCsv);
+  bindP('#btnPartCartClear', 'click', () => { S.partsCart = []; pcSaveCart(); pcRefreshCartBar(); renderParts(); toast('采购清单已清空'); });
+  bindP('#btnSchNet', 'click', () => {
+    const res = S.schResult; if (!res || !res._merged) { toast('先生成一张原理图'); return; }
+    const m = res._merged; const txt = specNetlistText({ parts: m.parts || [], nets: m.nets || [] });
+    downloadText(txt, (res.template_id || 'schematic') + '.net', 'text/plain;charset=utf-8'); toast('网表已下载，可导入 EDA 或拿去仿真', 'ok');
+  });
+}
+
 /* ================================================================ 事件绑定 */
 function wire() {
   $('#tabs').addEventListener('click', e => {
@@ -4273,6 +6048,7 @@ function wire() {
   $('#btnCheckReset').onclick = resetChecklist;
   $('#btnCheckDesign').onclick = () => switchTab('design');
   $('#btnCheckDl').onclick = downloadChecklist;
+  wireExtra();
 
   // 弹窗
   $('#modalOk').onclick = () => closeModal(true);
@@ -4294,6 +6070,7 @@ function wire() {
   if (['home', 'templ', 'parts', 'design', 'board', 'sch', 'sim', 'check', 'learn'].indexOf(hTab) >= 0) S.tab = hTab;
   setTabDom(S.tab);
   await loadStaticData();
+  await loadExtraStatic();
   renderAll();
 })();
 </script>

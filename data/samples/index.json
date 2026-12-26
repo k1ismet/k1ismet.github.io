@@ -1,0 +1,1687 @@
+{
+ "schema": 1,
+ "generated_at": "2026-12-26T18:48:45+08:00",
+ "note": "3 套样板均由同一套自动布局布线和检查规则生成；Gerber 为初稿，投板前需在本地 EDA 复核。",
+ "samples": [
+  {
+   "id": "esp32-s3-dev",
+   "name": "ESP32-S3 开发板",
+   "tagline": "Wi-Fi + 蓝牙 + 原生 USB，带板载 RGB 灯",
+   "why": "物联网和竞赛最常用的无线主控，学会它的烧录、供电和天线净空就够用了。",
+   "board": {
+    "width_mm": 60.0,
+    "height_mm": 35.0,
+    "layers": 2,
+    "signal_class": "low"
+   },
+   "parts_count": 22,
+   "nets_count": 18,
+   "routed_nets": 18,
+   "total_nets": 18,
+   "unrouted": [],
+   "gerber_generated": true,
+   "kicad_drc": false,
+   "check": {
+    "overall": "WARN",
+    "plain": "基本可打，先看提醒",
+    "counts": {
+     "pass": 15,
+     "warn": 4,
+     "fail": 0,
+     "total": 19
+    },
+    "top_issues": [
+     {
+      "level": "WARN",
+      "id": "PWR-03",
+      "title": "部分电容没写耐压",
+      "where": "电容选型",
+      "fix": "采购时优先选 0805/0603 X7R 或 X5R、耐压 16V 以上的电容。"
+     },
+     {
+      "level": "WARN",
+      "id": "IO-03",
+      "title": "电源入口没有保护器件",
+      "where": "电源入口",
+      "fix": "USB 的 VBUS 串一颗 500mA 自恢复保险丝，CC/D+/D- 加一颗 USBLC6-2SC6（或同等级 ESD 管）。"
+     },
+     {
+      "level": "WARN",
+      "id": "IO-04",
+      "title": "极性器件投板前人工核对",
+      "where": "U3、J1",
+      "fix": "在 EDA 里逐个看：LED 阴极横杠、二极管色环、电池座红正黑负、USB-C 缺口朝向板边，并给丝印加上 + / − 或 1 脚标记。"
+     },
+     {
+      "level": "WARN",
+      "id": "DFM-06",
+      "title": "自动生成的丝印位号需在 EDA 中补齐",
+      "where": "丝印层",
+      "fix": "在 KiCad 或嘉立创 EDA 中打开板文件，一键重排位号丝印，确认不压焊盘、不超出板边后再导出最终 Gerber。"
+     }
+    ]
+   },
+   "cost": {
+    "bom_total": 27.67,
+    "bom_5": 138.35,
+    "pcb_cost_5": 18.0,
+    "smt_cost_5": 50.9,
+    "total_5": 156.4,
+    "total_5_range": [
+     117,
+     219
+    ],
+    "lead_time": "约 5–10 天（打板 + 快递 + 手焊）",
+    "hand_solder": {
+     "level": "medium",
+     "score": 3,
+     "plain": "能手焊，密脚芯片和 USB-C 需要拖焊技巧；第一次焊建议用钢网或找有经验的同学带一下",
+     "factors": [
+      "LQFP 密脚芯片 / USB-C / 无线模组"
+     ]
+    },
+    "library_hit": 21,
+    "library_total": 22,
+    "library_match_pct": 95,
+    "min_validation": "建议先打 5 片：先焊 1 片只装电源和主芯片，测 3.3V/5V 电压正常后再焊其余器件。",
+    "plain": "5 片打样大概 ¥117–¥219，5–10 天（打板 + 快递 + 手焊）；能手焊，密脚芯片和 USB-C 需要拖焊技巧；第一次焊建议用钢网或找有经验的同学带一下",
+    "note": "估算基于 5 片打样、常规 2/4 层工艺与立创商城参考价；实际以嘉立创下单页和立创商城实时价格为准。",
+    "bom_preview": [
+     {
+      "ref": "U1",
+      "name": "ESP32-S3-WROOM-1-N8R8",
+      "value": "ESP32-S3-WROOM-1-N8R8",
+      "package": "模组 18×25.5",
+      "part_id": "C2913201",
+      "mpn": "ESP32-S3-WROOM-1-N8R8",
+      "unit_price": 24.8292,
+      "lcsc_url": "https://item.szlcsc.com/2913201.html",
+      "substitute": {
+       "id": "C701341",
+       "mpn": "ESP32-WROOM-32E-N4",
+       "brand": "Espressif Systems",
+       "pkg": "贴片,25.5x18mm",
+       "price_cny": 18.2398,
+       "stock": 41945,
+       "url": "https://item.szlcsc.com/701341.html"
+      }
+     },
+     {
+      "ref": "U2",
+      "name": "稳压芯片",
+      "value": "AMS1117-3.3",
+      "package": "SOT-223",
+      "part_id": "C6186",
+      "mpn": "AMS1117-3.3",
+      "unit_price": 0.756,
+      "lcsc_url": "https://item.szlcsc.com/6186.html",
+      "substitute": {
+       "id": "C347222",
+       "mpn": "AMS1117-3.3",
+       "brand": "UMW(Youtai Semiconductor Co., Ltd.)",
+       "pkg": "SOT-223",
+       "price_cny": 0.1706,
+       "stock": 899458,
+       "url": "https://item.szlcsc.com/347222.html"
+      }
+     },
+     {
+      "ref": "C1",
+      "name": "输入电容",
+      "value": "10uF/16V",
+      "package": "0805",
+      "part_id": "C15850",
+      "mpn": "CL21A106KAYNNNE",
+      "unit_price": 0.0806,
+      "lcsc_url": "https://item.szlcsc.com/15850.html",
+      "substitute": {
+       "id": "C49678",
+       "mpn": "CC0805KRX7R9BB104",
+       "brand": "YAGEO",
+       "pkg": "0805",
+       "price_cny": 0.0281,
+       "stock": 13073223,
+       "url": "https://item.szlcsc.com/49678.html"
+      }
+     },
+     {
+      "ref": "C2",
+      "name": "输入电容",
+      "value": "0.1uF",
+      "package": "0805",
+      "part_id": "C49678",
+      "mpn": "CC0805KRX7R9BB104",
+      "unit_price": 0.0281,
+      "lcsc_url": "https://item.szlcsc.com/49678.html",
+      "substitute": {
+       "id": "C38141",
+       "mpn": "0805B104K500NT",
+       "brand": "FH (Guangdong Fenghua Advanced Tech)",
+       "pkg": "0805",
+       "price_cny": 0.0187,
+       "stock": 4303440,
+       "url": "https://item.szlcsc.com/38141.html"
+      }
+     },
+     {
+      "ref": "C3",
+      "name": "输出电容",
+      "value": "10uF/16V",
+      "package": "0805",
+      "part_id": "C15850",
+      "mpn": "CL21A106KAYNNNE",
+      "unit_price": 0.0806,
+      "lcsc_url": "https://item.szlcsc.com/15850.html",
+      "substitute": {
+       "id": "C38141",
+       "mpn": "0805B104K500NT",
+       "brand": "FH (Guangdong Fenghua Advanced Tech)",
+       "pkg": "0805",
+       "price_cny": 0.0187,
+       "stock": 4303440,
+       "url": "https://item.szlcsc.com/38141.html"
+      }
+     },
+     {
+      "ref": "C4",
+      "name": "输出电容",
+      "value": "0.1uF",
+      "package": "0805",
+      "part_id": "C49678",
+      "mpn": "CC0805KRX7R9BB104",
+      "unit_price": 0.0281,
+      "lcsc_url": "https://item.szlcsc.com/49678.html",
+      "substitute": {
+       "id": "C38141",
+       "mpn": "0805B104K500NT",
+       "brand": "FH (Guangdong Fenghua Advanced Tech)",
+       "pkg": "0805",
+       "price_cny": 0.0187,
+       "stock": 4303440,
+       "url": "https://item.szlcsc.com/38141.html"
+      }
+     },
+     {
+      "ref": "C5",
+      "name": "复位电容",
+      "value": "1uF",
+      "package": "0805",
+      "part_id": "C28323",
+      "mpn": "CL21B105KBFNNNE",
+      "unit_price": 0.067,
+      "lcsc_url": "https://item.szlcsc.com/28323.html",
+      "substitute": {
+       "id": "C38141",
+       "mpn": "0805B104K500NT",
+       "brand": "FH (Guangdong Fenghua Advanced Tech)",
+       "pkg": "0805",
+       "price_cny": 0.0187,
+       "stock": 4303440,
+       "url": "https://item.szlcsc.com/38141.html"
+      }
+     },
+     {
+      "ref": "C6",
+      "name": "去耦电容",
+      "value": "0.1uF",
+      "package": "0805",
+      "part_id": "C49678",
+      "mpn": "CC0805KRX7R9BB104",
+      "unit_price": 0.0281,
+      "lcsc_url": "https://item.szlcsc.com/49678.html",
+      "substitute": {
+       "id": "C38141",
+       "mpn": "0805B104K500NT",
+       "brand": "FH (Guangdong Fenghua Advanced Tech)",
+       "pkg": "0805",
+       "price_cny": 0.0187,
+       "stock": 4303440,
+       "url": "https://item.szlcsc.com/38141.html"
+      }
+     },
+     {
+      "ref": "C7",
+      "name": "去耦电容",
+      "value": "0.1uF",
+      "package": "0805",
+      "part_id": "C49678",
+      "mpn": "CC0805KRX7R9BB104",
+      "unit_price": 0.0281,
+      "lcsc_url": "https://item.szlcsc.com/49678.html",
+      "substitute": {
+       "id": "C38141",
+       "mpn": "0805B104K500NT",
+       "brand": "FH (Guangdong Fenghua Advanced Tech)",
+       "pkg": "0805",
+       "price_cny": 0.0187,
+       "stock": 4303440,
+       "url": "https://item.szlcsc.com/38141.html"
+      }
+     },
+     {
+      "ref": "R1",
+      "name": "上拉电阻",
+      "value": "10kΩ",
+      "package": "0805",
+      "part_id": "C17414",
+      "mpn": "0805W8F1002T5E",
+      "unit_price": 0.0086,
+      "lcsc_url": "https://item.szlcsc.com/17414.html",
+      "substitute": {
+       "id": "C17513",
+       "mpn": "0805W8F1001T5E",
+       "brand": "UNI-ROYAL(Uniroyal Elec)",
+       "pkg": "0805",
+       "price_cny": 0.0086,
+       "stock": 31772402,
+       "url": "https://item.szlcsc.com/17513.html"
+      }
+     },
+     {
+      "ref": "R2",
+      "name": "上拉电阻",
+      "value": "10kΩ",
+      "package": "0805",
+      "part_id": "C17414",
+      "mpn": "0805W8F1002T5E",
+      "unit_price": 0.0086,
+      "lcsc_url": "https://item.szlcsc.com/17414.html",
+      "substitute": {
+       "id": "C17513",
+       "mpn": "0805W8F1001T5E",
+       "brand": "UNI-ROYAL(Uniroyal Elec)",
+       "pkg": "0805",
+       "price_cny": 0.0086,
+       "stock": 31772402,
+       "url": "https://item.szlcsc.com/17513.html"
+      }
+     },
+     {
+      "ref": "R3",
+      "name": "CC 电阻",
+      "value": "5.1kΩ",
+      "package": "0805",
+      "part_id": "C27834",
+      "mpn": "0805W8F5101T5E",
+      "unit_price": 0.0094,
+      "lcsc_url": "https://item.szlcsc.com/27834.html",
+      "substitute": {
+       "id": "C17513",
+       "mpn": "0805W8F1001T5E",
+       "brand": "UNI-ROYAL(Uniroyal Elec)",
+       "pkg": "0805",
+       "price_cny": 0.0086,
+       "stock": 31772402,
+       "url": "https://item.szlcsc.com/17513.html"
+      }
+     },
+     {
+      "ref": "R4",
+      "name": "CC 电阻",
+      "value": "5.1kΩ",
+      "package": "0805",
+      "part_id": "C27834",
+      "mpn": "0805W8F5101T5E",
+      "unit_price": 0.0094,
+      "lcsc_url": "https://item.szlcsc.com/27834.html",
+      "substitute": {
+       "id": "C17513",
+       "mpn": "0805W8F1001T5E",
+       "brand": "UNI-ROYAL(Uniroyal Elec)",
+       "pkg": "0805",
+       "price_cny": 0.0086,
+       "stock": 31772402,
+       "url": "https://item.szlcsc.com/17513.html"
+      }
+     },
+     {
+      "ref": "R5",
+      "name": "串联电阻",
+      "value": "22Ω",
+      "package": "0805",
+      "part_id": "C17561",
+      "mpn": "0805W8F220JT5E",
+      "unit_price": 0.0122,
+      "lcsc_url": "https://item.szlcsc.com/17561.html",
+      "substitute": {
+       "id": "C17513",
+       "mpn": "0805W8F1001T5E",
+       "brand": "UNI-ROYAL(Uniroyal Elec)",
+       "pkg": "0805",
+       "price_cny": 0.0086,
+       "stock": 31772402,
+       "url": "https://item.szlcsc.com/17513.html"
+      }
+     },
+     {
+      "ref": "R6",
+      "name": "串联电阻",
+      "value": "22Ω",
+      "package": "0805",
+      "part_id": "C17561",
+      "mpn": "0805W8F220JT5E",
+      "unit_price": 0.0122,
+      "lcsc_url": "https://item.szlcsc.com/17561.html",
+      "substitute": {
+       "id": "C17513",
+       "mpn": "0805W8F1001T5E",
+       "brand": "UNI-ROYAL(Uniroyal Elec)",
+       "pkg": "0805",
+       "price_cny": 0.0086,
+       "stock": 31772402,
+       "url": "https://item.szlcsc.com/17513.html"
+      }
+     },
+     {
+      "ref": "R7",
+      "name": "限流电阻",
+      "value": "1kΩ",
+      "package": "0805",
+      "part_id": "C17513",
+      "mpn": "0805W8F1001T5E",
+      "unit_price": 0.0086,
+      "lcsc_url": "https://item.szlcsc.com/17513.html",
+      "substitute": {
+       "id": "C17673",
+       "mpn": "0805W8F4701T5E",
+       "brand": "UNI-ROYAL(Uniroyal Elec)",
+       "pkg": "0805",
+       "price_cny": 0.0079,
+       "stock": 4770604,
+       "url": "https://item.szlcsc.com/17673.html"
+      }
+     },
+     {
+      "ref": "LED1",
+      "name": "状态灯",
+      "value": "0805 绿光",
+      "package": "0805",
+      "part_id": "C84256",
+      "mpn": "NCD0805R1",
+      "unit_price": 0.0518,
+      "lcsc_url": "https://item.szlcsc.com/84256.html",
+      "substitute": {
+       "id": "C2297",
+       "mpn": "KT-0805G",
+       "brand": "Hubei KENTO Elec",
+       "pkg": "0805",
+       "price_cny": 0.0583,
+       "stock": 3092985,
+       "url": "https://item.szlcsc.com/2297.html"
+      }
+     },
+     {
+      "ref": "U3",
+      "name": "RGB 灯珠",
+      "value": "WS2812B-2020",
+      "package": "LED-4P",
+      "part_id": "C89811",
+      "mpn": "NCD0603Y2",
+      "unit_price": 0.072,
+      "lcsc_url": "https://item.szlcsc.com/89811.html",
+      "substitute": {
+       "id": "C2286",
+       "mpn": "KT-0603R",
+       "brand": "Hubei KENTO Elec",
+       "pkg": "0603",
+       "price_cny": 0.0259,
+       "stock": 8882642,
+       "url": "https://item.szlcsc.com/2286.html"
+      }
+     },
+     {
+      "ref": "SW1",
+      "name": "复位键",
+      "value": "6×6",
+      "package": "SW-6x6",
+      "part_id": "C720477",
+      "mpn": "TS-1088-AR02016",
+      "unit_price": 0.198,
+      "lcsc_url": "https://item.szlcsc.com/720477.html",
+      "substitute": {
+       "id": "C2837531",
+       "mpn": "KH-6X6X5H-STM",
+       "brand": "Shenzhen Kinghelm Elec",
+       "pkg": "贴片-4P,6x6mm",
+       "price_cny": 0.0684,
+       "stock": 770636,
+       "url": "https://item.szlcsc.com/2837531.html"
+      }
+     },
+     {
+      "ref": "SW2",
+      "name": "下载键",
+      "value": "6×6",
+      "package": "SW-6x6",
+      "part_id": "C720477",
+      "mpn": "TS-1088-AR02016",
+      "unit_price": 0.198,
+      "lcsc_url": "https://item.szlcsc.com/720477.html",
+      "substitute": {
+       "id": "C2837531",
+       "mpn": "KH-6X6X5H-STM",
+       "brand": "Shenzhen Kinghelm Elec",
+       "pkg": "贴片-4P,6x6mm",
+       "price_cny": 0.0684,
+       "stock": 770636,
+       "url": "https://item.szlcsc.com/2837531.html"
+      }
+     },
+     {
+      "ref": "J1",
+      "name": "USB-C 母座",
+      "value": "16P",
+      "package": "USB-C-16P",
+      "part_id": "",
+      "mpn": "16P",
+      "unit_price": 1.0,
+      "lcsc_url": "",
+      "substitute": null
+     },
+     {
+      "ref": "J2",
+      "name": "排针",
+      "value": "6P 2.54",
+      "package": "H6-2.54",
+      "part_id": "C65114",
+      "mpn": "2.54-2*3PPin",
+      "unit_price": 0.157,
+      "lcsc_url": "https://item.szlcsc.com/65114.html",
+      "substitute": {
+       "id": "C7429634",
+       "mpn": "ZX-XH2.54-4PZZ",
+       "brand": "Megastar",
+       "pkg": "插件,P=2.5mm",
+       "price_cny": 0.1008,
+       "stock": 1078669,
+       "url": "https://item.szlcsc.com/7429634.html"
+      }
+     }
+    ]
+   },
+   "requirements": [
+    "REQ-WIRELESS",
+    "REQ-USB",
+    "REQ-HANDSOLDER",
+    "REQ-DEBUG",
+    "REQ-LED-IND"
+   ],
+   "packs": [
+    "hc-sch-baseline",
+    "hc-low-speed-mcu",
+    "hc-emc-kicad-happy"
+   ],
+   "steps": [
+    "先确定模组位置，天线端对齐板边",
+    "USB-C 放另一头板边",
+    "LDO 靠 USB-C，电容贴着芯片",
+    "按键放板边方便按"
+   ],
+   "pitfalls": [
+    "天线下面铺了铜，Wi-Fi 距离会掉一半",
+    "AMS1117 给 ESP32 射频瞬间电流不够时，换 1A 以上的 LDO",
+    "EN 悬空会反复重启"
+   ],
+   "zip": "samples/esp32-s3-dev_打板包.zip",
+   "zip_name": "esp32-s3-dev_打板包.zip",
+   "zip_size": 41199,
+   "schematic": "samples/schematic_esp32-s3-dev.svg",
+   "schematic_stats": {
+    "parts": 22,
+    "nets": 18,
+    "pins": 64
+   },
+   "flow": [
+    {
+     "key": "req",
+     "label": "需求与约束",
+     "state": "done",
+     "detail": "60×35 mm · 2 层 · 22 个元件"
+    },
+    {
+     "key": "sch",
+     "label": "原理图与 BOM",
+     "state": "done",
+     "detail": "18 个网络，BOM 已匹配立创料号 21 / 22"
+    },
+    {
+     "key": "layout",
+     "label": "布局布线初稿",
+     "state": "done",
+     "detail": "自动布通 18 / 18 网络"
+    },
+    {
+     "key": "gerber",
+     "label": "Gerber 与贴片文件",
+     "state": "done",
+     "detail": "已生成 Gerber/钻孔/CPL/板文件初稿"
+    },
+    {
+     "key": "check",
+     "label": "打板前检查",
+     "state": "passed",
+     "detail": "基本可打，先看提醒 · 提醒 4 项"
+    },
+    {
+     "key": "package",
+     "label": "打板交付包",
+     "state": "done",
+     "detail": "esp32-s3-dev_打板包.zip（40 KB）"
+    }
+   ]
+  },
+  {
+   "id": "esp32-sensor-node",
+   "name": "ESP32-C3 电池温湿度节点",
+   "tagline": "锂电池充电 + 温湿度 + 光照 + OLED 小屏，做一个能贴墙的传感节点",
+   "why": "综合练电源路径、I2C 总线、小尺寸布局，适合物联网课设。",
+   "board": {
+    "width_mm": 50.0,
+    "height_mm": 35.0,
+    "layers": 2,
+    "signal_class": "low"
+   },
+   "parts_count": 28,
+   "nets_count": 14,
+   "routed_nets": 14,
+   "total_nets": 14,
+   "unrouted": [],
+   "gerber_generated": true,
+   "kicad_drc": false,
+   "check": {
+    "overall": "WARN",
+    "plain": "基本可打，先看提醒",
+    "counts": {
+     "pass": 14,
+     "warn": 5,
+     "fail": 0,
+     "total": 19
+    },
+    "top_issues": [
+     {
+      "level": "WARN",
+      "id": "PWR-03",
+      "title": "部分电容没写耐压",
+      "where": "电容选型",
+      "fix": "采购时优先选 0805/0603 X7R 或 X5R、耐压 16V 以上的电容。"
+     },
+     {
+      "level": "WARN",
+      "id": "MCU-01",
+      "title": "复位 / EN 电路需要核对",
+      "where": "U1",
+      "fix": "给复位脚加 10k 上拉到 3V3、100nF（ESP32 可 1uF）到地，并确认按键按下时能把脚拉到地。"
+     },
+     {
+      "level": "WARN",
+      "id": "IO-03",
+      "title": "电源入口没有保护器件",
+      "where": "电源入口",
+      "fix": "USB 的 VBUS 串一颗 500mA 自恢复保险丝，CC/D+/D- 加一颗 USBLC6-2SC6（或同等级 ESD 管）。"
+     },
+     {
+      "level": "WARN",
+      "id": "IO-04",
+      "title": "极性器件投板前人工核对",
+      "where": "U3、J1、J2",
+      "fix": "在 EDA 里逐个看：LED 阴极横杠、二极管色环、电池座红正黑负、USB-C 缺口朝向板边，并给丝印加上 + / − 或 1 脚标记。"
+     },
+     {
+      "level": "WARN",
+      "id": "DFM-06",
+      "title": "自动生成的丝印位号需在 EDA 中补齐",
+      "where": "丝印层",
+      "fix": "在 KiCad 或嘉立创 EDA 中打开板文件，一键重排位号丝印，确认不压焊盘、不超出板边后再导出最终 Gerber。"
+     }
+    ]
+   },
+   "cost": {
+    "bom_total": 29.85,
+    "bom_5": 149.25,
+    "pcb_cost_5": 18.0,
+    "smt_cost_5": 51.2,
+    "total_5": 218.4,
+    "total_5_range": [
+     164,
+     303
+    ],
+    "lead_time": "约 7–12 天（打板 + 贴片 + 快递）",
+    "hand_solder": {
+     "level": "hard",
+     "score": 5,
+     "plain": "不建议纯手工焊，建议嘉立创贴片，或用钢网 + 风枪 / 加热台",
+     "factors": [
+      "LQFP 密脚芯片 / USB-C / 无线模组",
+      "QFN/DFN/0402 这类小封装",
+      "SOP/SOT 贴片芯片或 0603 阻容"
+     ]
+    },
+    "library_hit": 26,
+    "library_total": 28,
+    "library_match_pct": 93,
+    "min_validation": "建议先打 5 片：先焊 1 片只装电源和主芯片，测 3.3V/5V 电压正常后再焊其余器件。",
+    "plain": "5 片打样大概 ¥164–¥303，7–12 天（打板 + 贴片 + 快递）；不建议纯手工焊，建议嘉立创贴片，或用钢网 + 风枪 / 加热台",
+    "note": "估算基于 5 片打样、常规 2/4 层工艺与立创商城参考价；实际以嘉立创下单页和立创商城实时价格为准。",
+    "bom_preview": [
+     {
+      "ref": "U1",
+      "name": "ESP32-C3-MINI-1",
+      "value": "ESP32-C3-MINI-1",
+      "package": "模组",
+      "part_id": "C2858491",
+      "mpn": "ESP32-C3FH4",
+      "unit_price": 9.967,
+      "lcsc_url": "https://item.szlcsc.com/2858491.html",
+      "substitute": null
+     },
+     {
+      "ref": "U2",
+      "name": "稳压芯片",
+      "value": "AMS1117-3.3",
+      "package": "SOT-223",
+      "part_id": "C6186",
+      "mpn": "AMS1117-3.3",
+      "unit_price": 0.756,
+      "lcsc_url": "https://item.szlcsc.com/6186.html",
+      "substitute": {
+       "id": "C347222",
+       "mpn": "AMS1117-3.3",
+       "brand": "UMW(Youtai Semiconductor Co., Ltd.)",
+       "pkg": "SOT-223",
+       "price_cny": 0.1706,
+       "stock": 899458,
+       "url": "https://item.szlcsc.com/347222.html"
+      }
+     },
+     {
+      "ref": "U3",
+      "name": "锂电池充电芯片",
+      "value": "TP4056",
+      "package": "SOP-8",
+      "part_id": "C725790",
+      "mpn": "TP4056",
+      "unit_price": 0.27,
+      "lcsc_url": "https://item.szlcsc.com/725790.html",
+      "substitute": {
+       "id": "C22470410",
+       "mpn": "TP4056",
+       "brand": "JSMSEMI",
+       "pkg": "ESOP-8",
+       "price_cny": 0.1519,
+       "stock": 74742,
+       "url": "https://item.szlcsc.com/22470410.html"
+      }
+     },
+     {
+      "ref": "U4",
+      "name": "温湿度传感器",
+      "value": "SHT30-DIS",
+      "package": "DFN-8",
+      "part_id": "C2687423",
+      "mpn": "SHT30-DIS-B10KS",
+      "unit_price": 11.9678,
+      "lcsc_url": "https://item.szlcsc.com/2687423.html",
+      "substitute": null
+     },
+     {
+      "ref": "U5",
+      "name": "光照传感器",
+      "value": "BH1750FVI",
+      "package": "DIP 模块/贴片",
+      "part_id": "C78960",
+      "mpn": "BH1750FVI-TR",
+      "unit_price": 3.5892,
+      "lcsc_url": "https://item.szlcsc.com/78960.html",
+      "substitute": null
+     },
+     {
+      "ref": "C1",
+      "name": "输入电容",
+      "value": "10uF/16V",
+      "package": "0805",
+      "part_id": "C15850",
+      "mpn": "CL21A106KAYNNNE",
+      "unit_price": 0.0806,
+      "lcsc_url": "https://item.szlcsc.com/15850.html",
+      "substitute": {
+       "id": "C49678",
+       "mpn": "CC0805KRX7R9BB104",
+       "brand": "YAGEO",
+       "pkg": "0805",
+       "price_cny": 0.0281,
+       "stock": 13073223,
+       "url": "https://item.szlcsc.com/49678.html"
+      }
+     },
+     {
+      "ref": "C2",
+      "name": "输入电容",
+      "value": "0.1uF",
+      "package": "0805",
+      "part_id": "C49678",
+      "mpn": "CC0805KRX7R9BB104",
+      "unit_price": 0.0281,
+      "lcsc_url": "https://item.szlcsc.com/49678.html",
+      "substitute": {
+       "id": "C38141",
+       "mpn": "0805B104K500NT",
+       "brand": "FH (Guangdong Fenghua Advanced Tech)",
+       "pkg": "0805",
+       "price_cny": 0.0187,
+       "stock": 4303440,
+       "url": "https://item.szlcsc.com/38141.html"
+      }
+     },
+     {
+      "ref": "C3",
+      "name": "输出电容",
+      "value": "10uF/16V",
+      "package": "0805",
+      "part_id": "C15850",
+      "mpn": "CL21A106KAYNNNE",
+      "unit_price": 0.0806,
+      "lcsc_url": "https://item.szlcsc.com/15850.html",
+      "substitute": {
+       "id": "C38141",
+       "mpn": "0805B104K500NT",
+       "brand": "FH (Guangdong Fenghua Advanced Tech)",
+       "pkg": "0805",
+       "price_cny": 0.0187,
+       "stock": 4303440,
+       "url": "https://item.szlcsc.com/38141.html"
+      }
+     },
+     {
+      "ref": "C4",
+      "name": "输出电容",
+      "value": "0.1uF",
+      "package": "0805",
+      "part_id": "C49678",
+      "mpn": "CC0805KRX7R9BB104",
+      "unit_price": 0.0281,
+      "lcsc_url": "https://item.szlcsc.com/49678.html",
+      "substitute": {
+       "id": "C38141",
+       "mpn": "0805B104K500NT",
+       "brand": "FH (Guangdong Fenghua Advanced Tech)",
+       "pkg": "0805",
+       "price_cny": 0.0187,
+       "stock": 4303440,
+       "url": "https://item.szlcsc.com/38141.html"
+      }
+     },
+     {
+      "ref": "C5",
+      "name": "输入电容",
+      "value": "10uF/16V",
+      "package": "0805",
+      "part_id": "C15850",
+      "mpn": "CL21A106KAYNNNE",
+      "unit_price": 0.0806,
+      "lcsc_url": "https://item.szlcsc.com/15850.html",
+      "substitute": {
+       "id": "C38141",
+       "mpn": "0805B104K500NT",
+       "brand": "FH (Guangdong Fenghua Advanced Tech)",
+       "pkg": "0805",
+       "price_cny": 0.0187,
+       "stock": 4303440,
+       "url": "https://item.szlcsc.com/38141.html"
+      }
+     },
+     {
+      "ref": "C6",
+      "name": "电池电容",
+      "value": "10uF/16V",
+      "package": "0805",
+      "part_id": "C15850",
+      "mpn": "CL21A106KAYNNNE",
+      "unit_price": 0.0806,
+      "lcsc_url": "https://item.szlcsc.com/15850.html",
+      "substitute": {
+       "id": "C38141",
+       "mpn": "0805B104K500NT",
+       "brand": "FH (Guangdong Fenghua Advanced Tech)",
+       "pkg": "0805",
+       "price_cny": 0.0187,
+       "stock": 4303440,
+       "url": "https://item.szlcsc.com/38141.html"
+      }
+     },
+     {
+      "ref": "C7",
+      "name": "去耦电容",
+      "value": "0.1uF",
+      "package": "0805",
+      "part_id": "C49678",
+      "mpn": "CC0805KRX7R9BB104",
+      "unit_price": 0.0281,
+      "lcsc_url": "https://item.szlcsc.com/49678.html",
+      "substitute": {
+       "id": "C38141",
+       "mpn": "0805B104K500NT",
+       "brand": "FH (Guangdong Fenghua Advanced Tech)",
+       "pkg": "0805",
+       "price_cny": 0.0187,
+       "stock": 4303440,
+       "url": "https://item.szlcsc.com/38141.html"
+      }
+     },
+     {
+      "ref": "C8",
+      "name": "去耦电容",
+      "value": "0.1uF",
+      "package": "0805",
+      "part_id": "C49678",
+      "mpn": "CC0805KRX7R9BB104",
+      "unit_price": 0.0281,
+      "lcsc_url": "https://item.szlcsc.com/49678.html",
+      "substitute": {
+       "id": "C38141",
+       "mpn": "0805B104K500NT",
+       "brand": "FH (Guangdong Fenghua Advanced Tech)",
+       "pkg": "0805",
+       "price_cny": 0.0187,
+       "stock": 4303440,
+       "url": "https://item.szlcsc.com/38141.html"
+      }
+     },
+     {
+      "ref": "C9",
+      "name": "去耦电容",
+      "value": "0.1uF",
+      "package": "0805",
+      "part_id": "C49678",
+      "mpn": "CC0805KRX7R9BB104",
+      "unit_price": 0.0281,
+      "lcsc_url": "https://item.szlcsc.com/49678.html",
+      "substitute": {
+       "id": "C38141",
+       "mpn": "0805B104K500NT",
+       "brand": "FH (Guangdong Fenghua Advanced Tech)",
+       "pkg": "0805",
+       "price_cny": 0.0187,
+       "stock": 4303440,
+       "url": "https://item.szlcsc.com/38141.html"
+      }
+     },
+     {
+      "ref": "R1",
+      "name": "上拉电阻",
+      "value": "10kΩ",
+      "package": "0805",
+      "part_id": "C17414",
+      "mpn": "0805W8F1002T5E",
+      "unit_price": 0.0086,
+      "lcsc_url": "https://item.szlcsc.com/17414.html",
+      "substitute": {
+       "id": "C17513",
+       "mpn": "0805W8F1001T5E",
+       "brand": "UNI-ROYAL(Uniroyal Elec)",
+       "pkg": "0805",
+       "price_cny": 0.0086,
+       "stock": 31772402,
+       "url": "https://item.szlcsc.com/17513.html"
+      }
+     },
+     {
+      "ref": "R2",
+      "name": "编程电阻",
+      "value": "1.2kΩ",
+      "package": "0805",
+      "part_id": "C17379",
+      "mpn": "0805W8F1201T5E",
+      "unit_price": 0.0122,
+      "lcsc_url": "https://item.szlcsc.com/17379.html",
+      "substitute": {
+       "id": "C17513",
+       "mpn": "0805W8F1001T5E",
+       "brand": "UNI-ROYAL(Uniroyal Elec)",
+       "pkg": "0805",
+       "price_cny": 0.0086,
+       "stock": 31772402,
+       "url": "https://item.szlcsc.com/17513.html"
+      }
+     },
+     {
+      "ref": "R3",
+      "name": "限流电阻",
+      "value": "1kΩ",
+      "package": "0805",
+      "part_id": "C17513",
+      "mpn": "0805W8F1001T5E",
+      "unit_price": 0.0086,
+      "lcsc_url": "https://item.szlcsc.com/17513.html",
+      "substitute": {
+       "id": "C17673",
+       "mpn": "0805W8F4701T5E",
+       "brand": "UNI-ROYAL(Uniroyal Elec)",
+       "pkg": "0805",
+       "price_cny": 0.0079,
+       "stock": 4770604,
+       "url": "https://item.szlcsc.com/17673.html"
+      }
+     },
+     {
+      "ref": "R4",
+      "name": "限流电阻",
+      "value": "1kΩ",
+      "package": "0805",
+      "part_id": "C17513",
+      "mpn": "0805W8F1001T5E",
+      "unit_price": 0.0086,
+      "lcsc_url": "https://item.szlcsc.com/17513.html",
+      "substitute": {
+       "id": "C17673",
+       "mpn": "0805W8F4701T5E",
+       "brand": "UNI-ROYAL(Uniroyal Elec)",
+       "pkg": "0805",
+       "price_cny": 0.0079,
+       "stock": 4770604,
+       "url": "https://item.szlcsc.com/17673.html"
+      }
+     },
+     {
+      "ref": "R5",
+      "name": "CC 电阻",
+      "value": "5.1kΩ",
+      "package": "0805",
+      "part_id": "C27834",
+      "mpn": "0805W8F5101T5E",
+      "unit_price": 0.0094,
+      "lcsc_url": "https://item.szlcsc.com/27834.html",
+      "substitute": {
+       "id": "C17673",
+       "mpn": "0805W8F4701T5E",
+       "brand": "UNI-ROYAL(Uniroyal Elec)",
+       "pkg": "0805",
+       "price_cny": 0.0079,
+       "stock": 4770604,
+       "url": "https://item.szlcsc.com/17673.html"
+      }
+     },
+     {
+      "ref": "R6",
+      "name": "CC 电阻",
+      "value": "5.1kΩ",
+      "package": "0805",
+      "part_id": "C27834",
+      "mpn": "0805W8F5101T5E",
+      "unit_price": 0.0094,
+      "lcsc_url": "https://item.szlcsc.com/27834.html",
+      "substitute": {
+       "id": "C17673",
+       "mpn": "0805W8F4701T5E",
+       "brand": "UNI-ROYAL(Uniroyal Elec)",
+       "pkg": "0805",
+       "price_cny": 0.0079,
+       "stock": 4770604,
+       "url": "https://item.szlcsc.com/17673.html"
+      }
+     },
+     {
+      "ref": "R7",
+      "name": "上拉电阻",
+      "value": "4.7kΩ",
+      "package": "0805",
+      "part_id": "C17673",
+      "mpn": "0805W8F4701T5E",
+      "unit_price": 0.0079,
+      "lcsc_url": "https://item.szlcsc.com/17673.html",
+      "substitute": {
+       "id": "C17477",
+       "mpn": "0805W8F0000T5E",
+       "brand": "UNI-ROYAL(Uniroyal Elec)",
+       "pkg": "0805",
+       "price_cny": 0.0072,
+       "stock": 4548855,
+       "url": "https://item.szlcsc.com/17477.html"
+      }
+     },
+     {
+      "ref": "R8",
+      "name": "上拉电阻",
+      "value": "4.7kΩ",
+      "package": "0805",
+      "part_id": "C17673",
+      "mpn": "0805W8F4701T5E",
+      "unit_price": 0.0079,
+      "lcsc_url": "https://item.szlcsc.com/17673.html",
+      "substitute": {
+       "id": "C17477",
+       "mpn": "0805W8F0000T5E",
+       "brand": "UNI-ROYAL(Uniroyal Elec)",
+       "pkg": "0805",
+       "price_cny": 0.0072,
+       "stock": 4548855,
+       "url": "https://item.szlcsc.com/17477.html"
+      }
+     },
+     {
+      "ref": "LED1",
+      "name": "充电灯",
+      "value": "0805 红光",
+      "package": "0805",
+      "part_id": "C84256",
+      "mpn": "NCD0805R1",
+      "unit_price": 0.0518,
+      "lcsc_url": "https://item.szlcsc.com/84256.html",
+      "substitute": {
+       "id": "C2297",
+       "mpn": "KT-0805G",
+       "brand": "Hubei KENTO Elec",
+       "pkg": "0805",
+       "price_cny": 0.0583,
+       "stock": 3092985,
+       "url": "https://item.szlcsc.com/2297.html"
+      }
+     },
+     {
+      "ref": "LED2",
+      "name": "充满灯",
+      "value": "0805 绿光",
+      "package": "0805",
+      "part_id": "C84256",
+      "mpn": "NCD0805R1",
+      "unit_price": 0.0518,
+      "lcsc_url": "https://item.szlcsc.com/84256.html",
+      "substitute": {
+       "id": "C2297",
+       "mpn": "KT-0805G",
+       "brand": "Hubei KENTO Elec",
+       "pkg": "0805",
+       "price_cny": 0.0583,
+       "stock": 3092985,
+       "url": "https://item.szlcsc.com/2297.html"
+      }
+     },
+     {
+      "ref": "SW1",
+      "name": "复位键",
+      "value": "6×6",
+      "package": "SW-6x6",
+      "part_id": "C720477",
+      "mpn": "TS-1088-AR02016",
+      "unit_price": 0.198,
+      "lcsc_url": "https://item.szlcsc.com/720477.html",
+      "substitute": {
+       "id": "C2837531",
+       "mpn": "KH-6X6X5H-STM",
+       "brand": "Shenzhen Kinghelm Elec",
+       "pkg": "贴片-4P,6x6mm",
+       "price_cny": 0.0684,
+       "stock": 770636,
+       "url": "https://item.szlcsc.com/2837531.html"
+      }
+     },
+     {
+      "ref": "J1",
+      "name": "USB-C 母座",
+      "value": "16P",
+      "package": "USB-C-16P",
+      "part_id": "",
+      "mpn": "16P",
+      "unit_price": 1.0,
+      "lcsc_url": "",
+      "substitute": null
+     },
+     {
+      "ref": "J2",
+      "name": "电池座",
+      "value": "2P 2.54",
+      "package": "H2-2.54",
+      "part_id": "",
+      "mpn": "2P 2.54",
+      "unit_price": 1.0,
+      "lcsc_url": "",
+      "substitute": null
+     },
+     {
+      "ref": "J3",
+      "name": "排针",
+      "value": "4P OLED",
+      "package": "H4-2.54",
+      "part_id": "C2883761",
+      "mpn": "X6511WVS-04H-C60D48R2",
+      "unit_price": 0.463,
+      "lcsc_url": "https://item.szlcsc.com/2883761.html",
+      "substitute": {
+       "id": "C7429634",
+       "mpn": "ZX-XH2.54-4PZZ",
+       "brand": "Megastar",
+       "pkg": "插件,P=2.5mm",
+       "price_cny": 0.1008,
+       "stock": 1078669,
+       "url": "https://item.szlcsc.com/7429634.html"
+      }
+     }
+    ]
+   },
+   "requirements": [
+    "REQ-WIRELESS",
+    "REQ-BATTERY",
+    "REQ-USB",
+    "REQ-TEMP-HUMID",
+    "REQ-OLED-SCREEN",
+    "REQ-LOWCOST"
+   ],
+   "packs": [
+    "hc-sch-baseline",
+    "hc-low-speed-mcu",
+    "hc-emc-kicad-happy"
+   ],
+   "steps": [
+    "USB-C 和电池座放板边，TP4056 放两者中间",
+    "传感器远离充电芯片避免发热影响温湿度",
+    "OLED 排针朝上方便插屏"
+   ],
+   "pitfalls": [
+    "TP4056 的 PROG 脚电阻决定充电电流，1.2k 约 1A，电池小的话要加大电阻",
+    "温湿度传感器别贴着 LDO/充电芯片",
+    "OLED 和 SHT30 地址冲突时改 ADDR 脚"
+   ],
+   "zip": "samples/esp32-sensor-node_打板包.zip",
+   "zip_name": "esp32-sensor-node_打板包.zip",
+   "zip_size": 47413,
+   "schematic": "samples/schematic_esp32-sensor-node.svg",
+   "schematic_stats": {
+    "parts": 28,
+    "nets": 14,
+    "pins": 75
+   },
+   "flow": [
+    {
+     "key": "req",
+     "label": "需求与约束",
+     "state": "done",
+     "detail": "50×35 mm · 2 层 · 28 个元件"
+    },
+    {
+     "key": "sch",
+     "label": "原理图与 BOM",
+     "state": "done",
+     "detail": "14 个网络，BOM 已匹配立创料号 26 / 28"
+    },
+    {
+     "key": "layout",
+     "label": "布局布线初稿",
+     "state": "done",
+     "detail": "自动布通 14 / 14 网络"
+    },
+    {
+     "key": "gerber",
+     "label": "Gerber 与贴片文件",
+     "state": "done",
+     "detail": "已生成 Gerber/钻孔/CPL/板文件初稿"
+    },
+    {
+     "key": "check",
+     "label": "打板前检查",
+     "state": "passed",
+     "detail": "基本可打，先看提醒 · 提醒 5 项"
+    },
+    {
+     "key": "package",
+     "label": "打板交付包",
+     "state": "done",
+     "detail": "esp32-sensor-node_打板包.zip（46 KB）"
+    }
+   ]
+  },
+  {
+   "id": "usb-c-li-charger",
+   "name": "USB-C 锂电池充电保护板",
+   "tagline": "TP4056 充电 + DW01 保护 + 8205A 双 MOS，5V 给 3.7V 锂电池充电",
+   "why": "电池供电项目的前置模块，学一次以后电池供电都不怕。",
+   "board": {
+    "width_mm": 35.0,
+    "height_mm": 22.0,
+    "layers": 2,
+    "signal_class": "low"
+   },
+   "parts_count": 17,
+   "nets_count": 14,
+   "routed_nets": 14,
+   "total_nets": 14,
+   "unrouted": [],
+   "gerber_generated": true,
+   "kicad_drc": false,
+   "check": {
+    "overall": "WARN",
+    "plain": "基本可打，先看提醒",
+    "counts": {
+     "pass": 14,
+     "warn": 4,
+     "fail": 0,
+     "total": 18
+    },
+    "top_issues": [
+     {
+      "level": "WARN",
+      "id": "PWR-03",
+      "title": "部分电容没写耐压",
+      "where": "电容选型",
+      "fix": "采购时优先选 0805/0603 X7R 或 X5R、耐压 16V 以上的电容。"
+     },
+     {
+      "level": "WARN",
+      "id": "IO-03",
+      "title": "电源入口没有保护器件",
+      "where": "电源入口",
+      "fix": "USB 的 VBUS 串一颗 500mA 自恢复保险丝，CC/D+/D- 加一颗 USBLC6-2SC6（或同等级 ESD 管）。"
+     },
+     {
+      "level": "WARN",
+      "id": "IO-04",
+      "title": "极性器件投板前人工核对",
+      "where": "J1、J2",
+      "fix": "在 EDA 里逐个看：LED 阴极横杠、二极管色环、电池座红正黑负、USB-C 缺口朝向板边，并给丝印加上 + / − 或 1 脚标记。"
+     },
+     {
+      "level": "WARN",
+      "id": "DFM-06",
+      "title": "自动生成的丝印位号需在 EDA 中补齐",
+      "where": "丝印层",
+      "fix": "在 KiCad 或嘉立创 EDA 中打开板文件，一键重排位号丝印，确认不压焊盘、不超出板边后再导出最终 Gerber。"
+     }
+    ]
+   },
+   "cost": {
+    "bom_total": 6.44,
+    "bom_5": 32.2,
+    "pcb_cost_5": 18.0,
+    "smt_cost_5": 50.7,
+    "total_5": 50.2,
+    "total_5_range": [
+     38,
+     76
+    ],
+    "lead_time": "约 5–10 天（打板 + 快递 + 手焊）",
+    "hand_solder": {
+     "level": "medium",
+     "score": 3,
+     "plain": "能手焊，密脚芯片和 USB-C 需要拖焊技巧；第一次焊建议用钢网或找有经验的同学带一下",
+     "factors": [
+      "LQFP 密脚芯片 / USB-C / 无线模组",
+      "SOP/SOT 贴片芯片或 0603 阻容"
+     ]
+    },
+    "library_hit": 14,
+    "library_total": 17,
+    "library_match_pct": 82,
+    "min_validation": "建议先打 5 片：先焊 1 片只装电源和主芯片，测 3.3V/5V 电压正常后再焊其余器件。",
+    "plain": "5 片打样大概 ¥38–¥76，5–10 天（打板 + 快递 + 手焊）；能手焊，密脚芯片和 USB-C 需要拖焊技巧；第一次焊建议用钢网或找有经验的同学带一下",
+    "note": "估算基于 5 片打样、常规 2/4 层工艺与立创商城参考价；实际以嘉立创下单页和立创商城实时价格为准。",
+    "bom_preview": [
+     {
+      "ref": "U1",
+      "name": "充电芯片",
+      "value": "TP4056",
+      "package": "SOP-8",
+      "part_id": "C725790",
+      "mpn": "TP4056",
+      "unit_price": 0.27,
+      "lcsc_url": "https://item.szlcsc.com/725790.html",
+      "substitute": {
+       "id": "C22470410",
+       "mpn": "TP4056",
+       "brand": "JSMSEMI",
+       "pkg": "ESOP-8",
+       "price_cny": 0.1519,
+       "stock": 74742,
+       "url": "https://item.szlcsc.com/22470410.html"
+      }
+     },
+     {
+      "ref": "U2",
+      "name": "电池保护芯片",
+      "value": "DW01A",
+      "package": "SOT-23-6",
+      "part_id": "C351410",
+      "mpn": "DW01A",
+      "unit_price": 0.1512,
+      "lcsc_url": "https://item.szlcsc.com/351410.html",
+      "substitute": {
+       "id": "C2927799",
+       "mpn": "DW01A",
+       "brand": "YONGYUTAI",
+       "pkg": "SOT-23-6",
+       "price_cny": 0.0893,
+       "stock": 29724,
+       "url": "https://item.szlcsc.com/2927799.html"
+      }
+     },
+     {
+      "ref": "U3",
+      "name": "双 MOS",
+      "value": "FS8205A",
+      "package": "TSSOP-8",
+      "part_id": "",
+      "mpn": "FS8205A",
+      "unit_price": 2.0,
+      "lcsc_url": "",
+      "substitute": null
+     },
+     {
+      "ref": "J1",
+      "name": "USB-C 母座",
+      "value": "16P",
+      "package": "USB-C-16P",
+      "part_id": "",
+      "mpn": "16P",
+      "unit_price": 1.0,
+      "lcsc_url": "",
+      "substitute": null
+     },
+     {
+      "ref": "J2",
+      "name": "电池座",
+      "value": "2P 2.54 (B+/B-)",
+      "package": "H2-2.54",
+      "part_id": "",
+      "mpn": "2P 2.54 (B+/B-)",
+      "unit_price": 1.0,
+      "lcsc_url": "",
+      "substitute": null
+     },
+     {
+      "ref": "J3",
+      "name": "负载输出",
+      "value": "2P 2.54 (P+/P-)",
+      "package": "H2-2.54",
+      "part_id": "C431092",
+      "mpn": "XT30PW-M30.G.Y",
+      "unit_price": 1.6711,
+      "lcsc_url": "https://item.szlcsc.com/431092.html",
+      "substitute": {
+       "id": "C7429634",
+       "mpn": "ZX-XH2.54-4PZZ",
+       "brand": "Megastar",
+       "pkg": "插件,P=2.5mm",
+       "price_cny": 0.1008,
+       "stock": 1078669,
+       "url": "https://item.szlcsc.com/7429634.html"
+      }
+     },
+     {
+      "ref": "C1",
+      "name": "输入电容",
+      "value": "10uF/16V",
+      "package": "0805",
+      "part_id": "C15850",
+      "mpn": "CL21A106KAYNNNE",
+      "unit_price": 0.0806,
+      "lcsc_url": "https://item.szlcsc.com/15850.html",
+      "substitute": {
+       "id": "C49678",
+       "mpn": "CC0805KRX7R9BB104",
+       "brand": "YAGEO",
+       "pkg": "0805",
+       "price_cny": 0.0281,
+       "stock": 13073223,
+       "url": "https://item.szlcsc.com/49678.html"
+      }
+     },
+     {
+      "ref": "C2",
+      "name": "电池电容",
+      "value": "10uF/16V",
+      "package": "0805",
+      "part_id": "C15850",
+      "mpn": "CL21A106KAYNNNE",
+      "unit_price": 0.0806,
+      "lcsc_url": "https://item.szlcsc.com/15850.html",
+      "substitute": {
+       "id": "C49678",
+       "mpn": "CC0805KRX7R9BB104",
+       "brand": "YAGEO",
+       "pkg": "0805",
+       "price_cny": 0.0281,
+       "stock": 13073223,
+       "url": "https://item.szlcsc.com/49678.html"
+      }
+     },
+     {
+      "ref": "C3",
+      "name": "滤波电容",
+      "value": "0.1uF",
+      "package": "0805",
+      "part_id": "C49678",
+      "mpn": "CC0805KRX7R9BB104",
+      "unit_price": 0.0281,
+      "lcsc_url": "https://item.szlcsc.com/49678.html",
+      "substitute": {
+       "id": "C38141",
+       "mpn": "0805B104K500NT",
+       "brand": "FH (Guangdong Fenghua Advanced Tech)",
+       "pkg": "0805",
+       "price_cny": 0.0187,
+       "stock": 4303440,
+       "url": "https://item.szlcsc.com/38141.html"
+      }
+     },
+     {
+      "ref": "R1",
+      "name": "CC 电阻",
+      "value": "5.1kΩ",
+      "package": "0805",
+      "part_id": "C27834",
+      "mpn": "0805W8F5101T5E",
+      "unit_price": 0.0094,
+      "lcsc_url": "https://item.szlcsc.com/27834.html",
+      "substitute": {
+       "id": "C17414",
+       "mpn": "0805W8F1002T5E",
+       "brand": "UNI-ROYAL(Uniroyal Elec)",
+       "pkg": "0805",
+       "price_cny": 0.0086,
+       "stock": 35090527,
+       "url": "https://item.szlcsc.com/17414.html"
+      }
+     },
+     {
+      "ref": "R2",
+      "name": "CC 电阻",
+      "value": "5.1kΩ",
+      "package": "0805",
+      "part_id": "C27834",
+      "mpn": "0805W8F5101T5E",
+      "unit_price": 0.0094,
+      "lcsc_url": "https://item.szlcsc.com/27834.html",
+      "substitute": {
+       "id": "C17414",
+       "mpn": "0805W8F1002T5E",
+       "brand": "UNI-ROYAL(Uniroyal Elec)",
+       "pkg": "0805",
+       "price_cny": 0.0086,
+       "stock": 35090527,
+       "url": "https://item.szlcsc.com/17414.html"
+      }
+     },
+     {
+      "ref": "R3",
+      "name": "编程电阻",
+      "value": "1.2kΩ",
+      "package": "0805",
+      "part_id": "C17379",
+      "mpn": "0805W8F1201T5E",
+      "unit_price": 0.0122,
+      "lcsc_url": "https://item.szlcsc.com/17379.html",
+      "substitute": {
+       "id": "C17414",
+       "mpn": "0805W8F1002T5E",
+       "brand": "UNI-ROYAL(Uniroyal Elec)",
+       "pkg": "0805",
+       "price_cny": 0.0086,
+       "stock": 35090527,
+       "url": "https://item.szlcsc.com/17414.html"
+      }
+     },
+     {
+      "ref": "R4",
+      "name": "限流电阻",
+      "value": "1kΩ",
+      "package": "0805",
+      "part_id": "C17513",
+      "mpn": "0805W8F1001T5E",
+      "unit_price": 0.0086,
+      "lcsc_url": "https://item.szlcsc.com/17513.html",
+      "substitute": {
+       "id": "C17414",
+       "mpn": "0805W8F1002T5E",
+       "brand": "UNI-ROYAL(Uniroyal Elec)",
+       "pkg": "0805",
+       "price_cny": 0.0086,
+       "stock": 35090527,
+       "url": "https://item.szlcsc.com/17414.html"
+      }
+     },
+     {
+      "ref": "R5",
+      "name": "限流电阻",
+      "value": "1kΩ",
+      "package": "0805",
+      "part_id": "C17513",
+      "mpn": "0805W8F1001T5E",
+      "unit_price": 0.0086,
+      "lcsc_url": "https://item.szlcsc.com/17513.html",
+      "substitute": {
+       "id": "C17414",
+       "mpn": "0805W8F1002T5E",
+       "brand": "UNI-ROYAL(Uniroyal Elec)",
+       "pkg": "0805",
+       "price_cny": 0.0086,
+       "stock": 35090527,
+       "url": "https://item.szlcsc.com/17414.html"
+      }
+     },
+     {
+      "ref": "R6",
+      "name": "检测电阻",
+      "value": "100Ω",
+      "package": "0805",
+      "part_id": "C17408",
+      "mpn": "0805W8F1000T5E",
+      "unit_price": 0.0094,
+      "lcsc_url": "https://item.szlcsc.com/17408.html",
+      "substitute": {
+       "id": "C17414",
+       "mpn": "0805W8F1002T5E",
+       "brand": "UNI-ROYAL(Uniroyal Elec)",
+       "pkg": "0805",
+       "price_cny": 0.0086,
+       "stock": 35090527,
+       "url": "https://item.szlcsc.com/17414.html"
+      }
+     },
+     {
+      "ref": "LED1",
+      "name": "充电灯",
+      "value": "0805 红光",
+      "package": "0805",
+      "part_id": "C84256",
+      "mpn": "NCD0805R1",
+      "unit_price": 0.0518,
+      "lcsc_url": "https://item.szlcsc.com/84256.html",
+      "substitute": {
+       "id": "C2297",
+       "mpn": "KT-0805G",
+       "brand": "Hubei KENTO Elec",
+       "pkg": "0805",
+       "price_cny": 0.0583,
+       "stock": 3092985,
+       "url": "https://item.szlcsc.com/2297.html"
+      }
+     },
+     {
+      "ref": "LED2",
+      "name": "充满灯",
+      "value": "0805 绿光",
+      "package": "0805",
+      "part_id": "C84256",
+      "mpn": "NCD0805R1",
+      "unit_price": 0.0518,
+      "lcsc_url": "https://item.szlcsc.com/84256.html",
+      "substitute": {
+       "id": "C2297",
+       "mpn": "KT-0805G",
+       "brand": "Hubei KENTO Elec",
+       "pkg": "0805",
+       "price_cny": 0.0583,
+       "stock": 3092985,
+       "url": "https://item.szlcsc.com/2297.html"
+      }
+     }
+    ]
+   },
+   "requirements": [
+    "REQ-BATTERY",
+    "REQ-USB",
+    "REQ-LED-IND",
+    "REQ-LOWCOST"
+   ],
+   "packs": [
+    "hc-sch-baseline",
+    "hc-power-entry"
+   ],
+   "steps": [
+    "USB-C 和电池座分列两侧",
+    "TP4056 放中间，输入电容紧贴",
+    "DW01 + 8205A 靠电池负极一侧",
+    "充电电流路径铜皮加宽"
+   ],
+   "pitfalls": [
+    "电池座正负极别画反",
+    "P- 和 GND 不是一回事（P- 经 MOS 才到电池负极）",
+    "充电电流别超过电池允许值"
+   ],
+   "zip": "samples/usb-c-li-charger_打板包.zip",
+   "zip_name": "usb-c-li-charger_打板包.zip",
+   "zip_size": 34917,
+   "schematic": "samples/schematic_usb-c-li-charger.svg",
+   "schematic_stats": {
+    "parts": 17,
+    "nets": 14,
+    "pins": 45
+   },
+   "flow": [
+    {
+     "key": "req",
+     "label": "需求与约束",
+     "state": "done",
+     "detail": "35×22 mm · 2 层 · 17 个元件"
+    },
+    {
+     "key": "sch",
+     "label": "原理图与 BOM",
+     "state": "done",
+     "detail": "14 个网络，BOM 已匹配立创料号 14 / 17"
+    },
+    {
+     "key": "layout",
+     "label": "布局布线初稿",
+     "state": "done",
+     "detail": "自动布通 14 / 14 网络"
+    },
+    {
+     "key": "gerber",
+     "label": "Gerber 与贴片文件",
+     "state": "done",
+     "detail": "已生成 Gerber/钻孔/CPL/板文件初稿"
+    },
+    {
+     "key": "check",
+     "label": "打板前检查",
+     "state": "passed",
+     "detail": "基本可打，先看提醒 · 提醒 4 项"
+    },
+    {
+     "key": "package",
+     "label": "打板交付包",
+     "state": "done",
+     "detail": "usb-c-li-charger_打板包.zip（34 KB）"
+    }
+   ]
+  }
+ ]
+}
